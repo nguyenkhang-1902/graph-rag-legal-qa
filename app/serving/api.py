@@ -30,8 +30,10 @@ import re
 from dataclasses import dataclass
 from datetime import date
 
+import secrets
+
 import httpx
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
 from app import config
@@ -355,7 +357,24 @@ def _call_ollama(prompt: str) -> str:
     return response.json()["response"]
 
 
-@app.post("/chat")
+def _require_token(authorization: str | None = Header(default=None)) -> None:
+    """Guard Bearer token cho endpoint HTTP (KT-TOKEN-001, luat #3 fail-closed).
+
+    - `config.RAG_API_TOKEN` rong -> 503 (chua cau hinh, KHONG mo tran).
+    - Thieu/sai Bearer -> 401. So sanh hang-thoi-gian (secrets.compare_digest)
+      tranh timing attack.
+    Script eval/smoke goi ham chat() truc tiep (khong qua HTTP) nen khong
+    di qua guard nay."""
+    expected = config.RAG_API_TOKEN
+    if not expected:
+        raise HTTPException(status_code=503, detail="RAG_API_TOKEN chưa cấu hình (fail-closed).")
+    prefix = "Bearer "
+    supplied = authorization[len(prefix):] if (authorization or "").startswith(prefix) else ""
+    if not supplied or not secrets.compare_digest(supplied, expected):
+        raise HTTPException(status_code=401, detail="Token không hợp lệ.")
+
+
+@app.post("/chat", dependencies=[Depends(_require_token)])
 def chat(request: ChatRequest) -> dict:
     """POST /chat (spec.md FR-006, User Story 1): tra loi cau hoi phap luat
     tieng Viet, kem citation path (danh sach Article da dung + relationship

@@ -58,6 +58,12 @@ OLLAMA_TEMPERATURE: float = float(os.getenv("OLLAMA_TEMPERATURE", "0.2"))
 # goi -> tung lan cham hon. Override bang env OLLAMA_TIMEOUT_SECONDS.
 OLLAMA_TIMEOUT_SECONDS: float = float(os.getenv("OLLAMA_TIMEOUT_SECONDS", "120"))
 
+# --- API auth (KT-TOKEN-001, luat #1/#3) ---
+# Bearer token bao ve HTTP endpoint /chat. Secret CHI o ENV (khong UI/DB/repo).
+# Rong = fail-closed: endpoint HTTP tra 503 (khong mo tran). Script eval/smoke
+# goi ham chat() truc tiep (khong qua HTTP) nen khong bi chan.
+RAG_API_TOKEN: str = os.getenv("RAG_API_TOKEN", "")
+
 # --- Temporal Resolver (GĐ2) ---
 # Ngay "hom nay" de so voi ngay_hieu_luc/ngay_het_hieu_luc cua van ban khi
 # canh bao phap ly. Rong = dung ngay thuc (date.today()). Dat ISO YYYY-MM-DD

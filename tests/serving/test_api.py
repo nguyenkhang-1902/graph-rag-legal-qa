@@ -53,9 +53,14 @@ class _FakeNeo4jClient:
         return None
 
 
+_TEST_TOKEN = "test-rag-token"
+
+
 @pytest.fixture
-def test_client() -> TestClient:
-    return TestClient(api.app)
+def test_client(monkeypatch) -> TestClient:
+    # Set token (ENV) + gui san Bearer header -> cac test luong di qua guard.
+    monkeypatch.setattr(api.config, "RAG_API_TOKEN", _TEST_TOKEN)
+    return TestClient(api.app, headers={"Authorization": f"Bearer {_TEST_TOKEN}"})
 
 
 # --- Case 1: khong co entry point -------------------------------------------
@@ -463,3 +468,24 @@ def test_guard_hallucinated_citations_recognizes_article_id_form():
     ans = "Theo 158-2025-nd-cp_dieu-14 thì..."  # doc_id 158-2025-nd-cp KHONG trong ctx
     _guarded, hallu = api._guard_hallucinated_citations(ans, ctx_docs)
     assert hallu == ["158-2025-nd-cp"]
+
+
+# --- Case: Bearer token guard (KT-TOKEN-001) --------------------------------
+
+
+def test_chat_401_when_token_missing(monkeypatch):
+    monkeypatch.setattr(api.config, "RAG_API_TOKEN", _TEST_TOKEN)
+    client = TestClient(api.app)  # khong gui Authorization
+    assert client.post("/chat", json={"question": "x"}).status_code == 401
+
+
+def test_chat_401_when_token_wrong(monkeypatch):
+    monkeypatch.setattr(api.config, "RAG_API_TOKEN", _TEST_TOKEN)
+    client = TestClient(api.app, headers={"Authorization": "Bearer sai-token"})
+    assert client.post("/chat", json={"question": "x"}).status_code == 401
+
+
+def test_chat_503_when_token_not_configured(monkeypatch):
+    monkeypatch.setattr(api.config, "RAG_API_TOKEN", "")  # fail-closed
+    client = TestClient(api.app, headers={"Authorization": "Bearer bat-ky"})
+    assert client.post("/chat", json={"question": "x"}).status_code == 503
