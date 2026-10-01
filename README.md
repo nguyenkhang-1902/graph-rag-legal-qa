@@ -82,6 +82,17 @@ Câu hỏi → [Embed truy vấn bge-m3] → [Entry point: ChromaDB dense search
 
 ## ▶️ Chạy thử
 
+> **Ổn định Docker trên Windows (WSL2):** nếu Docker Desktop hay crash giữa rebuild, tạo `C:\Users\<user>\.wslconfig` để cap RAM backend WSL2 (nguyên nhân phổ biến), rồi `wsl --shutdown` + mở lại Docker:
+> ```ini
+> [wsl2]
+> memory=6GB
+> processors=4
+> swap=2GB
+> [experimental]
+> autoMemoryReclaim=gradual
+> ```
+> Neo4j cũng đã được giới hạn heap 1G / pagecache 512m / container 2G trong `docker-compose.yml`.
+
 ```bash
 docker compose up -d neo4j        # Neo4j
 # đảm bảo Ollama đang chạy (ollama serve) + đã pull qwen2.5:7b-instruct
