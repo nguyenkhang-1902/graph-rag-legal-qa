@@ -90,7 +90,8 @@ def main() -> None:
 
     print(f"[freshness] kiem {len(docs)} van ban tren vbpl.vn "
           f"(nghi {SEARCH_DELAY_SECONDS}s/lan cho lich su)...\n")
-    flagged: list[str] = []
+    expired: list[str] = []   # het hieu luc TOAN BO -> THAY hoac GO
+    partial: list[str] = []   # het hieu luc MOT PHAN -> GIU (van la luat hien hanh)
     for i, d in enumerate(docs, 1):
         if i > 1:  # nghi giua cac lan search -> tranh bi vbpl chan IP
             time.sleep(SEARCH_DELAY_SECONDS)
@@ -102,17 +103,24 @@ def main() -> None:
             STATUS_UNKNOWN: "  ?  ",
         }[status]
         print(f"  [{i:>2}/{len(docs)}] {icon} {d['so_hieu']:<22} vbpl='{raw}'")
-        if status in (STATUS_EXPIRED, STATUS_PARTIAL):
-            flagged.append(f"{d['so_hieu']} ({raw})")
+        if status == STATUS_EXPIRED:
+            expired.append(f"{d['so_hieu']} ({raw})")
+        elif status == STATUS_PARTIAL:
+            partial.append(f"{d['so_hieu']} ({raw})")
 
     print("\n=== TONG KET ===")
-    if flagged:
-        print(f"  {len(flagged)} van ban CAN RA SOAT (het hieu luc toan bo/mot phan):")
-        for f in flagged:
+    # Chinh sach GD2: EXPIRED (toan bo) = phai THAY/GO; PARTIAL (mot phan) =
+    # GIU vi van la luat hien hanh, chi vai Dieu bi sua (vd BLLĐ/BHYT lõi).
+    if expired:
+        print(f"  !! {len(expired)} HET HIEU LUC TOAN BO -> THAY bang ban moi, hoac GO:")
+        for f in expired:
             print(f"    - {f}")
-        print("  -> Kiem nguon vbpl.vn, tim van ban thay the, cap nhat "
-              "BHXH_CORPUS_URLS roi chay `python -m scripts.build_corpus --refresh`.")
-    else:
+        print("     (tim ban thay: python -m scripts.discover_vbpl \"<ten/so hieu>\")")
+    if partial:
+        print(f"  ~  {len(partial)} het hieu luc MOT PHAN -> GIU (luat lõi hien hanh, theo doi Dieu bi sua):")
+        for f in partial:
+            print(f"    - {f}")
+    if not expired and not partial:
         print("  Tat ca van ban con hieu luc (hoac khong doc duoc trang_thai).")
 
 

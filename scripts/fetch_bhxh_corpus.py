@@ -161,10 +161,10 @@ BHXH_CORPUS_URLS: list[dict] = [
         "url": _B + "nghi-dinh-so-162-2026-nd-cp-dieu-chinh-luong-huu-tro-cap-bao-hiem-xa-hoi-va-tro-cap-hang-thang--2d2f4fe0-59a4-11f1-88ec-354c1d3c22f4",
         "che_do": ["huu_tri"],  # ND 162/2026 dieu chinh luong huu
     },
-    {
-        "url": _B + "thong-tu-so-20-2023-tt-bldtbxh-quy-dinh-muc-dieu-chinh-tien-luong-va-thu-nhap-thang-da-dong-bao-hiem-xa-hoi--167036",
-        "che_do": ["huu_tri", "mot_lan"],  # TT 20/2023 dieu chinh tien luong dong BHXH
-    },
+    # (Da GO TT 20/2023/TT-BLĐTBXH: he so dieu chinh tien luong dong BHXH cho
+    #  NAM 2024 - het hieu luc toan bo (phat hien qua check_corpus_freshness
+    #  2026-09), chua co ban 2025/2026 ro tren vbpl, 0 cau eval. Them lai khi
+    #  co TT he so moi.)
     {
         "url": _B + "nghi-dinh-so-12-2022-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-lao-dong-bao-hiem-xa-hoi-nguoi-lao-dong-viet-nam-di-lam-viec-o-nuoc-ngoai-theo-hop-dong--153913",
         "che_do": ["xu_phat"],  # ND 12/2022 xu phat VPHC lao dong BHXH

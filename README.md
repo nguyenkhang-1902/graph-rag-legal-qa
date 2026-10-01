@@ -11,9 +11,9 @@ Hệ hỏi–đáp pháp luật **lao động – tiền lương – bảo hiể
 ### Dữ liệu (corpus)
 | Chỉ số | Giá trị |
 |---|---|
-| Văn bản | **19** (Luật BHXH 2024, Bộ luật Lao động 2019 + NĐ 145/2020, lương tối thiểu vùng, **Luật Việc làm 2025 số 74/2025/QH15** + NĐ 374/2025 hướng dẫn, ATVSLĐ, BHYT, NLĐ nước ngoài + các NĐ/TT 2025) |
-| Điều | **988** |
-| Khoản | **3.205** |
+| Văn bản | **18** (Luật BHXH 2024, Bộ luật Lao động 2019 + NĐ 145/2020, lương tối thiểu vùng, **Luật Việc làm 2025 số 74/2025/QH15** + NĐ 374/2025 hướng dẫn, ATVSLĐ, BHYT, NLĐ nước ngoài + các NĐ/TT 2025) — **0 văn bản hết hiệu lực toàn bộ** |
+| Điều | **984** |
+| Khoản | **3.194** |
 
 > **Cập nhật 2026-08-27**: `scripts/check_corpus_freshness.py` phát hiện văn bản hết hiệu lực trong corpus → đã thay bằng bản hiện hành: **Luật Việc làm 2013 → 2025 (74/2025/QH15)** và **NĐ 75/2024 → NĐ 162/2026** (điều chỉnh lương hưu). Số QA **86.4%** bên dưới đo sau khi thay Luật Việc làm; lần thay NĐ 162/2026 chỉ đổi **1 câu** eval (đo lại khi tiện, sai lệch không đáng kể).
 

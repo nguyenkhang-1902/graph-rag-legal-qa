@@ -15,7 +15,7 @@ Nguyên tắc xuyên suốt:
 | | |
 |---|---|
 | Domain | BHXH (5 chế độ + thất nghiệp + TNLĐ-BNN + y tế liên quan) |
-| Corpus | 19 văn bản · 988 Điều · 3.205 Khoản — **luật hiện hành** (Luật Việc làm đã cập nhật 2013→2025, xem GĐ2) |
+| Corpus | 18 văn bản · 984 Điều · 3.194 Khoản — **luật hiện hành, 0 văn bản hết hiệu lực toàn bộ** (Luật Việc làm 2013→2025, NĐ 75/2024→162/2026, gỡ TT 20/2023 — xem GĐ2) |
 | Retrieval | recall@5 = 100% (bộ 30 câu, cả có/không rerank) |
 | QA (110 câu, kiểu ALQAC) | TỔNG **86.4%** (95/110) · Đúng/Sai 96.8% · guardrail out-of-scope 100% — xem README mục "Vì sao 89.1%→86.4%" cho phân tích nguyên nhân đầy đủ |
 | Engine | ChromaDB (bge-m3) + Neo4j + reranker (bge-reranker-v2-m3) + Ollama (qwen2.5:7b) |
@@ -43,8 +43,9 @@ Nguyên tắc xuyên suốt:
 - [x] **Phát hiện văn bản hết hiệu lực** (`scripts/check_corpus_freshness.py`): soát từng văn bản corpus ↔ trạng_thái LIVE vbpl.vn. **Chạy thật (2026-08-26): 3/19 hết hiệu lực TOÀN BỘ** — Luật Việc làm 38/2013, TT 20/2023, NĐ 75/2024 — + 5 hết hiệu lực một phần.
 - [x] **Luật Việc làm 38/2013 → 74/2025** đã thay xong thủ công (2026-08-27): fetch + ingest + embed + cập nhật gold 2 bộ eval, RECONCILE OK. Xem README "Vì sao 89.1%→86.4%".
 - [x] **NĐ 75/2024 → NĐ 162/2026** đã thay xong (2026-08-27): điều chỉnh lương hưu +15%/01·7·2024 (hết hiệu lực) → +8%/01·7·2026 (hiện hành); rewrite 1 câu eval MC, RECONCILE OK.
-- [ ] **CÒN 1/3 văn bản hết hiệu lực toàn bộ chưa thay**: TT 20/2023 (mức điều chỉnh tiền lương đóng BHXH — TT hệ số theo năm, 0 câu eval, chưa thấy bản 2025 rõ trên vbpl) — + 5 hết hiệu lực một phần chưa rà.
-- [ ] Tự động crawl + ingest + đánh dấu `superseded` cho văn bản hết hiệu lực (dùng freshness ở trên làm đầu vào) — hiện đang làm thủ công từng văn bản một (xem dòng trên)
+- [x] **TT 20/2023 đã GỠ** (2026-10): TT hệ số điều chỉnh tiền lương đóng BHXH cho năm 2024, hết hiệu lực toàn bộ, chưa có bản 2025/2026 rõ trên vbpl, 0 câu eval → gỡ khỏi corpus (temporal-first). Thêm lại khi có TT hệ số mới. **→ 0 văn bản hết hiệu lực TOÀN BỘ còn trong corpus (18 văn bản).**
+- [x] **Chính sách EXPIRED vs PARTIAL** (trong `check_corpus_freshness`): hết hiệu lực TOÀN BỘ → thay/gỡ; hết hiệu lực MỘT PHẦN → **GIỮ** (vẫn là luật lõi hiện hành, chỉ vài Điều bị sửa). 5 văn bản một phần (BLLĐ 45/2019, BHYT 25/2008, ATVSLĐ 84/2015, NĐ 145/2020, NĐ 88/2020) → giữ, theo dõi Điều bị sửa.
+- [ ] Tự động crawl + ingest + đánh dấu `superseded` (dùng freshness làm đầu vào) — hiện còn thủ công từng văn bản
 - [ ] Temporal Resolver: cảnh báo khi có chuyển tiếp luật
 - [x] **Sự cố hạ tầng thật, đã fix (2026-09-03/04)**: (1) `check_corpus_freshness` soát 19 văn bản liên tiếp không nghỉ → vbpl.vn chặn IP — thêm `SEARCH_DELAY_SECONDS` (3s→6s sau khi tinh chỉnh) + retry/backoff cho `discover_vbpl.py`. (2) Eval batch (rerank bật) bị `httpx.ReadTimeout` — bge-m3 + qwen-7b tranh VRAM 6GB khiến Ollama thỉnh thoảng reload model giữa các lần gọi, vượt timeout cứng 120s — chuyển `OLLAMA_TIMEOUT_SECONDS` sang `.env` (mặc định vẫn 120s, tăng lên khi chạy batch).
 
@@ -65,7 +66,7 @@ Nguyên tắc xuyên suốt:
 
 ## Giới hạn đang có (trung thực)
 - Bộ eval 110 câu **curated** — đủ cho POC, chưa phải chỉ số production.
-- Corpus 19 văn bản — đã có lõi lao động–tiền lương, chưa phủ hết (thiếu Luật Công đoàn, NĐ tuổi nghỉ hưu, thang bảng lương).
+- Corpus 18 văn bản — đã có lõi lao động–tiền lương, chưa phủ hết (thiếu Luật Công đoàn, NĐ tuổi nghỉ hưu, thang bảng lương, TT hệ số điều chỉnh tiền lương năm 2025).
 - Discovery vbpl.vn: resolver số-hiệu→URL đã chạy, nhưng **tìm văn bản MỚI diện rộng** vẫn thủ công (search theo từ khóa, chưa quét danh mục tự động).
 - LLM 7b có trần năng lực: đôi khi **trích sai số** (trắc nghiệm) hoặc **viện dẫn văn bản ngoài corpus** (tự luận — đã bị guardrail flag).
 - NĐ 145/2020 `dieu-1..11` lẫn phụ lục "Mẫu HĐLĐ" (xem GĐ1 known-issue).
