@@ -1,0 +1,27 @@
+{
+  "name": "nk-rag-bhxh-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Frontend hỏi-đáp pháp luật lao động & BHXH — gọi RAG API (nk4) qua proxy giữ token server-side.",
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^15.1.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.4",
+    "@types/react-dom": "^19.0.2",
+    "eslint": "^9.18.0",
+    "eslint-config-next": "^15.1.4",
+    "typescript": "^5.7.3"
+  }
+}
