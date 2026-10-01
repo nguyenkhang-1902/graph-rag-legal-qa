@@ -45,8 +45,8 @@ Nguyên tắc xuyên suốt:
 - [x] **NĐ 75/2024 → NĐ 162/2026** đã thay xong (2026-08-27): điều chỉnh lương hưu +15%/01·7·2024 (hết hiệu lực) → +8%/01·7·2026 (hiện hành); rewrite 1 câu eval MC, RECONCILE OK.
 - [x] **TT 20/2023 đã GỠ** (2026-10): TT hệ số điều chỉnh tiền lương đóng BHXH cho năm 2024, hết hiệu lực toàn bộ, chưa có bản 2025/2026 rõ trên vbpl, 0 câu eval → gỡ khỏi corpus (temporal-first). Thêm lại khi có TT hệ số mới. **→ 0 văn bản hết hiệu lực TOÀN BỘ còn trong corpus (18 văn bản).**
 - [x] **Chính sách EXPIRED vs PARTIAL** (trong `check_corpus_freshness`): hết hiệu lực TOÀN BỘ → thay/gỡ; hết hiệu lực MỘT PHẦN → **GIỮ** (vẫn là luật lõi hiện hành, chỉ vài Điều bị sửa). 5 văn bản một phần (BLLĐ 45/2019, BHYT 25/2008, ATVSLĐ 84/2015, NĐ 145/2020, NĐ 88/2020) → giữ, theo dõi Điều bị sửa.
+- [x] **Temporal Resolver** (`api._temporal_warnings`, 2026-10): lúc trả lời, soát `ngay_hieu_luc`/`ngay_het_hieu_luc`/`trang_thai` của văn bản trong ngữ cảnh → gắn ⚠️ nếu CHƯA hiệu lực (ngày tương lai), ĐÃ quá ngày hết hiệu lực, hoặc bị thay thế. Verified thật: NĐ 12/2022 (het 2026-09-10) → cảnh báo "đã quá ngày hết hiệu lực"; giả lập trước 01/7/2026 → NĐ 162/2026 cảnh báo "chưa áp dụng". Trả về field `temporal_warnings`. `TEMPORAL_TODAY` override để test.
 - [ ] Tự động crawl + ingest + đánh dấu `superseded` (dùng freshness làm đầu vào) — hiện còn thủ công từng văn bản
-- [ ] Temporal Resolver: cảnh báo khi có chuyển tiếp luật
 - [x] **Sự cố hạ tầng thật, đã fix (2026-09-03/04)**: (1) `check_corpus_freshness` soát 19 văn bản liên tiếp không nghỉ → vbpl.vn chặn IP — thêm `SEARCH_DELAY_SECONDS` (3s→6s sau khi tinh chỉnh) + retry/backoff cho `discover_vbpl.py`. (2) Eval batch (rerank bật) bị `httpx.ReadTimeout` — bge-m3 + qwen-7b tranh VRAM 6GB khiến Ollama thỉnh thoảng reload model giữa các lần gọi, vượt timeout cứng 120s — chuyển `OLLAMA_TIMEOUT_SECONDS` sang `.env` (mặc định vẫn 120s, tăng lên khi chạy batch).
 
 ### 🕸️ Giai đoạn 3 — Cross-doc multi-hop

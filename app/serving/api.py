@@ -28,6 +28,7 @@ from __future__ import annotations
 import logging
 import re
 from dataclasses import dataclass
+from datetime import date
 
 import httpx
 from fastapi import FastAPI
@@ -282,6 +283,56 @@ def _guard_hallucinated_citations(answer: str, context_doc_ids: set[str]) -> tup
     return answer, []
 
 
+# Query metadata thoi gian cua cac van ban dang dung lam ngu canh.
+_DOC_TEMPORAL_QUERY = (
+    "MATCH (d:Document) WHERE d.doc_id IN $ids "
+    "RETURN d.doc_id AS doc_id, d.so_hieu AS so_hieu, "
+    "d.ngay_hieu_luc AS hieu_luc, d.ngay_het_hieu_luc AS het_hieu_luc, "
+    "d.trang_thai AS trang_thai"
+)
+
+_TEMPORAL_WARNING = (
+    "\n\n⚠️ **Lưu ý pháp lý (hiệu lực):**\n{lines}\n"
+    "Hãy kiểm chứng tình trạng hiệu lực tại https://vbpl.vn trước khi áp dụng."
+)
+
+
+def _today() -> str:
+    """Ngay 'hom nay' dang ISO YYYY-MM-DD. Override qua config.TEMPORAL_TODAY
+    de test deterministic (gia lap truoc/sau ngay chuyen tiep luat)."""
+    return config.TEMPORAL_TODAY or date.today().isoformat()
+
+
+def _temporal_warnings(
+    client: Neo4jClient, doc_ids: set[str], today: str
+) -> list[dict]:
+    """Soat metadata hieu luc cua `doc_ids` (van ban trong ngu canh) so voi
+    `today` (ISO). Tra ve danh sach canh bao: van ban CHUA hieu luc (ngay
+    hieu luc tuong lai), DA het hieu luc (qua ngay het), hoac bi thay the.
+
+    So sanh chuoi ISO YYYY-MM-DD = so sanh thoi gian dung (khong can parse).
+    `kind` in {not_yet, expired, superseded}."""
+    if not doc_ids:
+        return []
+    warnings: list[dict] = []
+    for row in client.run(_DOC_TEMPORAL_QUERY, ids=sorted(doc_ids)):
+        doc_id = row.get("doc_id")
+        if not doc_id:
+            continue
+        so = row.get("so_hieu") or doc_id
+        hl, het, tt = row.get("hieu_luc"), row.get("het_hieu_luc"), row.get("trang_thai")
+        if hl and hl > today:
+            warnings.append({"doc_id": doc_id, "so_hieu": so, "kind": "not_yet",
+                             "message": f"{so}: có hiệu lực từ {hl} — CHƯA áp dụng tại {today}."})
+        elif het and het <= today:
+            warnings.append({"doc_id": doc_id, "so_hieu": so, "kind": "expired",
+                             "message": f"{so}: đã quá ngày hết hiệu lực {het} — cần kiểm tra văn bản thay thế."})
+        elif tt and tt != "active":
+            warnings.append({"doc_id": doc_id, "so_hieu": so, "kind": "superseded",
+                             "message": f"{so}: trạng thái '{tt}' — có thể đã bị thay thế."})
+    return sorted(warnings, key=lambda w: w["so_hieu"])
+
+
 def _call_ollama(prompt: str) -> str:
     """Goi Ollama's `/api/generate` (khong stream - mot cau tra loi day du
     trong mot response, xem module docstring ve API shape da verify that)
@@ -322,6 +373,8 @@ def chat(request: ChatRequest) -> dict:
             "answer": _NOT_FOUND_ANSWER,
             "citation_path": [],
             "edges_used": [],
+            "hallucinated_citations": [],
+            "temporal_warnings": [],
         }
 
     # Thu tu theo similarity giam dan (find_entry_points da sap) - GIU thu tu
@@ -356,13 +409,21 @@ def chat(request: ChatRequest) -> dict:
         else:
             ranked_ids = ranked_pool
         contexts = _classify_articles(client, set(ranked_ids), texts)
+        # Temporal Resolver (GD2): soat hieu luc cac van ban trong ngu canh -
+        # PHAI goi trong block `with` vi client dong sau day.
+        context_doc_ids = {aid.split("_dieu-")[0] for aid in ranked_ids}
+        temporal_warnings = _temporal_warnings(client, context_doc_ids, _today())
 
     prompt = _build_prompt(request.question, contexts, ranked_ids)
     answer = _call_ollama(prompt)
 
     # Guardrail hau xu ly: chan LLM trich dan van ban KHONG co trong ngu canh.
-    context_doc_ids = {aid.split("_dieu-")[0] for aid in ranked_ids}
     answer, hallucinated = _guard_hallucinated_citations(answer, context_doc_ids)
+    # Gan canh bao phap ly neu van ban trong ngu canh co van de hieu luc.
+    if temporal_warnings:
+        answer += _TEMPORAL_WARNING.format(
+            lines="\n".join(f"- {w['message']}" for w in temporal_warnings)
+        )
 
     citation_path = [
         {
@@ -390,4 +451,5 @@ def chat(request: ChatRequest) -> dict:
         "citation_path": citation_path,
         "edges_used": edges_used,
         "hallucinated_citations": hallucinated,
+        "temporal_warnings": temporal_warnings,
     }

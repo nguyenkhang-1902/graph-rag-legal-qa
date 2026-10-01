@@ -137,8 +137,13 @@ def test_normal_case_all_embedded_builds_context_and_returns_citation_path(
         {"from_article_id": "art_1", "to_id": "art_2", "relationship_type": "REFERENCES"}
     ]
 
-    # khong can query Neo4j bo sung - ca hai article deu da co trong texts
-    fake_client.run.assert_not_called()
+    # khong can query missing-article (ca hai article deu da co trong texts);
+    # van co 1 call Temporal Resolver (query metadata hieu luc) - loc rieng.
+    missing_calls = [
+        c for c in fake_client.run.call_args_list
+        if c.args and c.args[0] == api._MISSING_ARTICLE_INFO_QUERY
+    ]
+    assert missing_calls == []
 
     mock_call_ollama.assert_called_once()
     prompt = mock_call_ollama.call_args.args[0]
@@ -196,10 +201,14 @@ def test_external_article_content_not_sent_to_llm_and_marked_in_citation_path(
     assert citation_by_id["art_ext"]["is_preview"] is False
     assert citation_by_id["art_1"]["is_external"] is False
 
-    # Neo4j duoc goi batched CHI cho id khong co trong texts (art_ext)
-    fake_client.run.assert_called_once()
-    _, run_kwargs = fake_client.run.call_args
-    assert run_kwargs["ids"] == ["art_ext"]
+    # Neo4j duoc goi batched CHI cho id khong co trong texts (art_ext) - loc
+    # dung call missing-article (con 1 call nua la Temporal Resolver).
+    missing_calls = [
+        c for c in fake_client.run.call_args_list
+        if c.args and c.args[0] == api._MISSING_ARTICLE_INFO_QUERY
+    ]
+    assert len(missing_calls) == 1
+    assert missing_calls[0].kwargs["ids"] == ["art_ext"]
 
     prompt = mock_call_ollama.call_args.args[0]
     assert "art_ext" in prompt

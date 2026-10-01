@@ -58,6 +58,12 @@ OLLAMA_TEMPERATURE: float = float(os.getenv("OLLAMA_TEMPERATURE", "0.2"))
 # goi -> tung lan cham hon. Override bang env OLLAMA_TIMEOUT_SECONDS.
 OLLAMA_TIMEOUT_SECONDS: float = float(os.getenv("OLLAMA_TIMEOUT_SECONDS", "120"))
 
+# --- Temporal Resolver (GĐ2) ---
+# Ngay "hom nay" de so voi ngay_hieu_luc/ngay_het_hieu_luc cua van ban khi
+# canh bao phap ly. Rong = dung ngay thuc (date.today()). Dat ISO YYYY-MM-DD
+# de test deterministic (vd gia lap truoc/sau ngay chuyen tiep luat).
+TEMPORAL_TODAY: str = os.getenv("TEMPORAL_TODAY", "")
+
 # --- Reranker (cross-encoder, P3) ---
 # Sau entry-point (dense) + traversal, cham diem lai ung vien theo query bang
 # cross-encoder -> Dieu dung trong tam len dau truoc khi cat MAX_CONTEXT_ARTICLES

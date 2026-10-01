@@ -62,7 +62,8 @@ Câu hỏi **multi-hop** (cần ≥2 Điều, vd Luật + Nghị định), recal
 Câu hỏi → [Embed truy vấn bge-m3] → [Entry point: ChromaDB dense search]
         → [Traversal: Neo4j theo REFERENCES] → [Rerank: cross-encoder]
         → [Sinh câu trả lời: Ollama + prompt guardrail]
-        → [Guardrail hậu xử lý: chặn trích dẫn ngoài ngữ cảnh] → Trả lời + trích dẫn
+        → [Guardrail hậu xử lý: chặn trích dẫn ngoài ngữ cảnh]
+        → [Temporal Resolver: cảnh báo hiệu lực] → Trả lời + trích dẫn
 ```
 
 **3 lớp phòng thủ chống bịa (hallucination):**
@@ -70,7 +71,7 @@ Câu hỏi → [Embed truy vấn bge-m3] → [Entry point: ChromaDB dense search
 2. **Reranker** (`BAAI/bge-reranker-v2-m3`) — đẩy Điều đúng trọng tâm lên đầu.
 3. **Post-hoc guardrail** — quét trích dẫn; văn bản không có trong ngữ cảnh → gắn cảnh báo ⚠️ + trả `hallucinated_citations`.
 
-**Metadata temporal-first:** mỗi văn bản mang `ngay_hieu_luc`, `trang_thai` (active/superseded), `che_do` → sẵn sàng phân biệt luật cũ/mới.
+**Metadata temporal-first:** mỗi văn bản mang `ngay_hieu_luc`, `ngay_het_hieu_luc`, `trang_thai` (active/superseded), `che_do`. **Temporal Resolver** dùng metadata này: lúc trả lời, nếu văn bản trong ngữ cảnh *chưa đến ngày hiệu lực*, *đã quá ngày hết hiệu lực*, hoặc *bị thay thế* → gắn ⚠️ **Lưu ý pháp lý** + trả `temporal_warnings`.
 
 ## 🧰 Stack
 - **Vector:** ChromaDB (embedding `BAAI/bge-m3`)
