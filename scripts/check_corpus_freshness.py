@@ -22,7 +22,30 @@ import re
 import time
 
 from app.graph_store.neo4j_client import Neo4jClient
-from scripts.discover_vbpl import SEARCH_DELAY_SECONDS, search_vbpl
+from scripts.discover_vbpl import (
+    SEARCH_DELAY_SECONDS,
+    keyword_from_slug,
+    search_vbpl,
+    suggest_replacements,
+)
+from scripts.fetch_bhxh_corpus import BHXH_CORPUS_URLS, _slug_from_url
+
+
+def _so_hieu_norm(so_hieu: str) -> str:
+    """Chuan hoa so hieu de khop voi slug URL: '12/2022/NĐ-CP' -> '12-2022-nd-cp'."""
+    return so_hieu.lower().replace("/", "-").replace("đ", "d")
+
+
+def _keyword_for(so_hieu: str) -> str | None:
+    """Tim keyword tim ban thay the cho van ban `so_hieu`: khop URL trong
+    BHXH_CORPUS_URLS co slug CHUA so hieu (chuan hoa) -> lay phan mo ta slug
+    lam keyword. Khong khop (vd van ban da bi go khoi danh muc) -> None."""
+    norm = _so_hieu_norm(so_hieu)
+    for entry in BHXH_CORPUS_URLS:
+        slug = _slug_from_url(entry["url"])
+        if norm in slug:
+            return keyword_from_slug(slug)
+    return None
 
 # Phan loai trang_thai LIVE tu vbpl.vn (chuoi tieng Viet trong ket qua search).
 STATUS_CURRENT = "current"    # Con hieu luc
@@ -76,11 +99,33 @@ def _live_status(so_hieu: str) -> tuple[str, str | None]:
     return STATUS_UNKNOWN, None
 
 
+def _print_suggestions(so_hieu: str) -> None:
+    """In ung vien van ban THAY THE cho `so_hieu` (het hieu luc): suy keyword
+    tu slug URL -> suggest_replacements. Human duyet, KHONG tu ingest."""
+    keyword = _keyword_for(so_hieu)
+    if not keyword:
+        print("        (khong suy duoc keyword — tim tay: discover_vbpl \"<chu de>\")")
+        return
+    time.sleep(SEARCH_DELAY_SECONDS)  # lich su voi vbpl
+    cands = suggest_replacements(keyword, exclude_so_hieu=so_hieu, max_results=6)
+    if not cands:
+        print(f"        (chua thay ban thay the con hieu luc cho: {keyword[:40]}...)")
+        return
+    print(f"        -> ung vien thay the (con hieu luc, DUYET truoc khi them):")
+    for c in cands[:4]:
+        print(f"           . {(c['title'] or '')[:60]}  [hl={c['ngay_hieu_luc']}]")
+        print(f"             {c['url']}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Kiem tra van ban corpus con hieu luc tren vbpl.vn (GD2)."
     )
     parser.add_argument("--max", type=int, default=None, help="Gioi han so van ban kiem (test).")
+    parser.add_argument(
+        "--no-suggest", dest="suggest", action="store_false",
+        help="Khong tu goi y van ban thay the cho van ban het hieu luc (it goi vbpl hon).",
+    )
     args = parser.parse_args()
 
     with Neo4jClient() as client:
@@ -104,7 +149,7 @@ def main() -> None:
         }[status]
         print(f"  [{i:>2}/{len(docs)}] {icon} {d['so_hieu']:<22} vbpl='{raw}'")
         if status == STATUS_EXPIRED:
-            expired.append(f"{d['so_hieu']} ({raw})")
+            expired.append((d["so_hieu"], raw))
         elif status == STATUS_PARTIAL:
             partial.append(f"{d['so_hieu']} ({raw})")
 
@@ -113,9 +158,10 @@ def main() -> None:
     # GIU vi van la luat hien hanh, chi vai Dieu bi sua (vd BLLĐ/BHYT lõi).
     if expired:
         print(f"  !! {len(expired)} HET HIEU LUC TOAN BO -> THAY bang ban moi, hoac GO:")
-        for f in expired:
-            print(f"    - {f}")
-        print("     (tim ban thay: python -m scripts.discover_vbpl \"<ten/so hieu>\")")
+        for so_hieu, raw in expired:
+            print(f"    - {so_hieu} ({raw})")
+            if args.suggest:
+                _print_suggestions(so_hieu)
     if partial:
         print(f"  ~  {len(partial)} het hieu luc MOT PHAN -> GIU (luat lõi hien hanh, theo doi Dieu bi sua):")
         for f in partial:

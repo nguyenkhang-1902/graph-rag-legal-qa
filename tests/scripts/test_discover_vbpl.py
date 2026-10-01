@@ -51,3 +51,24 @@ def test_politeness_constants_sane():
     )
     assert SEARCH_DELAY_SECONDS >= 1.0, "delay giua cac search phai du de khong bi chan"
     assert _LOAD_RETRIES >= 1 and _LOAD_BACKOFF_SECONDS >= 1.0
+
+
+def test_keyword_from_slug_extracts_description():
+    from scripts.discover_vbpl import keyword_from_slug
+    slug = "thong-tu-so-20-2023-tt-bldtbxh-quy-dinh-muc-dieu-chinh-tien-luong-va-thu-nhap"
+    kw = keyword_from_slug(slug)
+    assert kw.startswith("quy dinh muc dieu chinh")
+    assert "20" not in kw and "tt-bldtbxh" not in kw  # da bo phan dinh danh
+
+
+def test_suggest_replacements_filters_current_and_excludes_old(monkeypatch):
+    import scripts.discover_vbpl as dv
+    fake = [
+        {"title": "Thông tư số 20/2023/TT-BLĐTBXH ...", "trang_thai": "Hết hiệu lực toàn bộ", "url": "u0", "ngay_hieu_luc": "2024-01-01"},
+        {"title": "Thông tư số 36/2021/TT-BLĐTBXH ...", "trang_thai": "Còn hiệu lực", "url": "u1", "ngay_hieu_luc": "2022-01-01"},
+        {"title": "Thông tư số 99/2099/TT-X ...", "trang_thai": "Còn hiệu lực", "url": "u2", "ngay_hieu_luc": "2099-01-01"},
+    ]
+    monkeypatch.setattr(dv, "search_vbpl", lambda *a, **k: fake)
+    out = dv.suggest_replacements("dieu chinh tien luong", exclude_so_hieu="20/2023/TT-BLĐTBXH")
+    urls = {h["url"] for h in out}
+    assert urls == {"u1", "u2"}  # bo cai het hieu luc; giu cai con hieu luc khac so hieu

@@ -65,6 +65,39 @@ def looks_like_so_hieu(keyword: str) -> bool:
     return bool(_SO_HIEU_RE.match(keyword.strip()))
 
 
+# Tu khoa dong "hanh dong" mo dau phan MO TA trong slug vbpl (sau phan dinh
+# danh loai-so-nam-mahieu). Dung de cat lay phan mo ta lam keyword tim kiem.
+_SLUG_DESC_RE = re.compile(
+    r"(quy-dinh|sua-doi|huong-dan|ban-hanh|dieu-chinh|bai-bo|dinh-chi).*"
+)
+
+
+def keyword_from_slug(slug: str) -> str:
+    """Rut keyword tim kiem (KHONG dau) tu slug URL vbpl: lay phan MO TA
+    (tu 'quy-dinh'/'sua-doi'/... tro di), thay '-' bang ' '. Vbpl title
+    search khop duoc text khong dau (da verify). Khong khop -> ca slug."""
+    m = _SLUG_DESC_RE.search(slug)
+    return (m.group(0) if m else slug).replace("-", " ").strip()
+
+
+def suggest_replacements(
+    keyword: str, *, exclude_so_hieu: str = "", max_results: int = 6, **kw
+) -> list[dict]:
+    """Tim van ban THAY THE: search `keyword` theo tieu de, giu ket qua CON
+    HIEU LUC va KHAC `exclude_so_hieu` (van ban cu dang bi thay). Tra ve
+    danh sach ung vien (nhu `search_vbpl`) de NGUOI DUYET chon."""
+    hits = search_vbpl(keyword, max_results=max_results, search_in="title", **kw)
+    out = []
+    for h in hits:
+        tt = (h.get("trang_thai") or "").lower()
+        if "còn hiệu lực" not in tt:
+            continue
+        if exclude_so_hieu and exclude_so_hieu in (h.get("title") or ""):
+            continue
+        out.append(h)
+    return out
+
+
 def parse_result_meta(item_text: str) -> dict[str, str | None]:
     """Trich metadata tu text mot ket qua (khoi <li>): trang thai, ngay ban
     hanh, ngay hieu luc. Ham THUAN (khong mang) -> test offline duoc.
