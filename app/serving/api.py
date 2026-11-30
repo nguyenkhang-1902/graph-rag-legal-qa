@@ -38,6 +38,7 @@ from pydantic import BaseModel
 
 from app import config
 from app.graph_store.neo4j_client import Neo4jClient
+from app.serving.evidence import CHUA_DU_CAN_CU, LABEL_TEXT, evidence_label
 from app.serving.grounding import ungrounded_numbers
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
@@ -403,6 +404,8 @@ def chat(request: ChatRequest) -> dict:
             "hallucinated_citations": [],
             "temporal_warnings": [],
             "ungrounded_numbers": [],
+            "evidence_label": CHUA_DU_CAN_CU,
+            "evidence_label_text": LABEL_TEXT[CHUA_DU_CAN_CU],
         }
 
     # Thu tu theo similarity giam dan (find_entry_points da sap) - GIU thu tu
@@ -482,6 +485,12 @@ def chat(request: ChatRequest) -> dict:
         for edge in traversal_result.edges
     ]
 
+    # Nhan can cu (muon tu NK support): muc yeu nhat trong cac tin hieu tren.
+    label = evidence_label(
+        hallucinated=hallucinated, ungrounded=ungrounded,
+        temporal_warnings=temporal_warnings, citation_path=citation_path,
+    )
+
     return {
         "answer": answer,
         "citation_path": citation_path,
@@ -489,4 +498,6 @@ def chat(request: ChatRequest) -> dict:
         "hallucinated_citations": hallucinated,
         "temporal_warnings": temporal_warnings,
         "ungrounded_numbers": ungrounded,
+        "evidence_label": label,
+        "evidence_label_text": LABEL_TEXT[label],
     }

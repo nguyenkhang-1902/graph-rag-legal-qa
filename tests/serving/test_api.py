@@ -520,3 +520,14 @@ def test_chat_grounded_number_no_flag(monkeypatch, test_client):
     body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
     assert body["ungrounded_numbers"] == []
     assert "Số liệu cần kiểm chứng" not in body["answer"]
+    assert body["evidence_label"] == "co_can_cu"  # full-text, khong co -> xanh
+
+
+def test_chat_red_label_when_hallucinated(monkeypatch, test_client):
+    # Cau tra loi vien van ban KHONG co trong ngu canh -> hallucinated -> do.
+    _setup_chat(monkeypatch, source_text="Noi dung Dieu 1 ve nghi phep.",
+                answer="Theo Nghị định 999/2099/NĐ-CP thì được nghỉ.")
+    body = test_client.post("/chat", json={"question": "x?"}).json()
+    assert body["hallucinated_citations"] == ["999-2099-nd-cp"]
+    assert body["evidence_label"] == "chua_du_can_cu"
+    assert body["evidence_label_text"]  # co text di kem
