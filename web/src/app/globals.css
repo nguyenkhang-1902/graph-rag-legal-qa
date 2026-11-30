@@ -16,8 +16,13 @@ button {
   background: var(--nk-chinh); color: #fff; border: 0; border-radius: 8px;
 }
 button:disabled { opacity: .5; cursor: default; }
+.badge { display: block; width: fit-content; margin-top: 16px; padding: 5px 12px;
+  border-radius: 999px; font-size: .85rem; font-weight: 600; border: 1px solid; }
+.badge.ok  { background: #e6f4ea; border-color: #9fd3ac; color: #1e7a34; }
+.badge.mid { background: #fff4e5; border-color: #f0c27b; color: #9a6300; }
+.badge.low { background: #fdecea; border-color: #f1a9a0; color: #b00020; }
 .answer { white-space: pre-wrap; background: #fff; border: 1px solid #e5e5e5;
-  border-radius: 8px; padding: 16px; margin-top: 16px; }
+  border-radius: 8px; padding: 16px; margin-top: 12px; }
 .box { border-radius: 8px; padding: 12px 14px; margin-top: 12px; font-size: .92rem; }
 .warn { background: #fff4e5; border: 1px solid #f0c27b; }
 .danger { background: #fdecea; border: 1px solid #f1a9a0; }

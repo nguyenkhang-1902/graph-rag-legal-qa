@@ -8,7 +8,17 @@ type ChatResponse = {
   citation_path?: Citation[];
   temporal_warnings?: TemporalWarning[];
   hallucinated_citations?: string[];
+  ungrounded_numbers?: string[];
+  evidence_label?: string;
+  evidence_label_text?: string;
   error?: string;
+};
+
+// Nhan can cu -> mau badge + icon. Khop 3 muc evidence.py.
+const EVIDENCE_STYLE: Record<string, { cls: string; icon: string }> = {
+  co_can_cu: { cls: "ok", icon: "🟢" },
+  can_kiem_chung: { cls: "mid", icon: "🟡" },
+  chua_du_can_cu: { cls: "low", icon: "🔴" },
 };
 
 export default function Home() {
@@ -57,7 +67,23 @@ export default function Home() {
 
       {res?.answer && (
         <>
+          {res.evidence_label && (() => {
+            const style = EVIDENCE_STYLE[res.evidence_label];
+            return (
+              <div className={`badge ${style?.cls ?? ""}`}>
+                {style?.icon ? `${style.icon} ` : ""}{res.evidence_label_text ?? res.evidence_label}
+              </div>
+            );
+          })()}
+
           <div className="answer">{res.answer}</div>
+
+          {res.ungrounded_numbers && res.ungrounded_numbers.length > 0 && (
+            <div className="box warn">
+              <b>🔢 Số liệu cần kiểm chứng</b> (không thấy trong đoạn luật đã trích):{" "}
+              {res.ungrounded_numbers.join(", ")}
+            </div>
+          )}
 
           {res.temporal_warnings && res.temporal_warnings.length > 0 && (
             <div className="box warn">
