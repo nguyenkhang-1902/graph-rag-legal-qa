@@ -38,6 +38,7 @@ from pydantic import BaseModel
 
 from app import config
 from app.graph_store.neo4j_client import Neo4jClient
+from app.serving.grounding import ungrounded_numbers
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
 from app.retrieval.ranking import rank_article_ids
@@ -298,6 +299,13 @@ _TEMPORAL_WARNING = (
     "Hãy kiểm chứng tình trạng hiệu lực tại https://vbpl.vn trước khi áp dụng."
 )
 
+# Hau kiem so lieu (muon tu NK support): so trong cau tra loi khong co trong
+# doan nguon da truy xuat -> co the LLM bia -> gan canh bao.
+_UNGROUNDED_WARNING = (
+    "\n\n⚠️ **Số liệu cần kiểm chứng** (không thấy trong Điều đã trích): {nums}. "
+    "Vui lòng đối chiếu trực tiếp với văn bản gốc tại vbpl.vn."
+)
+
 
 def _today() -> str:
     """Ngay 'hom nay' dang ISO YYYY-MM-DD. Override qua config.TEMPORAL_TODAY
@@ -394,6 +402,7 @@ def chat(request: ChatRequest) -> dict:
             "edges_used": [],
             "hallucinated_citations": [],
             "temporal_warnings": [],
+            "ungrounded_numbers": [],
         }
 
     # Thu tu theo similarity giam dan (find_entry_points da sap) - GIU thu tu
@@ -436,8 +445,16 @@ def chat(request: ChatRequest) -> dict:
     prompt = _build_prompt(request.question, contexts, ranked_ids)
     answer = _call_ollama(prompt)
 
+    # Hau kiem so lieu: TINH tren cau tra loi THO (truoc khi noi bat ky canh
+    # bao nao) - so trong cau tra loi phai co trong doan nguon da truy xuat
+    # (muon tu NK support) de chan LLM bia muc %/so thang/so tien.
+    source_text = "\n".join(c.content for c in contexts.values() if c.content)
+    ungrounded = ungrounded_numbers(answer, source_text)
+
     # Guardrail hau xu ly: chan LLM trich dan van ban KHONG co trong ngu canh.
     answer, hallucinated = _guard_hallucinated_citations(answer, context_doc_ids)
+    if ungrounded:
+        answer += _UNGROUNDED_WARNING.format(nums=", ".join(ungrounded))
     # Gan canh bao phap ly neu van ban trong ngu canh co van de hieu luc.
     if temporal_warnings:
         answer += _TEMPORAL_WARNING.format(
@@ -471,4 +488,5 @@ def chat(request: ChatRequest) -> dict:
         "edges_used": edges_used,
         "hallucinated_citations": hallucinated,
         "temporal_warnings": temporal_warnings,
+        "ungrounded_numbers": ungrounded,
     }

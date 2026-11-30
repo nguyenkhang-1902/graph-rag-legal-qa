@@ -489,3 +489,34 @@ def test_chat_503_when_token_not_configured(monkeypatch):
     monkeypatch.setattr(api.config, "RAG_API_TOKEN", "")  # fail-closed
     client = TestClient(api.app, headers={"Authorization": "Bearer bat-ky"})
     assert client.post("/chat", json={"question": "x"}).status_code == 503
+
+
+# --- Case: hau kiem so lieu (ungrounded_numbers) trong chat() ---------------
+
+
+def _setup_chat(monkeypatch, source_text: str, answer: str):
+    """Setup chung: 1 entry point, context = source_text, LLM tra ve `answer`."""
+    monkeypatch.setattr(api, "find_entry_points",
+        MagicMock(return_value=[EntryPointResult(article_id="art_1", similarity=0.9)]))
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1"}, edges=[], external_article_ids=set(), visited_term_ids=set())))
+    monkeypatch.setattr(api.embedder, "get_texts", MagicMock(return_value={"art_1": source_text}))
+    monkeypatch.setattr(api, "Neo4jClient", lambda *a, **kw: _FakeNeo4jClient())
+    monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value=answer))
+    monkeypatch.setattr(api.config, "RERANK_ENABLED", False)
+
+
+def test_chat_flags_invented_number(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Mức hưởng 60% mức bình quân tiền lương.",
+                answer="Mức hưởng trợ cấp thất nghiệp là 75% tiền lương.")
+    body = test_client.post("/chat", json={"question": "muc huong bao nhieu?"}).json()
+    assert body["ungrounded_numbers"] == ["75%"]
+    assert "Số liệu cần kiểm chứng" in body["answer"]
+
+
+def test_chat_grounded_number_no_flag(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
+                answer="Lao động nữ được nghỉ thai sản 6 tháng.")
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert body["ungrounded_numbers"] == []
+    assert "Số liệu cần kiểm chứng" not in body["answer"]
