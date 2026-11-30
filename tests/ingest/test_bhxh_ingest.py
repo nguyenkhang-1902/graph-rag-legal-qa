@@ -112,19 +112,15 @@ def test_strip_page_chrome_removes_nav_and_metadata_strip():
 
 
 def test_strip_page_chrome_fixes_false_positive_ngay_hieu_luc():
-    # Regression cho chinh loi da phat hien: KHONG cat -> parser bat nham
-    # "14/08/2026" (ngay cap nhat trang, tu dong "Ngay co hieu luc: --" rong
-    # roi "Ngay cap nhat: 14/08/2026" ngay sau). CO cat -> dung "2025-07-01"
-    # (ngay hieu luc PHAP LY that, trich tu chinh van ban).
+    # Regression cho chinh loi da phat hien: dong "Ngay co hieu luc: --" rong
+    # roi "Ngay cap nhat: 14/08/2026" o chrome khien parser bat nham
+    # "14/08/2026" lam ngay hieu luc. `parse_vbpl_content` NAY TU cat chrome
+    # (chokepoint chung cho ingest LAN embed) -> luon ra "2025-07-01" (ngay
+    # hieu luc PHAP LY that), KE CA khi dua vao text con nguyen chrome.
     from app.extraction.vbpl_parser import parse_vbpl_content
 
     raw = BODY_FIXTURE.read_text(encoding="utf-8")
-
-    without_strip = parse_vbpl_content(raw)
-    assert without_strip.ngay_hieu_luc == "2026-08-14"  # bug: ngay cap nhat trang
-
-    with_strip = parse_vbpl_content(_strip_page_chrome(raw))
-    assert with_strip.ngay_hieu_luc == "2025-07-01"  # dung: ngay hieu luc that
+    assert parse_vbpl_content(raw).ngay_hieu_luc == "2025-07-01"
 
 
 def test_strip_page_chrome_returns_input_unchanged_when_marker_absent():

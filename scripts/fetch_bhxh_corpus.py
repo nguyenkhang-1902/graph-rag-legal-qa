@@ -42,7 +42,7 @@ from playwright.sync_api import TimeoutError as PWTimeout
 from playwright.sync_api import sync_playwright
 
 from app.extraction.doc_identity import build_doc_identity
-from app.extraction.vbpl_parser import parse_vbpl_content
+from app.extraction.vbpl_parser import _strip_page_chrome, parse_vbpl_content
 from app.graph_store.neo4j_client import Neo4jClient
 from app.graph_store.upsert import upsert_document
 
@@ -194,39 +194,10 @@ CRAWL_DELAY_SECONDS = 2.0
 # vbpl.vn: dong nhan tab ("Noi dung", "Thuoc tinh", "Luoc do", "Van ban
 # goc", "Tai ve"). Lan XUAT HIEN THU HAI ket thuc dung truoc noi dung THAT
 # cua tab dang mo (xem duoi). Chuoi nay duoc XAC MINH THAT tren URL trong
-# BHXH_CORPUS_URLS (2026-08-21, xem tests/fixtures/bhxh/
-# vbpl-detail-page-body-excerpt.txt - trich tu ket qua fetch that).
-_TAB_BAR_MARKER = "Nội dung\nThuộc tính\nLược đồ\nVăn bản gốc\nTải về"
-
-
-def _strip_page_chrome(body_text: str) -> str:
-    """Cat bo phan "chrome" cua trang (breadcrumb, menu, dong tab, va bang
-    tom tat "Ngay co hieu luc: -- / Ngay cap nhat: <ngay cap nhat trang>")
-    dung truoc noi dung THAT cua van ban trong `page.inner_text("body")`.
-
-    LY DO CAN HAM NAY (loi phat hien khi chay smoke that T5, khong phai gia
-    dinh truoc): `page.inner_text("body")` lay TOAN BO text trang, bao gom
-    ca bang tom tat o dau trang co dong "Ngay co hieu luc: --" roi "Ngay
-    cap nhat: <ngay Playwright fetch trang, vd 14/08/2026>". Khi noi_dung_text
-    KHONG duoc cat, `vbpl_parser._extract_ngay_hieu_luc` (tim tu khoa "hieu
-    luc" DAU TIEN trong text) khop nham vao dong "Ngay co hieu luc:" rong
-    o day, roi doc nham "14/08/2026" (ngay CAP NHAT TRANG, khong lien quan
-    gi den ngay hieu luc PHAP LY that cua van ban) lam ngay_hieu_luc - sai
-    hoan toan voi "01/07/2025" that su nam sau do trong noi dung van ban.
-
-    Danh dau `_TAB_BAR_MARKER` (dong nhan 5 tab) xuat hien DUNG 2 LAN tren
-    trang: lan 1 trong thanh dieu huong tren cung, lan 2 ngay truoc noi
-    dung tab dang mo. Cat tai VI TRI CUOI CUNG cua marker nay -> phan con
-    lai la noi dung THAT (bang thuoc tinh hoac noi dung, tuy tab).
-
-    Neu KHONG tim thay marker (trang thay doi cau truc, hoac input da la
-    text da cat san) -> tra ve `body_text` NGUYEN VEN, khong doan bua cat
-    o dau khac.
-    """
-    idx = body_text.rfind(_TAB_BAR_MARKER)
-    if idx == -1:
-        return body_text
-    return body_text[idx + len(_TAB_BAR_MARKER) :]
+# `_strip_page_chrome` da chuyen sang app/extraction/vbpl_parser.py (goi
+# TRONG parse_vbpl_content - chokepoint chung cho ingest LAN embed, tranh 2
+# duong parse lech doc_id). Import lai o day de crawler van cat chrome truoc
+# khi ghi .txt (luu file sach).
 
 
 def fetch_vbpl_noidung(url: str) -> str:

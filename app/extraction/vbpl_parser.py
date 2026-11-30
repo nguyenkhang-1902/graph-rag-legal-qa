@@ -44,6 +44,28 @@ _NGAY_HIEU_LUC_LABEL = "Ngày có hiệu lực"
 _NGAY_HET_HIEU_LUC_LABEL = "Ngày hết hiệu lực"
 _HIEU_LUC_ANCHOR_RE = re.compile(r"hi[ệe]u\s+l[ựu]c", re.IGNORECASE)
 
+# Tab bar cua trang chi tiet vbpl.vn, xuat hien 2 lan (nav tren cung + ngay
+# truoc noi dung tab dang mo); noi dung THAT nam sau lan CUOI. Cac tab o
+# GIUA ("Lịch sử"... ) la optional qua regex, khong vo lai moi lan site them
+# tab (bug 2026-11: them "Lịch sử" khien marker chuoi cu khong khop -> chrome
+# + banner cookie "...số 91/2025/QH15..." o dau trang khong bi cat -> so hieu
+# bi lay nham tu banner). O trong parse_vbpl_content (chokepoint chung cho
+# CA ingest LAN embed) nen ca 2 duong parse cho ra doc_id nhat quan.
+_TAB_BAR_RE = re.compile(
+    r"Nội dung\nThuộc tính\nLược đồ\n(?:[^\n]+\n)*?Văn bản gốc\nTải về"
+)
+
+
+def _strip_page_chrome(body_text: str) -> str:
+    """Cat bo "chrome" (banner cookie, breadcrumb, menu, tab bar, bang tom
+    tat "Ngày có hiệu lực: --/Ngày cập nhật: ...") truoc noi dung THAT. Cat
+    tai lan CUOI cua tab bar. Khong tim thay marker (trang doi cau truc hoac
+    text da cat san) -> tra `body_text` nguyen ven, khong doan bua."""
+    matches = list(_TAB_BAR_RE.finditer(body_text))
+    if not matches:
+        return body_text
+    return body_text[matches[-1].end() :]
+
 # Cac nhan metadata KHAC co the xuat hien tren bang "Thuoc tinh"
 # (vbpl-source-notes.md) - dung de CHAN cua so quet cua mot nhan lai
 # gia tri cua nhan KE TIEP. Khong day du 100% (dinh dang that chua duoc
@@ -174,6 +196,10 @@ def parse_vbpl_content(noi_dung_text: str, thuoc_tinh_text: str = "") -> VbplDoc
     `thuoc_tinh_text`: text tab "Thuoc tinh" (tuy chon, mac dinh rong) -
     nguon uu tien cho `so`/`nam`/`ma_hieu` va ngay hieu luc/het hieu luc.
     """
+    # Cat chrome truoc moi buoc parse: dam bao _parse_so_hieu khong vo nham
+    # so hieu tu banner cookie, va ca ingest LAN embed (deu goi ham nay) cho
+    # cung doc_id. Idempotent: text da sach -> khong tim thay marker -> no-op.
+    noi_dung_text = _strip_page_chrome(noi_dung_text)
     so, nam, ma_hieu = _parse_so_hieu(noi_dung_text, thuoc_tinh_text)
     ngay_hieu_luc = _extract_ngay_hieu_luc(noi_dung_text, thuoc_tinh_text)
     ngay_het_hieu_luc = _extract_ngay_het_hieu_luc(thuoc_tinh_text)
