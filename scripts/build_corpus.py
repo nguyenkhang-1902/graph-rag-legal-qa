@@ -11,7 +11,9 @@ Cac buoc (tu dong, dung thu tu):
   3. INGEST - doc .txt + sidecar -> ingest_vbpl_doc -> Neo4j (doc_id/hieu luc dung).
   4. EMBED  - embed_bhxh_txt -> Chroma (article_id = khoa khop Neo4j).
   5. REFS   - extract_bhxh_references (alias cross-doc) -> canh REFERENCES.
-  6. RECONCILE - Chroma count PHAI == so Article that (is_external=false). Lech -> loi.
+  6. TERMS  - extract_bhxh_terms (rule-based) -> Term + DEFINES + USES_TERM
+              (WIPE xoa chung, buoc nay tao lai; traversal dung REFERENCES|DEFINES).
+  7. RECONCILE - Chroma count PHAI == so Article that (is_external=false). Lech -> loi.
 
 CACH DUNG:
     python -m scripts.build_corpus            # rebuild tu .txt da co
@@ -28,6 +30,7 @@ from app import config
 from app.graph_store.neo4j_client import Neo4jClient
 from scripts.embed_bhxh import embed_bhxh_txt
 from scripts.extract_bhxh_references import _noidung_files, extract_bhxh_references
+from scripts.extract_bhxh_terms import extract_bhxh_terms
 from scripts.fetch_bhxh_corpus import (
     BHXH_CORPUS_URLS,
     _slug_from_url,
@@ -91,27 +94,31 @@ def main() -> None:
     with Neo4jClient() as client:
         client.ensure_constraints_and_indexes()
 
-        print("[build] 1/6 WIPE graph + Chroma...")
+        print("[build] 1/7 WIPE graph + Chroma...")
         _wipe(client)
 
         if args.refresh or not have_txt:
-            print(f"[build] 2/6 CRAWL {len(BHXH_CORPUS_URLS)} van ban -> {RAW_DIR}...")
+            print(f"[build] 2/7 CRAWL {len(BHXH_CORPUS_URLS)} van ban -> {RAW_DIR}...")
             fetch_bhxh_corpus([e["url"] for e in BHXH_CORPUS_URLS], RAW_DIR)
         else:
-            print("[build] 2/6 CRAWL bo qua (dung .txt da co; --refresh de crawl lai).")
+            print("[build] 2/7 CRAWL bo qua (dung .txt da co; --refresh de crawl lai).")
 
-        print("[build] 3/6 INGEST tu dia -> Neo4j...")
+        print("[build] 3/7 INGEST tu dia -> Neo4j...")
         ok, missing = _ingest_from_disk(client)
         print(f"        {ok} van ban ingested; {len(missing)} thieu file: {missing}")
 
         paths = _noidung_files(RAW_DIR)
-        print(f"[build] 4/6 EMBED {len(paths)} van ban -> Chroma...")
+        print(f"[build] 4/7 EMBED {len(paths)} van ban -> Chroma...")
         n_vec = embed_bhxh_txt(paths)
 
-        print("[build] 5/6 REFERENCES (alias cross-doc)...")
+        print("[build] 5/7 REFERENCES (alias cross-doc)...")
         n_ref = extract_bhxh_references(paths, client)
 
-        print("[build] 6/6 RECONCILE...")
+        print("[build] 6/7 TERMS (Term + DEFINES + USES_TERM)...")
+        n_def, n_use = extract_bhxh_terms(paths, client)
+        print(f"        {n_def} DEFINES, {n_use} USES_TERM")
+
+        print("[build] 7/7 RECONCILE...")
         real = client.run(
             "MATCH (a:Article) WHERE coalesce(a.is_external,false)=false "
             "RETURN count(a) AS n"
