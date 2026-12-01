@@ -101,3 +101,39 @@ def test_extract_bhxh_terms_no_trigger_yields_no_defines(tmp_path, monkeypatch):
     n_def, _n_use = extract_bhxh_terms([p], client)
 
     assert n_def == 0
+
+
+def test_extract_bhxh_terms_article_does_not_use_its_own_defined_term(
+    tmp_path, monkeypatch
+):
+    # Pass 2 self-exclusion: ten thuat ngu XUAT HIEN trong chinh cau dinh
+    # nghia o Dieu 3 ("1. Thoi gian dong... la ...") -> extract_term_usages
+    # se match no trong full_text Dieu 3, nhung buoc loai tru PHAI drop no
+    # (Article tu dinh nghia term khong tinh la "dung lai" chinh no). Neu
+    # mat nhanh loai tru, Dieu 3 se co USES_TERM tro chinh Term no DEFINES.
+    from app.extraction.slugify import slugify_doc_name
+
+    noi_dung_path = _write_fixture_pair(tmp_path)
+    client = MagicMock()
+    usage_batches: list[list[dict]] = []
+    monkeypatch.setattr(
+        extract_bhxh_terms_module, "upsert_definitions", lambda _c, rows: None
+    )
+    monkeypatch.setattr(
+        extract_bhxh_terms_module,
+        "upsert_term_usages",
+        lambda _c, rows: usage_batches.append(list(rows)),
+    )
+
+    extract_bhxh_terms([noi_dung_path], client)
+
+    own_term_id = slugify_doc_name("Thời gian đóng bảo hiểm xã hội")
+    usage_rows = [r for batch in usage_batches for r in batch]
+    self_use = [
+        r
+        for r in usage_rows
+        if r["article_id"].endswith("_dieu-3") and r["term_id"] == own_term_id
+    ]
+    assert self_use == [], (
+        f"Dieu 3 KHONG duoc co USES_TERM tro term no tu dinh nghia, nhan: {self_use}"
+    )

@@ -35,6 +35,7 @@ from app.extraction.vbpl_parser import parse_vbpl_content
 from app.graph_store.neo4j_client import Neo4jClient
 from app.graph_store.upsert import upsert_references
 from app.ingest import _all_articles
+from scripts.fetch_bhxh_corpus import so_hieu_from_slug
 
 DEFAULT_DATA_DIR = Path("data/raw/bhxh")
 
@@ -83,7 +84,13 @@ def extract_bhxh_references(paths: list[Path], client: Neo4jClient) -> int:
             else ""
         )
 
-        doc = parse_vbpl_content(noi_dung_text, thuoc_tinh_text)
+        # so hieu AUTHORITATIVE tu ten file (= slug curated) - GIONG ingest/
+        # embed/extract_bhxh_terms: khi sidecar rong + preamble dan chieu van
+        # ban khac, body-parse bat nham so hieu -> source article_id lech ->
+        # REFERENCES thanh canh mo coi, khong noi voi DEFINES/USES_TERM (dung
+        # id hint). Truyen hint cho dong bo id toan pipeline (bug #2 class).
+        hint = so_hieu_from_slug(noi_dung_path.stem)
+        doc = parse_vbpl_content(noi_dung_text, thuoc_tinh_text, so_hieu_hint=hint)
         parsed = doc.parsed
 
         for article in _all_articles(parsed):
