@@ -19,12 +19,12 @@ load_dotenv()
 
 # --- Retrieval / traversal (spec.md FR-005, FR-004) ---
 MAX_HOP: int = int(os.getenv("MAX_HOP", "2"))
-# 0.65 (khong phai 0.75 khoi tao luc scaffold T004) - hieu chinh bang du
-# lieu that T017 (research.md ADR-004): 0.75 loc oan 52% expected_article_id
-# dung (trung vi similarity cua ket qua dung ~0.7426), Strict recall
-# 59.4%->90.6% sau khi ha xuong 0.65. Da doc tay 10/10 case "lat" + held-out
-# split-half xac nhan khong phai overfitting - xem ADR-004 chi tiet.
-SIMILARITY_THRESHOLD: float = float(os.getenv("SIMILARITY_THRESHOLD", "0.65"))
+# 0.60 (ha tu 0.65) - do lai tren corpus BHXH rebuild 2026-12: 0.65 loc oan
+# 2 gold dung o sim 0.62-0.64 (vd 12-2022-nd-cp_dieu-39 @0.636 la gold xu
+# phat nhung bi cat -> entry=0). Ha 0.60: QA 82.7%->83.6%, recall@5 giu 100%,
+# OOS refusal giu 100%, KHONG regression. Nut that gio o generation 7B + do
+# phu corpus, khong con o nguong dense. (Lich su: 0.75->0.65 o T017 ADR-004.)
+SIMILARITY_THRESHOLD: float = float(os.getenv("SIMILARITY_THRESHOLD", "0.60"))
 
 # So Article toi da dua vao ngu canh cho LLM (T028). 10 KHONG phai so tuy y -
 # do that tren 793 cau Zalo gold cho thay recall BAO HOA dung o day:
