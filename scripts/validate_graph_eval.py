@@ -25,27 +25,11 @@ import sys
 from pathlib import Path
 
 from app.graph_store.neo4j_client import Neo4jClient
-from app.retrieval.entry_point import find_entry_points
-from app.retrieval.ranking import rank_article_ids
-from app.retrieval.traversal import traverse
+# Tai su dung _dense/_dense_graph tu harness ablation - cung hop dong retrieval
+# (FETCH_K/TOP_K, dedup, rank) de nhan va metric luon khop nhau.
+from scripts.eval_bhxh_ablation import _dense, _dense_graph
 
 DEFAULT_FILE = "data/eval/bhxh_graph_set.json"
-TOP_K = 10
-FETCH_K = 15
-
-
-def _dense(question: str) -> list[str]:
-    eps = find_entry_points(question, top_k=FETCH_K)
-    return [e.article_id for e in eps][:TOP_K]
-
-
-def _dense_graph(question: str, client: Neo4jClient) -> list[str]:
-    eps = find_entry_points(question, top_k=FETCH_K)
-    if not eps:
-        return []
-    entry_ids = [e.article_id for e in eps]
-    tr = traverse(client, sorted(set(entry_ids)))
-    return rank_article_ids(entry_ids, tr, limit=TOP_K)
 
 
 def _exists(client: Neo4jClient, article_id: str) -> bool:

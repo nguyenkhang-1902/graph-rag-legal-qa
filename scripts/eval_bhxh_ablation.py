@@ -75,7 +75,7 @@ def _load_graph_questions() -> list[dict]:
     return [
         {"question": q["question"], "gold": q["gold_article_ids"], "loai": q.get("loai", "?")}
         for q in data["questions"]
-        if q.get("gold_article_ids")
+        if q.get("gold_article_ids") and q.get("question")
     ]
 
 
