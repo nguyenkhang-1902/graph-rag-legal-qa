@@ -29,6 +29,7 @@ import logging
 from pathlib import Path
 
 from app.extraction.vbpl_parser import parse_vbpl_content
+from scripts.fetch_bhxh_corpus import so_hieu_from_slug
 from app.ingest import _all_articles
 from app.retrieval import embedder
 
@@ -58,7 +59,11 @@ def embed_bhxh_txt(paths: list[Path]) -> int:
         text = path.read_text(encoding="utf-8")
         tt_path = path.with_name(path.name[: -len(".txt")] + ".tt.txt")
         thuoc_tinh = tt_path.read_text(encoding="utf-8") if tt_path.exists() else ""
-        doc = parse_vbpl_content(text, thuoc_tinh)
+        # so hieu AUTHORITATIVE tu ten file (= slug URL curated) -> doc_id/
+        # article_id khop CHINH XAC ingest (ingest cung dung so_hieu_from_slug),
+        # khong lech khi sidecar rong / body dan chieu van ban khac.
+        hint = so_hieu_from_slug(path.name[: -len(".txt")])
+        doc = parse_vbpl_content(text, thuoc_tinh, so_hieu_hint=hint)
         parsed = doc.parsed
 
         for article in _all_articles(parsed):

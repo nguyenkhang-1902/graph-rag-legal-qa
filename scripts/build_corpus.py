@@ -33,6 +33,7 @@ from scripts.fetch_bhxh_corpus import (
     _slug_from_url,
     fetch_bhxh_corpus,
     ingest_vbpl_doc,
+    so_hieu_from_slug,
 )
 
 RAW_DIR = Path("data/raw/bhxh")
@@ -68,6 +69,7 @@ def _ingest_from_disk(client: Neo4jClient) -> tuple[int, list[str]]:
             entry["che_do"],
             tt.read_text(encoding="utf-8") if tt.exists() else "",
             ngay_hieu_luc_override=entry.get("ngay_hieu_luc"),
+            so_hieu_hint=so_hieu_from_slug(_slug_from_url(entry["url"])),
         )
         ok += 1
     return ok, missing

@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
+import re
 import time
 from pathlib import Path
 
@@ -297,6 +298,25 @@ def _slug_from_url(url: str) -> str:
     return slug[:100]
 
 
+# "-so-{N}-{YYYY}-{ma}" trong slug URL (ma = "qh15"/"nd-cp"/"tt-byt"/
+# "vbhn-vpqh"...). Van ban hop nhat co 2 cum (vd "so-19-vbhn-vpqh-2026" roi
+# "so-41-2024-qh15") -> cum "19-vbhn" khong khop "\d{4}" ke sau nen chi cum
+# luat nen (41-2024-qh15) khop; lay match CUOI cho chac.
+_SO_HIEU_SLUG_RE = re.compile(r"-so-(\d+)-(\d{4})-(qh\d+|[a-z]+-[a-z]+)")
+
+
+def so_hieu_from_slug(slug: str) -> tuple[str, str, str] | None:
+    """Rut (so, nam, ma_hieu) AUTHORITATIVE tu URL slug curated. Danh muc
+    BHXH_CORPUS_URLS do nguoi chon chu dich, slug luon mang so hieu that cua
+    van ban -> dang tin hon doan tu body (co the vo nham so hieu van ban
+    DUOC DAN CHIEU) hoac tab Thuoc tinh (co the crawl rong). Tra None neu
+    slug khong theo khuon (de caller fallback ve parse body)."""
+    matches = list(_SO_HIEU_SLUG_RE.finditer(slug))
+    if not matches:
+        return None
+    return matches[-1].groups()
+
+
 def fetch_bhxh_corpus(urls: list[str], out_dir: str | Path) -> list[Path]:
     """Fetch noi dung render (`fetch_vbpl_noidung`, tai su dung KHONG viet
     lai) cho tung URL trong `urls`, ghi ra 1 file `.txt`/URL duoi `out_dir`
@@ -341,6 +361,7 @@ def ingest_vbpl_doc(
     che_do: list[str],
     thuoc_tinh_text: str = "",
     ngay_hieu_luc_override: str | None = None,
+    so_hieu_hint: tuple[str, str, str] | None = None,
 ) -> str:
     """Parse text da render cua trang chi tiet vbpl.vn (`noi_dung_text`,
     tuy chon `thuoc_tinh_text`) va ghi vao graph qua engine THAT (T2/T3):
@@ -366,7 +387,7 @@ def ingest_vbpl_doc(
     Idempotent: `upsert_document` chi dung MERGE (xem upsert.py) - goi lai
     ham nay nhieu lan voi cung noi dung khong tao node/canh trung lap.
     """
-    doc = parse_vbpl_content(noi_dung_text, thuoc_tinh_text)
+    doc = parse_vbpl_content(noi_dung_text, thuoc_tinh_text, so_hieu_hint=so_hieu_hint)
     ident = build_doc_identity(doc.so, doc.nam, doc.ma_hieu)
     # `ngay_hieu_luc_override`: dung khi nguon (Thuoc tinh + noi dung) khong
     # cho ngay hieu luc dung - vd trang VBHN co "Ngay co hieu luc: --" va

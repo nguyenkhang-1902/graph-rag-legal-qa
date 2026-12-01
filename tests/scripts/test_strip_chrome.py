@@ -56,3 +56,34 @@ def test_so_hieu_is_document_own_not_cookie_banner():
         f"phai lay so hieu that 41/2024/QH15, khong phai banner, "
         f"nhan duoc {doc.so}/{doc.nam}/{doc.ma_hieu}"
     )
+
+
+# --- bug #2: sidecar Thuoc tinh rong -> body-parse vo nham so hieu van ban
+# DUOC DAN CHIEU. Fix: so hieu AUTHORITATIVE tu URL slug curated. ----------
+
+def test_so_hieu_from_slug_decree_and_consolidated():
+    from scripts.fetch_bhxh_corpus import so_hieu_from_slug
+
+    # Nghi dinh thuong: chi 1 cum so hieu.
+    assert so_hieu_from_slug("nghi-dinh-so-12-2022-nd-cp-quy-dinh-xu-phat") == (
+        "12", "2022", "nd-cp",
+    )
+    # Van ban hop nhat: 2 cum ("so-19-vbhn-vpqh-2026" + "so-41-2024-qh15")
+    # -> cum luat nen (41-2024-qh15) la cai dung (khop gold eval).
+    assert so_hieu_from_slug(
+        "van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15"
+    ) == ("41", "2024", "qh15")
+    assert so_hieu_from_slug("khong-co-so-hieu") is None
+
+
+def test_so_hieu_hint_overrides_body_cross_reference():
+    # Body mo dau bang so hieu van ban DUOC DAN CHIEU (118/2021), KHONG phai
+    # so hieu that cua van ban. Hint tu slug phai thang.
+    body = (
+        "Nội dung\nThuộc tính\nLược đồ\nLịch sử\nVăn bản gốc\nTải về\n"
+        "Xử phạt theo quy định tại khoản 1 Điều 8 Nghị định số 118/2021/NĐ-CP.\n"
+        "Điều 1. Phạm vi điều chỉnh\nNghị định này quy định xử phạt.\n"
+    )
+    doc = parse_vbpl_content(body, "", so_hieu_hint=("12", "2022", "nd-cp"))
+    assert (doc.so, doc.nam, doc.ma_hieu) == ("12", "2022", "nd-cp")
+    assert doc.parsed.doc_id == "12-2022-nd-cp"  # article_id prefix dung

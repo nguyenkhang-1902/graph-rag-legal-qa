@@ -188,19 +188,32 @@ def _parse_so_hieu(noi_dung_text: str, thuoc_tinh_text: str) -> tuple[str, str, 
     return "", "", ""
 
 
-def parse_vbpl_content(noi_dung_text: str, thuoc_tinh_text: str = "") -> VbplDoc:
+def parse_vbpl_content(
+    noi_dung_text: str,
+    thuoc_tinh_text: str = "",
+    *,
+    so_hieu_hint: tuple[str, str, str] | None = None,
+) -> VbplDoc:
     """Parse text da render cua trang chi tiet vbpl.vn thanh `VbplDoc`.
 
     `noi_dung_text`: text tab "Noi dung" (bat buoc) - dua qua
     `structure_parser.parse_document()` khong doi.
     `thuoc_tinh_text`: text tab "Thuoc tinh" (tuy chon, mac dinh rong) -
     nguon uu tien cho `so`/`nam`/`ma_hieu` va ngay hieu luc/het hieu luc.
+    `so_hieu_hint`: (so, nam, ma_hieu) AUTHORITATIVE tu danh muc curated (vd
+    rut tu URL slug, xem fetch_bhxh_corpus.so_hieu_from_slug). Khi co, no
+    THANG tat ca: tab Thuoc tinh co the crawl that bai (rong) va body co the
+    mo dau bang so hieu van ban DUOC DAN CHIEU (cross-ref/"Can cu") -> doan
+    body sai doc_id. Hint loai bo ca hai rui ro cho corpus curated.
     """
     # Cat chrome truoc moi buoc parse: dam bao _parse_so_hieu khong vo nham
     # so hieu tu banner cookie, va ca ingest LAN embed (deu goi ham nay) cho
     # cung doc_id. Idempotent: text da sach -> khong tim thay marker -> no-op.
     noi_dung_text = _strip_page_chrome(noi_dung_text)
-    so, nam, ma_hieu = _parse_so_hieu(noi_dung_text, thuoc_tinh_text)
+    if so_hieu_hint is not None:
+        so, nam, ma_hieu = so_hieu_hint
+    else:
+        so, nam, ma_hieu = _parse_so_hieu(noi_dung_text, thuoc_tinh_text)
     ngay_hieu_luc = _extract_ngay_hieu_luc(noi_dung_text, thuoc_tinh_text)
     ngay_het_hieu_luc = _extract_ngay_het_hieu_luc(thuoc_tinh_text)
 
