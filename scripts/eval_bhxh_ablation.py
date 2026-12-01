@@ -24,6 +24,9 @@ from app.retrieval.reranker import rerank_ids
 from app.retrieval.traversal import traverse
 
 EVAL_FILES = ["data/eval/bhxh_eval_set.json", "data/eval/bhxh_qa_set.json"]
+# Bo graph-focused (multi_hop + term_definition) - bao cao TACH theo `loai`,
+# KHONG gop vao EVAL_FILES de khong lam loang metric bo cu.
+GRAPH_EVAL_FILE = "data/eval/bhxh_graph_set.json"
 TOP_K = 10
 FETCH_K = 15
 
@@ -66,6 +69,16 @@ def _dense_graph_rerank(question: str, client: Neo4jClient) -> list[str]:
     return rerank_ids(question, pool, texts, TOP_K)
 
 
+def _load_graph_questions() -> list[dict]:
+    """Bo graph-focused: giu nguyen `loai` de tach nhom khi bao cao."""
+    data = json.loads(Path(GRAPH_EVAL_FILE).read_text(encoding="utf-8"))
+    return [
+        {"question": q["question"], "gold": q["gold_article_ids"], "loai": q.get("loai", "?")}
+        for q in data["questions"]
+        if q.get("gold_article_ids")
+    ]
+
+
 def _metrics(questions: list[dict], retrieve) -> dict:
     r5 = r10 = 0
     mrr = 0.0
@@ -101,6 +114,16 @@ def main() -> None:
         print("\n=== Rieng MULTI-HOP (gold >= 2 Dieu) ===")
         for name, fn in configs:
             _print(name, _metrics(mh, fn))
+
+        # --- Bo graph-focused: tach nhom theo `loai` ---
+        gq = _load_graph_questions()
+        loais = sorted({q["loai"] for q in gq})
+        print(f"\n########## BO GRAPH-FOCUSED ({GRAPH_EVAL_FILE}, {len(gq)} cau) ##########")
+        for loai in loais:
+            group = [q for q in gq if q["loai"] == loai]
+            print(f"\n=== loai = {loai} ({len(group)} cau) ===")
+            for name, fn in configs:
+                _print(name, _metrics(group, fn))
 
 
 if __name__ == "__main__":

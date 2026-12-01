@@ -1,0 +1,346 @@
+{
+  "_note": "Bo eval GRAPH-FOCUSED (do gia tri graph traversal). loai=multi_hop: gold la Dieu B duoc Dieu khac REFERENCES toi, ky vong graph_rescued. loai=term_definition: 'X la gi?' gold la Dieu 'Giai thich tu ngu' co DEFINES toi term - negative control (ranking.py bo qua DEFINES nen ky vong graph +0). gold_article_ids & cap REFERENCES/DEFINES deu XAC MINH that tu Neo4j, KHONG doan. Loc/gan nhan bang scripts/validate_graph_eval.py.",
+  "questions": [
+    {
+      "question": "Tuổi nghỉ hưu của người lao động nam và nữ trong điều kiện lao động bình thường được quy định thế nào?",
+      "gold_article_ids": [
+        "45-2019-qh14_dieu-169"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 157/159/145/41-2024 (huu tri)",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Những ai thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc và tự nguyện?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-2"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "in-degree 23",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu được xác định như thế nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-72"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 158/157",
+      "label": "dense_hit",
+      "rank_dense": 3,
+      "rank_graph": 3
+    },
+    {
+      "question": "Tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc gồm những khoản nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-31"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 88/157/158/159",
+      "label": "dense_hit",
+      "rank_dense": 2,
+      "rank_graph": 2
+    },
+    {
+      "question": "Người sử dụng lao động đóng bảo hiểm xã hội bắt buộc theo mức và phương thức nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-34"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 88/157/158",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Mức trợ cấp tuất hằng tháng đối với mỗi thân nhân là bao nhiêu?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-87"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 157/158/159",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Những trường hợp nào thì thân nhân được hưởng trợ cấp tuất hằng tháng?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-86"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 157/158/159",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Trợ cấp tuất một lần đối với thân nhân được tính như thế nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-110"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 12/84/158/159",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp dành tối đa bao nhiêu phần trăm nguồn thu để hỗ trợ phòng ngừa, chia sẻ rủi ro?",
+      "gold_article_ids": [
+        "84-2015-qh13_dieu-56"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 88-2020 (nhieu dieu)",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Công dân Việt Nam bao nhiêu tuổi thì được hưởng trợ cấp hưu trí xã hội?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-21"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 176/159/158/12",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Hồ sơ đề nghị hưởng chế độ tử tuất gồm những giấy tờ gì?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-90"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 88/158/84",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Người lao động nước ngoài nào làm việc tại Việt Nam không thuộc diện cấp giấy phép lao động?",
+      "gold_article_ids": [
+        "45-2019-qh14_dieu-154"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 219-2025",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Những ai thuộc đối tượng tham gia bảo hiểm thất nghiệp?",
+      "gold_article_ids": [
+        "74-2025-qh15_dieu-31"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 374-2025",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Hành vi trốn đóng bảo hiểm xã hội bắt buộc bị xử lý bằng những biện pháp nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-41"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 157/158",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Người tham gia bảo hiểm xã hội tự nguyện được hưởng bảo hiểm xã hội một lần trong trường hợp nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-102"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 158/159",
+      "label": "dense_hit",
+      "rank_dense": 3,
+      "rank_graph": 3
+    },
+    {
+      "question": "Mức bình quân thu nhập làm căn cứ đóng bảo hiểm xã hội tự nguyện được tính thế nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-104"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 157/158/159",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Đối thoại tại nơi làm việc giữa người sử dụng lao động và người lao động được tổ chức như thế nào?",
+      "gold_article_ids": [
+        "45-2019-qh14_dieu-63"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 145-2020",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Người tham gia bảo hiểm xã hội tự nguyện hằng tháng đóng bao nhiêu phần trăm mức thu nhập?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-36"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "cited by 158/159",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Bảo hiểm xã hội là gì?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-3"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES Bao hiem xa hoi",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Thời gian đóng bảo hiểm xã hội được hiểu là gì?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-3"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES Thoi gian dong BHXH",
+      "label": "dense_hit",
+      "rank_dense": 8,
+      "rank_graph": 8
+    },
+    {
+      "question": "Thân nhân theo Luật Bảo hiểm xã hội là những ai?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-3"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES Than nhan",
+      "label": "miss",
+      "rank_dense": null,
+      "rank_graph": null
+    },
+    {
+      "question": "Bảo hiểm xã hội tự nguyện là gì?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-3"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES BHXH tu nguyen",
+      "label": "dense_hit",
+      "rank_dense": 4,
+      "rank_graph": 4
+    },
+    {
+      "question": "Trợ cấp hưu trí xã hội là gì?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-3"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES Tro cap huu tri xa hoi",
+      "label": "dense_hit",
+      "rank_dense": 8,
+      "rank_graph": 8
+    },
+    {
+      "question": "Người thụ hưởng trong bảo hiểm xã hội là ai?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-3"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES Nguoi thu huong",
+      "label": "dense_hit",
+      "rank_dense": 3,
+      "rank_graph": 3
+    },
+    {
+      "question": "Bảo hiểm thất nghiệp là gì?",
+      "gold_article_ids": [
+        "74-2025-qh15_dieu-2"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES Bao hiem that nghiep",
+      "label": "miss",
+      "rank_dense": null,
+      "rank_graph": null
+    },
+    {
+      "question": "Việc làm được hiểu là gì theo quy định pháp luật?",
+      "gold_article_ids": [
+        "74-2025-qh15_dieu-2"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES Viec lam",
+      "label": "dense_hit",
+      "rank_dense": 2,
+      "rank_graph": 2
+    },
+    {
+      "question": "Tai nạn lao động là gì?",
+      "gold_article_ids": [
+        "84-2015-qh13_dieu-3"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES Tai nan lao dong",
+      "label": "miss",
+      "rank_dense": null,
+      "rank_graph": null
+    },
+    {
+      "question": "Bệnh nghề nghiệp là gì?",
+      "gold_article_ids": [
+        "84-2015-qh13_dieu-3"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES Benh nghe nghiep",
+      "label": "miss",
+      "rank_dense": null,
+      "rank_graph": null
+    },
+    {
+      "question": "An toàn lao động là gì?",
+      "gold_article_ids": [
+        "84-2015-qh13_dieu-3"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES An toan lao dong",
+      "label": "graph_rescued",
+      "rank_dense": null,
+      "rank_graph": 9
+    },
+    {
+      "question": "Bảo hiểm y tế là gì?",
+      "gold_article_ids": [
+        "25-2008-qh12_dieu-2"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES Bao hiem y te",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Phục hồi chức năng lao động là gì?",
+      "gold_article_ids": [
+        "88-2020-nd-cp_dieu-3"
+      ],
+      "loai": "term_definition",
+      "ghi_chu": "DEFINES Phuc hoi chuc nang lao dong",
+      "label": "miss",
+      "rank_dense": null,
+      "rank_graph": null
+    }
+  ]
+}
