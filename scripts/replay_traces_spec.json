@@ -1,0 +1,46 @@
+[
+  {
+    "id": "bhxh-mot-lan-tuoi-huu",
+    "kind": "lookup",
+    "fixture": false,
+    "question": {
+      "vi": "Điều kiện hưởng bảo hiểm xã hội một lần khi đủ tuổi nghỉ hưu?",
+      "en": "What are the conditions for a one-time social-insurance payout at retirement age?"
+    },
+    "summary_en": "At retirement age you may take a lump-sum social-insurance payout only when you have under 15 years of contributions and therefore do not qualify for a monthly pension.",
+    "temporal_today": null
+  },
+  {
+    "id": "khong-dong-bhxh-xu-ly",
+    "kind": "multi_hop",
+    "fixture": false,
+    "question": {
+      "vi": "Công ty tôi cố tình không đóng bảo hiểm xã hội. Bị xử lý thế nào?",
+      "en": "My company deliberately avoids paying social insurance. How is that handled?"
+    },
+    "summary_en": "How an employer that evades social-insurance contributions is handled is defined across two linked articles: the question matches the enforcement article by vector, and the graph pulls in the related penalty/obligation article through a reference edge that plain vector search missed.",
+    "temporal_today": null
+  },
+  {
+    "id": "thue-tncn-ngoai-pham-vi",
+    "kind": "out_of_scope",
+    "fixture": false,
+    "question": {
+      "vi": "Thuế thu nhập cá nhân được tính như thế nào?",
+      "en": "How is personal income tax calculated?"
+    },
+    "summary_en": "Personal income tax falls outside the labour / social-insurance corpus, so the assistant declines and does not fabricate a legal basis.",
+    "temporal_today": null
+  },
+  {
+    "id": "bhxh-mot-lan-hieu-luc-tuong-lai",
+    "kind": "temporal",
+    "fixture": false,
+    "question": {
+      "vi": "Điều kiện hưởng bảo hiểm xã hội một lần khi đủ tuổi nghỉ hưu?",
+      "en": "What are the conditions for a one-time social-insurance payout at retirement age?"
+    },
+    "summary_en": "Same lump-sum rule, but as of the queried date the 2024 Social Insurance Law has not yet taken effect — the assistant flags the effective-date caveat so the reader does not apply a not-yet-in-force rule.",
+    "temporal_today": "2025-03-01"
+  }
+]
