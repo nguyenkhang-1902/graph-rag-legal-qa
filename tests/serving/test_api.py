@@ -516,11 +516,12 @@ def test_chat_flags_invented_number(monkeypatch, test_client):
 
 def test_chat_grounded_number_no_flag(monkeypatch, test_client):
     _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
-                answer="Lao động nữ được nghỉ thai sản 6 tháng.")
+                answer="Lao động nữ được nghỉ thai sản 6 tháng [1].")
     body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
     assert body["ungrounded_numbers"] == []
     assert "Số liệu cần kiểm chứng" not in body["answer"]
-    assert body["evidence_label"] == "co_can_cu"  # full-text, khong co -> xanh
+    assert body["evidence_label"] == "co_can_cu"  # full-text + co trich [1] -> xanh
+    assert "art_1" in body["cited_article_ids"]
 
 
 def test_chat_red_label_when_hallucinated(monkeypatch, test_client):
@@ -531,3 +532,29 @@ def test_chat_red_label_when_hallucinated(monkeypatch, test_client):
     assert body["hallucinated_citations"] == ["999-2099-nd-cp"]
     assert body["evidence_label"] == "chua_du_can_cu"
     assert body["evidence_label_text"]  # co text di kem
+
+
+def test_chat_khong_trich_khoi_nao_ha_xuong_vang(monkeypatch, test_client):
+    """(4) Cau tra loi khong co [N] nao -> khong dung ngu canh -> ha 🟢 xuong 🟡."""
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
+                answer="Lao động nữ được nghỉ thai sản.")  # khong co [N]
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert body["cited_article_ids"] == []
+    assert body["evidence_label"] == "can_kiem_chung"
+
+
+def test_chat_resolve_trich_dan_so_khoi(monkeypatch, test_client):
+    """(1) [1] trong cau tra loi -> map ra article_id + viet lai thanh (Dieu...)."""
+    _setup_chat(monkeypatch, source_text="Nội dung điều.",
+                answer="Theo quy định [1], bạn đủ điều kiện.")
+    body = test_client.post("/chat", json={"question": "hoi?"}).json()
+    assert body["cited_article_ids"] == ["art_1"]
+    assert "[1]" not in body["answer"]  # da viet lai
+
+
+def test_chat_tu_choi_cat_bo_phan_bia(monkeypatch, test_client):
+    """(2) LLM tu choi roi bia tiep -> chi giu dong tu choi."""
+    _setup_chat(monkeypatch, source_text="Nội dung.",
+                answer="Chưa tìm thấy quy định cụ thể trong dữ liệu\n\nNhưng theo Điều 999...")
+    body = test_client.post("/chat", json={"question": "hoi?"}).json()
+    assert body["answer"].strip() == "Chưa tìm thấy quy định cụ thể trong dữ liệu"

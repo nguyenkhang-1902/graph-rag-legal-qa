@@ -38,7 +38,13 @@ from pydantic import BaseModel
 
 from app import config
 from app.graph_store.neo4j_client import Neo4jClient
-from app.serving.evidence import CHUA_DU_CAN_CU, LABEL_TEXT, evidence_label
+from app.serving.evidence import (
+    CAN_KIEM_CHUNG,
+    CHUA_DU_CAN_CU,
+    CO_CAN_CU,
+    LABEL_TEXT,
+    evidence_label,
+)
 from app.serving.grounding import ungrounded_numbers
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
@@ -172,6 +178,43 @@ def _classify_articles(
     return contexts
 
 
+_REFUSAL = "Chưa tìm thấy quy định cụ thể trong dữ liệu"
+
+_CITE_NUM_RE = re.compile(r"\[(\d+)\]")
+
+
+def _split_article_id(article_id: str):
+    """(so_dieu, doc) tu article_id dang '{doc}_dieu-{n}'. Mot cho duy nhat
+    de tach -> khong troi lech giua _build_prompt va _resolve_citations."""
+    doc, _, so_dieu = article_id.partition("_dieu-")
+    return (so_dieu or article_id), (doc or article_id)
+
+
+def _truncate_at_refusal(answer: str) -> str:
+    """(2) Neu cau tra loi MO DAU bang dong tu choi -> chi giu dong do (chong
+    'tu choi roi van bia'). Dung startswith, khong phai 'in', de khong xoa
+    nham cau tra loi hop le co nhac lai cum tu choi giua chung."""
+    return _REFUSAL if answer.lstrip().startswith(_REFUSAL) else answer
+
+
+def _resolve_citations(answer, article_order):
+    """(1) Map [N] -> article_id theo thu tu khoi, viet lai [N] thanh
+    '(Dieu X, doc)' do HE THONG sinh (slug luon dung). Tra ve (cited, answer_moi)."""
+    cited = []
+
+    def _repl(m):
+        n = int(m.group(1))
+        if 1 <= n <= len(article_order):
+            aid = article_order[n - 1]
+            if aid not in cited:
+                cited.append(aid)
+            so_dieu, doc = _split_article_id(aid)
+            return f"(Điều {so_dieu}, {doc})"
+        return ""
+
+    return cited, _CITE_NUM_RE.sub(_repl, answer)
+
+
 def _build_prompt(
     question: str,
     contexts: dict[str, _ArticleContext],
@@ -190,38 +233,40 @@ def _build_prompt(
     cat o `config.MAX_CONTEXT_ARTICLES` thi thu tu chu cai se giu 10 Dieu TUY Y,
     va LLM cung doc ngu canh quan trong nhat o cuoi thay vi dau."""
     blocks: list[str] = []
-    for article_id in article_order:
+    for idx, article_id in enumerate(article_order, 1):
         ctx = contexts[article_id]
+        so_dieu, doc = _split_article_id(article_id)
+        head = f"[{idx}] (Điều {so_dieu} — {doc})"
         if ctx.is_external:
-            blocks.append(f"[Điều: {article_id}] {_EXTERNAL_MARKER}")
+            blocks.append(f"{head} {_EXTERNAL_MARKER}")
         elif ctx.is_preview:
-            blocks.append(
-                f"[Điều: {article_id}] {_PREVIEW_MARKER}\n{ctx.content or ''}"
-            )
+            blocks.append(f"{head} {_PREVIEW_MARKER}\n{ctx.content or ''}")
         else:
-            blocks.append(f"[Điều: {article_id}]\n{ctx.content}")
+            blocks.append(f"{head}\n{ctx.content}")
 
     context_text = "\n\n".join(blocks) if blocks else "(không có ngữ cảnh)"
 
     return (
-        "Bạn là trợ lý pháp luật về bảo hiểm xã hội, trả lời cho NGƯỜI LAO "
-        "ĐỘNG phổ thông. Quy tắc BẮT BUỘC (vi phạm bất kỳ = câu trả lời SAI):\n"
-        "1. Trả lời TRỰC TIẾP và ĐÚNG TRỌNG TÂM câu hỏi, ngắn gọn, dễ hiểu. "
-        "KHÔNG liệt kê thông tin ngoài phạm vi câu hỏi dù NGỮ CẢNH có chứa.\n"
-        "2. CHỈ dùng nội dung có trong NGỮ CẢNH dưới đây. TUYỆT ĐỐI KHÔNG "
-        "dùng kiến thức bên ngoài, KHÔNG viện dẫn văn bản nào không xuất "
-        "hiện trong NGỮ CẢNH (vd đừng nói \"Nghị định 115/2015\", \"Luật "
-        "Việc làm 2019\" nếu chúng KHÔNG có ở dưới). Nếu NGỮ CẢNH không đủ "
-        "để trả lời, nói CHÍNH XÁC câu này: \"Chưa tìm thấy quy định cụ thể "
-        "trong dữ liệu\" và dừng lại - KHÔNG suy đoán, KHÔNG bịa.\n"
-        "3. Mỗi ý PHẢI kèm trích dẫn Điều/article_id LẤY TỪ NGỮ CẢNH (ví dụ "
-        "\"(Điều 70, 41-2024-qh15)\"). Chỉ dẫn Điều/article_id nào THỰC SỰ "
-        "xuất hiện ở NGỮ CẢNH.\n"
-        "4. Điều nào NGỮ CẢNH ghi là ngoài dữ liệu / chỉ có preview thì nói "
-        "rõ, không bịa nội dung của nó.\n\n"
+        "Bạn là trợ lý pháp luật về bảo hiểm xã hội và lao động, trả lời cho "
+        "NGƯỜI LAO ĐỘNG phổ thông. Quy tắc BẮT BUỘC (vi phạm = câu trả lời SAI):\n"
+        "1. Trả lời đúng trọng tâm, dễ hiểu. Nếu câu hỏi gồm NHIỀU phần (điều "
+        "kiện, mức hưởng, thủ tục, hồ sơ...), trả lời TỪNG phần và dùng MỌI "
+        "khối ngữ cảnh liên quan — KHÔNG bỏ sót phần đã hỏi, KHÔNG dừng ở một "
+        "khối khi câu hỏi cần nhiều khối.\n"
+        "2. CHỈ dùng nội dung trong NGỮ CẢNH. TUYỆT ĐỐI KHÔNG dùng kiến thức "
+        "ngoài, KHÔNG viện dẫn văn bản không có trong NGỮ CẢNH.\n"
+        "3. Mỗi ý PHẢI kèm SỐ KHỐI ngữ cảnh đã dùng trong ngoặc vuông, ví dụ "
+        "[1] hoặc [2][3]. CHỈ dùng số khối CÓ THẬT ở dưới. KHÔNG tự viết số "
+        "hiệu văn bản hay \"Điều X\" trong câu trả lời — chỉ cần [số].\n"
+        "4. Nếu NGỮ CẢNH không đủ để trả lời: in ĐÚNG MỘT dòng:\n"
+        f"\"{_REFUSAL}\"\n"
+        "rồi DỪNG LẠI — KHÔNG viết thêm bất cứ điều gì, KHÔNG đoán, KHÔNG bịa "
+        "số hiệu văn bản.\n"
+        "5. Khối ghi [ngoài dữ liệu] hoặc [preview] thì nói rõ, không bịa nội "
+        "dung của nó.\n\n"
         f"CÂU HỎI: {question}\n\n"
         f"NGỮ CẢNH:\n{context_text}\n\n"
-        "TRẢ LỜI (ngắn gọn, đúng trọng tâm, chỉ dùng ngữ cảnh, có trích dẫn):"
+        "TRẢ LỜI (mỗi ý kèm [số] khối):"
     )
 
 
@@ -399,6 +444,7 @@ def chat(request: ChatRequest) -> dict:
     if not entry_points:
         return {
             "answer": _NOT_FOUND_ANSWER,
+            "cited_article_ids": [],
             "citation_path": [],
             "edges_used": [],
             "hallucinated_citations": [],
@@ -448,18 +494,23 @@ def chat(request: ChatRequest) -> dict:
     prompt = _build_prompt(request.question, contexts, ranked_ids)
     answer = _call_ollama(prompt)
 
-    # Hau kiem so lieu: TINH tren cau tra loi THO (truoc khi noi bat ky canh
-    # bao nao) - so trong cau tra loi phai co trong doan nguon da truy xuat
-    # (muon tu NK support) de chan LLM bia muc %/so thang/so tien.
+    # (2) Tu choi SACH: cat bo phan bia sau dong tu choi.
+    answer = _truncate_at_refusal(answer)
+    refused = answer == _REFUSAL
+
+    # Hau kiem so lieu tren answer THO (con [N], truoc khi viet lai citation).
     source_text = "\n".join(c.content for c in contexts.values() if c.content)
     ungrounded = ungrounded_numbers(answer, source_text)
 
-    # Guardrail hau xu ly: chan LLM trich dan van ban KHONG co trong ngu canh.
+    # (1) Map [N] -> article_id + viet lai [N] thanh "(Dieu X, doc)".
+    cited_article_ids, answer = _resolve_citations(answer, ranked_ids)
+
+    # Guardrail: bat slug LLM lo go (ngoai [N]) ma khong co trong ngu canh.
     answer, hallucinated = _guard_hallucinated_citations(answer, context_doc_ids)
-    if ungrounded:
+    if ungrounded and not refused:
         answer += _UNGROUNDED_WARNING.format(nums=", ".join(ungrounded))
     # Gan canh bao phap ly neu van ban trong ngu canh co van de hieu luc.
-    if temporal_warnings:
+    if temporal_warnings and not refused:
         answer += _TEMPORAL_WARNING.format(
             lines="\n".join(f"- {w['message']}" for w in temporal_warnings)
         )
@@ -490,9 +541,13 @@ def chat(request: ChatRequest) -> dict:
         hallucinated=hallucinated, ungrounded=ungrounded,
         temporal_warnings=temporal_warnings, citation_path=citation_path,
     )
+    # (4) Live label khong biet gold -> chi ha xanh khi answer khong trich khoi nao.
+    if not cited_article_ids and label == CO_CAN_CU:
+        label = CAN_KIEM_CHUNG
 
     return {
         "answer": answer,
+        "cited_article_ids": cited_article_ids,
         "citation_path": citation_path,
         "edges_used": edges_used,
         "hallucinated_citations": hallucinated,
