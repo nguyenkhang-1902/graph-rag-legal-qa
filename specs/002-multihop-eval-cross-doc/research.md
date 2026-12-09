@@ -231,3 +231,34 @@ Mục tiêu người dùng: gold-được-trích > 70%. Thử 3 đòn bẩy, đo
 **Kết luận trung thực về mục tiêu 70%:** với **qwen2.5:7b**, 70% gold-cited KHÔNG đạt lành mạnh. Giờ 84% gold đã vào ngữ cảnh nhưng model chỉ trích 53% (tỉ lệ dùng 63%) → nút thắt là **khả năng phân biệt của 7B**, không phải dữ liệu. Mọi cách ép recall không đụng model đều làm precision sụp. Đường tới 70% = model mạnh hơn (14b không đủ VRAM RTX 3050 6GB → phải CPU/chậm, hoặc API ngoài). 53% là trần thực tế của 7B — adopt reranker-ON (vốn là mặc định) làm cấu hình chính thức.
 
 Eval harness nâng cấp: đo precision trích dẫn + chịu lỗi per-câu (Ollama timeout không crash cả run, nới timeout 300s).
+
+
+---
+
+## Thử model mạnh hơn: qwen2.5:14b (2026-12-09, máy cty)
+
+Kiểm chứng giả thuyết "nút thắt là khả năng phân biệt của model" bằng cách **chỉ đổi model** (7b→14b), giữ nguyên pipeline (reranker ON, ctx10). 14b (9GB) > VRAM RTX 3050 6GB → offload CPU.
+
+| Chỉ số (bộ 20) | 7b+reranker | **14b** | Đổi |
+|---|---|---|---|
+| gold vào ngữ cảnh | 84% | 78%* | ~ngang |
+| **gold ĐƯỢC TRÍCH** | 53% | **58%** | +5đ |
+| precision trích | 39% | **49%** | +10đ ✅ |
+| câu trích đủ gold | 25% | 30% | +5đ |
+| bịa trích dẫn | 0 | 0 | — |
+| câu lỗi (Ollama timeout) | 0 | 1 | +1 ⚠️ |
+| thời gian | ~26 phút | **87 phút** (3ph/câu) | 3.4× chậm |
+
+\*retrieval về lý thuyết y hệt 7b; chênh 6đ là do đúng 1 câu timeout 300s (`answer` rỗng, 3 gold không tính được), không phải khác biệt tìm kiếm.
+
+### Phân tích 2 trần (vì sao model mạnh hơn vẫn < 70%)
+Gold-được-trích bị chặn bởi **tích của 2 trần độc lập**:
+- **Trần retrieval ≈ 80%**: không trích được điều không nằm trong ngữ cảnh. 14b không đụng khâu này.
+- **Trần tận dụng (utilization)**: trong gold đã có trong ngữ cảnh, model trích được bao nhiêu. 7b = 53/46 ≈ **63%**; 14b = 58/43 ≈ **74%**. ← 14b thắng ở đây (đọc kỹ hơn, trích sạch hơn: precision 39%→49%).
+
+→ Trần cuối ≈ 0.80 × 0.74 ≈ **59%**, khớp số đo 58%. Muốn qua 70% phải nâng **cả hai** (retrieval ~90% VÀ utilization ~80%) — không đòn bẩy hiện tại nào làm được.
+
+> [!IMPORTANT]
+> **Chốt mục tiêu 70%:** 14b xác nhận model là 1 phần nút thắt (nâng utilization + precision thật) nhưng **không đủ gỡ cả 2 trần**, lại chậm 3.4× → không dùng production trên hardware này. **Giữ qwen2.5:7b + reranker (53% cited, 39% precision, ~26 phút)** làm cấu hình chính thức. 14b chỉ dùng làm oracle đo trần.
+
+Số liệu kiểm chứng lại từ `scripts/.eval_answer_quality.json` (27 câu chi tiết), khớp 100% với log tóm tắt.
