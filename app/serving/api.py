@@ -439,7 +439,9 @@ def chat(request: ChatRequest) -> dict:
     gi de traverse/tra loi tu)."""
     # Khi rerank: fetch RONG hon (RERANK_FETCH_K) de cross-encoder co du ung
     # vien cham diem lai truoc khi cat MAX_CONTEXT_ARTICLES.
-    _entry_top_k = config.RERANK_FETCH_K if config.RERANK_ENABLED else 5
+    # Khong rerank: van fetch RONG bang so dieu se giu (MAX_CONTEXT_ARTICLES),
+    # khong phai 5 - de du gold dense lot vao ngu canh (loi that: 5 qua it).
+    _entry_top_k = config.RERANK_FETCH_K if config.RERANK_ENABLED else config.MAX_CONTEXT_ARTICLES
     entry_points = find_entry_points(request.question, top_k=_entry_top_k)
     if not entry_points:
         return {

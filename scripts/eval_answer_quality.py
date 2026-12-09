@@ -64,6 +64,7 @@ def _score(qs: list[dict]) -> dict:
     ctx_hit = cited_hit = 0
     complete_cited = 0
     n_hallu = n_ungrounded = n_refuse = n_error = 0
+    tot_cited = 0  # tong so dieu LLM trich (du dung/sai) -> tinh precision
     labels = Counter()
     detail = []
     for q in qs:
@@ -79,6 +80,7 @@ def _score(qs: list[dict]) -> dict:
         g_in_ctx = gold & ctx_ids
         cited_ids = set(res.get("cited_article_ids", []))
         g_cited = gold & cited_ids
+        tot_cited += len(cited_ids)
         ctx_hit += len(g_in_ctx)
         cited_hit += len(g_cited)
         complete_cited += (len(g_cited) == len(gold))
@@ -100,7 +102,7 @@ def _score(qs: list[dict]) -> dict:
         "ctx_hit": ctx_hit, "cited_hit": cited_hit,
         "complete_cited": complete_cited,
         "n_hallu": n_hallu, "n_ungrounded": n_ungrounded, "n_refuse": n_refuse,
-        "n_error": n_error, "labels": dict(labels), "detail": detail,
+        "n_error": n_error, "tot_cited": tot_cited, "labels": dict(labels), "detail": detail,
     }
 
 
@@ -109,6 +111,8 @@ def _print(name: str, r: dict) -> None:
     print(f"\n===== {name} ({n} câu, {tg} gold) =====")
     print(f"  gold vào ngữ cảnh (retrieval): {r['ctx_hit']}/{tg} ({r['ctx_hit']/tg:.0%})")
     print(f"  gold ĐƯỢC TRÍCH trong trả lời: {r['cited_hit']}/{tg} ({r['cited_hit']/tg:.0%})")
+    tc = r.get("tot_cited", 0)
+    print(f"  độ chính xác trích (đúng/tổng trích): {r['cited_hit']}/{tc}" + (f" ({r['cited_hit']/tc:.0%})" if tc else " (n/a)"))
     print(f"  câu trích ĐỦ gold:             {r['complete_cited']}/{n} ({r['complete_cited']/n:.0%})")
     print(f"  câu bịa trích dẫn:             {r['n_hallu']}/{n}")
     print(f"  câu có số liệu không căn cứ:   {r['n_ungrounded']}/{n}")
