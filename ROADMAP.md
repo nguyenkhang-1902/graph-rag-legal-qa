@@ -144,3 +144,22 @@ Baseline chất lượng trả lời (không chỉ retrieval): LLM chỉ trích 
 **Kết quả:** gold được trích 16%→44%, câu đủ 0→25%. Cải thiện ĐO ĐƯỢC đầu tiên. DoD đóng (nk-test 399 pass, /code-review 4 finding đã sửa). Chưa commit.
 
 **Dư địa còn:** của 71% gold vào ngữ cảnh, LLM trích 62% → còn room ở prompt/ngữ cảnh; retrieval 71% là trần. Có thể tiếp: ví dụ few-shot trong prompt, hoặc tăng MAX_CONTEXT_ARTICLES cho câu nhiều phần.
+
+
+---
+
+## Phần (c) tiếp — Dư địa generation + RERANKER (2026-12-09)
+
+Mục tiêu người dùng: gold-được-trích > 70%. Thử 3 đòn bẩy, đo kèm **precision trích dẫn** (chống tăng giả):
+
+| Cấu hình | gold vào ngữ cảnh | gold được trích | precision trích |
+|---|---|---|---|
+| Baseline ①②③④ (ctx10, rerank off) | 71% | 44% | — |
+| Nới ctx 14 + ép "mỗi phần một [số]" | 80% | 45% | 24% 🔴 nhồi |
+| **RERANKER ON (ctx10)** | **84%** | **53%** | **39%** |
+
+**Nút thắt tìm ra:** khi tắt rerank, `chat()` chỉ fetch **5** entry dense (`else 5`) → sửa thành `MAX_CONTEXT_ARTICLES`. Nhưng nới context (ctx14) làm model 7B **loạn → nhồi trích dẫn** (103 khối cho 55 gold, precision sụp 24%), recall KHÔNG lên. Reranker (lấy rộng 15 → chấm lại → giữ ít-mà-tinh) mới là lực đẩy thật: 44%→53%, in-context 84%, precision hồi 24%→39%.
+
+**Kết luận trung thực về mục tiêu 70%:** với **qwen2.5:7b**, 70% gold-cited KHÔNG đạt lành mạnh. Giờ 84% gold đã vào ngữ cảnh nhưng model chỉ trích 53% (tỉ lệ dùng 63%) → nút thắt là **khả năng phân biệt của 7B**, không phải dữ liệu. Mọi cách ép recall không đụng model đều làm precision sụp. Đường tới 70% = model mạnh hơn (14b không đủ VRAM RTX 3050 6GB → phải CPU/chậm, hoặc API ngoài). 53% là trần thực tế của 7B — adopt reranker-ON (vốn là mặc định) làm cấu hình chính thức.
+
+Eval harness nâng cấp: đo precision trích dẫn + chịu lỗi per-câu (Ollama timeout không crash cả run, nới timeout 300s).
