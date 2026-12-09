@@ -262,3 +262,39 @@ Gold-được-trích bị chặn bởi **tích của 2 trần độc lập**:
 > **Chốt mục tiêu 70%:** 14b xác nhận model là 1 phần nút thắt (nâng utilization + precision thật) nhưng **không đủ gỡ cả 2 trần**, lại chậm 3.4× → không dùng production trên hardware này. **Giữ qwen2.5:7b + reranker (53% cited, 39% precision, ~26 phút)** làm cấu hình chính thức. 14b chỉ dùng làm oracle đo trần.
 
 Số liệu kiểm chứng lại từ `scripts/.eval_answer_quality.json` (27 câu chi tiết), khớp 100% với log tóm tắt.
+
+
+---
+
+## Dư địa mới — 3 hướng tối ưu (2026-12-09, máy cty)
+
+Công thức chốt: `gold-cited = retrieval × utilization`. Baseline 7b+reranker = `0.84 × 0.63 ≈ 53%`. Thử 3 đòn bẩy nhắm 2 trần, đo precision kèm (chống nhồi):
+
+| Hướng | gold vào ngữ cảnh | gold ĐƯỢC TRÍCH | precision | Kết luận |
+|---|---|---|---|---|
+| Baseline 7b+reranker | 84% | 53% | 39% | — |
+| **① Reranker tuning** (fetch30, thr0.50) | 84% | 53% | 31% 🔴 | **ÂM** — bỏ |
+| **② HyDE** | 87% | **67%** 🟢 | 37% | **WIN — giữ** |
+| **③ HyDE + trích 2 pha (verify)** | 89%* | 67% | 40% | verify không thêm — revert |
+
+\*retrieval 87→89 là nhiễu giữa 2 lần chạy (HyDE sinh câu-giả stochastic), không phải do verify.
+
+### ① Reranker tuning — ÂM
+Nới `RERANK_FETCH_K` 15→30 và hạ `SIMILARITY_THRESHOLD` 0.60→0.50 **không** nâng retrieval (vẫn giữ `MAX_CONTEXT_ARTICLES=10` khối cuối → top-10 gần như không đổi), chỉ thả thêm rác vào → precision 39→31%, +1 câu bịa, +5 câu từ chối. **Trần retrieval 84% bị khóa bởi số khối giữ cuối, không gỡ bằng tham số reranker.** Giữ `.env` mặc định.
+
+### ② HyDE — WIN (đòn bẩy thật đầu tiên)
+Sinh câu-trả-lời-giả văn phong luật rồi **ghép** vào câu hỏi trước khi embed (`_hyde_query` trong `api.py`, cờ `HYDE_ENABLED`). Thu hẹp khoảng cách từ-vựng câu-hỏi-đời-thường vs văn-bản-luật:
+- retrieval 84→**87%** (+3đ — đòn duy nhất nâng được trần này)
+- gold-cited 53→**67%** (+14đ), tỉ lệ tận dụng 63→**77%**
+- precision 39→37% (**không sập** như ctx14/few-shot trước đây)
+- 0 timeout, ~35 phút (so 26 phút baseline)
+
+Vì sao HyDE nâng cả utilization? Câu-giả giúp entry-point sạch/đúng chủ đề hơn → context đỡ nhiễu → model trích tự tin hơn. **ĐÁNH ĐỔI: +1 call Ollama/câu.**
+
+### ③ Trích 2 pha (extractive verify) — revert
+Sau khi soạn trả lời, hỏi lại model "khối nào thực sự được dùng" rồi union vào danh sách trích. Pha này có union thêm khối nhưng **không nhặt được gold MỚI** (toàn khối đã trích hoặc không-gold) → gold-cited y nguyên 67%, chỉ gấp đôi latency. Code đã gỡ (giữ lại refactor `_numbered_blocks` dùng chung cho prompt).
+
+> [!IMPORTANT]
+> **Chốt mục tiêu 70%:** HyDE đưa gold-cited lên **67% — kết quả lành mạnh cao nhất từ trước tới nay** (precision giữ nguyên), vượt xa baseline 53% nhưng **vẫn chưa chạm 70% trên bộ 20** (trên bộ 7 nhỏ đạt 71%). Đây là trần thực tế của qwen2.5:7b + HyDE trên hardware hiện tại. Giữ HyDE làm cấu hình khuyến nghị (bật qua `HYDE_ENABLED=true` khi ưu tiên chất lượng, chấp nhận +1 call/câu). verify và reranker-tuning đã loại.
+
+Test mới: 4 test `_hyde_query` trong `tests/serving/test_citation.py` (403 pass toàn repo).

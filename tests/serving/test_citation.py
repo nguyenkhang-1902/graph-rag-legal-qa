@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Test 2 helper thuần của cơ chế trích dẫn [N] (T-generation-01)."""
-from app.serving.api import _REFUSAL, _resolve_citations, _truncate_at_refusal
+import app.serving.api as api
+from app.serving.api import _REFUSAL, _hyde_query, _resolve_citations, _truncate_at_refusal
 
 
 def test_truncate_cat_bo_phan_sau_tu_choi():
@@ -39,3 +40,32 @@ def test_resolve_khong_co_trich_dan():
     cited, rewritten = _resolve_citations("Không có số khối.", ["x_dieu-1"])
     assert cited == []
     assert rewritten == "Không có số khối."
+
+
+# --- HyDE (_hyde_query) ---
+
+def test_hyde_tat_tra_nguyen_cau_hoi(monkeypatch):
+    monkeypatch.setattr(api.config, "HYDE_ENABLED", False)
+    assert _hyde_query("Nghỉ hưu non bị trừ bao nhiêu?") == "Nghỉ hưu non bị trừ bao nhiêu?"
+
+
+def test_hyde_bat_ghep_cau_gia_dinh(monkeypatch):
+    monkeypatch.setattr(api.config, "HYDE_ENABLED", True)
+    monkeypatch.setattr(api, "_call_ollama", lambda p: "Tỷ lệ hưởng lương hưu bị giảm 2% mỗi năm nghỉ trước tuổi.")
+    out = _hyde_query("Nghỉ hưu non bị trừ bao nhiêu?")
+    assert out.startswith("Nghỉ hưu non bị trừ bao nhiêu?\n")
+    assert "Tỷ lệ hưởng" in out  # văn phong luật được ghép vào
+
+
+def test_hyde_ollama_loi_fallback_cau_goc(monkeypatch):
+    monkeypatch.setattr(api.config, "HYDE_ENABLED", True)
+    def _boom(p):
+        raise RuntimeError("ollama down")
+    monkeypatch.setattr(api, "_call_ollama", _boom)
+    assert _hyde_query("abc") == "abc"
+
+
+def test_hyde_cau_gia_rong_tra_cau_goc(monkeypatch):
+    monkeypatch.setattr(api.config, "HYDE_ENABLED", True)
+    monkeypatch.setattr(api, "_call_ollama", lambda p: "   ")
+    assert _hyde_query("abc") == "abc"

@@ -215,6 +215,25 @@ def _resolve_citations(answer, article_order):
     return cited, _CITE_NUM_RE.sub(_repl, answer)
 
 
+def _numbered_blocks(
+    contexts: dict[str, _ArticleContext], article_order: list[str]
+) -> str:
+    """Danh sach khoi ngu canh danh so [1..N] theo `article_order` cho prompt
+    tra loi. [N] map 1-1 voi article_order."""
+    blocks: list[str] = []
+    for idx, article_id in enumerate(article_order, 1):
+        ctx = contexts[article_id]
+        so_dieu, doc = _split_article_id(article_id)
+        head = f"[{idx}] (Điều {so_dieu} — {doc})"
+        if ctx.is_external:
+            blocks.append(f"{head} {_EXTERNAL_MARKER}")
+        elif ctx.is_preview:
+            blocks.append(f"{head} {_PREVIEW_MARKER}\n{ctx.content or ''}")
+        else:
+            blocks.append(f"{head}\n{ctx.content}")
+    return "\n\n".join(blocks) if blocks else "(không có ngữ cảnh)"
+
+
 def _build_prompt(
     question: str,
     contexts: dict[str, _ArticleContext],
@@ -232,19 +251,7 @@ def _build_prompt(
     do lien quan. Chua lo ra vi luc do khong ai cat bot ngu canh; nhung khi da
     cat o `config.MAX_CONTEXT_ARTICLES` thi thu tu chu cai se giu 10 Dieu TUY Y,
     va LLM cung doc ngu canh quan trong nhat o cuoi thay vi dau."""
-    blocks: list[str] = []
-    for idx, article_id in enumerate(article_order, 1):
-        ctx = contexts[article_id]
-        so_dieu, doc = _split_article_id(article_id)
-        head = f"[{idx}] (Điều {so_dieu} — {doc})"
-        if ctx.is_external:
-            blocks.append(f"{head} {_EXTERNAL_MARKER}")
-        elif ctx.is_preview:
-            blocks.append(f"{head} {_PREVIEW_MARKER}\n{ctx.content or ''}")
-        else:
-            blocks.append(f"{head}\n{ctx.content}")
-
-    context_text = "\n\n".join(blocks) if blocks else "(không có ngữ cảnh)"
+    context_text = _numbered_blocks(contexts, article_order)
 
     return (
         "Bạn là trợ lý pháp luật về bảo hiểm xã hội và lao động, trả lời cho "
@@ -411,6 +418,32 @@ def _call_ollama(prompt: str) -> str:
     return response.json()["response"]
 
 
+_HYDE_PROMPT = (
+    "Viết một đoạn trả lời giả định ngắn (2-4 câu) cho câu hỏi pháp luật lao "
+    "động/BHXH Việt Nam dưới đây, dùng văn phong và thuật ngữ pháp lý trang "
+    "trọng như trong văn bản luật. Không cần chính xác tuyệt đối, KHÔNG ghi "
+    "số điều hay số văn bản. Chỉ viết đoạn trả lời giả định, không giải thích.\n\n"
+    "Câu hỏi: {question}\n\nĐoạn trả lời giả định:"
+)
+
+
+def _hyde_query(question: str) -> str:
+    """HyDE: sinh câu trả lời giả định (văn phong luật) rồi ghép vào câu hỏi
+    để vector search bắt trúng Điều luật hơn — từ vựng câu hỏi đời thường
+    thường lệch với văn bản luật. Ghép (không thay) để giữ tín hiệu câu hỏi
+    gốc khi câu giả lạc đề.
+
+    Tắt bằng env HYDE_ENABLED=false -> trả nguyên câu hỏi. Ollama lỗi ->
+    fallback câu hỏi gốc (retrieval KHÔNG được vỡ vì bước phụ này)."""
+    if not config.HYDE_ENABLED:
+        return question
+    try:
+        hypo = _call_ollama(_HYDE_PROMPT.format(question=question)).strip()
+    except Exception:
+        return question
+    return f"{question}\n{hypo}" if hypo else question
+
+
 def _require_token(authorization: str | None = Header(default=None)) -> None:
     """Guard Bearer token cho endpoint HTTP (KT-TOKEN-001, luat #3 fail-closed).
 
@@ -442,7 +475,7 @@ def chat(request: ChatRequest) -> dict:
     # Khong rerank: van fetch RONG bang so dieu se giu (MAX_CONTEXT_ARTICLES),
     # khong phai 5 - de du gold dense lot vao ngu canh (loi that: 5 qua it).
     _entry_top_k = config.RERANK_FETCH_K if config.RERANK_ENABLED else config.MAX_CONTEXT_ARTICLES
-    entry_points = find_entry_points(request.question, top_k=_entry_top_k)
+    entry_points = find_entry_points(_hyde_query(request.question), top_k=_entry_top_k)
     if not entry_points:
         return {
             "answer": _NOT_FOUND_ANSWER,

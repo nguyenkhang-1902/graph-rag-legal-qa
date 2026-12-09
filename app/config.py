@@ -84,6 +84,12 @@ RERANKER_MAX_LENGTH: int = int(os.getenv("RERANKER_MAX_LENGTH", "1024"))
 # du lua chon truoc khi cat).
 RERANK_FETCH_K: int = int(os.getenv("RERANK_FETCH_K", "15"))
 
+# --- HyDE (Hypothetical Document Embeddings) ---
+# Sinh câu trả lời giả định (văn phong luật) rồi ghép vào câu hỏi trước khi
+# embed, để thu hẹp khoảng cách từ vựng câu-hỏi-đời-thường vs văn-bản-luật.
+# Tốn +1 lời gọi Ollama/câu -> mặc định OFF, bật để A/B qua env.
+HYDE_ENABLED: bool = os.getenv("HYDE_ENABLED", "false").lower() == "true"
+
 # --- Chroma (vector store, chỉ dùng tìm entry-point — data-model.md) ---
 CHROMA_PERSIST_DIR: str = os.getenv("CHROMA_PERSIST_DIR", "./chroma_db")
 CHROMA_COLLECTION_NAME: str = os.getenv("CHROMA_COLLECTION_NAME", "legal_articles")
