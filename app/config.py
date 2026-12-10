@@ -94,6 +94,14 @@ RERANK_FETCH_K: int = int(os.getenv("RERANK_FETCH_K", "15"))
 # Tốn +1 lời gọi Ollama/câu -> mặc định OFF, bật để A/B qua env.
 HYDE_ENABLED: bool = os.getenv("HYDE_ENABLED", "false").lower() == "true"
 
+# --- Bo tinh tat dinh (thue TNCN, tuoi nghi huu) qua tool calling ---
+# Router noi chuan OpenAI-compatible: mac dinh Ollama local (/v1). Doi sang LLM
+# cloud = doi 3 bien duoi (LUU Y: cau hoi co luong/thong tin ca nhan se ra ngoai).
+CALC_TOOLS_ENABLED: bool = os.getenv("CALC_TOOLS_ENABLED", "true").lower() == "true"
+CALC_ROUTER_BASE_URL: str = os.getenv("CALC_ROUTER_BASE_URL", f"{OLLAMA_BASE_URL}/v1")
+CALC_ROUTER_MODEL: str = os.getenv("CALC_ROUTER_MODEL", OLLAMA_MODEL)
+CALC_ROUTER_API_KEY: str = os.getenv("CALC_ROUTER_API_KEY", "")
+
 # --- Chroma (vector store, chỉ dùng tìm entry-point — data-model.md) ---
 CHROMA_PERSIST_DIR: str = os.getenv("CHROMA_PERSIST_DIR", "./chroma_db")
 CHROMA_COLLECTION_NAME: str = os.getenv("CHROMA_COLLECTION_NAME", "legal_articles")

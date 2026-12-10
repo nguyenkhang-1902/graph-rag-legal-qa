@@ -584,6 +584,20 @@ def test_chat_lay_term_goi_them_query_thuat_ngu_va_gop_entry_point(monkeypatch, 
     assert ids == {"art_1", "art_2"}
 
 
+def test_chat_co_ket_qua_tinh_dua_dieu_can_cu_len_dau_va_vao_prompt(monkeypatch, test_client):
+    from app.serving.calculators import CalcResult
+    _setup_chat(monkeypatch, source_text="Noi dung.", answer="Thuế 120.000 đồng/tháng [1].")
+    monkeypatch.setattr(api.embedder, "get_texts",
+                        MagicMock(side_effect=lambda ids: {i: "Noi dung." for i in ids}))
+    monkeypatch.setattr(api, "route_calculation",
+                        lambda q: CalcResult("THUẾ PHẢI NỘP: 120.000 đồng/tháng", ["tax_dieu_9"]))
+    body = test_client.post("/chat", json={"question": "lương 20 triệu đóng thuế không"}).json()
+    assert body["citation_path"][0]["article_id"] == "tax_dieu_9"
+    assert "120.000 đồng/tháng" in api._call_ollama.call_args.args[0]
+    assert body["ungrounded_numbers"] == []  # so lieu tu bo tinh = co can cu
+    assert body["calculation"]
+
+
 def test_chat_khong_lay_term_chi_goi_mot_query(monkeypatch, test_client):
     _setup_chat(monkeypatch, source_text="Noi dung Dieu 1.", answer="ok [1]")
     test_client.post("/chat", json={"question": "hop dong thu viec toi da bao lau"})

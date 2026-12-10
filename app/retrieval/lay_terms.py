@@ -71,7 +71,7 @@ LAY_TERMS: dict[tuple[str, ...], tuple[str, ...]] = {
 }
 
 
-def _fold(s: str) -> str:
+def fold_accents(s: str) -> str:
     s = s.lower().replace("đ", "d")
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
@@ -85,7 +85,7 @@ def _patterns(norm):
 
 # Go CO dau -> khop nguyen dau (bo dau se nham "để"/"đẻ"); go KHONG dau -> khop bo dau.
 _ACCENTED = _patterns(str.lower)
-_FOLDED = _patterns(_fold)
+_FOLDED = _patterns(fold_accents)
 
 
 def lay_legal_terms(question: str) -> list[str]:
@@ -94,7 +94,7 @@ def lay_legal_terms(question: str) -> list[str]:
     # Phan go KHONG dau (giu nguyen tu khong dau, chan tu co dau bang "|")
     # khop bo dau; phan co dau khop nguyen dau -> cau go lan van khop, va
     # "để" (co dau) khong bao gio bi bo dau thanh "đẻ".
-    unaccented = " ".join(w if _fold(w) == w else "|" for w in lowered.split())
+    unaccented = " ".join(w if fold_accents(w) == w else "|" for w in lowered.split())
     terms: list[str] = []
     for (accented, ts), (folded, _) in zip(_ACCENTED, _FOLDED):
         if accented.search(lowered) or folded.search(unaccented):

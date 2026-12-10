@@ -46,6 +46,7 @@ from app.serving.evidence import (
     LABEL_TEXT,
     evidence_label,
 )
+from app.serving.calculators import route_calculation
 from app.serving.grounding import ungrounded_numbers
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
@@ -277,6 +278,7 @@ def _build_prompt(
     question: str,
     contexts: dict[str, _ArticleContext],
     article_order: list[str],
+    calc_text: str | None = None,
 ) -> str:
     """Dung prompt tieng Viet: chi tra loi tu NGU CANH duoc cung cap, trich
     dan ro Dieu/article_id cho tung phan, va noi ro khi mot Dieu duoc nhac
@@ -313,8 +315,16 @@ def _build_prompt(
         "6. Nếu CÂU HỎI có phần \"(thuật ngữ luật: ...)\": người hỏi dùng cách "
         "nói đời thường, còn văn bản luật gọi điều đó bằng các thuật ngữ trong "
         "ngoặc. Hãy tìm các thuật ngữ đó trong NGỮ CẢNH và giải thích theo "
-        "chúng — KHÔNG từ chối chỉ vì luật không dùng đúng chữ của người hỏi.\n\n"
-        f"CÂU HỎI: {question}\n\n"
+        "chúng — KHÔNG từ chối chỉ vì luật không dùng đúng chữ của người hỏi.\n"
+        + (
+            "7. Có KẾT QUẢ TÍNH TOÁN bên dưới (hệ thống đã tính sẵn): mở đầu "
+            "bằng đúng câu KẾT LUẬN; chép NGUYÊN các bước và con số, KHÔNG tự tính "
+            "lại, KHÔNG tự suy ra mốc tuổi/ngày tháng khác; kèm [số] khối điều luật "
+            "làm căn cứ; nêu cả phần giả định và CẢNH BÁO nếu có.\n\n"
+            f"KẾT QUẢ TÍNH TOÁN:\n{calc_text}\n\n"
+            if calc_text else "\n"
+        )
+        + f"CÂU HỎI: {question}\n\n"
         f"NGỮ CẢNH:\n{context_text}\n\n"
         "TRẢ LỜI (mỗi ý kèm [số] khối):"
     )
@@ -554,6 +564,9 @@ def chat(request: ChatRequest) -> dict:
             "evidence_label_text": LABEL_TEXT[CHUA_DU_CAN_CU],
         }
 
+    # Cau can TINH (thue, tuoi huu): code tinh, LLM chi dien giai (7b tinh sai).
+    calc = route_calculation(request.question)
+
     # Thu tu theo similarity giam dan (find_entry_points da sap) - GIU thu tu
     # nay, khong dung set, vi `rank_article_ids` phu thuoc vao no.
     ranked_entry_ids = [ep.article_id for ep in entry_points]
@@ -585,13 +598,19 @@ def chat(request: ChatRequest) -> dict:
             )
         else:
             ranked_ids = ranked_pool
+        if calc:
+            # Dieu luat lam can cu cho phep tinh PHAI co trong ngu canh de LLM trich.
+            sources = calc.source_article_ids
+            ranked_ids = (sources + [i for i in ranked_ids if i not in sources])[: config.MAX_CONTEXT_ARTICLES]
+            texts = {**texts, **embedder.get_texts([i for i in sources if i not in texts])}
         contexts = _classify_articles(client, set(ranked_ids), texts)
         # Temporal Resolver (GD2): soat hieu luc cac van ban trong ngu canh -
         # PHAI goi trong block `with` vi client dong sau day.
         context_doc_ids = {aid.split("_dieu-")[0] for aid in ranked_ids}
         temporal_warnings = _temporal_warnings(client, context_doc_ids, _today())
 
-    prompt = _build_prompt(question, contexts, ranked_ids)
+    calc_text = calc.text if calc else None
+    prompt = _build_prompt(question, contexts, ranked_ids, calc_text)
     answer = _call_ollama(prompt)
 
     # (2) Tu choi SACH: cat bo phan bia sau dong tu choi.
@@ -599,7 +618,7 @@ def chat(request: ChatRequest) -> dict:
     refused = answer == _REFUSAL
 
     # Hau kiem so lieu tren answer THO (con [N], truoc khi viet lai citation).
-    source_text = "\n".join(_block_body(c) for c in contexts.values() if c.content)
+    source_text = "\n".join([_block_body(c) for c in contexts.values() if c.content] + [calc_text or ""])
     ungrounded = ungrounded_numbers(answer, source_text)
     bogus_refs = _bogus_block_refs(answer, len(ranked_ids))
 
@@ -660,4 +679,5 @@ def chat(request: ChatRequest) -> dict:
         "ungrounded_numbers": ungrounded,
         "evidence_label": label,
         "evidence_label_text": LABEL_TEXT[label],
+        "calculation": calc_text,
     }
