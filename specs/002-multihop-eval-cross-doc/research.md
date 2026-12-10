@@ -298,3 +298,38 @@ Sau khi soạn trả lời, hỏi lại model "khối nào thực sự được 
 > **Chốt mục tiêu 70%:** HyDE đưa gold-cited lên **67% — kết quả lành mạnh cao nhất từ trước tới nay** (precision giữ nguyên), vượt xa baseline 53% nhưng **vẫn chưa chạm 70% trên bộ 20** (trên bộ 7 nhỏ đạt 71%). Đây là trần thực tế của qwen2.5:7b + HyDE trên hardware hiện tại. Giữ HyDE làm cấu hình khuyến nghị (bật qua `HYDE_ENABLED=true` khi ưu tiên chất lượng, chấp nhận +1 call/câu). verify và reranker-tuning đã loại.
 
 Test mới: 4 test `_hyde_query` trong `tests/serving/test_citation.py` (403 pass toàn repo).
+
+## 🐛 Vá câu hỏi đời thường + mở rộng kho (2026-12-10, máy cty)
+
+Nguồn: 4 câu demo của người dùng. Câu 3 in rác `[1]..[100]`, câu 2 ("nghỉ không phép") bị từ chối dù luật có.
+
+### A — Tràn `num_ctx` (căn nguyên câu 3)
+Khối `51-2024-qh15_dieu-1` (luật sửa đổi) dài **45.328 ký tự** → prompt vượt `num_ctx=8192` → Ollama **âm thầm cắt ĐẦU prompt** (mất luôn quy tắc + câu hỏi) → model lặp chuỗi nhiễu vbpl "Điều khoản được sửa đổi, bổ sung". Vá:
+- `MAX_BLOCK_CHARS=3000` + gỡ chuỗi nhiễu vbpl khỏi mọi khối (`_block_body`, dùng chung cho prompt và kiểm số liệu).
+- Trích khối không tồn tại (`[57]` khi chỉ có 10 khối) → cảnh báo ⚠️ + ép nhãn 🔴 (trước đây bị lọc im lặng → nhãn 🟢 giả).
+- Dòng từ chối không được kèm trích dẫn (gỡ `[N]` từ cụm "Chưa tìm thấy..." trở đi).
+
+### B2 — Từ điển đời thường → thuật ngữ luật (`app/retrieval/lay_terms.py`)
+39 cặp (vd "nghỉ không phép" → "tự ý bỏ việc", "nghỉ không hưởng lương"), khớp có dấu với có dấu, không dấu với khóa bỏ dấu (tránh "để" ≡ "đẻ"). Mọi thuật ngữ đã kiểm có thật trong kho. Khi khớp: (1) nối "(thuật ngữ luật: ...)" vào câu hỏi, (2) **truy vấn thứ 2 chỉ bằng thuật ngữ**, xen kẽ theo hạng với kết quả câu hỏi, (3) prompt quy tắc 6: không từ chối chỉ vì luật dùng chữ khác.
+> Vì sao cần truy vấn thứ 2: chỉ nối thuật ngữ thì chữ "nghỉ" vẫn kéo embedding về các Điều thời giờ nghỉ ngơi; truy vấn chỉ-thuật-ngữ đưa Điều 125 BLLĐ lên hạng 1.
+
+### B1 — Mở rộng kho 18 → 24 văn bản (984 → **1148** Điều, reconcile sạch)
+Luật Công đoàn 50/2024, NĐ 135/2020 (tuổi nghỉ hưu), TT 10/2020/TT-BLĐTBXH, Luật Thuế TNCN 109/2025, NĐ 253/2026, TT 87/2026/TT-BTC. Sổ bẫy: vbpl.vn có popup `.ida_modal` chặn click → tiêm CSS ẩn qua `add_init_script` (`HIDE_POPUP_SCRIPT`).
+
+### Kết quả bộ 20 (HyDE bật)
+| | HyDE baseline | A+B2 | **A+B2+B1 + review fixes** |
+|---|---|---|---|
+| gold vào ngữ cảnh | 87% | 87% | **89%** |
+| gold ĐƯỢC TRÍCH | 67% | 64% | **69%** |
+| precision | 37% | 46% | 37% |
+| câu trích ĐỦ gold | 7 | 7 | 7 |
+| số liệu không căn cứ | 11 | 9 | 11 |
+| câu có cụm "chưa tìm thấy" | 2 | 3 | 11 ⚠️ |
+
+⚠️ 11 câu "từ chối" đều là **từ chối một phần** (câu nào cũng còn ≥2 trích dẫn): model trả lời phần có căn cứ rồi ghi "chưa tìm thấy" cho phần thiếu. Eval chỉ lưu 700 ký tự đầu nên chưa phân loại được đâu là trung thực, đâu là quá thận trọng.
+
+### Demo 8 câu — giới hạn còn lại
+- ✅ "nghỉ không phép" → Điều 125 BLLĐ; họp kỷ luật → Điều 70 NĐ 145; đoàn phí → nói đúng là luật không quy định mức.
+- ❌ **Câu tính toán sai nhưng vẫn nhãn 🟢**: lương 20tr/thuế TNCN (lẫn quy định trúng thưởng >20tr, bỏ qua giảm trừ 15,5tr có trong Điều 10); nữ sinh 1975 nghỉ hưu (trả 55 tuổi 4 tháng = mốc 2021). Phụ lục bảng tra tuổi hưu của NĐ 135 không có trong bản vbpl.
+- ⚠️ Câu nhiều ý (ốm đau + tiền thuốc) vẫn dồn trích dẫn và trả lời lệch ý.
+- 🔜 Hướng: bộ tính toán tất định (thuế TNCN, tuổi hưu) gọi như tool, LLM chỉ diễn giải; chunk theo Khoản thay vì cắt cứng 3000 ký tự.
