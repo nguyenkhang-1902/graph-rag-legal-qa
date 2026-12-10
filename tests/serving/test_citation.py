@@ -1,7 +1,52 @@
 # -*- coding: utf-8 -*-
 """Test 2 helper thuần của cơ chế trích dẫn [N] (T-generation-01)."""
 import app.serving.api as api
-from app.serving.api import _REFUSAL, _hyde_query, _resolve_citations, _truncate_at_refusal
+from app.serving.api import (
+    _REFUSAL, _VBPL_NOISE, _ArticleContext, _bogus_block_refs, _hyde_query,
+    _numbered_blocks, _resolve_citations, _truncate_at_refusal,
+)
+
+
+def _ctx(aid, content):
+    return _ArticleContext(article_id=aid, is_external=False, content=content, is_preview=False)
+
+
+def test_khoi_dai_bi_cat_va_bo_nhieu_vbpl(monkeypatch):
+    monkeypatch.setattr(api.config, "MAX_BLOCK_CHARS", 50)
+    ctxs = {"a_dieu-1": _ctx("a_dieu-1", f"Mở đầu. {_VBPL_NOISE} " + "x" * 500)}
+    out = _numbered_blocks(ctxs, ["a_dieu-1"])
+    assert _VBPL_NOISE not in out
+    assert len(out.split("\n", 1)[1]) == 50  # than khoi cat dung tran
+
+
+def test_merge_entry_points_xen_ke_khong_de_query_thuat_ngu_lan_at():
+    from app.retrieval.entry_point import EntryPointResult as E
+    q = [E("q1", 0.70), E("q2", 0.65)]
+    t = [E("t1", 0.95), E("t2", 0.92), E("q1", 0.90)]
+    out = api._merge_entry_points(q, t, 3)
+    assert [e.article_id for e in out] == ["q1", "t1", "q2"]  # q2 van con du diem thap
+
+
+def test_go_trich_dan_chi_tu_cum_tu_choi_tro_di_cung_dong():
+    ans = "Mức hưởng 75% [2]; về tiền thuốc chưa tìm thấy quy định cụ thể trong dữ liệu [1][3]."
+    out = api._strip_refusal_citations(ans)
+    assert "[2]" in out and "[1]" not in out and "[3]" not in out
+
+
+def test_bogus_refs_bo_qua_nam_trong_ngoac():
+    assert _bogus_block_refs("Từ năm [2026] mức hưởng [1].", 3) == []
+
+
+def test_go_trich_dan_tren_dong_tu_choi_mot_phan():
+    ans = "Trợ cấp ốm đau 75% [2].\nVề tiền thuốc, chưa tìm thấy quy định cụ thể trong dữ liệu [1][2][3]."
+    out = api._strip_refusal_citations(ans)
+    assert out.split("\n")[0] == "Trợ cấp ốm đau 75% [2]."  # dong tra loi giu nguyen
+    assert "[1]" not in out.split("\n")[1] and "[3]" not in out
+
+
+def test_bogus_refs_chi_dem_so_ngoai_pham_vi():
+    assert _bogus_block_refs("[1] a [10] b [11] c [0] [100] [11]", 10) == [0, 11, 100]
+    assert _bogus_block_refs("[1][2] hợp lệ", 2) == []
 
 
 def test_truncate_cat_bo_phan_sau_tu_choi():

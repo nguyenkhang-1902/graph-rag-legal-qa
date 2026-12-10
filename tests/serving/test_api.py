@@ -534,6 +534,16 @@ def test_chat_red_label_when_hallucinated(monkeypatch, test_client):
     assert body["evidence_label_text"]  # co text di kem
 
 
+def test_chat_trich_khoi_khong_ton_tai_ha_do(monkeypatch, test_client):
+    """Loi that cau 3: LLM lap [1]..[100] khi chi co 1 khoi -> khong duoc xanh."""
+    _setup_chat(monkeypatch, source_text="Nội dung điều.",
+                answer="[1] Điều khoản sửa đổi\n[2] Điều khoản sửa đổi\n[57] Điều khoản sửa đổi")
+    body = test_client.post("/chat", json={"question": "hoi?"}).json()
+    assert body["cited_article_ids"] == ["art_1"]
+    assert body["evidence_label"] == "chua_du_can_cu"
+    assert "[2], [57]" in body["answer"]
+
+
 def test_chat_khong_trich_khoi_nao_ha_xuong_vang(monkeypatch, test_client):
     """(4) Cau tra loi khong co [N] nao -> khong dung ngu canh -> ha 🟢 xuong 🟡."""
     _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
@@ -558,3 +568,23 @@ def test_chat_tu_choi_cat_bo_phan_bia(monkeypatch, test_client):
                 answer="Chưa tìm thấy quy định cụ thể trong dữ liệu\n\nNhưng theo Điều 999...")
     body = test_client.post("/chat", json={"question": "hoi?"}).json()
     assert body["answer"].strip() == "Chưa tìm thấy quy định cụ thể trong dữ liệu"
+
+
+def test_chat_lay_term_goi_them_query_thuat_ngu_va_gop_entry_point(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung Dieu 1.", answer="ok [1]")
+    fep = MagicMock(side_effect=[
+        [EntryPointResult(article_id="art_1", similarity=0.9)],
+        [EntryPointResult(article_id="art_2", similarity=0.8)],
+    ])
+    monkeypatch.setattr(api, "find_entry_points", fep)
+    test_client.post("/chat", json={"question": "nghỉ không phép thì sao?"})
+    assert fep.call_count == 2
+    assert "tự ý bỏ việc" in fep.call_args_list[1].args[0]
+    ids = set(api.traverse.call_args.args[1])
+    assert ids == {"art_1", "art_2"}
+
+
+def test_chat_khong_lay_term_chi_goi_mot_query(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung Dieu 1.", answer="ok [1]")
+    test_client.post("/chat", json={"question": "hop dong thu viec toi da bao lau"})
+    assert api.find_entry_points.call_count == 1

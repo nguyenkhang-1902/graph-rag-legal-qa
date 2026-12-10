@@ -34,6 +34,10 @@ SIMILARITY_THRESHOLD: float = float(os.getenv("SIMILARITY_THRESHOLD", "0.60"))
 # Article/cau hoi. Cat o 10 KHONG MAT GI ve recall ma giam 41% luong ngu canh
 # (LLM nhanh hon, it nhieu hon). Doi so nay thi PHAI do lai, khong doan.
 MAX_CONTEXT_ARTICLES: int = int(os.getenv("MAX_CONTEXT_ARTICLES", "10"))
+# Tran ky tu MOI khoi ngu canh. Co Dieu dai bat thuong (51/2024 Dieu 1 = 45k
+# ky tu, ca mot luat sua doi) -> prompt vuot OLLAMA_NUM_CTX -> Ollama cat AM
+# THAM phan dau (mat ca huong dan + cau hoi) -> LLM lap rac. Median Dieu ~1k.
+MAX_BLOCK_CHARS: int = int(os.getenv("MAX_BLOCK_CHARS", "3000"))
 
 # --- Ingest (spec.md FR-008 / research.md ADR-002) ---
 INGEST_BATCH_SIZE: int = int(os.getenv("INGEST_BATCH_SIZE", "200"))
