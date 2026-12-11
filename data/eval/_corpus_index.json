@@ -1,9 +1,258 @@
 {
+ "10-2020-tt-bldtbxh": [
+  {
+   "so_dieu": 1,
+   "article_id": "10-2020-tt-bldtbxh_dieu-1",
+   "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "10-2020-tt-bldtbxh_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "10-2020-tt-bldtbxh_dieu-3",
+   "topic": "Nội dung chủ yếu của hợp đồng lao động"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "10-2020-tt-bldtbxh_dieu-4",
+   "topic": "Bảo vệ bí mật kinh doanh, bí mật công nghệ"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "10-2020-tt-bldtbxh_dieu-5",
+   "topic": "Nội dung chủ yếu của hợp đồng lao động trong lĩnh vực nông nghiệp, lâm nghiệp, n"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "10-2020-tt-bldtbxh_dieu-6",
+   "topic": "Thành lập Hội đồng thương lượng tập thể"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "10-2020-tt-bldtbxh_dieu-7",
+   "topic": "Chức năng của Hội đồng thương lượng tập thể"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "10-2020-tt-bldtbxh_dieu-8",
+   "topic": "Nhiệm vụ của Hội đồng thương lượng tập thể"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "10-2020-tt-bldtbxh_dieu-9",
+   "topic": "Hoạt động của Hội đồng thương lượng tập thể"
+  },
+  {
+   "so_dieu": 10,
+   "article_id": "10-2020-tt-bldtbxh_dieu-10",
+   "topic": "Danh mục nghề, công việc có ảnh hưởng xấu tới chức năng sinh sản và nuôi con"
+  },
+  {
+   "so_dieu": 11,
+   "article_id": "10-2020-tt-bldtbxh_dieu-11",
+   "topic": "Trách nhiệm của người sử dụng lao động và người lao động trong việc thực hiện da"
+  },
+  {
+   "so_dieu": 12,
+   "article_id": "10-2020-tt-bldtbxh_dieu-12",
+   "topic": "Hiệu lực thi hành"
+  }
+ ],
+ "109-2025-qh15": [
+  {
+   "so_dieu": 1,
+   "article_id": "109-2025-qh15_dieu-1",
+   "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "109-2025-qh15_dieu-2",
+   "topic": "Người nộp thuế"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "109-2025-qh15_dieu-3",
+   "topic": "Thu nhập chịu thuế"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "109-2025-qh15_dieu-4",
+   "topic": "Thu nhập được miễn thuế"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "109-2025-qh15_dieu-5",
+   "topic": "Các trường hợp miễn thuế, giảm thuế khác"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "109-2025-qh15_dieu-6",
+   "topic": "Quản lý thuế đối với thuế thu nhập cá nhân"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "109-2025-qh15_dieu-7",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ kinh doanh"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "109-2025-qh15_dieu-8",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ tiền lương, tiền công"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "109-2025-qh15_dieu-9",
+   "topic": "Biểu thuế luỹ tiến từng phần"
+  },
+  {
+   "so_dieu": 10,
+   "article_id": "109-2025-qh15_dieu-10",
+   "topic": "Giảm trừ gia cảnh"
+  },
+  {
+   "so_dieu": 11,
+   "article_id": "109-2025-qh15_dieu-11",
+   "topic": "Giảm trừ đối với các khoản đóng góp từ thiện, nhân đạo và các khoản giảm trừ khá"
+  },
+  {
+   "so_dieu": 12,
+   "article_id": "109-2025-qh15_dieu-12",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ đầu tư vốn"
+  },
+  {
+   "so_dieu": 13,
+   "article_id": "109-2025-qh15_dieu-13",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ chuyển nhượng vốn"
+  },
+  {
+   "so_dieu": 14,
+   "article_id": "109-2025-qh15_dieu-14",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ chuyển nhượng bất động sản"
+  },
+  {
+   "so_dieu": 15,
+   "article_id": "109-2025-qh15_dieu-15",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ trúng thưởng"
+  },
+  {
+   "so_dieu": 16,
+   "article_id": "109-2025-qh15_dieu-16",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ tiền bản quyền"
+  },
+  {
+   "so_dieu": 17,
+   "article_id": "109-2025-qh15_dieu-17",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ nhượng quyền thương mại"
+  },
+  {
+   "so_dieu": 18,
+   "article_id": "109-2025-qh15_dieu-18",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ nhận thừa kế, quà tặng"
+  },
+  {
+   "so_dieu": 19,
+   "article_id": "109-2025-qh15_dieu-19",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập khác"
+  },
+  {
+   "so_dieu": 20,
+   "article_id": "109-2025-qh15_dieu-20",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ kinh doanh"
+  },
+  {
+   "so_dieu": 21,
+   "article_id": "109-2025-qh15_dieu-21",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ tiền lương, tiền công"
+  },
+  {
+   "so_dieu": 22,
+   "article_id": "109-2025-qh15_dieu-22",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ đầu tư vốn"
+  },
+  {
+   "so_dieu": 23,
+   "article_id": "109-2025-qh15_dieu-23",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ chuyển nhượng vốn"
+  },
+  {
+   "so_dieu": 24,
+   "article_id": "109-2025-qh15_dieu-24",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ chuyển nhượng bất động sản"
+  },
+  {
+   "so_dieu": 25,
+   "article_id": "109-2025-qh15_dieu-25",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ tiền bản quyền, nhượng quyền thương mạ"
+  },
+  {
+   "so_dieu": 26,
+   "article_id": "109-2025-qh15_dieu-26",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ trúng thưởng, nhận thừa kế, quà tặng"
+  },
+  {
+   "so_dieu": 27,
+   "article_id": "109-2025-qh15_dieu-27",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập khác"
+  },
+  {
+   "so_dieu": 28,
+   "article_id": "109-2025-qh15_dieu-28",
+   "topic": "Thời điểm xác định thu nhập tính thuế"
+  },
+  {
+   "so_dieu": 29,
+   "article_id": "109-2025-qh15_dieu-29",
+   "topic": "Điều khoản thi hành"
+  }
+ ],
  "12-2022-nd-cp": [
   {
    "so_dieu": 1,
    "article_id": "12-2022-nd-cp_dieu-1",
    "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "12-2022-nd-cp_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "12-2022-nd-cp_dieu-3",
+   "topic": "Hình thức xử phạt"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "12-2022-nd-cp_dieu-4",
+   "topic": "Biện pháp khắc phục hậu quả"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "12-2022-nd-cp_dieu-5",
+   "topic": "Thời hiệu xử phạt vi phạm hành chính"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "12-2022-nd-cp_dieu-6",
+   "topic": "Mức phạt tiền, thẩm quyền xử phạt và nguyên tắc áp dụng đối với hành v"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "12-2022-nd-cp_dieu-7",
+   "topic": "Vi phạm quy định về dịch vụ việc làm"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "12-2022-nd-cp_dieu-8",
+   "topic": "Vi phạm về tuyển dụng, quản lý lao động"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "12-2022-nd-cp_dieu-9",
+   "topic": "Vi phạm quy định về giao kết hợp đồng lao động"
   },
   {
    "so_dieu": 10,
@@ -56,11 +305,6 @@
    "topic": "Vi phạm quy định về kỷ luật lao động, trách nhiệm vật chất"
   },
   {
-   "so_dieu": 2,
-   "article_id": "12-2022-nd-cp_dieu-2",
-   "topic": "Đối tượng áp dụng"
-  },
-  {
    "so_dieu": 20,
    "article_id": "12-2022-nd-cp_dieu-20",
    "topic": "Vi phạm quy định về báo cáo công tác an toàn, vệ sinh lao động"
@@ -109,11 +353,6 @@
    "so_dieu": 29,
    "article_id": "12-2022-nd-cp_dieu-29",
    "topic": "Vi phạm quy định về lao động chưa thành niên"
-  },
-  {
-   "so_dieu": 3,
-   "article_id": "12-2022-nd-cp_dieu-3",
-   "topic": "Hình thức xử phạt"
   },
   {
    "so_dieu": 30,
@@ -166,11 +405,6 @@
    "topic": "Vi phạm quy định về đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệ"
   },
   {
-   "so_dieu": 4,
-   "article_id": "12-2022-nd-cp_dieu-4",
-   "topic": "Biện pháp khắc phục hậu quả"
-  },
-  {
    "so_dieu": 40,
    "article_id": "12-2022-nd-cp_dieu-40",
    "topic": "Vi phạm quy định về lập hồ sơ để hưởng chế độ bảo hiểm xã hội, bảo hiể"
@@ -219,11 +453,6 @@
    "so_dieu": 49,
    "article_id": "12-2022-nd-cp_dieu-49",
    "topic": "Thẩm quyền xử phạt của Thanh tra lao động"
-  },
-  {
-   "so_dieu": 5,
-   "article_id": "12-2022-nd-cp_dieu-5",
-   "topic": "Thời hiệu xử phạt vi phạm hành chính"
   },
   {
    "so_dieu": 50,
@@ -276,11 +505,6 @@
    "topic": "Thủ tục xử phạt đối với người lao động khi có hành vi vi phạm quy định"
   },
   {
-   "so_dieu": 6,
-   "article_id": "12-2022-nd-cp_dieu-6",
-   "topic": "Mức phạt tiền, thẩm quyền xử phạt và nguyên tắc áp dụng đối với hành v"
-  },
-  {
    "so_dieu": 60,
    "article_id": "12-2022-nd-cp_dieu-60",
    "topic": "Thi hành các hình thức xử phạt vi phạm hành chính"
@@ -304,21 +528,53 @@
    "so_dieu": 64,
    "article_id": "12-2022-nd-cp_dieu-64",
    "topic": "Trách nhiệm hướng dẫn và thi hành"
+  }
+ ],
+ "135-2020-nd-cp": [
+  {
+   "so_dieu": 1,
+   "article_id": "135-2020-nd-cp_dieu-1",
+   "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "135-2020-nd-cp_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "135-2020-nd-cp_dieu-3",
+   "topic": "Thời điểm nghỉ hưu và thời điểm hưởng chế độ hưu trí"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "135-2020-nd-cp_dieu-4",
+   "topic": "Tuổi nghỉ hưu trong điều kiện lao động bình thường"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "135-2020-nd-cp_dieu-5",
+   "topic": "Nghỉ hưu ở tuổi thấp hơn tuổi nghỉ hưu trong điều kiện lao động bình thường"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "135-2020-nd-cp_dieu-6",
+   "topic": "Nghỉ hưu ở tuổi cao hơn tuổi nghỉ hưu trong điều kiện lao động bình thường"
   },
   {
    "so_dieu": 7,
-   "article_id": "12-2022-nd-cp_dieu-7",
-   "topic": "Vi phạm quy định về dịch vụ việc làm"
+   "article_id": "135-2020-nd-cp_dieu-7",
+   "topic": "Quy định chuyển tiếp"
   },
   {
    "so_dieu": 8,
-   "article_id": "12-2022-nd-cp_dieu-8",
-   "topic": "Vi phạm về tuyển dụng, quản lý lao động"
+   "article_id": "135-2020-nd-cp_dieu-8",
+   "topic": "Hiệu lực thi hành"
   },
   {
    "so_dieu": 9,
-   "article_id": "12-2022-nd-cp_dieu-9",
-   "topic": "Vi phạm quy định về giao kết hợp đồng lao động"
+   "article_id": "135-2020-nd-cp_dieu-9",
+   "topic": "Trách nhiệm hướng dẫn thi hành"
   }
  ],
  "145-2020-nd-cp": [
@@ -328,94 +584,54 @@
    "topic": "Phạm vi điều chỉnh"
   },
   {
+   "so_dieu": 2,
+   "article_id": "145-2020-nd-cp_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "145-2020-nd-cp_dieu-3",
+   "topic": "Sổ quản lý lao động"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "145-2020-nd-cp_dieu-4",
+   "topic": "Báo cáo sử dụng lao động"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "145-2020-nd-cp_dieu-5",
+   "topic": "Nội dung hợp đồng lao động đối với người lao động được thuê làm giám đ"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "145-2020-nd-cp_dieu-6",
+   "topic": "Nội dung hợp đồng lao động đối với người lao động được thuê làm giám đ"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "145-2020-nd-cp_dieu-7",
+   "topic": "Thời hạn báo trước khi đơn phương chấm dứt hợp đồng lao động đối với m"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "145-2020-nd-cp_dieu-8",
+   "topic": "Trợ cấp thôi việc, trợ cấp mất việc làm"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "145-2020-nd-cp_dieu-9",
+   "topic": "Xử lý hợp đồng lao động vô hiệu từng phần"
+  },
+  {
    "so_dieu": 10,
    "article_id": "145-2020-nd-cp_dieu-10",
    "topic": "Xử lý hợp đồng lao động vô hiệu toàn bộ do người giao kết không đúng t"
   },
   {
-   "so_dieu": 100,
-   "article_id": "145-2020-nd-cp_dieu-100",
-   "topic": "Miễn nhiệm trọng tài viên lao động"
-  },
-  {
-   "so_dieu": 101,
-   "article_id": "145-2020-nd-cp_dieu-101",
-   "topic": "Thành lập Hội đồng trọng tài lao động"
-  },
-  {
-   "so_dieu": 102,
-   "article_id": "145-2020-nd-cp_dieu-102",
-   "topic": "Thành lập và hoạt động của Ban trọng tài lao động"
-  },
-  {
-   "so_dieu": 103,
-   "article_id": "145-2020-nd-cp_dieu-103",
-   "topic": "Chế độ, điều kiện hoạt động của trọng tài viên lao động, Hội đồng trọn"
-  },
-  {
-   "so_dieu": 104,
-   "article_id": "145-2020-nd-cp_dieu-104",
-   "topic": "Quản lý nhà nước đối với trọng tài viên lao động, Hội đồng trọng tài l"
-  },
-  {
-   "so_dieu": 105,
-   "article_id": "145-2020-nd-cp_dieu-105",
-   "topic": "Danh mục nơi sử dụng lao động không được đình công"
-  },
-  {
-   "so_dieu": 106,
-   "article_id": "145-2020-nd-cp_dieu-106",
-   "topic": "Giải quyết tranh chấp lao động cá nhân, tranh chấp lao động tập thể về"
-  },
-  {
-   "so_dieu": 107,
-   "article_id": "145-2020-nd-cp_dieu-107",
-   "topic": "Giải quyết tranh chấp lao động tập thể về lợi ích tại nơi sử dụng lao"
-  },
-  {
-   "so_dieu": 108,
-   "article_id": "145-2020-nd-cp_dieu-108",
-   "topic": "Giải quyết tranh chấp liên quan đến quyền thương lượng tập thể tại nơi"
-  },
-  {
-   "so_dieu": 109,
-   "article_id": "145-2020-nd-cp_dieu-109",
-   "topic": "Các trường hợp hoãn, ngừng đình công"
-  },
-  {
    "so_dieu": 11,
    "article_id": "145-2020-nd-cp_dieu-11",
    "topic": "Xử lý hợp đồng lao động vô hiệu toàn bộ do toàn bộ nội dung của hợp đồ"
-  },
-  {
-   "so_dieu": 110,
-   "article_id": "145-2020-nd-cp_dieu-110",
-   "topic": "Trình tự, thủ tục thực hiện hoãn đình công"
-  },
-  {
-   "so_dieu": 111,
-   "article_id": "145-2020-nd-cp_dieu-111",
-   "topic": "Trình tự, thủ tục thực hiện ngừng đình công"
-  },
-  {
-   "so_dieu": 112,
-   "article_id": "145-2020-nd-cp_dieu-112",
-   "topic": "Giải quyết quyền lợi của người lao động khi hoãn, ngừng đình công"
-  },
-  {
-   "so_dieu": 113,
-   "article_id": "145-2020-nd-cp_dieu-113",
-   "topic": "Quyền, trách nhiệm của người lao động khi ngừng đình công"
-  },
-  {
-   "so_dieu": 114,
-   "article_id": "145-2020-nd-cp_dieu-114",
-   "topic": "Hiệu lực thi hành"
-  },
-  {
-   "so_dieu": 115,
-   "article_id": "145-2020-nd-cp_dieu-115",
-   "topic": "Trách nhiệm thi hành"
   },
   {
    "so_dieu": 12,
@@ -456,11 +672,6 @@
    "so_dieu": 19,
    "article_id": "145-2020-nd-cp_dieu-19",
    "topic": "Trích tiền ký quỹ khi doanh nghiệp cho thuê lại không thực hiện nghĩa"
-  },
-  {
-   "so_dieu": 2,
-   "article_id": "145-2020-nd-cp_dieu-2",
-   "topic": "Đối tượng áp dụng"
   },
   {
    "so_dieu": 20,
@@ -513,11 +724,6 @@
    "topic": "Trách nhiệm của doanh nghiệp cho thuê lại trong trường hợp bị thu hồi"
   },
   {
-   "so_dieu": 3,
-   "article_id": "145-2020-nd-cp_dieu-3",
-   "topic": "Sổ quản lý lao động"
-  },
-  {
    "so_dieu": 30,
    "article_id": "145-2020-nd-cp_dieu-30",
    "topic": "Danh mục công việc được thực hiện cho thuê lại lao động"
@@ -566,11 +772,6 @@
    "so_dieu": 39,
    "article_id": "145-2020-nd-cp_dieu-39",
    "topic": "Tổ chức đối thoại định kỳ tại nơi làm việc"
-  },
-  {
-   "so_dieu": 4,
-   "article_id": "145-2020-nd-cp_dieu-4",
-   "topic": "Báo cáo sử dụng lao động"
   },
   {
    "so_dieu": 40,
@@ -623,11 +824,6 @@
    "topic": "Chức năng của Hội đồng tiền lương quốc gia"
   },
   {
-   "so_dieu": 5,
-   "article_id": "145-2020-nd-cp_dieu-5",
-   "topic": "Nội dung hợp đồng lao động đối với người lao động được thuê làm giám đ"
-  },
-  {
    "so_dieu": 50,
    "article_id": "145-2020-nd-cp_dieu-50",
    "topic": "Nhiệm vụ của Hội đồng tiền lương quốc gia"
@@ -676,11 +872,6 @@
    "so_dieu": 59,
    "article_id": "145-2020-nd-cp_dieu-59",
    "topic": "Sự đồng ý của người lao động khi làm thêm giờ"
-  },
-  {
-   "so_dieu": 6,
-   "article_id": "145-2020-nd-cp_dieu-6",
-   "topic": "Nội dung hợp đồng lao động đối với người lao động được thuê làm giám đ"
   },
   {
    "so_dieu": 60,
@@ -733,11 +924,6 @@
    "topic": "Nội quy lao động"
   },
   {
-   "so_dieu": 7,
-   "article_id": "145-2020-nd-cp_dieu-7",
-   "topic": "Thời hạn báo trước khi đơn phương chấm dứt hợp đồng lao động đối với m"
-  },
-  {
    "so_dieu": 70,
    "article_id": "145-2020-nd-cp_dieu-70",
    "topic": "Trình tự, thủ tục xử lý kỷ luật lao động"
@@ -786,11 +972,6 @@
    "so_dieu": 79,
    "article_id": "145-2020-nd-cp_dieu-79",
    "topic": "Tăng cường phúc lợi và cải thiện điều kiện làm việc"
-  },
-  {
-   "so_dieu": 8,
-   "article_id": "145-2020-nd-cp_dieu-8",
-   "topic": "Trợ cấp thôi việc, trợ cấp mất việc làm"
   },
   {
    "so_dieu": 80,
@@ -843,11 +1024,6 @@
    "topic": "Một số quy định riêng đối với lao động là người giúp việc gia đình"
   },
   {
-   "so_dieu": 9,
-   "article_id": "145-2020-nd-cp_dieu-9",
-   "topic": "Xử lý hợp đồng lao động vô hiệu từng phần"
-  },
-  {
    "so_dieu": 90,
    "article_id": "145-2020-nd-cp_dieu-90",
    "topic": "Nghĩa vụ của người sử dụng lao động, người lao động"
@@ -896,6 +1072,86 @@
    "so_dieu": 99,
    "article_id": "145-2020-nd-cp_dieu-99",
    "topic": "Bổ nhiệm trọng tài viên lao động"
+  },
+  {
+   "so_dieu": 100,
+   "article_id": "145-2020-nd-cp_dieu-100",
+   "topic": "Miễn nhiệm trọng tài viên lao động"
+  },
+  {
+   "so_dieu": 101,
+   "article_id": "145-2020-nd-cp_dieu-101",
+   "topic": "Thành lập Hội đồng trọng tài lao động"
+  },
+  {
+   "so_dieu": 102,
+   "article_id": "145-2020-nd-cp_dieu-102",
+   "topic": "Thành lập và hoạt động của Ban trọng tài lao động"
+  },
+  {
+   "so_dieu": 103,
+   "article_id": "145-2020-nd-cp_dieu-103",
+   "topic": "Chế độ, điều kiện hoạt động của trọng tài viên lao động, Hội đồng trọn"
+  },
+  {
+   "so_dieu": 104,
+   "article_id": "145-2020-nd-cp_dieu-104",
+   "topic": "Quản lý nhà nước đối với trọng tài viên lao động, Hội đồng trọng tài l"
+  },
+  {
+   "so_dieu": 105,
+   "article_id": "145-2020-nd-cp_dieu-105",
+   "topic": "Danh mục nơi sử dụng lao động không được đình công"
+  },
+  {
+   "so_dieu": 106,
+   "article_id": "145-2020-nd-cp_dieu-106",
+   "topic": "Giải quyết tranh chấp lao động cá nhân, tranh chấp lao động tập thể về"
+  },
+  {
+   "so_dieu": 107,
+   "article_id": "145-2020-nd-cp_dieu-107",
+   "topic": "Giải quyết tranh chấp lao động tập thể về lợi ích tại nơi sử dụng lao"
+  },
+  {
+   "so_dieu": 108,
+   "article_id": "145-2020-nd-cp_dieu-108",
+   "topic": "Giải quyết tranh chấp liên quan đến quyền thương lượng tập thể tại nơi"
+  },
+  {
+   "so_dieu": 109,
+   "article_id": "145-2020-nd-cp_dieu-109",
+   "topic": "Các trường hợp hoãn, ngừng đình công"
+  },
+  {
+   "so_dieu": 110,
+   "article_id": "145-2020-nd-cp_dieu-110",
+   "topic": "Trình tự, thủ tục thực hiện hoãn đình công"
+  },
+  {
+   "so_dieu": 111,
+   "article_id": "145-2020-nd-cp_dieu-111",
+   "topic": "Trình tự, thủ tục thực hiện ngừng đình công"
+  },
+  {
+   "so_dieu": 112,
+   "article_id": "145-2020-nd-cp_dieu-112",
+   "topic": "Giải quyết quyền lợi của người lao động khi hoãn, ngừng đình công"
+  },
+  {
+   "so_dieu": 113,
+   "article_id": "145-2020-nd-cp_dieu-113",
+   "topic": "Quyền, trách nhiệm của người lao động khi ngừng đình công"
+  },
+  {
+   "so_dieu": 114,
+   "article_id": "145-2020-nd-cp_dieu-114",
+   "topic": "Hiệu lực thi hành"
+  },
+  {
+   "so_dieu": 115,
+   "article_id": "145-2020-nd-cp_dieu-115",
+   "topic": "Trách nhiệm thi hành"
   }
  ],
  "157-2025-nd-cp": [
@@ -903,6 +1159,46 @@
    "so_dieu": 1,
    "article_id": "157-2025-nd-cp_dieu-1",
    "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "157-2025-nd-cp_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "157-2025-nd-cp_dieu-3",
+   "topic": "Bảo hiểm xã hội trong Bộ Quốc phòng, Bộ Công an"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "157-2025-nd-cp_dieu-4",
+   "topic": "Tổ chức thực hiện bảo hiểm xã hội trong Bộ Quốc phòng, Bộ Công an"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "157-2025-nd-cp_dieu-5",
+   "topic": "Sổ bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "157-2025-nd-cp_dieu-6",
+   "topic": "Tiền lương làm căn cứ đóng bảo hiểm xã hội của đối tượng quy định tại"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "157-2025-nd-cp_dieu-7",
+   "topic": "Truy thu, truy đóng bảo hiểm xã hội bắt buộc theo quy định tại khoản 3"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "157-2025-nd-cp_dieu-8",
+   "topic": "Mức đóng, phương thức, thời hạn đóng bảo hiểm xã hội bắt buộc của ngườ"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "157-2025-nd-cp_dieu-9",
+   "topic": "Tạm dừng đóng vào quỹ hưu trí và tử tuất theo quy định Điều 37 Luật Bả"
   },
   {
    "so_dieu": 10,
@@ -955,11 +1251,6 @@
    "topic": "Điều khoản chuyển tiếp"
   },
   {
-   "so_dieu": 2,
-   "article_id": "157-2025-nd-cp_dieu-2",
-   "topic": "Đối tượng áp dụng"
-  },
-  {
    "so_dieu": 20,
    "article_id": "157-2025-nd-cp_dieu-20",
    "topic": "Hiệu lực thi hành"
@@ -968,41 +1259,6 @@
    "so_dieu": 21,
    "article_id": "157-2025-nd-cp_dieu-21",
    "topic": "Trách nhiệm thi hành"
-  },
-  {
-   "so_dieu": 3,
-   "article_id": "157-2025-nd-cp_dieu-3",
-   "topic": "Bảo hiểm xã hội trong Bộ Quốc phòng, Bộ Công an"
-  },
-  {
-   "so_dieu": 4,
-   "article_id": "157-2025-nd-cp_dieu-4",
-   "topic": "Tổ chức thực hiện bảo hiểm xã hội trong Bộ Quốc phòng, Bộ Công an"
-  },
-  {
-   "so_dieu": 5,
-   "article_id": "157-2025-nd-cp_dieu-5",
-   "topic": "Sổ bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 6,
-   "article_id": "157-2025-nd-cp_dieu-6",
-   "topic": "Tiền lương làm căn cứ đóng bảo hiểm xã hội của đối tượng quy định tại"
-  },
-  {
-   "so_dieu": 7,
-   "article_id": "157-2025-nd-cp_dieu-7",
-   "topic": "Truy thu, truy đóng bảo hiểm xã hội bắt buộc theo quy định tại khoản 3"
-  },
-  {
-   "so_dieu": 8,
-   "article_id": "157-2025-nd-cp_dieu-8",
-   "topic": "Mức đóng, phương thức, thời hạn đóng bảo hiểm xã hội bắt buộc của ngườ"
-  },
-  {
-   "so_dieu": 9,
-   "article_id": "157-2025-nd-cp_dieu-9",
-   "topic": "Tạm dừng đóng vào quỹ hưu trí và tử tuất theo quy định Điều 37 Luật Bả"
   }
  ],
  "158-2025-nd-cp": [
@@ -1010,6 +1266,46 @@
    "so_dieu": 1,
    "article_id": "158-2025-nd-cp_dieu-1",
    "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "158-2025-nd-cp_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "158-2025-nd-cp_dieu-3",
+   "topic": "Đối tượng tham gia bảo hiểm xã hội bắt buộc"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "158-2025-nd-cp_dieu-4",
+   "topic": "Bản sao các giấy tờ dùng để thực hiện bảo hiểm xã hội quy định tại Luậ"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "158-2025-nd-cp_dieu-5",
+   "topic": "Mức tham chiếu"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "158-2025-nd-cp_dieu-6",
+   "topic": "Đăng ký tham gia bảo hiểm xã hội và cấp sổ bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "158-2025-nd-cp_dieu-7",
+   "topic": "Tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "158-2025-nd-cp_dieu-8",
+   "topic": "Truy thu, truy đóng bảo hiểm xã hội bắt buộc"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "158-2025-nd-cp_dieu-9",
+   "topic": "Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của ng"
   },
   {
    "so_dieu": 10,
@@ -1062,11 +1358,6 @@
    "topic": "Chế độ tử tuất đối với trường hợp người đang hưởng trợ cấp tai nạn lao"
   },
   {
-   "so_dieu": 2,
-   "article_id": "158-2025-nd-cp_dieu-2",
-   "topic": "Đối tượng áp dụng"
-  },
-  {
    "so_dieu": 20,
    "article_id": "158-2025-nd-cp_dieu-20",
    "topic": "Việc giải quyết hưởng chế độ tử tuất đối với người nước ngoài"
@@ -1115,11 +1406,6 @@
    "so_dieu": 29,
    "article_id": "158-2025-nd-cp_dieu-29",
    "topic": "Trình tự, thủ tục xác nhận thời gian đóng bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 3,
-   "article_id": "158-2025-nd-cp_dieu-3",
-   "topic": "Đối tượng tham gia bảo hiểm xã hội bắt buộc"
   },
   {
    "so_dieu": 30,
@@ -1172,11 +1458,6 @@
    "topic": "Tính thời gian công tác hưởng bảo hiểm xã hội đối với cán bộ xã có thờ"
   },
   {
-   "so_dieu": 4,
-   "article_id": "158-2025-nd-cp_dieu-4",
-   "topic": "Bản sao các giấy tờ dùng để thực hiện bảo hiểm xã hội quy định tại Luậ"
-  },
-  {
    "so_dieu": 40,
    "article_id": "158-2025-nd-cp_dieu-40",
    "topic": "Chế độ đối với người đang hưởng trợ cấp hằng tháng mà có thời gian đón"
@@ -1205,31 +1486,6 @@
    "so_dieu": 45,
    "article_id": "158-2025-nd-cp_dieu-45",
    "topic": "Trách nhiệm tổ chức thi hành"
-  },
-  {
-   "so_dieu": 5,
-   "article_id": "158-2025-nd-cp_dieu-5",
-   "topic": "Mức tham chiếu"
-  },
-  {
-   "so_dieu": 6,
-   "article_id": "158-2025-nd-cp_dieu-6",
-   "topic": "Đăng ký tham gia bảo hiểm xã hội và cấp sổ bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 7,
-   "article_id": "158-2025-nd-cp_dieu-7",
-   "topic": "Tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc"
-  },
-  {
-   "so_dieu": 8,
-   "article_id": "158-2025-nd-cp_dieu-8",
-   "topic": "Truy thu, truy đóng bảo hiểm xã hội bắt buộc"
-  },
-  {
-   "so_dieu": 9,
-   "article_id": "158-2025-nd-cp_dieu-9",
-   "topic": "Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của ng"
   }
  ],
  "159-2025-nd-cp": [
@@ -1237,6 +1493,46 @@
    "so_dieu": 1,
    "article_id": "159-2025-nd-cp_dieu-1",
    "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "159-2025-nd-cp_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "159-2025-nd-cp_dieu-3",
+   "topic": "Đối tượng tham gia bảo hiểm xã hội tự nguyện"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "159-2025-nd-cp_dieu-4",
+   "topic": "Thay đổi phương thức đóng, mức thu nhập làm căn cứ đóng bảo hiểm xã hộ"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "159-2025-nd-cp_dieu-5",
+   "topic": "Hỗ trợ tiền đóng bảo hiểm xã hội cho người tham gia bảo hiểm xã hội tự"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "159-2025-nd-cp_dieu-6",
+   "topic": "Mức đóng của phương thức đóng một lần cho nhiều năm về sau"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "159-2025-nd-cp_dieu-7",
+   "topic": "Mức đóng của phương thức đóng một lần cho thời gian đóng bảo hiểm xã h"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "159-2025-nd-cp_dieu-8",
+   "topic": "Hoàn trả một phần số tiền đã đóng"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "159-2025-nd-cp_dieu-9",
+   "topic": "Bảo hiểm xã hội một lần"
   },
   {
    "so_dieu": 10,
@@ -1282,46 +1578,6 @@
    "so_dieu": 18,
    "article_id": "159-2025-nd-cp_dieu-18",
    "topic": "Trách nhiệm thi hành"
-  },
-  {
-   "so_dieu": 2,
-   "article_id": "159-2025-nd-cp_dieu-2",
-   "topic": "Đối tượng áp dụng"
-  },
-  {
-   "so_dieu": 3,
-   "article_id": "159-2025-nd-cp_dieu-3",
-   "topic": "Đối tượng tham gia bảo hiểm xã hội tự nguyện"
-  },
-  {
-   "so_dieu": 4,
-   "article_id": "159-2025-nd-cp_dieu-4",
-   "topic": "Thay đổi phương thức đóng, mức thu nhập làm căn cứ đóng bảo hiểm xã hộ"
-  },
-  {
-   "so_dieu": 5,
-   "article_id": "159-2025-nd-cp_dieu-5",
-   "topic": "Hỗ trợ tiền đóng bảo hiểm xã hội cho người tham gia bảo hiểm xã hội tự"
-  },
-  {
-   "so_dieu": 6,
-   "article_id": "159-2025-nd-cp_dieu-6",
-   "topic": "Mức đóng của phương thức đóng một lần cho nhiều năm về sau"
-  },
-  {
-   "so_dieu": 7,
-   "article_id": "159-2025-nd-cp_dieu-7",
-   "topic": "Mức đóng của phương thức đóng một lần cho thời gian đóng bảo hiểm xã h"
-  },
-  {
-   "so_dieu": 8,
-   "article_id": "159-2025-nd-cp_dieu-8",
-   "topic": "Hoàn trả một phần số tiền đã đóng"
-  },
-  {
-   "so_dieu": 9,
-   "article_id": "159-2025-nd-cp_dieu-9",
-   "topic": "Bảo hiểm xã hội một lần"
   }
  ],
  "162-2026-nd-cp": [
@@ -1405,6 +1661,46 @@
    "topic": "Phạm vi điều chỉnh"
   },
   {
+   "so_dieu": 2,
+   "article_id": "219-2025-nd-cp_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "219-2025-nd-cp_dieu-3",
+   "topic": "Vị trí công việc của người lao động nước ngoài làm việc tại Việt Nam"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "219-2025-nd-cp_dieu-4",
+   "topic": "Thẩm quyền cấp, cấp lại, gia hạn, thu hồi giấy phép lao động và giấy x"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "219-2025-nd-cp_dieu-5",
+   "topic": "Hợp pháp hóa lãnh sự và chứng thực các giấy tờ"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "219-2025-nd-cp_dieu-6",
+   "topic": "Quy định về giao dịch điện tử trong cấp, cấp lại, gia hạn giấy phép la"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "219-2025-nd-cp_dieu-7",
+   "topic": "Người lao động nước ngoài không thuộc diện cấp giấy phép lao động"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "219-2025-nd-cp_dieu-8",
+   "topic": "Hồ sơ đề nghị cấp giấy xác nhận không thuộc diện cấp giấy phép lao độn"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "219-2025-nd-cp_dieu-9",
+   "topic": "Trình tự, thủ tục cấp giấy xác nhận không thuộc diện cấp giấy phép lao"
+  },
+  {
    "so_dieu": 10,
    "article_id": "219-2025-nd-cp_dieu-10",
    "topic": "Thời hạn giấy xác nhận không thuộc diện cấp giấy phép lao động"
@@ -1453,11 +1749,6 @@
    "so_dieu": 19,
    "article_id": "219-2025-nd-cp_dieu-19",
    "topic": "Giấy tờ chứng minh người lao động nước ngoài là nhà quản lý, giám đốc"
-  },
-  {
-   "so_dieu": 2,
-   "article_id": "219-2025-nd-cp_dieu-2",
-   "topic": "Đối tượng áp dụng"
   },
   {
    "so_dieu": 20,
@@ -1510,11 +1801,6 @@
    "topic": "Thời hạn của giấy phép lao động được gia hạn"
   },
   {
-   "so_dieu": 3,
-   "article_id": "219-2025-nd-cp_dieu-3",
-   "topic": "Vị trí công việc của người lao động nước ngoài làm việc tại Việt Nam"
-  },
-  {
    "so_dieu": 30,
    "article_id": "219-2025-nd-cp_dieu-30",
    "topic": "Trường hợp bị thu hồi giấy phép lao động"
@@ -1548,36 +1834,6 @@
    "so_dieu": 36,
    "article_id": "219-2025-nd-cp_dieu-36",
    "topic": "Trách nhiệm thi hành"
-  },
-  {
-   "so_dieu": 4,
-   "article_id": "219-2025-nd-cp_dieu-4",
-   "topic": "Thẩm quyền cấp, cấp lại, gia hạn, thu hồi giấy phép lao động và giấy x"
-  },
-  {
-   "so_dieu": 5,
-   "article_id": "219-2025-nd-cp_dieu-5",
-   "topic": "Hợp pháp hóa lãnh sự và chứng thực các giấy tờ"
-  },
-  {
-   "so_dieu": 6,
-   "article_id": "219-2025-nd-cp_dieu-6",
-   "topic": "Quy định về giao dịch điện tử trong cấp, cấp lại, gia hạn giấy phép la"
-  },
-  {
-   "so_dieu": 7,
-   "article_id": "219-2025-nd-cp_dieu-7",
-   "topic": "Người lao động nước ngoài không thuộc diện cấp giấy phép lao động"
-  },
-  {
-   "so_dieu": 8,
-   "article_id": "219-2025-nd-cp_dieu-8",
-   "topic": "Hồ sơ đề nghị cấp giấy xác nhận không thuộc diện cấp giấy phép lao độn"
-  },
-  {
-   "so_dieu": 9,
-   "article_id": "219-2025-nd-cp_dieu-9",
-   "topic": "Trình tự, thủ tục cấp giấy xác nhận không thuộc diện cấp giấy phép lao"
   }
  ],
  "25-2008-qh12": [
@@ -1585,6 +1841,46 @@
    "so_dieu": 1,
    "article_id": "25-2008-qh12_dieu-1",
    "topic": "Phạm vi điều chỉnh và đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "25-2008-qh12_dieu-2",
+   "topic": "Giải thích từ ngữ"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "25-2008-qh12_dieu-3",
+   "topic": "Nguyên tắc bảo hiểm y tế"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "25-2008-qh12_dieu-4",
+   "topic": "Chính sách của Nhà nước về bảo hiểm y tế"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "25-2008-qh12_dieu-5",
+   "topic": "Cơ quan quản lý nhà nước về bảo hiểm y tế"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "25-2008-qh12_dieu-6",
+   "topic": "Trách nhiệm của Bộ Y tế về bảo hiểm y tế"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "25-2008-qh12_dieu-7",
+   "topic": "Trách nhiệm của Bộ Tài chính về bảo hiểm y tế"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "25-2008-qh12_dieu-8",
+   "topic": "Trách nhiệm của Uỷ ban nhân dân các cấp về bảo hiểm y tế"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "25-2008-qh12_dieu-9",
+   "topic": "Tổ chức bảo hiểm y tế"
   },
   {
    "so_dieu": 10,
@@ -1637,11 +1933,6 @@
    "topic": "Đổi thẻ bảo hiểm y tế"
   },
   {
-   "so_dieu": 2,
-   "article_id": "25-2008-qh12_dieu-2",
-   "topic": "Giải thích từ ngữ"
-  },
-  {
    "so_dieu": 20,
    "article_id": "25-2008-qh12_dieu-20",
    "topic": "Thu hồi, tạm giữ thẻ bảo hiểm y tế"
@@ -1690,11 +1981,6 @@
    "so_dieu": 29,
    "article_id": "25-2008-qh12_dieu-29",
    "topic": "Giám định bảo hiểm y tế"
-  },
-  {
-   "so_dieu": 3,
-   "article_id": "25-2008-qh12_dieu-3",
-   "topic": "Nguyên tắc bảo hiểm y tế"
   },
   {
    "so_dieu": 30,
@@ -1747,11 +2033,6 @@
    "topic": "Trách nhiệm của tổ chức, cá nhân đóng bảo hiểm y tế"
   },
   {
-   "so_dieu": 4,
-   "article_id": "25-2008-qh12_dieu-4",
-   "topic": "Chính sách của Nhà nước về bảo hiểm y tế"
-  },
-  {
    "so_dieu": 40,
    "article_id": "25-2008-qh12_dieu-40",
    "topic": "Quyền của tổ chức bảo hiểm y tế"
@@ -1802,11 +2083,6 @@
    "topic": "Xử lý vi phạm"
   },
   {
-   "so_dieu": 5,
-   "article_id": "25-2008-qh12_dieu-5",
-   "topic": "Cơ quan quản lý nhà nước về bảo hiểm y tế"
-  },
-  {
    "so_dieu": 50,
    "article_id": "25-2008-qh12_dieu-50",
    "topic": "Điều khoản chuyển tiếp"
@@ -1820,26 +2096,363 @@
    "so_dieu": 52,
    "article_id": "25-2008-qh12_dieu-52",
    "topic": "Quy định chi tiết và hướng dẫn thi hành"
+  }
+ ],
+ "253-2026-nd-cp": [
+  {
+   "so_dieu": 1,
+   "article_id": "253-2026-nd-cp_dieu-1",
+   "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "253-2026-nd-cp_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "253-2026-nd-cp_dieu-3",
+   "topic": "Người nộp thuế"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "253-2026-nd-cp_dieu-4",
+   "topic": "Cá nhân cư trú"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "253-2026-nd-cp_dieu-5",
+   "topic": "Cá nhân không cư trú"
   },
   {
    "so_dieu": 6,
-   "article_id": "25-2008-qh12_dieu-6",
-   "topic": "Trách nhiệm của Bộ Y tế về bảo hiểm y tế"
+   "article_id": "253-2026-nd-cp_dieu-6",
+   "topic": "Thu nhập chịu thuế"
   },
   {
    "so_dieu": 7,
-   "article_id": "25-2008-qh12_dieu-7",
-   "topic": "Trách nhiệm của Bộ Tài chính về bảo hiểm y tế"
+   "article_id": "253-2026-nd-cp_dieu-7",
+   "topic": "Thu nhập từ kinh doanh"
   },
   {
    "so_dieu": 8,
-   "article_id": "25-2008-qh12_dieu-8",
-   "topic": "Trách nhiệm của Uỷ ban nhân dân các cấp về bảo hiểm y tế"
+   "article_id": "253-2026-nd-cp_dieu-8",
+   "topic": "Thu nhập từ tiền lương, tiền công"
   },
   {
    "so_dieu": 9,
-   "article_id": "25-2008-qh12_dieu-9",
-   "topic": "Tổ chức bảo hiểm y tế"
+   "article_id": "253-2026-nd-cp_dieu-9",
+   "topic": "Thu nhập từ đầu tư vốn"
+  },
+  {
+   "so_dieu": 10,
+   "article_id": "253-2026-nd-cp_dieu-10",
+   "topic": "Thu nhập từ chuyển nhượng vốn"
+  },
+  {
+   "so_dieu": 11,
+   "article_id": "253-2026-nd-cp_dieu-11",
+   "topic": "Thu nhập từ chuyển nhượng bất động sản"
+  },
+  {
+   "so_dieu": 12,
+   "article_id": "253-2026-nd-cp_dieu-12",
+   "topic": "Thu nhập từ trúng thưởng"
+  },
+  {
+   "so_dieu": 13,
+   "article_id": "253-2026-nd-cp_dieu-13",
+   "topic": "Thu nhập từ tiền bản quyền"
+  },
+  {
+   "so_dieu": 14,
+   "article_id": "253-2026-nd-cp_dieu-14",
+   "topic": "Thu nhập từ nhượng quyền thương mại"
+  },
+  {
+   "so_dieu": 15,
+   "article_id": "253-2026-nd-cp_dieu-15",
+   "topic": "Thu nhập từ nhận thừa kế, quà tặng"
+  },
+  {
+   "so_dieu": 16,
+   "article_id": "253-2026-nd-cp_dieu-16",
+   "topic": "Thu nhập khác"
+  },
+  {
+   "so_dieu": 17,
+   "article_id": "253-2026-nd-cp_dieu-17",
+   "topic": "Quy đổi thu nhập chịu thuế"
+  },
+  {
+   "so_dieu": 18,
+   "article_id": "253-2026-nd-cp_dieu-18",
+   "topic": "Thu nhập từ chuyển nhượng, nhận thừa kế, quà tặng là bất động sản"
+  },
+  {
+   "so_dieu": 19,
+   "article_id": "253-2026-nd-cp_dieu-19",
+   "topic": "Thu nhập từ chuyển nhượng nhà ở, quyền sử dụng đất ở và tài sản gắn liền với đất"
+  },
+  {
+   "so_dieu": 20,
+   "article_id": "253-2026-nd-cp_dieu-20",
+   "topic": "Thu nhập từ giá trị quyền sử dụng đất của cá nhân được Nhà nước giao đất"
+  },
+  {
+   "so_dieu": 21,
+   "article_id": "253-2026-nd-cp_dieu-21",
+   "topic": "Thu nhập của hộ gia đình, cá nhân trực tiếp sản xuất sản phẩm cây trồng, rừng tr"
+  },
+  {
+   "so_dieu": 22,
+   "article_id": "253-2026-nd-cp_dieu-22",
+   "topic": "Thu nhập từ lợi tức cổ phần của thành viên hợp tác xã, liên hiệp hợp tác xã nông"
+  },
+  {
+   "so_dieu": 23,
+   "article_id": "253-2026-nd-cp_dieu-23",
+   "topic": "Thu nhập từ chuyển đổi đất nông nghiệp của hộ gia đình, cá nhân được Nhà nước gi"
+  },
+  {
+   "so_dieu": 24,
+   "article_id": "253-2026-nd-cp_dieu-24",
+   "topic": "Thu nhập từ lãi trái phiếu Chính phủ, lãi trái phiếu chính quyền địa phương, lãi"
+  },
+  {
+   "so_dieu": 25,
+   "article_id": "253-2026-nd-cp_dieu-25",
+   "topic": "Thu nhập từ kiều hối"
+  },
+  {
+   "so_dieu": 26,
+   "article_id": "253-2026-nd-cp_dieu-26",
+   "topic": "Tiền lương, tiền công làm việc ban đêm, làm thêm giờ, tiền lương, tiền công trả"
+  },
+  {
+   "so_dieu": 27,
+   "article_id": "253-2026-nd-cp_dieu-27",
+   "topic": "Tiền lương hưu do Quỹ bảo hiểm xã hội chi trả; thu nhập do quỹ bảo hiểm hưu trí"
+  },
+  {
+   "so_dieu": 28,
+   "article_id": "253-2026-nd-cp_dieu-28",
+   "topic": "Thu nhập từ học bổng"
+  },
+  {
+   "so_dieu": 29,
+   "article_id": "253-2026-nd-cp_dieu-29",
+   "topic": "Thu nhập từ bồi thường hợp đồng bảo hiểm nhân thọ, phi nhân thọ, tiền bồi thường"
+  },
+  {
+   "so_dieu": 30,
+   "article_id": "253-2026-nd-cp_dieu-30",
+   "topic": "Thu nhập nhận được từ các tổ chức và quỹ từ thiện"
+  },
+  {
+   "so_dieu": 31,
+   "article_id": "253-2026-nd-cp_dieu-31",
+   "topic": "Thu nhập nhận được từ nguồn viện trợ nước ngoài"
+  },
+  {
+   "so_dieu": 32,
+   "article_id": "253-2026-nd-cp_dieu-32",
+   "topic": "Thu nhập từ tiền lương, tiền công của thuyền viên là người Việt Nam"
+  },
+  {
+   "so_dieu": 33,
+   "article_id": "253-2026-nd-cp_dieu-33",
+   "topic": "Thu nhập từ hoạt động cung cấp hàng hóa, dịch vụ trực tiếp phục vụ hoạt động kha"
+  },
+  {
+   "so_dieu": 34,
+   "article_id": "253-2026-nd-cp_dieu-34",
+   "topic": "Thu nhập từ chuyển nhượng chứng chỉ giảm phát thải, chuyển nhượng tín chỉ các bo"
+  },
+  {
+   "so_dieu": 35,
+   "article_id": "253-2026-nd-cp_dieu-35",
+   "topic": "Thu nhập từ tiền lương, tiền công từ thực hiện nhiệm vụ khoa học, công nghệ và đ"
+  },
+  {
+   "so_dieu": 36,
+   "article_id": "253-2026-nd-cp_dieu-36",
+   "topic": "Thu nhập từ quyền tác giả của nhiệm vụ khoa học, công nghệ và đổi mới sáng tạo"
+  },
+  {
+   "so_dieu": 37,
+   "article_id": "253-2026-nd-cp_dieu-37",
+   "topic": "Thu nhập của nhà đầu tư cá nhân, chuyên gia từ dự án khởi nghiệp sáng tạo, sáng"
+  },
+  {
+   "so_dieu": 38,
+   "article_id": "253-2026-nd-cp_dieu-38",
+   "topic": "Thu nhập từ tiền lương, tiền công của chuyên gia nước ngoài làm việc tại chương"
+  },
+  {
+   "so_dieu": 39,
+   "article_id": "253-2026-nd-cp_dieu-39",
+   "topic": "Thu nhập của chủ doanh nghiệp tư nhân, cá nhân là chủ công ty trách nhiệm hữu hạ"
+  },
+  {
+   "so_dieu": 40,
+   "article_id": "253-2026-nd-cp_dieu-40",
+   "topic": "Giảm thuế do thiên tai, dịch bệnh, hỏa hoạn, tai nạn, bệnh hiểm nghèo"
+  },
+  {
+   "so_dieu": 41,
+   "article_id": "253-2026-nd-cp_dieu-41",
+   "topic": "Miễn thuế đối với cá nhân là nhân lực công nghiệp công nghệ số chất lượng cao"
+  },
+  {
+   "so_dieu": 42,
+   "article_id": "253-2026-nd-cp_dieu-42",
+   "topic": "Miễn thuế đối với cá nhân là nhân lực công nghệ cao"
+  },
+  {
+   "so_dieu": 43,
+   "article_id": "253-2026-nd-cp_dieu-43",
+   "topic": "Miễn thuế đối với chuyển nhượng chứng chỉ quỹ mở"
+  },
+  {
+   "so_dieu": 44,
+   "article_id": "253-2026-nd-cp_dieu-44",
+   "topic": "Giảm thuế đối với lợi tức của nhà đầu tư được chia từ quỹ đầu tư chứng khoán, qu"
+  },
+  {
+   "so_dieu": 45,
+   "article_id": "253-2026-nd-cp_dieu-45",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ kinh doanh"
+  },
+  {
+   "so_dieu": 46,
+   "article_id": "253-2026-nd-cp_dieu-46",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ tiền lương, tiền công"
+  },
+  {
+   "so_dieu": 47,
+   "article_id": "253-2026-nd-cp_dieu-47",
+   "topic": "Giảm trừ gia cảnh"
+  },
+  {
+   "so_dieu": 48,
+   "article_id": "253-2026-nd-cp_dieu-48",
+   "topic": "Nguyên tắc giảm trừ gia cảnh"
+  },
+  {
+   "so_dieu": 49,
+   "article_id": "253-2026-nd-cp_dieu-49",
+   "topic": "Giảm trừ đối với các khoản đóng góp từ thiện, nhân đạo và các khoản giảm trừ khá"
+  },
+  {
+   "so_dieu": 50,
+   "article_id": "253-2026-nd-cp_dieu-50",
+   "topic": "Khấu trừ thuế"
+  },
+  {
+   "so_dieu": 51,
+   "article_id": "253-2026-nd-cp_dieu-51",
+   "topic": "Quyết toán thuế"
+  },
+  {
+   "so_dieu": 52,
+   "article_id": "253-2026-nd-cp_dieu-52",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ đầu tư vốn"
+  },
+  {
+   "so_dieu": 53,
+   "article_id": "253-2026-nd-cp_dieu-53",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ chuyển nhượng vốn"
+  },
+  {
+   "so_dieu": 54,
+   "article_id": "253-2026-nd-cp_dieu-54",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ chuyển nhượng chứng khoán"
+  },
+  {
+   "so_dieu": 55,
+   "article_id": "253-2026-nd-cp_dieu-55",
+   "topic": "Khấu trừ thuế, khai thuế thay, nộp thuế thay đối với thu nhập từ đầu tư vốn"
+  },
+  {
+   "so_dieu": 56,
+   "article_id": "253-2026-nd-cp_dieu-56",
+   "topic": "Khấu trừ thuế, khai thuế thay, nộp thuế thay đối với thu nhập từ chuyển nhượng v"
+  },
+  {
+   "so_dieu": 57,
+   "article_id": "253-2026-nd-cp_dieu-57",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ chuyển nhượng bất động sản"
+  },
+  {
+   "so_dieu": 58,
+   "article_id": "253-2026-nd-cp_dieu-58",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ trúng thưởng"
+  },
+  {
+   "so_dieu": 59,
+   "article_id": "253-2026-nd-cp_dieu-59",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ tiền bản quyền"
+  },
+  {
+   "so_dieu": 60,
+   "article_id": "253-2026-nd-cp_dieu-60",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ nhượng quyền thương mại"
+  },
+  {
+   "so_dieu": 61,
+   "article_id": "253-2026-nd-cp_dieu-61",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ nhận thừa kế, quà tặng"
+  },
+  {
+   "so_dieu": 62,
+   "article_id": "253-2026-nd-cp_dieu-62",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập khác"
+  },
+  {
+   "so_dieu": 63,
+   "article_id": "253-2026-nd-cp_dieu-63",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ kinh doanh"
+  },
+  {
+   "so_dieu": 64,
+   "article_id": "253-2026-nd-cp_dieu-64",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ tiền lương, tiền công"
+  },
+  {
+   "so_dieu": 65,
+   "article_id": "253-2026-nd-cp_dieu-65",
+   "topic": "Thuế thu nhập cá nhân đối với thu nhập từ đầu tư vốn, chuyển nhượng vốn, chuyển"
+  },
+  {
+   "so_dieu": 66,
+   "article_id": "253-2026-nd-cp_dieu-66",
+   "topic": "Kỳ tính thuế"
+  },
+  {
+   "so_dieu": 67,
+   "article_id": "253-2026-nd-cp_dieu-67",
+   "topic": "Khấu trừ thuế, khai thuế thay, nộp thuế thay"
+  },
+  {
+   "so_dieu": 68,
+   "article_id": "253-2026-nd-cp_dieu-68",
+   "topic": "Quyết toán thuế, hoàn thuế"
+  },
+  {
+   "so_dieu": 69,
+   "article_id": "253-2026-nd-cp_dieu-69",
+   "topic": "Hiệu lực thi hành"
+  },
+  {
+   "so_dieu": 70,
+   "article_id": "253-2026-nd-cp_dieu-70",
+   "topic": "Điều khoản chuyển tiếp"
+  },
+  {
+   "so_dieu": 71,
+   "article_id": "253-2026-nd-cp_dieu-71",
+   "topic": "Trách nhiệm thi hành"
   }
  ],
  "293-2025-nd-cp": [
@@ -1874,6 +2487,46 @@
    "so_dieu": 1,
    "article_id": "374-2025-nd-cp_dieu-1",
    "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "374-2025-nd-cp_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "374-2025-nd-cp_dieu-3",
+   "topic": "Người đang đóng bảo hiểm thất nghiệp"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "374-2025-nd-cp_dieu-4",
+   "topic": "Mức đóng bảo hiểm thất nghiệp"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "374-2025-nd-cp_dieu-5",
+   "topic": "Giảm tiền đóng vào Quỹ bảo hiểm thất nghiệp đối với người sử dụng lao"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "374-2025-nd-cp_dieu-6",
+   "topic": "Trách nhiệm đóng bảo hiểm thất nghiệp"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "374-2025-nd-cp_dieu-7",
+   "topic": "Căn cứ đóng bảo hiểm thất nghiệp"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "374-2025-nd-cp_dieu-8",
+   "topic": "Thời gian đóng bảo hiểm thất nghiệp"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "374-2025-nd-cp_dieu-9",
+   "topic": "Hồ sơ đề nghị tư vấn, giới thiệu việc làm"
   },
   {
    "so_dieu": 10,
@@ -1926,11 +2579,6 @@
    "topic": "Chấm dứt hưởng trợ cấp thất nghiệp"
   },
   {
-   "so_dieu": 2,
-   "article_id": "374-2025-nd-cp_dieu-2",
-   "topic": "Đối tượng áp dụng"
-  },
-  {
    "so_dieu": 20,
    "article_id": "374-2025-nd-cp_dieu-20",
    "topic": "Chuyển nơi hưởng trợ cấp thất nghiệp"
@@ -1979,11 +2627,6 @@
    "so_dieu": 29,
    "article_id": "374-2025-nd-cp_dieu-29",
    "topic": "Quyền của người lao động"
-  },
-  {
-   "so_dieu": 3,
-   "article_id": "374-2025-nd-cp_dieu-3",
-   "topic": "Người đang đóng bảo hiểm thất nghiệp"
   },
   {
    "so_dieu": 30,
@@ -2036,11 +2679,6 @@
    "topic": "Quyền của Bộ Nội vụ"
   },
   {
-   "so_dieu": 4,
-   "article_id": "374-2025-nd-cp_dieu-4",
-   "topic": "Mức đóng bảo hiểm thất nghiệp"
-  },
-  {
    "so_dieu": 40,
    "article_id": "374-2025-nd-cp_dieu-40",
    "topic": "Trách nhiệm của Bộ Nội vụ"
@@ -2074,31 +2712,6 @@
    "so_dieu": 46,
    "article_id": "374-2025-nd-cp_dieu-46",
    "topic": "Trách nhiệm thi hành"
-  },
-  {
-   "so_dieu": 5,
-   "article_id": "374-2025-nd-cp_dieu-5",
-   "topic": "Giảm tiền đóng vào Quỹ bảo hiểm thất nghiệp đối với người sử dụng lao"
-  },
-  {
-   "so_dieu": 6,
-   "article_id": "374-2025-nd-cp_dieu-6",
-   "topic": "Trách nhiệm đóng bảo hiểm thất nghiệp"
-  },
-  {
-   "so_dieu": 7,
-   "article_id": "374-2025-nd-cp_dieu-7",
-   "topic": "Căn cứ đóng bảo hiểm thất nghiệp"
-  },
-  {
-   "so_dieu": 8,
-   "article_id": "374-2025-nd-cp_dieu-8",
-   "topic": "Thời gian đóng bảo hiểm thất nghiệp"
-  },
-  {
-   "so_dieu": 9,
-   "article_id": "374-2025-nd-cp_dieu-9",
-   "topic": "Hồ sơ đề nghị tư vấn, giới thiệu việc làm"
   }
  ],
  "41-2024-qh15": [
@@ -2108,59 +2721,49 @@
    "topic": "Phạm vi điều chỉnh"
   },
   {
+   "so_dieu": 2,
+   "article_id": "41-2024-qh15_dieu-2",
+   "topic": "Đối tượng tham gia bảo hiểm xã hội bắt buộc và bảo hiểm xã hội tự nguy"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "41-2024-qh15_dieu-3",
+   "topic": "Giải thích từ ngữ"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "41-2024-qh15_dieu-4",
+   "topic": "Loại hình, các chế độ bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "41-2024-qh15_dieu-5",
+   "topic": "Nguyên tắc bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "41-2024-qh15_dieu-6",
+   "topic": "Chính sách của Nhà nước đối với bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "41-2024-qh15_dieu-7",
+   "topic": "Mức tham chiếu"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "41-2024-qh15_dieu-8",
+   "topic": "Hợp tác quốc tế về bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "41-2024-qh15_dieu-9",
+   "topic": "Các hành vi bị nghiêm cấm"
+  },
+  {
    "so_dieu": 10,
    "article_id": "41-2024-qh15_dieu-10",
    "topic": "Quyền của người tham gia và người thụ hưởng chế độ bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 100,
-   "article_id": "41-2024-qh15_dieu-100",
-   "topic": "Trợ cấp một lần khi nghỉ hưu"
-  },
-  {
-   "so_dieu": 101,
-   "article_id": "41-2024-qh15_dieu-101",
-   "topic": "Thời điểm hưởng lương hưu"
-  },
-  {
-   "so_dieu": 102,
-   "article_id": "41-2024-qh15_dieu-102",
-   "topic": "Hưởng bảo hiểm xã hội một lần"
-  },
-  {
-   "so_dieu": 103,
-   "article_id": "41-2024-qh15_dieu-103",
-   "topic": "Bảo lưu thời gian đóng bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 104,
-   "article_id": "41-2024-qh15_dieu-104",
-   "topic": "Mức bình quân thu nhập làm căn cứ đóng bảo hiểm xã hội tự nguyện"
-  },
-  {
-   "so_dieu": 105,
-   "article_id": "41-2024-qh15_dieu-105",
-   "topic": "Hồ sơ đề nghị hưởng lương hưu đối với người tham gia bảo hiểm xã hội t"
-  },
-  {
-   "so_dieu": 106,
-   "article_id": "41-2024-qh15_dieu-106",
-   "topic": "Hồ sơ đề nghị hưởng bảo hiểm xã hội một lần"
-  },
-  {
-   "so_dieu": 107,
-   "article_id": "41-2024-qh15_dieu-107",
-   "topic": "Giải quyết hưởng lương hưu, bảo hiểm xã hội một lần đối với người đang"
-  },
-  {
-   "so_dieu": 108,
-   "article_id": "41-2024-qh15_dieu-108",
-   "topic": "Đối tượng hưởng chế độ tử tuất"
-  },
-  {
-   "so_dieu": 109,
-   "article_id": "41-2024-qh15_dieu-109",
-   "topic": "Trợ cấp mai táng"
   },
   {
    "so_dieu": 11,
@@ -2168,109 +2771,9 @@
    "topic": "Trách nhiệm của người tham gia và người thụ hưởng chế độ bảo hiểm xã h"
   },
   {
-   "so_dieu": 110,
-   "article_id": "41-2024-qh15_dieu-110",
-   "topic": "Trợ cấp tuất một lần"
-  },
-  {
-   "so_dieu": 111,
-   "article_id": "41-2024-qh15_dieu-111",
-   "topic": "Chế độ hưu trí và chế độ tử tuất đối với người vừa có thời gian đóng b"
-  },
-  {
-   "so_dieu": 112,
-   "article_id": "41-2024-qh15_dieu-112",
-   "topic": "Hồ sơ đề nghị và giải quyết hưởng chế độ tử tuất"
-  },
-  {
-   "so_dieu": 113,
-   "article_id": "41-2024-qh15_dieu-113",
-   "topic": "Giải quyết hưởng chế độ bảo hiểm xã hội tự nguyện chậm so với thời hạn"
-  },
-  {
-   "so_dieu": 114,
-   "article_id": "41-2024-qh15_dieu-114",
-   "topic": "Hình thức chi trả lương hưu và chế độ bảo hiểm xã hội tự nguyện"
-  },
-  {
-   "so_dieu": 115,
-   "article_id": "41-2024-qh15_dieu-115",
-   "topic": "Trợ cấp một lần đối với người đang hưởng lương hưu ra nước ngoài để đị"
-  },
-  {
-   "so_dieu": 116,
-   "article_id": "41-2024-qh15_dieu-116",
-   "topic": "Quỹ bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 117,
-   "article_id": "41-2024-qh15_dieu-117",
-   "topic": "Các nguồn hình thành quỹ bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 118,
-   "article_id": "41-2024-qh15_dieu-118",
-   "topic": "Các quỹ thành phần của quỹ bảo hiểm xã hội, quỹ bảo hiểm thất nghiệp"
-  },
-  {
-   "so_dieu": 119,
-   "article_id": "41-2024-qh15_dieu-119",
-   "topic": "Sử dụng quỹ bảo hiểm xã hội"
-  },
-  {
    "so_dieu": 12,
    "article_id": "41-2024-qh15_dieu-12",
    "topic": "Quyền của người sử dụng lao động"
-  },
-  {
-   "so_dieu": 120,
-   "article_id": "41-2024-qh15_dieu-120",
-   "topic": "Chi tổ chức và hoạt động bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 121,
-   "article_id": "41-2024-qh15_dieu-121",
-   "topic": "Nguyên tắc đầu tư"
-  },
-  {
-   "so_dieu": 122,
-   "article_id": "41-2024-qh15_dieu-122",
-   "topic": "Danh mục đầu tư và phương thức đầu tư"
-  },
-  {
-   "so_dieu": 123,
-   "article_id": "41-2024-qh15_dieu-123",
-   "topic": "Quản lý hoạt động đầu tư quỹ bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 124,
-   "article_id": "41-2024-qh15_dieu-124",
-   "topic": "Đối tượng tham gia bảo hiểm hưu trí bổ sung"
-  },
-  {
-   "so_dieu": 125,
-   "article_id": "41-2024-qh15_dieu-125",
-   "topic": "Nguyên tắc bảo hiểm hưu trí bổ sung"
-  },
-  {
-   "so_dieu": 126,
-   "article_id": "41-2024-qh15_dieu-126",
-   "topic": "Quỹ bảo hiểm hưu trí bổ sung"
-  },
-  {
-   "so_dieu": 127,
-   "article_id": "41-2024-qh15_dieu-127",
-   "topic": "Chính sách của Nhà nước đối với bảo hiểm hưu trí bổ sung"
-  },
-  {
-   "so_dieu": 128,
-   "article_id": "41-2024-qh15_dieu-128",
-   "topic": "Quyền khiếu nại về bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 129,
-   "article_id": "41-2024-qh15_dieu-129",
-   "topic": "Khiếu nại và giải quyết khiếu nại đối với quyết định hành chính, hành"
   },
   {
    "so_dieu": 13,
@@ -2278,69 +2781,9 @@
    "topic": "Trách nhiệm của người sử dụng lao động"
   },
   {
-   "so_dieu": 130,
-   "article_id": "41-2024-qh15_dieu-130",
-   "topic": "Khiếu nại và giải quyết khiếu nại đối với quyết định, hành vi về bảo h"
-  },
-  {
-   "so_dieu": 131,
-   "article_id": "41-2024-qh15_dieu-131",
-   "topic": "Tố cáo, giải quyết tố cáo về bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 132,
-   "article_id": "41-2024-qh15_dieu-132",
-   "topic": "Xử lý vi phạm pháp luật về bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 133,
-   "article_id": "41-2024-qh15_dieu-133",
-   "topic": "Nội dung quản lý nhà nước về bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 134,
-   "article_id": "41-2024-qh15_dieu-134",
-   "topic": "Trách nhiệm quản lý nhà nước về bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 135,
-   "article_id": "41-2024-qh15_dieu-135",
-   "topic": "Trách nhiệm của Chính phủ"
-  },
-  {
-   "so_dieu": 136,
-   "article_id": "41-2024-qh15_dieu-136",
-   "topic": "Trách nhiệm của Bộ Lao động - Thương binh và Xã hội"
-  },
-  {
-   "so_dieu": 137,
-   "article_id": "41-2024-qh15_dieu-137",
-   "topic": "Trách nhiệm của Bộ Tài chính"
-  },
-  {
-   "so_dieu": 138,
-   "article_id": "41-2024-qh15_dieu-138",
-   "topic": "Trách nhiệm của Ủy ban nhân dân các cấp"
-  },
-  {
-   "so_dieu": 139,
-   "article_id": "41-2024-qh15_dieu-139",
-   "topic": "Sửa đổi, bổ sung một số luật có liên quan đến bảo hiểm xã hội"
-  },
-  {
    "so_dieu": 14,
    "article_id": "41-2024-qh15_dieu-14",
    "topic": "Quyền và trách nhiệm của công đoàn, Mặt trận Tổ quốc Việt Nam và các t"
-  },
-  {
-   "so_dieu": 140,
-   "article_id": "41-2024-qh15_dieu-140",
-   "topic": "Hiệu lực thi hành"
-  },
-  {
-   "so_dieu": 141,
-   "article_id": "41-2024-qh15_dieu-141",
-   "topic": "Quy định chuyển tiếp"
   },
   {
    "so_dieu": 15,
@@ -2366,11 +2809,6 @@
    "so_dieu": 19,
    "article_id": "41-2024-qh15_dieu-19",
    "topic": "Hội đồng quản lý bảo hiểm xã hội"
-  },
-  {
-   "so_dieu": 2,
-   "article_id": "41-2024-qh15_dieu-2",
-   "topic": "Đối tượng tham gia bảo hiểm xã hội bắt buộc và bảo hiểm xã hội tự nguy"
   },
   {
    "so_dieu": 20,
@@ -2423,11 +2861,6 @@
    "topic": "Điều chỉnh thông tin đăng ký kê khai tham gia bảo hiểm xã hội"
   },
   {
-   "so_dieu": 3,
-   "article_id": "41-2024-qh15_dieu-3",
-   "topic": "Giải thích từ ngữ"
-  },
-  {
    "so_dieu": 30,
    "article_id": "41-2024-qh15_dieu-30",
    "topic": "Xác định đối tượng tham gia bảo hiểm xã hội bắt buộc và phát triển đối"
@@ -2476,11 +2909,6 @@
    "so_dieu": 39,
    "article_id": "41-2024-qh15_dieu-39",
    "topic": "Trốn đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp"
-  },
-  {
-   "so_dieu": 4,
-   "article_id": "41-2024-qh15_dieu-4",
-   "topic": "Loại hình, các chế độ bảo hiểm xã hội"
   },
   {
    "so_dieu": 40,
@@ -2533,11 +2961,6 @@
    "topic": "Giải quyết hưởng trợ cấp dưỡng sức, phục hồi sức khoẻ sau khi ốm đau"
   },
   {
-   "so_dieu": 5,
-   "article_id": "41-2024-qh15_dieu-5",
-   "topic": "Nguyên tắc bảo hiểm xã hội"
-  },
-  {
    "so_dieu": 50,
    "article_id": "41-2024-qh15_dieu-50",
    "topic": "Đối tượng và điều kiện hưởng chế độ thai sản"
@@ -2586,11 +3009,6 @@
    "so_dieu": 59,
    "article_id": "41-2024-qh15_dieu-59",
    "topic": "Trợ cấp thai sản"
-  },
-  {
-   "so_dieu": 6,
-   "article_id": "41-2024-qh15_dieu-6",
-   "topic": "Chính sách của Nhà nước đối với bảo hiểm xã hội"
   },
   {
    "so_dieu": 60,
@@ -2643,11 +3061,6 @@
    "topic": "Thời điểm hưởng lương hưu"
   },
   {
-   "so_dieu": 7,
-   "article_id": "41-2024-qh15_dieu-7",
-   "topic": "Mức tham chiếu"
-  },
-  {
    "so_dieu": 70,
    "article_id": "41-2024-qh15_dieu-70",
    "topic": "Hưởng bảo hiểm xã hội một lần"
@@ -2696,11 +3109,6 @@
    "so_dieu": 79,
    "article_id": "41-2024-qh15_dieu-79",
    "topic": "Giải quyết hưởng lương hưu, hưởng bảo hiểm xã hội một lần"
-  },
-  {
-   "so_dieu": 8,
-   "article_id": "41-2024-qh15_dieu-8",
-   "topic": "Hợp tác quốc tế về bảo hiểm xã hội"
   },
   {
    "so_dieu": 80,
@@ -2753,11 +3161,6 @@
    "topic": "Mức trợ cấp tuất một lần"
   },
   {
-   "so_dieu": 9,
-   "article_id": "41-2024-qh15_dieu-9",
-   "topic": "Các hành vi bị nghiêm cấm"
-  },
-  {
    "so_dieu": 90,
    "article_id": "41-2024-qh15_dieu-90",
    "topic": "Hồ sơ đề nghị hưởng chế độ tử tuất"
@@ -2806,6 +3209,216 @@
    "so_dieu": 99,
    "article_id": "41-2024-qh15_dieu-99",
    "topic": "Mức lương hưu hằng tháng"
+  },
+  {
+   "so_dieu": 100,
+   "article_id": "41-2024-qh15_dieu-100",
+   "topic": "Trợ cấp một lần khi nghỉ hưu"
+  },
+  {
+   "so_dieu": 101,
+   "article_id": "41-2024-qh15_dieu-101",
+   "topic": "Thời điểm hưởng lương hưu"
+  },
+  {
+   "so_dieu": 102,
+   "article_id": "41-2024-qh15_dieu-102",
+   "topic": "Hưởng bảo hiểm xã hội một lần"
+  },
+  {
+   "so_dieu": 103,
+   "article_id": "41-2024-qh15_dieu-103",
+   "topic": "Bảo lưu thời gian đóng bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 104,
+   "article_id": "41-2024-qh15_dieu-104",
+   "topic": "Mức bình quân thu nhập làm căn cứ đóng bảo hiểm xã hội tự nguyện"
+  },
+  {
+   "so_dieu": 105,
+   "article_id": "41-2024-qh15_dieu-105",
+   "topic": "Hồ sơ đề nghị hưởng lương hưu đối với người tham gia bảo hiểm xã hội t"
+  },
+  {
+   "so_dieu": 106,
+   "article_id": "41-2024-qh15_dieu-106",
+   "topic": "Hồ sơ đề nghị hưởng bảo hiểm xã hội một lần"
+  },
+  {
+   "so_dieu": 107,
+   "article_id": "41-2024-qh15_dieu-107",
+   "topic": "Giải quyết hưởng lương hưu, bảo hiểm xã hội một lần đối với người đang"
+  },
+  {
+   "so_dieu": 108,
+   "article_id": "41-2024-qh15_dieu-108",
+   "topic": "Đối tượng hưởng chế độ tử tuất"
+  },
+  {
+   "so_dieu": 109,
+   "article_id": "41-2024-qh15_dieu-109",
+   "topic": "Trợ cấp mai táng"
+  },
+  {
+   "so_dieu": 110,
+   "article_id": "41-2024-qh15_dieu-110",
+   "topic": "Trợ cấp tuất một lần"
+  },
+  {
+   "so_dieu": 111,
+   "article_id": "41-2024-qh15_dieu-111",
+   "topic": "Chế độ hưu trí và chế độ tử tuất đối với người vừa có thời gian đóng b"
+  },
+  {
+   "so_dieu": 112,
+   "article_id": "41-2024-qh15_dieu-112",
+   "topic": "Hồ sơ đề nghị và giải quyết hưởng chế độ tử tuất"
+  },
+  {
+   "so_dieu": 113,
+   "article_id": "41-2024-qh15_dieu-113",
+   "topic": "Giải quyết hưởng chế độ bảo hiểm xã hội tự nguyện chậm so với thời hạn"
+  },
+  {
+   "so_dieu": 114,
+   "article_id": "41-2024-qh15_dieu-114",
+   "topic": "Hình thức chi trả lương hưu và chế độ bảo hiểm xã hội tự nguyện"
+  },
+  {
+   "so_dieu": 115,
+   "article_id": "41-2024-qh15_dieu-115",
+   "topic": "Trợ cấp một lần đối với người đang hưởng lương hưu ra nước ngoài để đị"
+  },
+  {
+   "so_dieu": 116,
+   "article_id": "41-2024-qh15_dieu-116",
+   "topic": "Quỹ bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 117,
+   "article_id": "41-2024-qh15_dieu-117",
+   "topic": "Các nguồn hình thành quỹ bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 118,
+   "article_id": "41-2024-qh15_dieu-118",
+   "topic": "Các quỹ thành phần của quỹ bảo hiểm xã hội, quỹ bảo hiểm thất nghiệp"
+  },
+  {
+   "so_dieu": 119,
+   "article_id": "41-2024-qh15_dieu-119",
+   "topic": "Sử dụng quỹ bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 120,
+   "article_id": "41-2024-qh15_dieu-120",
+   "topic": "Chi tổ chức và hoạt động bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 121,
+   "article_id": "41-2024-qh15_dieu-121",
+   "topic": "Nguyên tắc đầu tư"
+  },
+  {
+   "so_dieu": 122,
+   "article_id": "41-2024-qh15_dieu-122",
+   "topic": "Danh mục đầu tư và phương thức đầu tư"
+  },
+  {
+   "so_dieu": 123,
+   "article_id": "41-2024-qh15_dieu-123",
+   "topic": "Quản lý hoạt động đầu tư quỹ bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 124,
+   "article_id": "41-2024-qh15_dieu-124",
+   "topic": "Đối tượng tham gia bảo hiểm hưu trí bổ sung"
+  },
+  {
+   "so_dieu": 125,
+   "article_id": "41-2024-qh15_dieu-125",
+   "topic": "Nguyên tắc bảo hiểm hưu trí bổ sung"
+  },
+  {
+   "so_dieu": 126,
+   "article_id": "41-2024-qh15_dieu-126",
+   "topic": "Quỹ bảo hiểm hưu trí bổ sung"
+  },
+  {
+   "so_dieu": 127,
+   "article_id": "41-2024-qh15_dieu-127",
+   "topic": "Chính sách của Nhà nước đối với bảo hiểm hưu trí bổ sung"
+  },
+  {
+   "so_dieu": 128,
+   "article_id": "41-2024-qh15_dieu-128",
+   "topic": "Quyền khiếu nại về bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 129,
+   "article_id": "41-2024-qh15_dieu-129",
+   "topic": "Khiếu nại và giải quyết khiếu nại đối với quyết định hành chính, hành"
+  },
+  {
+   "so_dieu": 130,
+   "article_id": "41-2024-qh15_dieu-130",
+   "topic": "Khiếu nại và giải quyết khiếu nại đối với quyết định, hành vi về bảo h"
+  },
+  {
+   "so_dieu": 131,
+   "article_id": "41-2024-qh15_dieu-131",
+   "topic": "Tố cáo, giải quyết tố cáo về bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 132,
+   "article_id": "41-2024-qh15_dieu-132",
+   "topic": "Xử lý vi phạm pháp luật về bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 133,
+   "article_id": "41-2024-qh15_dieu-133",
+   "topic": "Nội dung quản lý nhà nước về bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 134,
+   "article_id": "41-2024-qh15_dieu-134",
+   "topic": "Trách nhiệm quản lý nhà nước về bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 135,
+   "article_id": "41-2024-qh15_dieu-135",
+   "topic": "Trách nhiệm của Chính phủ"
+  },
+  {
+   "so_dieu": 136,
+   "article_id": "41-2024-qh15_dieu-136",
+   "topic": "Trách nhiệm của Bộ Lao động - Thương binh và Xã hội"
+  },
+  {
+   "so_dieu": 137,
+   "article_id": "41-2024-qh15_dieu-137",
+   "topic": "Trách nhiệm của Bộ Tài chính"
+  },
+  {
+   "so_dieu": 138,
+   "article_id": "41-2024-qh15_dieu-138",
+   "topic": "Trách nhiệm của Ủy ban nhân dân các cấp"
+  },
+  {
+   "so_dieu": 139,
+   "article_id": "41-2024-qh15_dieu-139",
+   "topic": "Sửa đổi, bổ sung một số luật có liên quan đến bảo hiểm xã hội"
+  },
+  {
+   "so_dieu": 140,
+   "article_id": "41-2024-qh15_dieu-140",
+   "topic": "Hiệu lực thi hành"
+  },
+  {
+   "so_dieu": 141,
+   "article_id": "41-2024-qh15_dieu-141",
+   "topic": "Quy định chuyển tiếp"
   }
  ],
  "45-2019-qh14": [
@@ -2815,59 +3428,49 @@
    "topic": "Phạm vi điều chỉnh"
   },
   {
+   "so_dieu": 2,
+   "article_id": "45-2019-qh14_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "45-2019-qh14_dieu-3",
+   "topic": "Giải thích từ ngữ"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "45-2019-qh14_dieu-4",
+   "topic": "Chính sách của Nhà nước về lao động"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "45-2019-qh14_dieu-5",
+   "topic": "Quyền và nghĩa vụ của người lao động"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "45-2019-qh14_dieu-6",
+   "topic": "Quyền và nghĩa vụ của người sử dụng lao động"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "45-2019-qh14_dieu-7",
+   "topic": "Xây dựng quan hệ lao động"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "45-2019-qh14_dieu-8",
+   "topic": "Các hành vi bị nghiêm cấm trong lĩnh vực lao động"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "45-2019-qh14_dieu-9",
+   "topic": "Việc làm, giải quyết việc làm"
+  },
+  {
    "so_dieu": 10,
    "article_id": "45-2019-qh14_dieu-10",
    "topic": "Quyền làm việc của người lao động"
-  },
-  {
-   "so_dieu": 100,
-   "article_id": "45-2019-qh14_dieu-100",
-   "topic": "Trả lương thông qua người cai thầu"
-  },
-  {
-   "so_dieu": 101,
-   "article_id": "45-2019-qh14_dieu-101",
-   "topic": "Tạm ứng tiền lương"
-  },
-  {
-   "so_dieu": 102,
-   "article_id": "45-2019-qh14_dieu-102",
-   "topic": "Khấu trừ tiền lương"
-  },
-  {
-   "so_dieu": 103,
-   "article_id": "45-2019-qh14_dieu-103",
-   "topic": "Chế độ nâng lương, nâng bậc, phụ cấp, trợ cấp"
-  },
-  {
-   "so_dieu": 104,
-   "article_id": "45-2019-qh14_dieu-104",
-   "topic": "Thưởng"
-  },
-  {
-   "so_dieu": 105,
-   "article_id": "45-2019-qh14_dieu-105",
-   "topic": "Thời giờ làm việc bình thường"
-  },
-  {
-   "so_dieu": 106,
-   "article_id": "45-2019-qh14_dieu-106",
-   "topic": "Giờ làm việc ban đêm"
-  },
-  {
-   "so_dieu": 107,
-   "article_id": "45-2019-qh14_dieu-107",
-   "topic": "Làm thêm giờ"
-  },
-  {
-   "so_dieu": 108,
-   "article_id": "45-2019-qh14_dieu-108",
-   "topic": "Làm thêm giờ trong trường hợp đặc biệt"
-  },
-  {
-   "so_dieu": 109,
-   "article_id": "45-2019-qh14_dieu-109",
-   "topic": "Nghỉ trong giờ làm việc"
   },
   {
    "so_dieu": 11,
@@ -2875,109 +3478,9 @@
    "topic": "Tuyển dụng lao động"
   },
   {
-   "so_dieu": 110,
-   "article_id": "45-2019-qh14_dieu-110",
-   "topic": "Nghỉ chuyển ca"
-  },
-  {
-   "so_dieu": 111,
-   "article_id": "45-2019-qh14_dieu-111",
-   "topic": "Nghỉ hằng tuần"
-  },
-  {
-   "so_dieu": 112,
-   "article_id": "45-2019-qh14_dieu-112",
-   "topic": "Nghỉ lễ, tết"
-  },
-  {
-   "so_dieu": 113,
-   "article_id": "45-2019-qh14_dieu-113",
-   "topic": "Nghỉ hằng năm"
-  },
-  {
-   "so_dieu": 114,
-   "article_id": "45-2019-qh14_dieu-114",
-   "topic": "Ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc"
-  },
-  {
-   "so_dieu": 115,
-   "article_id": "45-2019-qh14_dieu-115",
-   "topic": "Nghỉ việc riêng, nghỉ không hưởng lương"
-  },
-  {
-   "so_dieu": 116,
-   "article_id": "45-2019-qh14_dieu-116",
-   "topic": "Thời giờ làm việc, thời giờ nghỉ ngơi đối với người làm công việc có t"
-  },
-  {
-   "so_dieu": 117,
-   "article_id": "45-2019-qh14_dieu-117",
-   "topic": "Kỷ luật lao động"
-  },
-  {
-   "so_dieu": 118,
-   "article_id": "45-2019-qh14_dieu-118",
-   "topic": "Nội quy lao động"
-  },
-  {
-   "so_dieu": 119,
-   "article_id": "45-2019-qh14_dieu-119",
-   "topic": "Đăng ký nội quy lao động"
-  },
-  {
    "so_dieu": 12,
    "article_id": "45-2019-qh14_dieu-12",
    "topic": "Trách nhiệm quản lý lao động của người sử dụng lao động"
-  },
-  {
-   "so_dieu": 120,
-   "article_id": "45-2019-qh14_dieu-120",
-   "topic": "Hồ sơ đăng ký nội quy lao động"
-  },
-  {
-   "so_dieu": 121,
-   "article_id": "45-2019-qh14_dieu-121",
-   "topic": "Hiệu lực của nội quy lao động"
-  },
-  {
-   "so_dieu": 122,
-   "article_id": "45-2019-qh14_dieu-122",
-   "topic": "Nguyên tắc, trình tự, thủ tục xử lý kỷ luật lao động"
-  },
-  {
-   "so_dieu": 123,
-   "article_id": "45-2019-qh14_dieu-123",
-   "topic": "Thời hiệu xử lý kỷ luật lao động"
-  },
-  {
-   "so_dieu": 124,
-   "article_id": "45-2019-qh14_dieu-124",
-   "topic": "Hình thức xử lý kỷ luật lao động"
-  },
-  {
-   "so_dieu": 125,
-   "article_id": "45-2019-qh14_dieu-125",
-   "topic": "Áp dụng hình thức xử lý kỷ luật sa thải"
-  },
-  {
-   "so_dieu": 126,
-   "article_id": "45-2019-qh14_dieu-126",
-   "topic": "Xóa kỷ luật, giảm thời hạn chấp hành kỷ luật lao động"
-  },
-  {
-   "so_dieu": 127,
-   "article_id": "45-2019-qh14_dieu-127",
-   "topic": "Các hành vi bị nghiêm cấm khi xử lý kỷ luật lao động"
-  },
-  {
-   "so_dieu": 128,
-   "article_id": "45-2019-qh14_dieu-128",
-   "topic": "Tạm đình chỉ công việc"
-  },
-  {
-   "so_dieu": 129,
-   "article_id": "45-2019-qh14_dieu-129",
-   "topic": "Bồi thường thiệt hại"
   },
   {
    "so_dieu": 13,
@@ -2985,109 +3488,9 @@
    "topic": "Hợp đồng lao động"
   },
   {
-   "so_dieu": 130,
-   "article_id": "45-2019-qh14_dieu-130",
-   "topic": "Xử lý bồi thường thiệt hại"
-  },
-  {
-   "so_dieu": 131,
-   "article_id": "45-2019-qh14_dieu-131",
-   "topic": "Khiếu nại về kỷ luật lao động, trách nhiệm vật chất"
-  },
-  {
-   "so_dieu": 132,
-   "article_id": "45-2019-qh14_dieu-132",
-   "topic": "Tuân thủ pháp luật về an toàn, vệ sinh lao động"
-  },
-  {
-   "so_dieu": 133,
-   "article_id": "45-2019-qh14_dieu-133",
-   "topic": "Chương trình an toàn, vệ sinh lao động"
-  },
-  {
-   "so_dieu": 134,
-   "article_id": "45-2019-qh14_dieu-134",
-   "topic": "Bảo đảm an toàn, vệ sinh lao động tại nơi làm việc"
-  },
-  {
-   "so_dieu": 135,
-   "article_id": "45-2019-qh14_dieu-135",
-   "topic": "Chính sách của Nhà nước"
-  },
-  {
-   "so_dieu": 136,
-   "article_id": "45-2019-qh14_dieu-136",
-   "topic": "Trách nhiệm của người sử dụng lao động"
-  },
-  {
-   "so_dieu": 137,
-   "article_id": "45-2019-qh14_dieu-137",
-   "topic": "Bảo vệ thai sản"
-  },
-  {
-   "so_dieu": 138,
-   "article_id": "45-2019-qh14_dieu-138",
-   "topic": "Quyền đơn phương chấm dứt, tạm hoãn hợp đồng lao động của lao động nữ"
-  },
-  {
-   "so_dieu": 139,
-   "article_id": "45-2019-qh14_dieu-139",
-   "topic": "Nghỉ thai sản"
-  },
-  {
    "so_dieu": 14,
    "article_id": "45-2019-qh14_dieu-14",
    "topic": "Hình thức hợp đồng lao động"
-  },
-  {
-   "so_dieu": 140,
-   "article_id": "45-2019-qh14_dieu-140",
-   "topic": "Bảo đảm việc làm cho lao động nghỉ thai sản"
-  },
-  {
-   "so_dieu": 141,
-   "article_id": "45-2019-qh14_dieu-141",
-   "topic": "Trợ cấp trong thời gian chăm sóc con ốm đau, thai sản và thực hiện các"
-  },
-  {
-   "so_dieu": 142,
-   "article_id": "45-2019-qh14_dieu-142",
-   "topic": "Nghề, công việc có ảnh hưởng xấu tới chức năng sinh sản và nuôi con"
-  },
-  {
-   "so_dieu": 143,
-   "article_id": "45-2019-qh14_dieu-143",
-   "topic": "Lao động chưa thành niên"
-  },
-  {
-   "so_dieu": 144,
-   "article_id": "45-2019-qh14_dieu-144",
-   "topic": "Nguyên tắc sử dụng lao động chưa thành niên"
-  },
-  {
-   "so_dieu": 145,
-   "article_id": "45-2019-qh14_dieu-145",
-   "topic": "Sử dụng người chưa đủ 15 tuổi làm việc"
-  },
-  {
-   "so_dieu": 146,
-   "article_id": "45-2019-qh14_dieu-146",
-   "topic": "Thời giờ làm việc của người chưa thành niên"
-  },
-  {
-   "so_dieu": 147,
-   "article_id": "45-2019-qh14_dieu-147",
-   "topic": "Công việc và nơi làm việc cấm sử dụng người lao động từ đủ 15 tuổi đến"
-  },
-  {
-   "so_dieu": 148,
-   "article_id": "45-2019-qh14_dieu-148",
-   "topic": "Người lao động cao tuổi"
-  },
-  {
-   "so_dieu": 149,
-   "article_id": "45-2019-qh14_dieu-149",
-   "topic": "Sử dụng người lao động cao tuổi"
   },
   {
    "so_dieu": 15,
@@ -3095,109 +3498,9 @@
    "topic": "Nguyên tắc giao kết hợp đồng lao động"
   },
   {
-   "so_dieu": 150,
-   "article_id": "45-2019-qh14_dieu-150",
-   "topic": "Người lao động Việt Nam đi làm việc ở nước ngoài, lao động cho các tổ"
-  },
-  {
-   "so_dieu": 151,
-   "article_id": "45-2019-qh14_dieu-151",
-   "topic": "Điều kiện người lao động nước ngoài làm việc tại Việt Nam"
-  },
-  {
-   "so_dieu": 152,
-   "article_id": "45-2019-qh14_dieu-152",
-   "topic": "Điều kiện tuyển dụng, sử dụng người lao động nước ngoài làm việc tại V"
-  },
-  {
-   "so_dieu": 153,
-   "article_id": "45-2019-qh14_dieu-153",
-   "topic": "Trách nhiệm của người sử dụng lao động và người lao động nước ngoài"
-  },
-  {
-   "so_dieu": 154,
-   "article_id": "45-2019-qh14_dieu-154",
-   "topic": "Người lao động nước ngoài làm việc tại Việt Nam không thuộc diện cấp g"
-  },
-  {
-   "so_dieu": 155,
-   "article_id": "45-2019-qh14_dieu-155",
-   "topic": "Thời hạn của giấy phép lao động"
-  },
-  {
-   "so_dieu": 156,
-   "article_id": "45-2019-qh14_dieu-156",
-   "topic": "Các trường hợp giấy phép lao động hết hiệu lực"
-  },
-  {
-   "so_dieu": 157,
-   "article_id": "45-2019-qh14_dieu-157",
-   "topic": "Cấp, cấp lại, gia hạn, thu hồi giấy phép lao động, giấy xác nhận không"
-  },
-  {
-   "so_dieu": 158,
-   "article_id": "45-2019-qh14_dieu-158",
-   "topic": "Chính sách của Nhà nước đối với lao động là người khuyết tật"
-  },
-  {
-   "so_dieu": 159,
-   "article_id": "45-2019-qh14_dieu-159",
-   "topic": "Sử dụng lao động là người khuyết tật"
-  },
-  {
    "so_dieu": 16,
    "article_id": "45-2019-qh14_dieu-16",
    "topic": "Nghĩa vụ cung cấp thông tin khi giao kết hợp đồng lao động"
-  },
-  {
-   "so_dieu": 160,
-   "article_id": "45-2019-qh14_dieu-160",
-   "topic": "Các hành vi bị nghiêm cấm khi sử dụng lao động là người khuyết tật"
-  },
-  {
-   "so_dieu": 161,
-   "article_id": "45-2019-qh14_dieu-161",
-   "topic": "Lao động là người giúp việc gia đình"
-  },
-  {
-   "so_dieu": 162,
-   "article_id": "45-2019-qh14_dieu-162",
-   "topic": "Hợp đồng lao động đối với lao động là người giúp việc gia đình"
-  },
-  {
-   "so_dieu": 163,
-   "article_id": "45-2019-qh14_dieu-163",
-   "topic": "Nghĩa vụ của người sử dụng lao động khi sử dụng lao động là người giúp"
-  },
-  {
-   "so_dieu": 164,
-   "article_id": "45-2019-qh14_dieu-164",
-   "topic": "Nghĩa vụ của lao động là người giúp việc gia đình"
-  },
-  {
-   "so_dieu": 165,
-   "article_id": "45-2019-qh14_dieu-165",
-   "topic": "Các hành vi bị nghiêm cấm đối với người sử dụng lao động"
-  },
-  {
-   "so_dieu": 166,
-   "article_id": "45-2019-qh14_dieu-166",
-   "topic": "Người lao động làm việc trong lĩnh vực nghệ thuật, thể dục, thể thao,"
-  },
-  {
-   "so_dieu": 167,
-   "article_id": "45-2019-qh14_dieu-167",
-   "topic": "Người lao động nhận công việc về làm tại nhà"
-  },
-  {
-   "so_dieu": 168,
-   "article_id": "45-2019-qh14_dieu-168",
-   "topic": "Tham gia bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp"
-  },
-  {
-   "so_dieu": 169,
-   "article_id": "45-2019-qh14_dieu-169",
-   "topic": "Tuổi nghỉ hưu"
   },
   {
    "so_dieu": 17,
@@ -3205,109 +3508,9 @@
    "topic": "Hành vi người sử dụng lao động không được làm khi giao kết, thực hiện"
   },
   {
-   "so_dieu": 170,
-   "article_id": "45-2019-qh14_dieu-170",
-   "topic": "Quyền thành lập, gia nhập và tham gia hoạt động của tổ chức đại diện n"
-  },
-  {
-   "so_dieu": 171,
-   "article_id": "45-2019-qh14_dieu-171",
-   "topic": "Công đoàn cơ sở thuộc hệ thống tổ chức Công đoàn Việt Nam"
-  },
-  {
-   "so_dieu": 172,
-   "article_id": "45-2019-qh14_dieu-172",
-   "topic": "Thành lập, gia nhập tổ chức của người lao động tại doanh nghiệp"
-  },
-  {
-   "so_dieu": 173,
-   "article_id": "45-2019-qh14_dieu-173",
-   "topic": "Ban lãnh đạo và thành viên tổ chức của người lao động tại doanh nghiệp"
-  },
-  {
-   "so_dieu": 174,
-   "article_id": "45-2019-qh14_dieu-174",
-   "topic": "Điều lệ tổ chức của người lao động tại doanh nghiệp"
-  },
-  {
-   "so_dieu": 175,
-   "article_id": "45-2019-qh14_dieu-175",
-   "topic": "Các hành vi bị nghiêm cấm đối với người sử dụng lao động liên quan đến"
-  },
-  {
-   "so_dieu": 176,
-   "article_id": "45-2019-qh14_dieu-176",
-   "topic": "Quyền của thành viên ban lãnh đạo của tổ chức đại diện người lao động"
-  },
-  {
-   "so_dieu": 177,
-   "article_id": "45-2019-qh14_dieu-177",
-   "topic": "Nghĩa vụ của người sử dụng lao động đối với tổ chức đại diện người lao"
-  },
-  {
-   "so_dieu": 178,
-   "article_id": "45-2019-qh14_dieu-178",
-   "topic": "Quyền và nghĩa vụ của tổ chức đại diện người lao động tại cơ sở trong"
-  },
-  {
-   "so_dieu": 179,
-   "article_id": "45-2019-qh14_dieu-179",
-   "topic": "Tranh chấp lao động"
-  },
-  {
    "so_dieu": 18,
    "article_id": "45-2019-qh14_dieu-18",
    "topic": "Thẩm quyền giao kết hợp đồng lao động"
-  },
-  {
-   "so_dieu": 180,
-   "article_id": "45-2019-qh14_dieu-180",
-   "topic": "Nguyên tắc giải quyết tranh chấp lao động"
-  },
-  {
-   "so_dieu": 181,
-   "article_id": "45-2019-qh14_dieu-181",
-   "topic": "Trách nhiệm của cơ quan, tổ chức trong giải quyết tranh chấp lao động"
-  },
-  {
-   "so_dieu": 182,
-   "article_id": "45-2019-qh14_dieu-182",
-   "topic": "Quyền và nghĩa vụ của hai bên trong giải quyết tranh chấp lao động"
-  },
-  {
-   "so_dieu": 183,
-   "article_id": "45-2019-qh14_dieu-183",
-   "topic": "Quyền của cơ quan, tổ chức, cá nhân có thẩm quyền giải quyết tranh chấ"
-  },
-  {
-   "so_dieu": 184,
-   "article_id": "45-2019-qh14_dieu-184",
-   "topic": "Hòa giải viên lao động"
-  },
-  {
-   "so_dieu": 185,
-   "article_id": "45-2019-qh14_dieu-185",
-   "topic": "Hội đồng trọng tài lao động"
-  },
-  {
-   "so_dieu": 186,
-   "article_id": "45-2019-qh14_dieu-186",
-   "topic": "Cấm hành động đơn phương trong khi tranh chấp lao động đang được giải"
-  },
-  {
-   "so_dieu": 187,
-   "article_id": "45-2019-qh14_dieu-187",
-   "topic": "Thẩm quyền giải quyết tranh chấp lao động cá nhân"
-  },
-  {
-   "so_dieu": 188,
-   "article_id": "45-2019-qh14_dieu-188",
-   "topic": "Trình tự, thủ tục hòa giải tranh chấp lao động cá nhân của hòa giải vi"
-  },
-  {
-   "so_dieu": 189,
-   "article_id": "45-2019-qh14_dieu-189",
-   "topic": "Giải quyết tranh chấp lao động cá nhân của Hội đồng trọng tài lao động"
   },
   {
    "so_dieu": 19,
@@ -3315,114 +3518,9 @@
    "topic": "Giao kết nhiều hợp đồng lao động"
   },
   {
-   "so_dieu": 190,
-   "article_id": "45-2019-qh14_dieu-190",
-   "topic": "Thời hiệu yêu cầu giải quyết tranh chấp lao động cá nhân"
-  },
-  {
-   "so_dieu": 191,
-   "article_id": "45-2019-qh14_dieu-191",
-   "topic": "Thẩm quyền giải quyết tranh chấp lao động tập thể về quyền"
-  },
-  {
-   "so_dieu": 192,
-   "article_id": "45-2019-qh14_dieu-192",
-   "topic": "Trình tự, thủ tục giải quyết tranh chấp lao động tập thể về quyền"
-  },
-  {
-   "so_dieu": 193,
-   "article_id": "45-2019-qh14_dieu-193",
-   "topic": "Giải quyết tranh chấp lao động tập thể về quyền của Hội đồng trọng tài"
-  },
-  {
-   "so_dieu": 194,
-   "article_id": "45-2019-qh14_dieu-194",
-   "topic": "Thời hiệu yêu cầu giải quyết tranh chấp lao động tập thể về quyền"
-  },
-  {
-   "so_dieu": 195,
-   "article_id": "45-2019-qh14_dieu-195",
-   "topic": "Thẩm quyền giải quyết tranh chấp lao động tập thể về lợi ích"
-  },
-  {
-   "so_dieu": 196,
-   "article_id": "45-2019-qh14_dieu-196",
-   "topic": "Trình tự, thủ tục giải quyết tranh chấp lao động tập thể về lợi ích"
-  },
-  {
-   "so_dieu": 197,
-   "article_id": "45-2019-qh14_dieu-197",
-   "topic": "Giải quyết tranh chấp lao động tập thể về lợi ích của Hội đồng trọng t"
-  },
-  {
-   "so_dieu": 198,
-   "article_id": "45-2019-qh14_dieu-198",
-   "topic": "Đình công"
-  },
-  {
-   "so_dieu": 199,
-   "article_id": "45-2019-qh14_dieu-199",
-   "topic": "Trường hợp người lao động có quyền đình công"
-  },
-  {
-   "so_dieu": 2,
-   "article_id": "45-2019-qh14_dieu-2",
-   "topic": "Đối tượng áp dụng"
-  },
-  {
    "so_dieu": 20,
    "article_id": "45-2019-qh14_dieu-20",
    "topic": "Loại hợp đồng lao động"
-  },
-  {
-   "so_dieu": 200,
-   "article_id": "45-2019-qh14_dieu-200",
-   "topic": "Trình tự đình công"
-  },
-  {
-   "so_dieu": 201,
-   "article_id": "45-2019-qh14_dieu-201",
-   "topic": "Lấy ý kiến về đình công"
-  },
-  {
-   "so_dieu": 202,
-   "article_id": "45-2019-qh14_dieu-202",
-   "topic": "Quyết định đình công và thông báo thời điểm bắt đầu đình công"
-  },
-  {
-   "so_dieu": 203,
-   "article_id": "45-2019-qh14_dieu-203",
-   "topic": "Quyền của các bên trước và trong quá trình đình công"
-  },
-  {
-   "so_dieu": 204,
-   "article_id": "45-2019-qh14_dieu-204",
-   "topic": "Trường hợp đình công bất hợp pháp"
-  },
-  {
-   "so_dieu": 205,
-   "article_id": "45-2019-qh14_dieu-205",
-   "topic": "Thông báo quyết định đóng cửa tạm thời nơi làm việc"
-  },
-  {
-   "so_dieu": 206,
-   "article_id": "45-2019-qh14_dieu-206",
-   "topic": "Trường hợp cấm đóng cửa tạm thời nơi làm việc"
-  },
-  {
-   "so_dieu": 207,
-   "article_id": "45-2019-qh14_dieu-207",
-   "topic": "Tiền lương và các quyền lợi hợp pháp khác của người lao động trong thờ"
-  },
-  {
-   "so_dieu": 208,
-   "article_id": "45-2019-qh14_dieu-208",
-   "topic": "Các hành vi bị nghiêm cấm trước, trong và sau khi đình công"
-  },
-  {
-   "so_dieu": 209,
-   "article_id": "45-2019-qh14_dieu-209",
-   "topic": "Nơi sử dụng lao động không được đình công"
   },
   {
    "so_dieu": 21,
@@ -3430,64 +3528,9 @@
    "topic": "Nội dung hợp đồng lao động"
   },
   {
-   "so_dieu": 210,
-   "article_id": "45-2019-qh14_dieu-210",
-   "topic": "Quyết định hoãn, ngừng đình công"
-  },
-  {
-   "so_dieu": 211,
-   "article_id": "45-2019-qh14_dieu-211",
-   "topic": "Xử lý cuộc đình công không đúng trình tự, thủ tục"
-  },
-  {
-   "so_dieu": 212,
-   "article_id": "45-2019-qh14_dieu-212",
-   "topic": "Nội dung quản lý nhà nước về lao động"
-  },
-  {
-   "so_dieu": 213,
-   "article_id": "45-2019-qh14_dieu-213",
-   "topic": "Thẩm quyền quản lý nhà nước về lao động"
-  },
-  {
-   "so_dieu": 214,
-   "article_id": "45-2019-qh14_dieu-214",
-   "topic": "Nội dung thanh tra lao động"
-  },
-  {
-   "so_dieu": 215,
-   "article_id": "45-2019-qh14_dieu-215",
-   "topic": "Thanh tra chuyên ngành về lao động"
-  },
-  {
-   "so_dieu": 216,
-   "article_id": "45-2019-qh14_dieu-216",
-   "topic": "Quyền của thanh tra lao động"
-  },
-  {
-   "so_dieu": 217,
-   "article_id": "45-2019-qh14_dieu-217",
-   "topic": "Xử lý vi phạm"
-  },
-  {
-   "so_dieu": 218,
-   "article_id": "45-2019-qh14_dieu-218",
-   "topic": "Miễn, giảm thủ tục đối với trường hợp sử dụng dưới 10 lao động"
-  },
-  {
-   "so_dieu": 219,
-   "article_id": "45-2019-qh14_dieu-219",
-   "topic": "Sửa đổi, bổ sung một số điều của các luật có liên quan đến lao động"
-  },
-  {
    "so_dieu": 22,
    "article_id": "45-2019-qh14_dieu-22",
    "topic": "Phụ lục hợp đồng lao động"
-  },
-  {
-   "so_dieu": 220,
-   "article_id": "45-2019-qh14_dieu-220",
-   "topic": "Hiệu lực thi hành"
   },
   {
    "so_dieu": 23,
@@ -3523,11 +3566,6 @@
    "so_dieu": 29,
    "article_id": "45-2019-qh14_dieu-29",
    "topic": "Chuyển người lao động làm công việc khác so với hợp đồng lao động"
-  },
-  {
-   "so_dieu": 3,
-   "article_id": "45-2019-qh14_dieu-3",
-   "topic": "Giải thích từ ngữ"
   },
   {
    "so_dieu": 30,
@@ -3580,11 +3618,6 @@
    "topic": "Đơn phương chấm dứt hợp đồng lao động trái pháp luật"
   },
   {
-   "so_dieu": 4,
-   "article_id": "45-2019-qh14_dieu-4",
-   "topic": "Chính sách của Nhà nước về lao động"
-  },
-  {
    "so_dieu": 40,
    "article_id": "45-2019-qh14_dieu-40",
    "topic": "Nghĩa vụ của người lao động khi đơn phương chấm dứt hợp đồng lao động"
@@ -3633,11 +3666,6 @@
    "so_dieu": 49,
    "article_id": "45-2019-qh14_dieu-49",
    "topic": "Hợp đồng lao động vô hiệu"
-  },
-  {
-   "so_dieu": 5,
-   "article_id": "45-2019-qh14_dieu-5",
-   "topic": "Quyền và nghĩa vụ của người lao động"
   },
   {
    "so_dieu": 50,
@@ -3690,11 +3718,6 @@
    "topic": "Đào tạo nghề nghiệp và phát triển kỹ năng nghề"
   },
   {
-   "so_dieu": 6,
-   "article_id": "45-2019-qh14_dieu-6",
-   "topic": "Quyền và nghĩa vụ của người sử dụng lao động"
-  },
-  {
    "so_dieu": 60,
    "article_id": "45-2019-qh14_dieu-60",
    "topic": "Trách nhiệm của người sử dụng lao động về đào tạo, bồi dưỡng, nâng cao"
@@ -3743,11 +3766,6 @@
    "so_dieu": 69,
    "article_id": "45-2019-qh14_dieu-69",
    "topic": "Đại diện thương lượng tập thể tại doanh nghiệp"
-  },
-  {
-   "so_dieu": 7,
-   "article_id": "45-2019-qh14_dieu-7",
-   "topic": "Xây dựng quan hệ lao động"
   },
   {
    "so_dieu": 70,
@@ -3800,11 +3818,6 @@
    "topic": "Thực hiện thỏa ước lao động tập thể tại doanh nghiệp"
   },
   {
-   "so_dieu": 8,
-   "article_id": "45-2019-qh14_dieu-8",
-   "topic": "Các hành vi bị nghiêm cấm trong lĩnh vực lao động"
-  },
-  {
    "so_dieu": 80,
    "article_id": "45-2019-qh14_dieu-80",
    "topic": "Thực hiện thỏa ước lao động tập thể doanh nghiệp trong trường hợp chia"
@@ -3855,11 +3868,6 @@
    "topic": "Chi phí thương lượng, ký kết thỏa ước lao động tập thể"
   },
   {
-   "so_dieu": 9,
-   "article_id": "45-2019-qh14_dieu-9",
-   "topic": "Việc làm, giải quyết việc làm"
-  },
-  {
    "so_dieu": 90,
    "article_id": "45-2019-qh14_dieu-90",
    "topic": "Tiền lương"
@@ -3908,6 +3916,798 @@
    "so_dieu": 99,
    "article_id": "45-2019-qh14_dieu-99",
    "topic": "Tiền lương ngừng việc"
+  },
+  {
+   "so_dieu": 100,
+   "article_id": "45-2019-qh14_dieu-100",
+   "topic": "Trả lương thông qua người cai thầu"
+  },
+  {
+   "so_dieu": 101,
+   "article_id": "45-2019-qh14_dieu-101",
+   "topic": "Tạm ứng tiền lương"
+  },
+  {
+   "so_dieu": 102,
+   "article_id": "45-2019-qh14_dieu-102",
+   "topic": "Khấu trừ tiền lương"
+  },
+  {
+   "so_dieu": 103,
+   "article_id": "45-2019-qh14_dieu-103",
+   "topic": "Chế độ nâng lương, nâng bậc, phụ cấp, trợ cấp"
+  },
+  {
+   "so_dieu": 104,
+   "article_id": "45-2019-qh14_dieu-104",
+   "topic": "Thưởng"
+  },
+  {
+   "so_dieu": 105,
+   "article_id": "45-2019-qh14_dieu-105",
+   "topic": "Thời giờ làm việc bình thường"
+  },
+  {
+   "so_dieu": 106,
+   "article_id": "45-2019-qh14_dieu-106",
+   "topic": "Giờ làm việc ban đêm"
+  },
+  {
+   "so_dieu": 107,
+   "article_id": "45-2019-qh14_dieu-107",
+   "topic": "Làm thêm giờ"
+  },
+  {
+   "so_dieu": 108,
+   "article_id": "45-2019-qh14_dieu-108",
+   "topic": "Làm thêm giờ trong trường hợp đặc biệt"
+  },
+  {
+   "so_dieu": 109,
+   "article_id": "45-2019-qh14_dieu-109",
+   "topic": "Nghỉ trong giờ làm việc"
+  },
+  {
+   "so_dieu": 110,
+   "article_id": "45-2019-qh14_dieu-110",
+   "topic": "Nghỉ chuyển ca"
+  },
+  {
+   "so_dieu": 111,
+   "article_id": "45-2019-qh14_dieu-111",
+   "topic": "Nghỉ hằng tuần"
+  },
+  {
+   "so_dieu": 112,
+   "article_id": "45-2019-qh14_dieu-112",
+   "topic": "Nghỉ lễ, tết"
+  },
+  {
+   "so_dieu": 113,
+   "article_id": "45-2019-qh14_dieu-113",
+   "topic": "Nghỉ hằng năm"
+  },
+  {
+   "so_dieu": 114,
+   "article_id": "45-2019-qh14_dieu-114",
+   "topic": "Ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc"
+  },
+  {
+   "so_dieu": 115,
+   "article_id": "45-2019-qh14_dieu-115",
+   "topic": "Nghỉ việc riêng, nghỉ không hưởng lương"
+  },
+  {
+   "so_dieu": 116,
+   "article_id": "45-2019-qh14_dieu-116",
+   "topic": "Thời giờ làm việc, thời giờ nghỉ ngơi đối với người làm công việc có t"
+  },
+  {
+   "so_dieu": 117,
+   "article_id": "45-2019-qh14_dieu-117",
+   "topic": "Kỷ luật lao động"
+  },
+  {
+   "so_dieu": 118,
+   "article_id": "45-2019-qh14_dieu-118",
+   "topic": "Nội quy lao động"
+  },
+  {
+   "so_dieu": 119,
+   "article_id": "45-2019-qh14_dieu-119",
+   "topic": "Đăng ký nội quy lao động"
+  },
+  {
+   "so_dieu": 120,
+   "article_id": "45-2019-qh14_dieu-120",
+   "topic": "Hồ sơ đăng ký nội quy lao động"
+  },
+  {
+   "so_dieu": 121,
+   "article_id": "45-2019-qh14_dieu-121",
+   "topic": "Hiệu lực của nội quy lao động"
+  },
+  {
+   "so_dieu": 122,
+   "article_id": "45-2019-qh14_dieu-122",
+   "topic": "Nguyên tắc, trình tự, thủ tục xử lý kỷ luật lao động"
+  },
+  {
+   "so_dieu": 123,
+   "article_id": "45-2019-qh14_dieu-123",
+   "topic": "Thời hiệu xử lý kỷ luật lao động"
+  },
+  {
+   "so_dieu": 124,
+   "article_id": "45-2019-qh14_dieu-124",
+   "topic": "Hình thức xử lý kỷ luật lao động"
+  },
+  {
+   "so_dieu": 125,
+   "article_id": "45-2019-qh14_dieu-125",
+   "topic": "Áp dụng hình thức xử lý kỷ luật sa thải"
+  },
+  {
+   "so_dieu": 126,
+   "article_id": "45-2019-qh14_dieu-126",
+   "topic": "Xóa kỷ luật, giảm thời hạn chấp hành kỷ luật lao động"
+  },
+  {
+   "so_dieu": 127,
+   "article_id": "45-2019-qh14_dieu-127",
+   "topic": "Các hành vi bị nghiêm cấm khi xử lý kỷ luật lao động"
+  },
+  {
+   "so_dieu": 128,
+   "article_id": "45-2019-qh14_dieu-128",
+   "topic": "Tạm đình chỉ công việc"
+  },
+  {
+   "so_dieu": 129,
+   "article_id": "45-2019-qh14_dieu-129",
+   "topic": "Bồi thường thiệt hại"
+  },
+  {
+   "so_dieu": 130,
+   "article_id": "45-2019-qh14_dieu-130",
+   "topic": "Xử lý bồi thường thiệt hại"
+  },
+  {
+   "so_dieu": 131,
+   "article_id": "45-2019-qh14_dieu-131",
+   "topic": "Khiếu nại về kỷ luật lao động, trách nhiệm vật chất"
+  },
+  {
+   "so_dieu": 132,
+   "article_id": "45-2019-qh14_dieu-132",
+   "topic": "Tuân thủ pháp luật về an toàn, vệ sinh lao động"
+  },
+  {
+   "so_dieu": 133,
+   "article_id": "45-2019-qh14_dieu-133",
+   "topic": "Chương trình an toàn, vệ sinh lao động"
+  },
+  {
+   "so_dieu": 134,
+   "article_id": "45-2019-qh14_dieu-134",
+   "topic": "Bảo đảm an toàn, vệ sinh lao động tại nơi làm việc"
+  },
+  {
+   "so_dieu": 135,
+   "article_id": "45-2019-qh14_dieu-135",
+   "topic": "Chính sách của Nhà nước"
+  },
+  {
+   "so_dieu": 136,
+   "article_id": "45-2019-qh14_dieu-136",
+   "topic": "Trách nhiệm của người sử dụng lao động"
+  },
+  {
+   "so_dieu": 137,
+   "article_id": "45-2019-qh14_dieu-137",
+   "topic": "Bảo vệ thai sản"
+  },
+  {
+   "so_dieu": 138,
+   "article_id": "45-2019-qh14_dieu-138",
+   "topic": "Quyền đơn phương chấm dứt, tạm hoãn hợp đồng lao động của lao động nữ"
+  },
+  {
+   "so_dieu": 139,
+   "article_id": "45-2019-qh14_dieu-139",
+   "topic": "Nghỉ thai sản"
+  },
+  {
+   "so_dieu": 140,
+   "article_id": "45-2019-qh14_dieu-140",
+   "topic": "Bảo đảm việc làm cho lao động nghỉ thai sản"
+  },
+  {
+   "so_dieu": 141,
+   "article_id": "45-2019-qh14_dieu-141",
+   "topic": "Trợ cấp trong thời gian chăm sóc con ốm đau, thai sản và thực hiện các"
+  },
+  {
+   "so_dieu": 142,
+   "article_id": "45-2019-qh14_dieu-142",
+   "topic": "Nghề, công việc có ảnh hưởng xấu tới chức năng sinh sản và nuôi con"
+  },
+  {
+   "so_dieu": 143,
+   "article_id": "45-2019-qh14_dieu-143",
+   "topic": "Lao động chưa thành niên"
+  },
+  {
+   "so_dieu": 144,
+   "article_id": "45-2019-qh14_dieu-144",
+   "topic": "Nguyên tắc sử dụng lao động chưa thành niên"
+  },
+  {
+   "so_dieu": 145,
+   "article_id": "45-2019-qh14_dieu-145",
+   "topic": "Sử dụng người chưa đủ 15 tuổi làm việc"
+  },
+  {
+   "so_dieu": 146,
+   "article_id": "45-2019-qh14_dieu-146",
+   "topic": "Thời giờ làm việc của người chưa thành niên"
+  },
+  {
+   "so_dieu": 147,
+   "article_id": "45-2019-qh14_dieu-147",
+   "topic": "Công việc và nơi làm việc cấm sử dụng người lao động từ đủ 15 tuổi đến"
+  },
+  {
+   "so_dieu": 148,
+   "article_id": "45-2019-qh14_dieu-148",
+   "topic": "Người lao động cao tuổi"
+  },
+  {
+   "so_dieu": 149,
+   "article_id": "45-2019-qh14_dieu-149",
+   "topic": "Sử dụng người lao động cao tuổi"
+  },
+  {
+   "so_dieu": 150,
+   "article_id": "45-2019-qh14_dieu-150",
+   "topic": "Người lao động Việt Nam đi làm việc ở nước ngoài, lao động cho các tổ"
+  },
+  {
+   "so_dieu": 151,
+   "article_id": "45-2019-qh14_dieu-151",
+   "topic": "Điều kiện người lao động nước ngoài làm việc tại Việt Nam"
+  },
+  {
+   "so_dieu": 152,
+   "article_id": "45-2019-qh14_dieu-152",
+   "topic": "Điều kiện tuyển dụng, sử dụng người lao động nước ngoài làm việc tại V"
+  },
+  {
+   "so_dieu": 153,
+   "article_id": "45-2019-qh14_dieu-153",
+   "topic": "Trách nhiệm của người sử dụng lao động và người lao động nước ngoài"
+  },
+  {
+   "so_dieu": 154,
+   "article_id": "45-2019-qh14_dieu-154",
+   "topic": "Người lao động nước ngoài làm việc tại Việt Nam không thuộc diện cấp g"
+  },
+  {
+   "so_dieu": 155,
+   "article_id": "45-2019-qh14_dieu-155",
+   "topic": "Thời hạn của giấy phép lao động"
+  },
+  {
+   "so_dieu": 156,
+   "article_id": "45-2019-qh14_dieu-156",
+   "topic": "Các trường hợp giấy phép lao động hết hiệu lực"
+  },
+  {
+   "so_dieu": 157,
+   "article_id": "45-2019-qh14_dieu-157",
+   "topic": "Cấp, cấp lại, gia hạn, thu hồi giấy phép lao động, giấy xác nhận không"
+  },
+  {
+   "so_dieu": 158,
+   "article_id": "45-2019-qh14_dieu-158",
+   "topic": "Chính sách của Nhà nước đối với lao động là người khuyết tật"
+  },
+  {
+   "so_dieu": 159,
+   "article_id": "45-2019-qh14_dieu-159",
+   "topic": "Sử dụng lao động là người khuyết tật"
+  },
+  {
+   "so_dieu": 160,
+   "article_id": "45-2019-qh14_dieu-160",
+   "topic": "Các hành vi bị nghiêm cấm khi sử dụng lao động là người khuyết tật"
+  },
+  {
+   "so_dieu": 161,
+   "article_id": "45-2019-qh14_dieu-161",
+   "topic": "Lao động là người giúp việc gia đình"
+  },
+  {
+   "so_dieu": 162,
+   "article_id": "45-2019-qh14_dieu-162",
+   "topic": "Hợp đồng lao động đối với lao động là người giúp việc gia đình"
+  },
+  {
+   "so_dieu": 163,
+   "article_id": "45-2019-qh14_dieu-163",
+   "topic": "Nghĩa vụ của người sử dụng lao động khi sử dụng lao động là người giúp"
+  },
+  {
+   "so_dieu": 164,
+   "article_id": "45-2019-qh14_dieu-164",
+   "topic": "Nghĩa vụ của lao động là người giúp việc gia đình"
+  },
+  {
+   "so_dieu": 165,
+   "article_id": "45-2019-qh14_dieu-165",
+   "topic": "Các hành vi bị nghiêm cấm đối với người sử dụng lao động"
+  },
+  {
+   "so_dieu": 166,
+   "article_id": "45-2019-qh14_dieu-166",
+   "topic": "Người lao động làm việc trong lĩnh vực nghệ thuật, thể dục, thể thao,"
+  },
+  {
+   "so_dieu": 167,
+   "article_id": "45-2019-qh14_dieu-167",
+   "topic": "Người lao động nhận công việc về làm tại nhà"
+  },
+  {
+   "so_dieu": 168,
+   "article_id": "45-2019-qh14_dieu-168",
+   "topic": "Tham gia bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp"
+  },
+  {
+   "so_dieu": 169,
+   "article_id": "45-2019-qh14_dieu-169",
+   "topic": "Tuổi nghỉ hưu"
+  },
+  {
+   "so_dieu": 170,
+   "article_id": "45-2019-qh14_dieu-170",
+   "topic": "Quyền thành lập, gia nhập và tham gia hoạt động của tổ chức đại diện n"
+  },
+  {
+   "so_dieu": 171,
+   "article_id": "45-2019-qh14_dieu-171",
+   "topic": "Công đoàn cơ sở thuộc hệ thống tổ chức Công đoàn Việt Nam"
+  },
+  {
+   "so_dieu": 172,
+   "article_id": "45-2019-qh14_dieu-172",
+   "topic": "Thành lập, gia nhập tổ chức của người lao động tại doanh nghiệp"
+  },
+  {
+   "so_dieu": 173,
+   "article_id": "45-2019-qh14_dieu-173",
+   "topic": "Ban lãnh đạo và thành viên tổ chức của người lao động tại doanh nghiệp"
+  },
+  {
+   "so_dieu": 174,
+   "article_id": "45-2019-qh14_dieu-174",
+   "topic": "Điều lệ tổ chức của người lao động tại doanh nghiệp"
+  },
+  {
+   "so_dieu": 175,
+   "article_id": "45-2019-qh14_dieu-175",
+   "topic": "Các hành vi bị nghiêm cấm đối với người sử dụng lao động liên quan đến"
+  },
+  {
+   "so_dieu": 176,
+   "article_id": "45-2019-qh14_dieu-176",
+   "topic": "Quyền của thành viên ban lãnh đạo của tổ chức đại diện người lao động"
+  },
+  {
+   "so_dieu": 177,
+   "article_id": "45-2019-qh14_dieu-177",
+   "topic": "Nghĩa vụ của người sử dụng lao động đối với tổ chức đại diện người lao"
+  },
+  {
+   "so_dieu": 178,
+   "article_id": "45-2019-qh14_dieu-178",
+   "topic": "Quyền và nghĩa vụ của tổ chức đại diện người lao động tại cơ sở trong"
+  },
+  {
+   "so_dieu": 179,
+   "article_id": "45-2019-qh14_dieu-179",
+   "topic": "Tranh chấp lao động"
+  },
+  {
+   "so_dieu": 180,
+   "article_id": "45-2019-qh14_dieu-180",
+   "topic": "Nguyên tắc giải quyết tranh chấp lao động"
+  },
+  {
+   "so_dieu": 181,
+   "article_id": "45-2019-qh14_dieu-181",
+   "topic": "Trách nhiệm của cơ quan, tổ chức trong giải quyết tranh chấp lao động"
+  },
+  {
+   "so_dieu": 182,
+   "article_id": "45-2019-qh14_dieu-182",
+   "topic": "Quyền và nghĩa vụ của hai bên trong giải quyết tranh chấp lao động"
+  },
+  {
+   "so_dieu": 183,
+   "article_id": "45-2019-qh14_dieu-183",
+   "topic": "Quyền của cơ quan, tổ chức, cá nhân có thẩm quyền giải quyết tranh chấ"
+  },
+  {
+   "so_dieu": 184,
+   "article_id": "45-2019-qh14_dieu-184",
+   "topic": "Hòa giải viên lao động"
+  },
+  {
+   "so_dieu": 185,
+   "article_id": "45-2019-qh14_dieu-185",
+   "topic": "Hội đồng trọng tài lao động"
+  },
+  {
+   "so_dieu": 186,
+   "article_id": "45-2019-qh14_dieu-186",
+   "topic": "Cấm hành động đơn phương trong khi tranh chấp lao động đang được giải"
+  },
+  {
+   "so_dieu": 187,
+   "article_id": "45-2019-qh14_dieu-187",
+   "topic": "Thẩm quyền giải quyết tranh chấp lao động cá nhân"
+  },
+  {
+   "so_dieu": 188,
+   "article_id": "45-2019-qh14_dieu-188",
+   "topic": "Trình tự, thủ tục hòa giải tranh chấp lao động cá nhân của hòa giải vi"
+  },
+  {
+   "so_dieu": 189,
+   "article_id": "45-2019-qh14_dieu-189",
+   "topic": "Giải quyết tranh chấp lao động cá nhân của Hội đồng trọng tài lao động"
+  },
+  {
+   "so_dieu": 190,
+   "article_id": "45-2019-qh14_dieu-190",
+   "topic": "Thời hiệu yêu cầu giải quyết tranh chấp lao động cá nhân"
+  },
+  {
+   "so_dieu": 191,
+   "article_id": "45-2019-qh14_dieu-191",
+   "topic": "Thẩm quyền giải quyết tranh chấp lao động tập thể về quyền"
+  },
+  {
+   "so_dieu": 192,
+   "article_id": "45-2019-qh14_dieu-192",
+   "topic": "Trình tự, thủ tục giải quyết tranh chấp lao động tập thể về quyền"
+  },
+  {
+   "so_dieu": 193,
+   "article_id": "45-2019-qh14_dieu-193",
+   "topic": "Giải quyết tranh chấp lao động tập thể về quyền của Hội đồng trọng tài"
+  },
+  {
+   "so_dieu": 194,
+   "article_id": "45-2019-qh14_dieu-194",
+   "topic": "Thời hiệu yêu cầu giải quyết tranh chấp lao động tập thể về quyền"
+  },
+  {
+   "so_dieu": 195,
+   "article_id": "45-2019-qh14_dieu-195",
+   "topic": "Thẩm quyền giải quyết tranh chấp lao động tập thể về lợi ích"
+  },
+  {
+   "so_dieu": 196,
+   "article_id": "45-2019-qh14_dieu-196",
+   "topic": "Trình tự, thủ tục giải quyết tranh chấp lao động tập thể về lợi ích"
+  },
+  {
+   "so_dieu": 197,
+   "article_id": "45-2019-qh14_dieu-197",
+   "topic": "Giải quyết tranh chấp lao động tập thể về lợi ích của Hội đồng trọng t"
+  },
+  {
+   "so_dieu": 198,
+   "article_id": "45-2019-qh14_dieu-198",
+   "topic": "Đình công"
+  },
+  {
+   "so_dieu": 199,
+   "article_id": "45-2019-qh14_dieu-199",
+   "topic": "Trường hợp người lao động có quyền đình công"
+  },
+  {
+   "so_dieu": 200,
+   "article_id": "45-2019-qh14_dieu-200",
+   "topic": "Trình tự đình công"
+  },
+  {
+   "so_dieu": 201,
+   "article_id": "45-2019-qh14_dieu-201",
+   "topic": "Lấy ý kiến về đình công"
+  },
+  {
+   "so_dieu": 202,
+   "article_id": "45-2019-qh14_dieu-202",
+   "topic": "Quyết định đình công và thông báo thời điểm bắt đầu đình công"
+  },
+  {
+   "so_dieu": 203,
+   "article_id": "45-2019-qh14_dieu-203",
+   "topic": "Quyền của các bên trước và trong quá trình đình công"
+  },
+  {
+   "so_dieu": 204,
+   "article_id": "45-2019-qh14_dieu-204",
+   "topic": "Trường hợp đình công bất hợp pháp"
+  },
+  {
+   "so_dieu": 205,
+   "article_id": "45-2019-qh14_dieu-205",
+   "topic": "Thông báo quyết định đóng cửa tạm thời nơi làm việc"
+  },
+  {
+   "so_dieu": 206,
+   "article_id": "45-2019-qh14_dieu-206",
+   "topic": "Trường hợp cấm đóng cửa tạm thời nơi làm việc"
+  },
+  {
+   "so_dieu": 207,
+   "article_id": "45-2019-qh14_dieu-207",
+   "topic": "Tiền lương và các quyền lợi hợp pháp khác của người lao động trong thờ"
+  },
+  {
+   "so_dieu": 208,
+   "article_id": "45-2019-qh14_dieu-208",
+   "topic": "Các hành vi bị nghiêm cấm trước, trong và sau khi đình công"
+  },
+  {
+   "so_dieu": 209,
+   "article_id": "45-2019-qh14_dieu-209",
+   "topic": "Nơi sử dụng lao động không được đình công"
+  },
+  {
+   "so_dieu": 210,
+   "article_id": "45-2019-qh14_dieu-210",
+   "topic": "Quyết định hoãn, ngừng đình công"
+  },
+  {
+   "so_dieu": 211,
+   "article_id": "45-2019-qh14_dieu-211",
+   "topic": "Xử lý cuộc đình công không đúng trình tự, thủ tục"
+  },
+  {
+   "so_dieu": 212,
+   "article_id": "45-2019-qh14_dieu-212",
+   "topic": "Nội dung quản lý nhà nước về lao động"
+  },
+  {
+   "so_dieu": 213,
+   "article_id": "45-2019-qh14_dieu-213",
+   "topic": "Thẩm quyền quản lý nhà nước về lao động"
+  },
+  {
+   "so_dieu": 214,
+   "article_id": "45-2019-qh14_dieu-214",
+   "topic": "Nội dung thanh tra lao động"
+  },
+  {
+   "so_dieu": 215,
+   "article_id": "45-2019-qh14_dieu-215",
+   "topic": "Thanh tra chuyên ngành về lao động"
+  },
+  {
+   "so_dieu": 216,
+   "article_id": "45-2019-qh14_dieu-216",
+   "topic": "Quyền của thanh tra lao động"
+  },
+  {
+   "so_dieu": 217,
+   "article_id": "45-2019-qh14_dieu-217",
+   "topic": "Xử lý vi phạm"
+  },
+  {
+   "so_dieu": 218,
+   "article_id": "45-2019-qh14_dieu-218",
+   "topic": "Miễn, giảm thủ tục đối với trường hợp sử dụng dưới 10 lao động"
+  },
+  {
+   "so_dieu": 219,
+   "article_id": "45-2019-qh14_dieu-219",
+   "topic": "Sửa đổi, bổ sung một số điều của các luật có liên quan đến lao động"
+  },
+  {
+   "so_dieu": 220,
+   "article_id": "45-2019-qh14_dieu-220",
+   "topic": "Hiệu lực thi hành"
+  }
+ ],
+ "50-2024-qh15": [
+  {
+   "so_dieu": 1,
+   "article_id": "50-2024-qh15_dieu-1",
+   "topic": "Công đoàn Việt Nam"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "50-2024-qh15_dieu-2",
+   "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "50-2024-qh15_dieu-3",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "50-2024-qh15_dieu-4",
+   "topic": "Giải thích từ ngữ"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "50-2024-qh15_dieu-5",
+   "topic": "Quyền thành lập, gia nhập và hoạt động công đoàn"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "50-2024-qh15_dieu-6",
+   "topic": "Việc gia nhập Công đoàn Việt Nam của tổ chức của người lao động tại doanh nghiệp"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "50-2024-qh15_dieu-7",
+   "topic": "Nguyên tắc tổ chức và hoạt động của Công đoàn Việt Nam"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "50-2024-qh15_dieu-8",
+   "topic": "Hệ thống tổ chức của Công đoàn Việt Nam"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "50-2024-qh15_dieu-9",
+   "topic": "Hợp tác quốc tế về công đoàn"
+  },
+  {
+   "so_dieu": 10,
+   "article_id": "50-2024-qh15_dieu-10",
+   "topic": "Các hành vi bị nghiêm cấm"
+  },
+  {
+   "so_dieu": 11,
+   "article_id": "50-2024-qh15_dieu-11",
+   "topic": "Đại diện, chăm lo và bảo vệ quyền, lợi ích hợp pháp, chính đáng của đoàn viên cô"
+  },
+  {
+   "so_dieu": 12,
+   "article_id": "50-2024-qh15_dieu-12",
+   "topic": "Tham gia quản lý nhà nước, quản lý kinh tế - xã hội"
+  },
+  {
+   "so_dieu": 13,
+   "article_id": "50-2024-qh15_dieu-13",
+   "topic": "Trình dự án luật, pháp lệnh, nghị quyết và kiến nghị xây dựng pháp luật"
+  },
+  {
+   "so_dieu": 14,
+   "article_id": "50-2024-qh15_dieu-14",
+   "topic": "Tham dự kỳ họp, phiên họp, cuộc họp và hội nghị"
+  },
+  {
+   "so_dieu": 15,
+   "article_id": "50-2024-qh15_dieu-15",
+   "topic": "Tham gia kiểm tra, thanh tra hoạt động của cơ quan, tổ chức, đơn vị, doanh nghiệ"
+  },
+  {
+   "so_dieu": 16,
+   "article_id": "50-2024-qh15_dieu-16",
+   "topic": "Giám sát của Công đoàn"
+  },
+  {
+   "so_dieu": 17,
+   "article_id": "50-2024-qh15_dieu-17",
+   "topic": "Phản biện xã hội của Công đoàn"
+  },
+  {
+   "so_dieu": 18,
+   "article_id": "50-2024-qh15_dieu-18",
+   "topic": "Tuyên truyền, vận động, giáo dục người lao động"
+  },
+  {
+   "so_dieu": 19,
+   "article_id": "50-2024-qh15_dieu-19",
+   "topic": "Phát triển đoàn viên công đoàn, công đoàn cơ sở, nghiệp đoàn cơ sở"
+  },
+  {
+   "so_dieu": 20,
+   "article_id": "50-2024-qh15_dieu-20",
+   "topic": "Quyền, trách nhiệm của Công đoàn đối với người lao động ở nơi chưa có tổ chức đạ"
+  },
+  {
+   "so_dieu": 21,
+   "article_id": "50-2024-qh15_dieu-21",
+   "topic": "Quyền của đoàn viên công đoàn"
+  },
+  {
+   "so_dieu": 22,
+   "article_id": "50-2024-qh15_dieu-22",
+   "topic": "Trách nhiệm của đoàn viên công đoàn"
+  },
+  {
+   "so_dieu": 23,
+   "article_id": "50-2024-qh15_dieu-23",
+   "topic": "Trách nhiệm của Nhà nước đối với Công đoàn"
+  },
+  {
+   "so_dieu": 24,
+   "article_id": "50-2024-qh15_dieu-24",
+   "topic": "Quan hệ giữa Công đoàn với Nhà nước, với người sử dụng lao động"
+  },
+  {
+   "so_dieu": 25,
+   "article_id": "50-2024-qh15_dieu-25",
+   "topic": "Trách nhiệm của người sử dụng lao động đối với Công đoàn"
+  },
+  {
+   "so_dieu": 26,
+   "article_id": "50-2024-qh15_dieu-26",
+   "topic": "Bảo đảm về tổ chức bộ máy, cán bộ công đoàn"
+  },
+  {
+   "so_dieu": 27,
+   "article_id": "50-2024-qh15_dieu-27",
+   "topic": "Bảo đảm điều kiện hoạt động công đoàn"
+  },
+  {
+   "so_dieu": 28,
+   "article_id": "50-2024-qh15_dieu-28",
+   "topic": "Bảo đảm cho cán bộ công đoàn"
+  },
+  {
+   "so_dieu": 29,
+   "article_id": "50-2024-qh15_dieu-29",
+   "topic": "Tài chính công đoàn"
+  },
+  {
+   "so_dieu": 30,
+   "article_id": "50-2024-qh15_dieu-30",
+   "topic": "Miễn, giảm, tạm dừng đóng kinh phí công đoàn"
+  },
+  {
+   "so_dieu": 31,
+   "article_id": "50-2024-qh15_dieu-31",
+   "topic": "Quản lý, sử dụng tài chính công đoàn"
+  },
+  {
+   "so_dieu": 32,
+   "article_id": "50-2024-qh15_dieu-32",
+   "topic": "Tài sản công đoàn"
+  },
+  {
+   "so_dieu": 33,
+   "article_id": "50-2024-qh15_dieu-33",
+   "topic": "Kiểm tra, thanh tra, kiểm toán, giám sát tài chính công đoàn"
+  },
+  {
+   "so_dieu": 34,
+   "article_id": "50-2024-qh15_dieu-34",
+   "topic": "Công khai tài chính công đoàn"
+  },
+  {
+   "so_dieu": 35,
+   "article_id": "50-2024-qh15_dieu-35",
+   "topic": "Giải quyết tranh chấp về quyền công đoàn"
+  },
+  {
+   "so_dieu": 36,
+   "article_id": "50-2024-qh15_dieu-36",
+   "topic": "Xử lý vi phạm pháp luật về công đoàn"
+  },
+  {
+   "so_dieu": 37,
+   "article_id": "50-2024-qh15_dieu-37",
+   "topic": "Hiệu lực thi hành"
   }
  ],
  "51-2024-qh15": [
@@ -3981,6 +4781,46 @@
    "topic": "Phạm vi điều chỉnh"
   },
   {
+   "so_dieu": 2,
+   "article_id": "74-2025-qh15_dieu-2",
+   "topic": "Giải thích từ ngữ"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "74-2025-qh15_dieu-3",
+   "topic": "Nguyên tắc về việc làm"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "74-2025-qh15_dieu-4",
+   "topic": "Chính sách của Nhà nước về việc làm"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "74-2025-qh15_dieu-5",
+   "topic": "Những hành vi bị nghiêm cấm"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "74-2025-qh15_dieu-6",
+   "topic": "Quản lý nhà nước về việc làm"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "74-2025-qh15_dieu-7",
+   "topic": "Trách nhiệm của cơ quan, tổ chức và cá nhân về việc làm"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "74-2025-qh15_dieu-8",
+   "topic": "Tín dụng chính sách về giải quyết việc làm"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "74-2025-qh15_dieu-9",
+   "topic": "Chính sách cho vay giải quyết việc làm"
+  },
+  {
    "so_dieu": 10,
    "article_id": "74-2025-qh15_dieu-10",
    "topic": "Chính sách hỗ trợ chuyển đổi nghề nghiệp, việc làm cho người lao động"
@@ -4029,11 +4869,6 @@
    "so_dieu": 19,
    "article_id": "74-2025-qh15_dieu-19",
    "topic": "Hệ thống thông tin thị trường lao động"
-  },
-  {
-   "so_dieu": 2,
-   "article_id": "74-2025-qh15_dieu-2",
-   "topic": "Giải thích từ ngữ"
   },
   {
    "so_dieu": 20,
@@ -4086,11 +4921,6 @@
    "topic": "Nguyên tắc bảo hiểm thất nghiệp"
   },
   {
-   "so_dieu": 3,
-   "article_id": "74-2025-qh15_dieu-3",
-   "topic": "Nguyên tắc về việc làm"
-  },
-  {
    "so_dieu": 30,
    "article_id": "74-2025-qh15_dieu-30",
    "topic": "Các chế độ bảo hiểm thất nghiệp"
@@ -4139,11 +4969,6 @@
    "so_dieu": 39,
    "article_id": "74-2025-qh15_dieu-39",
    "topic": "Mức hưởng, thời gian hưởng, thời điểm hưởng và hồ sơ, trình tự, thủ tụ"
-  },
-  {
-   "so_dieu": 4,
-   "article_id": "74-2025-qh15_dieu-4",
-   "topic": "Chính sách của Nhà nước về việc làm"
   },
   {
    "so_dieu": 40,
@@ -4196,11 +5021,6 @@
    "topic": "Quyền khiếu nại về bảo hiểm thất nghiệp"
   },
   {
-   "so_dieu": 5,
-   "article_id": "74-2025-qh15_dieu-5",
-   "topic": "Những hành vi bị nghiêm cấm"
-  },
-  {
    "so_dieu": 50,
    "article_id": "74-2025-qh15_dieu-50",
    "topic": "Khiếu nại và giải quyết khiếu nại đối với quyết định hành chính, hành"
@@ -4229,26 +5049,6 @@
    "so_dieu": 55,
    "article_id": "74-2025-qh15_dieu-55",
    "topic": "Quy định chuyển tiếp"
-  },
-  {
-   "so_dieu": 6,
-   "article_id": "74-2025-qh15_dieu-6",
-   "topic": "Quản lý nhà nước về việc làm"
-  },
-  {
-   "so_dieu": 7,
-   "article_id": "74-2025-qh15_dieu-7",
-   "topic": "Trách nhiệm của cơ quan, tổ chức và cá nhân về việc làm"
-  },
-  {
-   "so_dieu": 8,
-   "article_id": "74-2025-qh15_dieu-8",
-   "topic": "Tín dụng chính sách về giải quyết việc làm"
-  },
-  {
-   "so_dieu": 9,
-   "article_id": "74-2025-qh15_dieu-9",
-   "topic": "Chính sách cho vay giải quyết việc làm"
   }
  ],
  "84-2015-qh13": [
@@ -4256,6 +5056,46 @@
    "so_dieu": 1,
    "article_id": "84-2015-qh13_dieu-1",
    "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "84-2015-qh13_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "84-2015-qh13_dieu-3",
+   "topic": "Giải thích từ ngữ"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "84-2015-qh13_dieu-4",
+   "topic": "Chính sách của Nhà nước về an toàn, vệ sinh lao động"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "84-2015-qh13_dieu-5",
+   "topic": "Nguyên tắc bảo đảm an toàn, vệ sinh lao động"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "84-2015-qh13_dieu-6",
+   "topic": "Quyền và nghĩa vụ về an toàn, vệ sinh lao động của người lao động"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "84-2015-qh13_dieu-7",
+   "topic": "Quyền và nghĩa vụ về an toàn, vệ sinh lao động của người sử dụng lao đ"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "84-2015-qh13_dieu-8",
+   "topic": "Quyền, trách nhiệm của Mặt trận Tổ quốc Việt Nam, các tổ chức thành vi"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "84-2015-qh13_dieu-9",
+   "topic": "Quyền, trách nhiệm của tổ chức công đoàn trong công tác an toàn, vệ si"
   },
   {
    "so_dieu": 10,
@@ -4308,11 +5148,6 @@
    "topic": "Biện pháp xử lý sự cố kỹ thuật gây mất an toàn, vệ sinh lao động nghiê"
   },
   {
-   "so_dieu": 2,
-   "article_id": "84-2015-qh13_dieu-2",
-   "topic": "Đối tượng áp dụng"
-  },
-  {
    "so_dieu": 20,
    "article_id": "84-2015-qh13_dieu-20",
    "topic": "Cải thiện điều kiện lao động, xây dựng văn hóa an toàn lao động"
@@ -4361,11 +5196,6 @@
    "so_dieu": 29,
    "article_id": "84-2015-qh13_dieu-29",
    "topic": "Lập phương án bảo đảm an toàn, vệ sinh lao động khi xây dựng mới, mở r"
-  },
-  {
-   "so_dieu": 3,
-   "article_id": "84-2015-qh13_dieu-3",
-   "topic": "Giải thích từ ngữ"
   },
   {
    "so_dieu": 30,
@@ -4418,11 +5248,6 @@
    "topic": "Trách nhiệm của người sử dụng lao động về bồi thường, trợ cấp trong nh"
   },
   {
-   "so_dieu": 4,
-   "article_id": "84-2015-qh13_dieu-4",
-   "topic": "Chính sách của Nhà nước về an toàn, vệ sinh lao động"
-  },
-  {
    "so_dieu": 40,
    "article_id": "84-2015-qh13_dieu-40",
    "topic": "Trường hợp người lao động không được hưởng chế độ từ người sử dụng lao"
@@ -4471,11 +5296,6 @@
    "so_dieu": 49,
    "article_id": "84-2015-qh13_dieu-49",
    "topic": "Trợ cấp hằng tháng"
-  },
-  {
-   "so_dieu": 5,
-   "article_id": "84-2015-qh13_dieu-5",
-   "topic": "Nguyên tắc bảo đảm an toàn, vệ sinh lao động"
   },
   {
    "so_dieu": 50,
@@ -4528,11 +5348,6 @@
    "topic": "Giải quyết hưởng chế độ bảo hiểm tai nạn lao động, bệnh nghề nghiệp"
   },
   {
-   "so_dieu": 6,
-   "article_id": "84-2015-qh13_dieu-6",
-   "topic": "Quyền và nghĩa vụ về an toàn, vệ sinh lao động của người lao động"
-  },
-  {
    "so_dieu": 60,
    "article_id": "84-2015-qh13_dieu-60",
    "topic": "Giải quyết hưởng trợ cấp dưỡng sức, phục hồi sức khỏe sau tai nạn lao"
@@ -4581,11 +5396,6 @@
    "so_dieu": 69,
    "article_id": "84-2015-qh13_dieu-69",
    "topic": "An toàn, vệ sinh lao động đối với người lao động nhận công việc về làm"
-  },
-  {
-   "so_dieu": 7,
-   "article_id": "84-2015-qh13_dieu-7",
-   "topic": "Quyền và nghĩa vụ về an toàn, vệ sinh lao động của người sử dụng lao đ"
   },
   {
    "so_dieu": 70,
@@ -4638,11 +5448,6 @@
    "topic": "Tổ chức lực lượng ứng cứu"
   },
   {
-   "so_dieu": 8,
-   "article_id": "84-2015-qh13_dieu-8",
-   "topic": "Quyền, trách nhiệm của Mặt trận Tổ quốc Việt Nam, các tổ chức thành vi"
-  },
-  {
    "so_dieu": 80,
    "article_id": "84-2015-qh13_dieu-80",
    "topic": "Tự kiểm tra an toàn, vệ sinh lao động"
@@ -4693,11 +5498,6 @@
    "topic": "Thanh tra an toàn, vệ sinh lao động"
   },
   {
-   "so_dieu": 9,
-   "article_id": "84-2015-qh13_dieu-9",
-   "topic": "Quyền, trách nhiệm của tổ chức công đoàn trong công tác an toàn, vệ si"
-  },
-  {
    "so_dieu": 90,
    "article_id": "84-2015-qh13_dieu-90",
    "topic": "Xử lý vi phạm pháp luật về an toàn, vệ sinh lao động"
@@ -4718,11 +5518,83 @@
    "topic": "Quy định chi tiết"
   }
  ],
+ "87-2026-tt-btc": [
+  {
+   "so_dieu": 1,
+   "article_id": "87-2026-tt-btc_dieu-1",
+   "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "87-2026-tt-btc_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "87-2026-tt-btc_dieu-3",
+   "topic": "Mức thu nhập làm căn cứ xác định người phụ thuộc mà người nộp thuế được áp dụng"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "87-2026-tt-btc_dieu-4",
+   "topic": "Hồ sơ xác định người phụ thuộc được giảm trừ gia cảnh quy định tại khoản 6 Điều"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "87-2026-tt-btc_dieu-5",
+   "topic": "Thuế thu nhập cá nhân đối với chuyển nhượng chứng khoán phái sinh quy định tại k"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "87-2026-tt-btc_dieu-6",
+   "topic": "Hiệu lực thi hành"
+  }
+ ],
  "88-2020-nd-cp": [
   {
    "so_dieu": 1,
    "article_id": "88-2020-nd-cp_dieu-1",
    "topic": "Phạm vi điều chỉnh"
+  },
+  {
+   "so_dieu": 2,
+   "article_id": "88-2020-nd-cp_dieu-2",
+   "topic": "Đối tượng áp dụng"
+  },
+  {
+   "so_dieu": 3,
+   "article_id": "88-2020-nd-cp_dieu-3",
+   "topic": "Giải thích từ ngữ"
+  },
+  {
+   "so_dieu": 4,
+   "article_id": "88-2020-nd-cp_dieu-4",
+   "topic": "Chế độ bảo hiểm tai nạn lao động, bệnh nghề nghiệp đối với người lao đ"
+  },
+  {
+   "so_dieu": 5,
+   "article_id": "88-2020-nd-cp_dieu-5",
+   "topic": "Chế độ cho người lao động phát hiện bị bệnh nghề nghiệp khi đã nghỉ hư"
+  },
+  {
+   "so_dieu": 6,
+   "article_id": "88-2020-nd-cp_dieu-6",
+   "topic": "Hồ sơ giải quyết chế độ tử tuất theo quy định tại Điều 53 của Luật An"
+  },
+  {
+   "so_dieu": 7,
+   "article_id": "88-2020-nd-cp_dieu-7",
+   "topic": "Hồ sơ hưởng trợ cấp tai nạn lao động, bệnh nghề nghiệp đối với người b"
+  },
+  {
+   "so_dieu": 8,
+   "article_id": "88-2020-nd-cp_dieu-8",
+   "topic": "Hồ sơ đối với người bị tai nạn lao động, bệnh nghề nghiệp sau khi giám"
+  },
+  {
+   "so_dieu": 9,
+   "article_id": "88-2020-nd-cp_dieu-9",
+   "topic": "Ngày nghỉ dưỡng sức, phục hồi sức khỏe sau khi điều trị thương tật, bệ"
   },
   {
    "so_dieu": 10,
@@ -4775,11 +5647,6 @@
    "topic": "Trình tự giải quyết hỗ trợ kinh phí khám bệnh nghề nghiệp"
   },
   {
-   "so_dieu": 2,
-   "article_id": "88-2020-nd-cp_dieu-2",
-   "topic": "Đối tượng áp dụng"
-  },
-  {
    "so_dieu": 20,
    "article_id": "88-2020-nd-cp_dieu-20",
    "topic": "Điều kiện hỗ trợ kinh phí chữa bệnh nghề nghiệp cho người lao động"
@@ -4828,11 +5695,6 @@
    "so_dieu": 29,
    "article_id": "88-2020-nd-cp_dieu-29",
    "topic": "Mức hỗ trợ kinh phí và thời hạn điều tra lại các vụ tai nạn lao động,"
-  },
-  {
-   "so_dieu": 3,
-   "article_id": "88-2020-nd-cp_dieu-3",
-   "topic": "Giải thích từ ngữ"
   },
   {
    "so_dieu": 30,
@@ -4885,11 +5747,6 @@
    "topic": "Chi phí quản lý bảo hiểm tai nạn lao động, bệnh nghề nghiệp"
   },
   {
-   "so_dieu": 4,
-   "article_id": "88-2020-nd-cp_dieu-4",
-   "topic": "Chế độ bảo hiểm tai nạn lao động, bệnh nghề nghiệp đối với người lao đ"
-  },
-  {
    "so_dieu": 40,
    "article_id": "88-2020-nd-cp_dieu-40",
    "topic": "Trách nhiệm của Bộ Lao động - Thương binh và Xã hội"
@@ -4928,31 +5785,6 @@
    "so_dieu": 47,
    "article_id": "88-2020-nd-cp_dieu-47",
    "topic": "Tổ chức thực hiện"
-  },
-  {
-   "so_dieu": 5,
-   "article_id": "88-2020-nd-cp_dieu-5",
-   "topic": "Chế độ cho người lao động phát hiện bị bệnh nghề nghiệp khi đã nghỉ hư"
-  },
-  {
-   "so_dieu": 6,
-   "article_id": "88-2020-nd-cp_dieu-6",
-   "topic": "Hồ sơ giải quyết chế độ tử tuất theo quy định tại Điều 53 của Luật An"
-  },
-  {
-   "so_dieu": 7,
-   "article_id": "88-2020-nd-cp_dieu-7",
-   "topic": "Hồ sơ hưởng trợ cấp tai nạn lao động, bệnh nghề nghiệp đối với người b"
-  },
-  {
-   "so_dieu": 8,
-   "article_id": "88-2020-nd-cp_dieu-8",
-   "topic": "Hồ sơ đối với người bị tai nạn lao động, bệnh nghề nghiệp sau khi giám"
-  },
-  {
-   "so_dieu": 9,
-   "article_id": "88-2020-nd-cp_dieu-9",
-   "topic": "Ngày nghỉ dưỡng sức, phục hồi sức khỏe sau khi điều trị thương tật, bệ"
   }
  ]
 }

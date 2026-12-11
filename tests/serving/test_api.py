@@ -715,3 +715,24 @@ def test_condense_bo_nhan_cau_hoi_day_du_va_ngoac_kep(monkeypatch):
     monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value="CÂU HỎI ĐẦY ĐỦ: “Lương thử việc bao nhiêu?”"))
     history = [api.ChatTurn(role="user", content="Thử việc bao lâu?")]
     assert api._condense_question("lương thì sao?", history) == ("Lương thử việc bao nhiêu?", False)
+
+
+@pytest.mark.parametrize("raw, expected", [
+    ("Câu hỏi đã viết lại: Làm thêm ngày lễ được trả lương thế nào?", "Làm thêm ngày lễ được trả lương thế nào?"),
+    ("Viết lại: Làm thêm ngày lễ được trả lương thế nào?", "Làm thêm ngày lễ được trả lương thế nào?"),
+    ("Câu hỏi về lương: bao nhiêu?", "Câu hỏi về lương: bao nhiêu?"),  # khong phai nhan -> giu
+])
+def test_condense_label_re_cac_bien_the(raw, expected):
+    assert api._CONDENSE_LABEL_RE.sub("", raw) == expected
+
+
+def test_condense_prompt_co_vi_du_va_giu_y_dang_hoi():
+    p = api._CONDENSE_PROMPT.format(history="h", question="q")
+    assert "VÍ DỤ" in p and "GIỮ NGUYÊN" in p and api._EXPLAIN_AGAIN in p
+
+
+def test_condense_marker_o_dong_sau_khong_tinh_la_giai_thich_lai(monkeypatch):
+    out = "Lương thử việc được trả bao nhiêu?\n- Tin nhắn mới: \"em vẫn chưa hiểu\" -> GIAI_THICH_LAI"
+    monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value=out))
+    history = [api.ChatTurn(role="user", content="Thử việc bao lâu?")]
+    assert api._condense_question("lương thì sao?", history) == ("Lương thử việc được trả bao nhiêu?", False)

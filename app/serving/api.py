@@ -555,14 +555,29 @@ _CONDENSE_PROMPT = (
     "NHẮN MỚI của người lao động.\n"
     "Viết lại TIN NHẮN MỚI thành MỘT câu hỏi đầy đủ, đọc riêng vẫn hiểu (thay "
     "\"thế\", \"vậy\", \"trường hợp đó\"... bằng nội dung cụ thể đang bàn).\n"
+    "GIỮ NGUYÊN điều TIN NHẮN MỚI đang hỏi (tiền, thời hạn, điều kiện...); hội "
+    "thoại chỉ dùng để bổ sung chủ đề. KHÔNG lặp lại câu hỏi cũ.\n"
     "Nếu TIN NHẮN MỚI chỉ nhờ giải thích lại / nói dễ hiểu hơn câu trả lời trước "
     f"mà KHÔNG hỏi thêm điều gì mới: in ĐÚNG chữ {_EXPLAIN_AGAIN}.\n"
-    "Chỉ in câu hỏi đã viết lại, không giải thích.\n\n"
+    "Chỉ in câu hỏi đã viết lại bằng tiếng Việt, không giải thích.\n\n"
+    # Vi du co y KHAC chu de bo eval followup (tranh ro ri dap an vao prompt).
+    "VÍ DỤ:\n"
+    "- Hội thoại: hỏi làm 1 năm được nghỉ phép năm mấy ngày (đáp 12 ngày). "
+    "Tin nhắn mới: \"thế không nghỉ hết thì sao?\" -> Không nghỉ hết ngày nghỉ "
+    "phép năm thì người lao động có được trả tiền cho những ngày chưa nghỉ không?\n"
+    "- Hội thoại: hỏi mỗi tháng được làm thêm tối đa bao nhiêu giờ. Tin nhắn "
+    "mới: \"còn cả năm?\" -> Người lao động được làm thêm tối đa bao nhiêu giờ "
+    "trong một năm?\n"
+    "- Hội thoại: hỏi hợp đồng lao động phải có nội dung gì. Tin nhắn mới: "
+    f"\"em vẫn chưa hiểu\" -> {_EXPLAIN_AGAIN}\n\n"
     "HỘI THOẠI:\n{history}\n\nTIN NHẮN MỚI: {question}\n\nCÂU HỎI ĐẦY ĐỦ:"
 )
 
 
-_CONDENSE_LABEL_RE = re.compile(r"^\s*CÂU HỎI( ĐẦY ĐỦ)?\s*:\s*", re.IGNORECASE)
+# 7b hay tu them nhan: "Câu hỏi đầy đủ:", "Câu hỏi đã viết lại:", "Viết lại:"...
+_CONDENSE_LABEL_RE = re.compile(
+    r"^\s*(?:câu hỏi(?: đầy đủ| đã viết lại| viết lại| mới)?|viết lại)\s*:\s*", re.IGNORECASE
+)
 
 
 def _fold_accents(text: str) -> str:
@@ -589,13 +604,15 @@ def _condense_question(question: str, history: list[ChatTurn]) -> tuple[str, boo
         out = _call_ollama(_CONDENSE_PROMPT.format(history=convo, question=question)).strip()
     except Exception:
         return question, False
-    if _EXPLAIN_AGAIN in _fold_accents(out).upper():
+    first_line = next((ln for ln in out.splitlines() if ln.strip()), "")
+    # Chi xet dong dau: 7b doi khi chep lai vi du (co marker) o cac dong sau.
+    if _EXPLAIN_AGAIN in _fold_accents(first_line).upper():
         idx = next((i for i in range(len(recent) - 1, -1, -1) if recent[i].role == "user"), None)
         if idx is None:
             return question, True
         # Luot truoc co the CHINH NO la cau noi tiep -> viet lai theo lich su truoc no.
         return _condense_question(recent[idx].content, recent[:idx])[0], True
-    standalone = _CONDENSE_LABEL_RE.sub("", out.split("\n")[0]).strip().strip('"“”')
+    standalone = _CONDENSE_LABEL_RE.sub("", first_line).strip().strip('"“”')
     return (standalone or question), False
 
 

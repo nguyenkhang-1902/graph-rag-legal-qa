@@ -364,3 +364,38 @@ Còn lại: 7b vẫn dồn trích dẫn (cả 10 khối một dòng) và đôi k
 | Retrieval | 85% | 89% |
 
 Gold-cited **không giảm** → điều luật đúng thường nằm trong 3 khối đầu của chuỗi dồn. Gold-cited/retrieval vẫn trong dải dao động HyDE (bộ 20: 1 câu = 5 điểm) — precision tăng 11 điểm là vượt dao động.
+
+## 📊 Eval lớn + câu nhiều ý + hỏi nối tiếp (2026-12-11, máy cty, HyDE + reranker bật)
+
+### Eval lớn (`--sets big`, 145 câu có gold + 15 ngoài phạm vi)
+| Bộ | Retrieval | Gold được trích | Câu trích ĐỦ | Bịa trích | Số liệu không căn cứ | Precision |
+|---|---|---|---|---|---|---|
+| QA BHXH (95) | 94% | 86% | **88%** | 1 | 6 | 46% |
+| EVAL BHXH (30) | 100% | 94% | **93%** | 0 | 1 | 36% |
+| Bộ 20 đa-điều (chạy lại) | 84% | 69% | **45%** | 0 | ⚠️ 9 | 51% |
+| Ngoài phạm vi (15) | — | — | **từ chối đúng 15/15** | — | — | — |
+
+- Câu 1 ý đã tốt (~90% trích đủ); câu cần ghép nhiều Điều còn yếu ở **generation** (retrieval 84% → trích 69%).
+- Precision thấp là **cận dưới**: gold thường 1 Điều/câu, model trích 2–3 Điều liên quan thật.
+- ⚠️ Bộ 20: 9/20 câu có số liệu không căn cứ — câu đa-điều hay phải suy luận số → 🔜 soát từng câu.
+- 🐛 Lần chạy đầu bộ 20 có 11/20 câu `timed out` do máy cạn RAM (game chạy song song, Ollama bị nạp lại) → luôn kiểm dòng "câu lỗi" trước khi đọc số.
+
+### Câu nhiều ý (`--sets multipart`, 15 câu / 32 ý)
+Ý được trả lời **27/32 (84%)**; câu trích đủ mọi ý 8/15; 0 bịa, 0 số liệu không căn cứ.
+
+### Hỏi nối tiếp (`--sets followup`, 10 hội thoại) — query condensation
+| | Không lịch sử | Có lịch sử v1 | **Có lịch sử v2 (few-shot)** |
+|---|---|---|---|
+| Gold được trích | 25% | 42% | **50%** |
+| Câu trích ĐỦ | 2/10 | 4/10 | **5/10** |
+| Viết lại đúng ý | — | 6/10 | **8/10** |
+
+v2 = prompt condense thêm 3 ví dụ (chủ đề KHÁC bộ eval để tránh rò đáp án) + luật "GIỮ NGUYÊN điều tin nhắn mới đang hỏi" + nhãn "Câu hỏi đã viết lại:" cũng bị lọc. Sửa được: hỏi lương bị viết lại thành câu thời hạn thử việc cũ; nhãn dính; chữ "Cada" lạc ngôn ngữ. Còn lại: 1 câu đổi nghĩa (quỹ BHTNLĐ → "quỹ BHYT"), 2 câu viết đúng nhưng **retrieval** trượt (nghỉ 2 ngày → Điều 125; chăm con ốm → Điều 45). Mẫu 10 câu = mỗi câu 10 điểm → chỉ là tín hiệu.
+
+### Độ dài hội thoại thực tế → bộ eval hội thoại dài
+| Nguồn | Lượt/hội thoại |
+|---|---|
+| LMSYS-Chat-1M, WildChat (log thật) | 2,0–2,5 (~3,7% > 10 lượt) |
+| QReCC / MTRAG (bộ chuẩn) | ~6 / 7,7 |
+
+→ Đa số hội thoại thật ngắn; 5–10 lượt là phần đuôi khó mà benchmark ngành nhắm vào. ⚠️ Điểm mù: condense chỉ thấy 6 tin nhắn gần nhất (~3 lượt) → "quay lại chuyện lúc đầu" ở lượt 7+ sẽ mất. Đã soạn `prompt_soan_hoi_thoai_dai.md` (20 hội thoại × 5–10 lượt, loại lượt: hỏi tiếp / đổi chủ đề / quay lại / giải thích lại / đính chính / nhiều ý / ngoài phạm vi) và dựng lại `data/eval/_corpus_index.json` đủ 24 văn bản / 1148 Điều.
