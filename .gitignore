@@ -33,3 +33,9 @@ scripts/dev/auto-pull.log
 # archify visual-check sidecars (regenerable evidence)
 docs/diagrams/*.visual-check.*
 docs/diagrams/*.png
+
+# Local Claude Code state + experiment outputs/caches
+.claude/
+out/
+scripts/.poc_*
+scripts/.eval_answer_quality.json

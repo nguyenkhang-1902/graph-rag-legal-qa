@@ -1,0 +1,465 @@
+{
+  "_note": "Nguyen lieu soan cau multi-hop; dap an=gold_b, dien dat theo 1 citer A.",
+  "candidates": [
+    {
+      "gold_b": "41-2024-qh15_dieu-2",
+      "b_indeg_crossdoc": 23,
+      "b_text": "Đối tượng tham gia bảo hiểm xã hội bắt buộc và bảo hiểm xã hội tự nguyện\n1. Người lao động là công dân Việt Nam thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc bao gồm:\n\na) Người làm việc theo hợp đ",
+      "citers_a": [
+        {
+          "aid": "84-2015-qh13_dieu-43",
+          "a_text": "Đối tượng áp dụng chế độ bảo hiểm tai nạn lao động, bệnh nghề nghiệp\n1. Đối tượng áp dụng chế độ bảo hiểm tai nạn lao động, bệnh nghề nghiệp theo quy định tại Mục này là người lao động tham gia bảo hi"
+        },
+        {
+          "aid": "157-2025-nd-cp_dieu-2",
+          "a_text": "Đối tượng áp dụng\n1. Người lao động quy định tại điểm d, điểm đ khoản 1 Điều 2 Luật Bảo hiểm xã hội.\n\n2. Người lao động quy định tại điểm e khoản 1 Điều 2 Luật Bảo hiểm xã hội.\n\n3. Người lao động quy "
+        },
+        {
+          "aid": "157-2025-nd-cp_dieu-6",
+          "a_text": "Tiền lương làm căn cứ đóng bảo hiểm xã hội của đối tượng quy định tại điểm đ, điểm e khoản 1 Điều 2 Luật Bảo hiểm xã hội\n1. Tiền lương tháng làm căn cứ đóng bảo hiểm xã hội của người lao động quy định"
+        },
+        {
+          "aid": "157-2025-nd-cp_dieu-8",
+          "a_text": "Mức đóng, phương thức, thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động, người sử dụng lao động trong Bộ Quốc phòng, Bộ Công an\nMức đóng, phương thức, thời hạn đóng bảo hiểm xã hội bắt buộc c"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-72",
+      "b_indeg_crossdoc": 12,
+      "b_text": "Mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần\n1. Người lao động thuộc đối tượng thực hiện chế độ tiền lương do Nhà nước quy định có toàn bộ thời gian đóng",
+      "citers_a": [
+        {
+          "aid": "159-2025-nd-cp_dieu-11",
+          "a_text": "Chế độ hưu trí đối với người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đóng bảo hiểm xã hội tự nguyện\n1. Người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đón"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-35",
+          "a_text": "Tính thời gian công tác đối với người lao động đi hợp tác lao động trước ngày 01 tháng 01 năm 1995\n1. Người lao động thuộc biên chế của các cơ quan nhà nước, tổ chức chính trị, tổ chức chính trị - xã "
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-23",
+          "a_text": "Thời gian hưởng trợ cấp hằng tháng\n1. Thời gian hưởng trợ cấp hằng tháng được xác định căn cứ vào thời gian đóng, căn cứ đóng bảo hiểm xã hội của người lao động và được tính theo công thức sau:\n\nTrong"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-17",
+          "a_text": "Chế độ hưu trí đối với người vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thời gian đóng bảo hiểm xã hội bắt buộc\n1. Người lao động vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thờ"
+        }
+      ]
+    },
+    {
+      "gold_b": "45-2019-qh14_dieu-169",
+      "b_indeg_crossdoc": 11,
+      "b_text": "Tuổi nghỉ hưu\n1. Người lao động bảo đảm điều kiện về thời gian đóng bảo hiểm xã hội theo quy định của pháp luật về bảo hiểm xã hội được hưởng lương hưu khi đủ tuổi nghỉ hưu.\n\n2. Tuổi nghỉ hưu của ngườ",
+      "citers_a": [
+        {
+          "aid": "41-2024-qh15_dieu-102",
+          "a_text": "Hưởng bảo hiểm xã hội một lần\n1. Đối tượng quy định tại khoản 4 Điều 2 của Luật này mà có yêu cầu thì được hưởng bảo hiểm xã hội một lần nếu thuộc một trong các trường hợp sau đây:\n\na) Đủ tuổi nghỉ hư"
+        },
+        {
+          "aid": "41-2024-qh15_dieu-98",
+          "a_text": "Đối tượng và điều kiện hưởng lương hưu\nNgười tham gia bảo hiểm xã hội tự nguyện được hưởng lương hưu khi đủ tuổi nghỉ hưu theo quy định tại khoản 2 Điều 169 của Bộ luật Lao động và có thời gian đóng b"
+        },
+        {
+          "aid": "41-2024-qh15_dieu-86",
+          "a_text": "Các trường hợp hưởng trợ cấp tuất hằng tháng\n1. Đối tượng quy định tại khoản 1 Điều 2 của Luật này khi chết hoặc bị Tòa án tuyên bố là đã chết thuộc một trong các trường hợp sau đây thì thân nhân quy "
+        },
+        {
+          "aid": "41-2024-qh15_dieu-64",
+          "a_text": "Đối tượng và điều kiện hưởng lương hưu\n1. Đối tượng quy định tại các điểm a, b, c, g, h, i, k, l, m và n khoản 1 và khoản 2 Điều 2 của Luật này khi nghỉ việc có thời gian đóng bảo hiểm xã hội bắt buộc"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-33",
+      "b_indeg_crossdoc": 9,
+      "b_text": "Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động\n1. Mức đóng và phương thức đóng của đối tượng quy định tại các điểm a, b, c, d, i, k và l khoản 1 và khoản 2 Điều 2 c",
+      "citers_a": [
+        {
+          "aid": "158-2025-nd-cp_dieu-14",
+          "a_text": "Hưởng bảo hiểm xã hội một lần\nHưởng bảo hiểm xã hội một lần thực hiện theo quy định tại Điều 70 của Luật Bảo hiểm xã hội và được quy định chi tiết như sau:\n\n1. Người lao động hưởng bảo hiểm xã hội một"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-11",
+          "a_text": "Tạm dừng đóng bảo hiểm xã hội bắt buộc theo quy định tại khoản 2 và 3 Điều 37 của Luật Bảo hiểm xã hội\n1. Cán bộ, công chức, viên chức đang tham gia bảo hiểm xã hội bắt buộc mà bị tạm giam, tạm đình c"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-10",
+          "a_text": "Tạm dừng đóng vào quỹ hưu trí và tử tuất theo quy định tại khoản 1 và khoản 3 Điều 37 của Luật Bảo hiểm xã hội\n1. Người sử dụng lao động được xem xét tạm dừng đóng vào quỹ hưu trí và tử tuất khi thuộc"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-9",
+          "a_text": "Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động, người sử dụng lao động\nMức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động, người sử "
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-64",
+      "b_indeg_crossdoc": 9,
+      "b_text": "Đối tượng và điều kiện hưởng lương hưu\n1. Đối tượng quy định tại các điểm a, b, c, g, h, i, k, l, m và n khoản 1 và khoản 2 Điều 2 của Luật này khi nghỉ việc có thời gian đóng bảo hiểm xã hội bắt buộc",
+      "citers_a": [
+        {
+          "aid": "159-2025-nd-cp_dieu-11",
+          "a_text": "Chế độ hưu trí đối với người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đóng bảo hiểm xã hội tự nguyện\n1. Người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đón"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-17",
+          "a_text": "Chế độ hưu trí đối với người vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thời gian đóng bảo hiểm xã hội bắt buộc\n1. Người lao động vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thờ"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-14",
+          "a_text": "Hưởng bảo hiểm xã hội một lần\nHưởng bảo hiểm xã hội một lần thực hiện theo quy định tại Điều 70 của Luật Bảo hiểm xã hội và được quy định chi tiết như sau:\n\n1. Người lao động hưởng bảo hiểm xã hội một"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-13",
+          "a_text": "Mức lương hưu hằng tháng\nMức lương hưu hằng tháng thực hiện theo quy định tại Điều 66 của Luật Bảo hiểm xã hội và được quy định chi tiết như sau:\n\n1. Mức lương hưu hằng tháng của người lao động được t"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-34",
+      "b_indeg_crossdoc": 9,
+      "b_text": "Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người sử dụng lao động\n1. Người sử dụng lao động hằng tháng đóng bảo hiểm xã hội bắt buộc tính trên tiền lương làm căn cứ đóng bảo h",
+      "citers_a": [
+        {
+          "aid": "88-2020-nd-cp_dieu-11",
+          "a_text": "Thời gian, tiền lương tháng làm căn cứ tính hưởng chế độ tai nạn lao động, bệnh nghề nghiệp\n1. Thời gian làm căn cứ tính hưởng chế độ tai nạn lao động, bệnh nghề nghiệp là tổng thời gian đóng bảo hiểm"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-14",
+          "a_text": "Hưởng bảo hiểm xã hội một lần\nHưởng bảo hiểm xã hội một lần thực hiện theo quy định tại Điều 70 của Luật Bảo hiểm xã hội và được quy định chi tiết như sau:\n\n1. Người lao động hưởng bảo hiểm xã hội một"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-11",
+          "a_text": "Tạm dừng đóng bảo hiểm xã hội bắt buộc theo quy định tại khoản 2 và 3 Điều 37 của Luật Bảo hiểm xã hội\n1. Cán bộ, công chức, viên chức đang tham gia bảo hiểm xã hội bắt buộc mà bị tạm giam, tạm đình c"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-10",
+          "a_text": "Tạm dừng đóng vào quỹ hưu trí và tử tuất theo quy định tại khoản 1 và khoản 3 Điều 37 của Luật Bảo hiểm xã hội\n1. Người sử dụng lao động được xem xét tạm dừng đóng vào quỹ hưu trí và tử tuất khi thuộc"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-85",
+      "b_indeg_crossdoc": 7,
+      "b_text": "Trợ cấp mai táng\n1. Người sau đây khi chết thì tổ chức, cá nhân lo mai táng được nhận một lần trợ cấp mai táng:\n\na) Đối tượng quy định tại khoản 1 và khoản 2 Điều 2 của Luật này có thời gian đóng bảo ",
+      "citers_a": [
+        {
+          "aid": "159-2025-nd-cp_dieu-12",
+          "a_text": "Chế độ tử tuất đối với người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đóng bảo hiểm xã hội tự nguyện\n1. Người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đón"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-33",
+          "a_text": "Chế độ tử tuất đối với thân nhân người đang hưởng trợ cấp mất sức lao động, đang hưởng trợ cấp hằng tháng sau khi đã hết thời hạn hưởng trợ cấp mất sức lao động, đang hưởng trợ cấp hằng tháng đối với "
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-25",
+          "a_text": "Chế độ đối với thân nhân người đang hưởng trợ cấp hằng tháng chết trước khi hết thời hạn hưởng trợ cấp\n1. Người lao động đang hưởng trợ cấp hằng tháng chết khi chưa hết thời hạn hưởng trợ cấp hằng thá"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-21",
+          "a_text": "Chế độ tử tuất đối với người vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thời gian đóng bảo hiểm xã hội bắt buộc\n1. Đối với người lao động vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừ"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-31",
+      "b_indeg_crossdoc": 6,
+      "b_text": "Căn cứ đóng bảo hiểm xã hội\n1. Tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc được quy định như sau:\n\na) Người lao động thuộc đối tượng thực hiện chế độ tiền lương do Nhà nước quy định thì tiền l",
+      "citers_a": [
+        {
+          "aid": "88-2020-nd-cp_dieu-11",
+          "a_text": "Thời gian, tiền lương tháng làm căn cứ tính hưởng chế độ tai nạn lao động, bệnh nghề nghiệp\n1. Thời gian làm căn cứ tính hưởng chế độ tai nạn lao động, bệnh nghề nghiệp là tổng thời gian đóng bảo hiểm"
+        },
+        {
+          "aid": "159-2025-nd-cp_dieu-5",
+          "a_text": "Hỗ trợ tiền đóng bảo hiểm xã hội cho người tham gia bảo hiểm xã hội tự nguyện\n1. Mức hỗ trợ và đối tượng hỗ trợ\n\nNgười tham gia bảo hiểm xã hội tự nguyện được Nhà nước hỗ trợ tiền đóng theo tỷ lệ phần"
+        },
+        {
+          "aid": "159-2025-nd-cp_dieu-4",
+          "a_text": "Thay đổi phương thức đóng, mức thu nhập làm căn cứ đóng bảo hiểm xã hội tự nguyện\nNgười tham gia bảo hiểm xã hội tự nguyện đã lựa chọn một trong các phương thức đóng theo quy định tại các điểm a, b, c"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-7",
+          "a_text": "Tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc\nTiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc được thực hiện theo quy định tại khoản 1 Điều 31 của Luật Bảo hiểm xã hội và được quy định chi t"
+        }
+      ]
+    },
+    {
+      "gold_b": "84-2015-qh13_dieu-56",
+      "b_indeg_crossdoc": 6,
+      "b_text": "Hỗ trợ các hoạt động phòng ngừa, chia sẻ rủi ro về tai nạn lao động, bệnh nghề nghiệp\n1. Hằng năm, Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp dành tối đa 10% nguồn thu để hỗ trợ các hoạt động phò",
+      "citers_a": [
+        {
+          "aid": "88-2020-nd-cp_dieu-33",
+          "a_text": "Nguyên tắc hỗ trợ kinh phí huấn luyện an toàn, vệ sinh lao động\n1. Đối tượng được hỗ trợ huấn luyện theo quy định tại điểm d khoản 2 Điều 56 của Luật An toàn, vệ sinh lao động gồm người quản lý phụ tr"
+        },
+        {
+          "aid": "88-2020-nd-cp_dieu-32",
+          "a_text": "Điều kiện hỗ trợ kinh phí huấn luyện an toàn, vệ sinh lao động\nNgười sử dụng lao động được nhận kinh phí hỗ trợ huấn luyện an toàn, vệ sinh lao động quy định tại khoản 4 Điều 56 Luật An toàn, vệ sinh "
+        },
+        {
+          "aid": "88-2020-nd-cp_dieu-28",
+          "a_text": "Trường hợp được hỗ trợ kinh phí điều tra lại các vụ tai nạn lao động, bệnh nghề nghiệp\nCác trường hợp được hỗ trợ kinh phí điều tra lại theo quy định tại điểm c khoản 2 Điều 56 Luật An toàn, vệ sinh l"
+        },
+        {
+          "aid": "88-2020-nd-cp_dieu-24",
+          "a_text": "Điều kiện hỗ trợ kinh phí phục hồi chức năng lao động\nNgười lao động được hỗ trợ kinh phí phục hồi chức năng lao động theo quy định tại điểm b khoản 2 Điều 56 Luật An toàn, vệ sinh lao động khi có đủ "
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-70",
+      "b_indeg_crossdoc": 5,
+      "b_text": "Hưởng bảo hiểm xã hội một lần\n1. Đối tượng quy định tại khoản 1 Điều 2 của Luật này đã chấm dứt tham gia bảo hiểm xã hội mà có đề nghị thì được hưởng bảo hiểm xã hội một lần nếu thuộc một trong các tr",
+      "citers_a": [
+        {
+          "aid": "159-2025-nd-cp_dieu-5",
+          "a_text": "Hỗ trợ tiền đóng bảo hiểm xã hội cho người tham gia bảo hiểm xã hội tự nguyện\n1. Mức hỗ trợ và đối tượng hỗ trợ\n\nNgười tham gia bảo hiểm xã hội tự nguyện được Nhà nước hỗ trợ tiền đóng theo tỷ lệ phần"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-17",
+          "a_text": "Chế độ hưu trí đối với người vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thời gian đóng bảo hiểm xã hội bắt buộc\n1. Người lao động vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thờ"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-14",
+          "a_text": "Hưởng bảo hiểm xã hội một lần\nHưởng bảo hiểm xã hội một lần thực hiện theo quy định tại Điều 70 của Luật Bảo hiểm xã hội và được quy định chi tiết như sau:\n\n1. Người lao động hưởng bảo hiểm xã hội một"
+        },
+        {
+          "aid": "157-2025-nd-cp_dieu-16",
+          "a_text": "Mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần\nMức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần theo Điều 72 Luậ"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-65",
+      "b_indeg_crossdoc": 5,
+      "b_text": "Đối tượng và điều kiện hưởng lương hưu khi suy giảm khả năng lao động\n1. Đối tượng quy định tại các điểm a, b, c, g, h, i, k, l, m và n khoản 1 và khoản 2 Điều 2 của Luật này khi nghỉ việc có thời gia",
+      "citers_a": [
+        {
+          "aid": "159-2025-nd-cp_dieu-11",
+          "a_text": "Chế độ hưu trí đối với người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đóng bảo hiểm xã hội tự nguyện\n1. Người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đón"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-17",
+          "a_text": "Chế độ hưu trí đối với người vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thời gian đóng bảo hiểm xã hội bắt buộc\n1. Người lao động vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thờ"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-12",
+          "a_text": "Điều kiện hưởng lương hưu\nĐiều kiện hưởng lương hưu thực hiện theo quy định tại Điều 64 và Điều 65 của Luật Bảo hiểm xã hội và được quy định chi tiết như sau:\n\n1. Công việc khai thác than trong hầm lò"
+        },
+        {
+          "aid": "157-2025-nd-cp_dieu-19",
+          "a_text": "Điều khoản chuyển tiếp\n1. Người lao động được hưởng chế độ hưu trí hằng tháng, hoặc phục viên, xuất ngũ, thôi việc, hoặc chết từ ngày 01 tháng 7 năm 2025 trở đi mà trước ngày 01 tháng 01 năm 2007 có t"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-86",
+      "b_indeg_crossdoc": 5,
+      "b_text": "Các trường hợp hưởng trợ cấp tuất hằng tháng\n1. Đối tượng quy định tại khoản 1 Điều 2 của Luật này khi chết hoặc bị Tòa án tuyên bố là đã chết thuộc một trong các trường hợp sau đây thì thân nhân quy ",
+      "citers_a": [
+        {
+          "aid": "159-2025-nd-cp_dieu-12",
+          "a_text": "Chế độ tử tuất đối với người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đóng bảo hiểm xã hội tự nguyện\n1. Người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đón"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-33",
+          "a_text": "Chế độ tử tuất đối với thân nhân người đang hưởng trợ cấp mất sức lao động, đang hưởng trợ cấp hằng tháng sau khi đã hết thời hạn hưởng trợ cấp mất sức lao động, đang hưởng trợ cấp hằng tháng đối với "
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-21",
+          "a_text": "Chế độ tử tuất đối với người vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thời gian đóng bảo hiểm xã hội bắt buộc\n1. Đối với người lao động vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừ"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-19",
+          "a_text": "Chế độ tử tuất đối với trường hợp người đang hưởng trợ cấp tai nạn lao động, bệnh nghề nghiệp hằng tháng chưa nghỉ việc hoặc còn bảo lưu thời gian đóng bảo hiểm xã hội và người đang hưởng trợ cấp tai "
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-87",
+      "b_indeg_crossdoc": 5,
+      "b_text": "Mức trợ cấp tuất hằng tháng\n1. Mức trợ cấp tuất hằng tháng đối với mỗi thân nhân bằng 50% mức tham chiếu; trường hợp thân nhân không có người trực tiếp nuôi dưỡng thì mức trợ cấp tuất hằng tháng bằng ",
+      "citers_a": [
+        {
+          "aid": "159-2025-nd-cp_dieu-12",
+          "a_text": "Chế độ tử tuất đối với người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đóng bảo hiểm xã hội tự nguyện\n1. Người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đón"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-33",
+          "a_text": "Chế độ tử tuất đối với thân nhân người đang hưởng trợ cấp mất sức lao động, đang hưởng trợ cấp hằng tháng sau khi đã hết thời hạn hưởng trợ cấp mất sức lao động, đang hưởng trợ cấp hằng tháng đối với "
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-21",
+          "a_text": "Chế độ tử tuất đối với người vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thời gian đóng bảo hiểm xã hội bắt buộc\n1. Đối với người lao động vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừ"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-19",
+          "a_text": "Chế độ tử tuất đối với trường hợp người đang hưởng trợ cấp tai nạn lao động, bệnh nghề nghiệp hằng tháng chưa nghỉ việc hoặc còn bảo lưu thời gian đóng bảo hiểm xã hội và người đang hưởng trợ cấp tai "
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-41",
+      "b_indeg_crossdoc": 5,
+      "b_text": "Biện pháp xử lý hành vi trốn đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp\n1. Bắt buộc đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội, bảo hiểm thất ngh",
+      "citers_a": [
+        {
+          "aid": "158-2025-nd-cp_dieu-31",
+          "a_text": "Nguồn kinh phí thực hiện\n1. Kinh phí đảm bảo thời gian đóng bảo hiểm xã hội mà người lao động được xác nhận để làm cơ sở giải quyết chế độ hưu trí, tử tuất là số tiền chậm đóng, trốn đóng bảo hiểm xã "
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-11",
+          "a_text": "Tạm dừng đóng bảo hiểm xã hội bắt buộc theo quy định tại khoản 2 và 3 Điều 37 của Luật Bảo hiểm xã hội\n1. Cán bộ, công chức, viên chức đang tham gia bảo hiểm xã hội bắt buộc mà bị tạm giam, tạm đình c"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-10",
+          "a_text": "Tạm dừng đóng vào quỹ hưu trí và tử tuất theo quy định tại khoản 1 và khoản 3 Điều 37 của Luật Bảo hiểm xã hội\n1. Người sử dụng lao động được xem xét tạm dừng đóng vào quỹ hưu trí và tử tuất khi thuộc"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-8",
+          "a_text": "Truy thu, truy đóng bảo hiểm xã hội bắt buộc\n1. Các trường hợp truy thu, truy đóng bảo hiểm xã hội bắt buộc:\n\na) Được điều chỉnh tăng tiền lương làm tăng tiền lương làm căn cứ đóng bảo hiểm xã hội bắt"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-40",
+      "b_indeg_crossdoc": 5,
+      "b_text": "Biện pháp xử lý hành vi chậm đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp\n1. Bắt buộc đóng đủ số tiền chậm đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội, bảo hiểm thất ngh",
+      "citers_a": [
+        {
+          "aid": "158-2025-nd-cp_dieu-31",
+          "a_text": "Nguồn kinh phí thực hiện\n1. Kinh phí đảm bảo thời gian đóng bảo hiểm xã hội mà người lao động được xác nhận để làm cơ sở giải quyết chế độ hưu trí, tử tuất là số tiền chậm đóng, trốn đóng bảo hiểm xã "
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-11",
+          "a_text": "Tạm dừng đóng bảo hiểm xã hội bắt buộc theo quy định tại khoản 2 và 3 Điều 37 của Luật Bảo hiểm xã hội\n1. Cán bộ, công chức, viên chức đang tham gia bảo hiểm xã hội bắt buộc mà bị tạm giam, tạm đình c"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-10",
+          "a_text": "Tạm dừng đóng vào quỹ hưu trí và tử tuất theo quy định tại khoản 1 và khoản 3 Điều 37 của Luật Bảo hiểm xã hội\n1. Người sử dụng lao động được xem xét tạm dừng đóng vào quỹ hưu trí và tử tuất khi thuộc"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-8",
+          "a_text": "Truy thu, truy đóng bảo hiểm xã hội bắt buộc\n1. Các trường hợp truy thu, truy đóng bảo hiểm xã hội bắt buộc:\n\na) Được điều chỉnh tăng tiền lương làm tăng tiền lương làm căn cứ đóng bảo hiểm xã hội bắt"
+        }
+      ]
+    },
+    {
+      "gold_b": "45-2019-qh14_dieu-63",
+      "b_indeg_crossdoc": 5,
+      "b_text": "Tổ chức đối thoại tại nơi làm việc\n1. Đối thoại tại nơi làm việc là việc chia sẻ thông tin, tham khảo, thảo luận, trao đổi ý kiến giữa người sử dụng lao động với người lao động hoặc tổ chức đại diện n",
+      "citers_a": [
+        {
+          "aid": "145-2020-nd-cp_dieu-114",
+          "a_text": "Hiệu lực thi hành\n1. Nghị định này có hiệu lực thi hành kể từ ngày 01 tháng 02 năm 2021.\n\n2. Kể từ ngày Nghị định này có hiệu lực thi hành, các Nghị định sau đây hết hiệu lực thi hành:\n\na) Nghị định s"
+        },
+        {
+          "aid": "145-2020-nd-cp_dieu-82",
+          "a_text": "Giúp đỡ, hỗ trợ của người sử dụng lao động về chi phí gửi trẻ, mẫu giáo cho người lao động\nCăn cứ điều kiện cụ thể, người sử dụng lao động xây dựng phương án, kế hoạch giúp đỡ, hỗ trợ một phần chi phí"
+        },
+        {
+          "aid": "145-2020-nd-cp_dieu-39",
+          "a_text": "Tổ chức đối thoại định kỳ tại nơi làm việc\n1. Người sử dụng lao động có trách nhiệm phối hợp với tổ chức đại diện người lao động tại cơ sở, nhóm đại diện đối thoại của người lao động tổ chức đối thoại"
+        },
+        {
+          "aid": "145-2020-nd-cp_dieu-38",
+          "a_text": "Số lượng, thành phần tham gia đối thoại\nSố lượng, thành phần tham gia đối thoại tại khoản 2 Điều 63 của Bộ luật Lao động được quy định như sau:\n\n1. Bên người sử dụng lao động Căn cứ điều kiện sản xuất"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-21",
+      "b_indeg_crossdoc": 4,
+      "b_text": "Đối tượng và điều kiện hưởng trợ cấp hưu trí xã hội\n1. Công dân Việt Nam được hưởng trợ cấp hưu trí xã hội khi có đủ các điều kiện sau đây:\n\na) Từ đủ 75 tuổi trở lên;\n\nb) Không hưởng lương hưu hoặc tr",
+      "citers_a": [
+        {
+          "aid": "176-2025-nd-cp_dieu-2",
+          "a_text": "Đối tượng và điều kiện hưởng trợ cấp hưu trí xã hội\nĐối tượng và điều kiện hưởng trợ cấp hưu trí xã hội theo quy định tại Điều 21 Luật Bảo hiểm xã hội, cụ thể như sau:\n\n1. Công dân Việt Nam được hưởng"
+        },
+        {
+          "aid": "159-2025-nd-cp_dieu-14",
+          "a_text": "Chế độ đối với người tham gia bảo hiểm xã hội tự nguyện không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội\n1. Đối tượng áp dụng là người tham gia bảo hiểm xã hội tự nguyện"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-22",
+          "a_text": "Đối tượng và điều kiện hưởng\n1. Đối tượng áp dụng là người lao động theo quy định tại khoản 1 Điều 2 của Luật Bảo hiểm xã hội đủ tuổi nghỉ hưu có thời gian đóng bảo hiểm xã hội nhưng không đủ điều kiệ"
+        },
+        {
+          "aid": "12-2022-nd-cp_dieu-41",
+          "a_text": "Vi phạm các quy định khác về bảo hiểm xã hội, bảo hiểm thất nghiệp\n1. Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng khi vi phạm với mỗi người lao động nhưng tối đa không quá 75.000.000 đồng đối với n"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-90",
+      "b_indeg_crossdoc": 4,
+      "b_text": "Hồ sơ đề nghị hưởng chế độ tử tuất\n1. Hồ sơ đề nghị hưởng chế độ tử tuất đối với thân nhân của người đang tham gia bảo hiểm xã hội hoặc đang bảo lưu thời gian đóng bảo hiểm xã hội bao gồm:\n\na) Sổ bảo ",
+      "citers_a": [
+        {
+          "aid": "88-2020-nd-cp_dieu-39",
+          "a_text": "Chi phí quản lý bảo hiểm tai nạn lao động, bệnh nghề nghiệp\nChi phí quản lý bảo hiểm tai nạn lao động, bệnh nghề nghiệp thực hiện theo quy định tại Điều 90 của Luật Bảo hiểm xã hội và quy định của phá"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-37",
+          "a_text": "Giải quyết tính thời gian công tác đối với người lao động đi hợp tác lao động trước ngày 01 tháng 01 năm 1995\n1. Đối với trường hợp người lao động đã nghỉ việc:\n\na) Người lao động nộp hồ sơ quy định t"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-20",
+          "a_text": "Việc giải quyết hưởng chế độ tử tuất đối với người nước ngoài\nViệc giải quyết hưởng chế độ tử tuất đối với thân nhân của người lao động là công dân nước ngoài làm việc tại Việt Nam tham gia bảo hiểm x"
+        },
+        {
+          "aid": "84-2015-qh13_dieu-44",
+          "a_text": "Mức đóng, nguồn hình thành Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp\n1. Người sử dụng lao động hằng tháng đóng tối đa 1% trên quỹ tiền lương làm căn cứ đóng bảo hiểm xã hội của người lao động qu"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-36",
+      "b_indeg_crossdoc": 4,
+      "b_text": "Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội của người tham gia bảo hiểm xã hội tự nguyện\n1. Đối tượng quy định tại khoản 4 Điều 2 của Luật này, hằng tháng đóng bằng 22% mức thu nhập làm căn",
+      "citers_a": [
+        {
+          "aid": "159-2025-nd-cp_dieu-8",
+          "a_text": "Hoàn trả một phần số tiền đã đóng\n1. Người tham gia bảo hiểm xã hội tự nguyện đã đóng theo phương thức đóng 03 tháng hoặc 06 tháng hoặc 12 tháng một lần hoặc đóng một lần cho nhiều năm về sau quy định"
+        },
+        {
+          "aid": "159-2025-nd-cp_dieu-5",
+          "a_text": "Hỗ trợ tiền đóng bảo hiểm xã hội cho người tham gia bảo hiểm xã hội tự nguyện\n1. Mức hỗ trợ và đối tượng hỗ trợ\n\nNgười tham gia bảo hiểm xã hội tự nguyện được Nhà nước hỗ trợ tiền đóng theo tỷ lệ phần"
+        },
+        {
+          "aid": "159-2025-nd-cp_dieu-4",
+          "a_text": "Thay đổi phương thức đóng, mức thu nhập làm căn cứ đóng bảo hiểm xã hội tự nguyện\nNgười tham gia bảo hiểm xã hội tự nguyện đã lựa chọn một trong các phương thức đóng theo quy định tại các điểm a, b, c"
+        },
+        {
+          "aid": "158-2025-nd-cp_dieu-37",
+          "a_text": "Giải quyết tính thời gian công tác đối với người lao động đi hợp tác lao động trước ngày 01 tháng 01 năm 1995\n1. Đối với trường hợp người lao động đã nghỉ việc:\n\na) Người lao động nộp hồ sơ quy định t"
+        }
+      ]
+    },
+    {
+      "gold_b": "41-2024-qh15_dieu-102",
+      "b_indeg_crossdoc": 4,
+      "b_text": "Hưởng bảo hiểm xã hội một lần\n1. Đối tượng quy định tại khoản 4 Điều 2 của Luật này mà có yêu cầu thì được hưởng bảo hiểm xã hội một lần nếu thuộc một trong các trường hợp sau đây:\n\na) Đủ tuổi nghỉ hư",
+      "citers_a": [
+        {
+          "aid": "159-2025-nd-cp_dieu-11",
+          "a_text": "Chế độ hưu trí đối với người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đóng bảo hiểm xã hội tự nguyện\n1. Người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đón"
+        },
+        {
+          "aid": "159-2025-nd-cp_dieu-9",
+          "a_text": "Bảo hiểm xã hội một lần\n1. Mức hưởng bảo hiểm xã hội một lần của một trong các trường hợp quy định tại các điểm a, b và đ khoản 1 Điều 102 của Luật Bảo hiểm xã hội được xác định như sau:\n\nMH = TC - M\n"
+        },
+        {
+          "aid": "159-2025-nd-cp_dieu-8",
+          "a_text": "Hoàn trả một phần số tiền đã đóng\n1. Người tham gia bảo hiểm xã hội tự nguyện đã đóng theo phương thức đóng 03 tháng hoặc 06 tháng hoặc 12 tháng một lần hoặc đóng một lần cho nhiều năm về sau quy định"
+        },
+        {
+          "aid": "159-2025-nd-cp_dieu-5",
+          "a_text": "Hỗ trợ tiền đóng bảo hiểm xã hội cho người tham gia bảo hiểm xã hội tự nguyện\n1. Mức hỗ trợ và đối tượng hỗ trợ\n\nNgười tham gia bảo hiểm xã hội tự nguyện được Nhà nước hỗ trợ tiền đóng theo tỷ lệ phần"
+        }
+      ]
+    }
+  ]
+}

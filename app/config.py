@@ -34,6 +34,10 @@ SIMILARITY_THRESHOLD: float = float(os.getenv("SIMILARITY_THRESHOLD", "0.60"))
 # Article/cau hoi. Cat o 10 KHONG MAT GI ve recall ma giam 41% luong ngu canh
 # (LLM nhanh hon, it nhieu hon). Doi so nay thi PHAI do lai, khong doan.
 MAX_CONTEXT_ARTICLES: int = int(os.getenv("MAX_CONTEXT_ARTICLES", "10"))
+# Tran ky tu MOI khoi ngu canh. Co Dieu dai bat thuong (51/2024 Dieu 1 = 45k
+# ky tu, ca mot luat sua doi) -> prompt vuot OLLAMA_NUM_CTX -> Ollama cat AM
+# THAM phan dau (mat ca huong dan + cau hoi) -> LLM lap rac. Median Dieu ~1k.
+MAX_BLOCK_CHARS: int = int(os.getenv("MAX_BLOCK_CHARS", "3000"))
 
 # --- Ingest (spec.md FR-008 / research.md ADR-002) ---
 INGEST_BATCH_SIZE: int = int(os.getenv("INGEST_BATCH_SIZE", "200"))
@@ -83,6 +87,20 @@ RERANKER_MAX_LENGTH: int = int(os.getenv("RERANKER_MAX_LENGTH", "1024"))
 # So ung vien fetch de rerank (rong hon MAX_CONTEXT_ARTICLES de reranker co
 # du lua chon truoc khi cat).
 RERANK_FETCH_K: int = int(os.getenv("RERANK_FETCH_K", "15"))
+
+# --- HyDE (Hypothetical Document Embeddings) ---
+# Sinh câu trả lời giả định (văn phong luật) rồi ghép vào câu hỏi trước khi
+# embed, để thu hẹp khoảng cách từ vựng câu-hỏi-đời-thường vs văn-bản-luật.
+# Tốn +1 lời gọi Ollama/câu -> mặc định OFF, bật để A/B qua env.
+HYDE_ENABLED: bool = os.getenv("HYDE_ENABLED", "false").lower() == "true"
+
+# --- Bo tinh tat dinh (thue TNCN, tuoi nghi huu) qua tool calling ---
+# Router noi chuan OpenAI-compatible: mac dinh Ollama local (/v1). Doi sang LLM
+# cloud = doi 3 bien duoi (LUU Y: cau hoi co luong/thong tin ca nhan se ra ngoai).
+CALC_TOOLS_ENABLED: bool = os.getenv("CALC_TOOLS_ENABLED", "true").lower() == "true"
+CALC_ROUTER_BASE_URL: str = os.getenv("CALC_ROUTER_BASE_URL", f"{OLLAMA_BASE_URL}/v1")
+CALC_ROUTER_MODEL: str = os.getenv("CALC_ROUTER_MODEL", OLLAMA_MODEL)
+CALC_ROUTER_API_KEY: str = os.getenv("CALC_ROUTER_API_KEY", "")
 
 # --- Chroma (vector store, chỉ dùng tìm entry-point — data-model.md) ---
 CHROMA_PERSIST_DIR: str = os.getenv("CHROMA_PERSIST_DIR", "./chroma_db")

@@ -74,3 +74,92 @@ Nguyên tắc xuyên suốt:
 
 ---
 *Tài liệu này cập nhật theo tiến độ. Thiết kế chi tiết ở [`docs/design/`](docs/design/).*
+
+
+---
+
+## 🔬 Giai đoạn 3 — Cross-doc multi-hop: KẾT LUẬN TRUNG THỰC (2026-12-07)
+
+**Đo bằng bộ câu trung lập** (31 câu do AI ngoài soạn + 7 câu đa-điều thật từ ALQAC): graph **KHÔNG nâng recall** trên câu hỏi thực tế.
+
+| Phép đo | dense | dense+graph | graph "mạnh tay" |
+|---|---|---|---|
+| 31 câu single: dense tự tìm gold | 30/31 | 0 câu graph cứu | — |
+| 7 câu đa-điều: lấy đủ bộ top-10 | 4/7 | 4/7 | 3/7 ⬇ |
+
+**Nghịch lý mật độ cạnh** (phản trực giác, có số liệu): luật liên kết càng chặt → graph càng kém. Từ 15 điểm vào, 2 hop chạm **7–19% toàn corpus** → vùng lân cận quá loãng, dìm chết kết quả đúng của dense. Recall cao, precision thấp.
+
+3 cơ chế thất bại: (1) dense dịch chuyển thẳng tới đáp án; (2) ranking chôn node graph xuống đuôi; (3) traversal chỉ đi xuôi A→B, bỏ chiều B→A. Chi tiết + số liệu + catalog 24 phương pháp tối ưu: [`specs/002-multihop-eval-cross-doc/research.md`](specs/002-multihop-eval-cross-doc/research.md).
+
+**💡 Quyết định**: graph KHÔNG dùng làm lớp retrieval chính; giữ cho giải thích chuỗi trích dẫn + lọc cấu trúc (hiệu lực/thời gian). Con số +14pp cũ là đặc thù bộ câu cũ, KHÔNG khái quát.
+
+**🔜 Hướng tối ưu tiếp theo (xếp ưu tiên)**:
+1. RRF hybrid dense + BM25/full-text + rerank toàn pool — rẻ, giống support, sửa trực tiếp cơ chế chôn.
+2. Personalized PageRank (HippoRAG) từ seed concept — phép thử sòng phẳng cho graph khi ưu tiên theo khoảng cách query.
+3. Query decomposition + lọc loại cạnh + bidirectional — cho câu đa-điều.
+
+
+---
+
+## Giai đoạn 3b — CHỐT SAU EVAL MỞ RỘNG (2026-12-08)
+
+Đã thử 3 hướng tối ưu (RRF hybrid, Personalized PageRank, query decomposition) + mở rộng bộ eval từ 7 → 20 câu multi-article trung lập (AI ngoài soạn, giấu hệ thống).
+
+| | dense | PPR+blend | graph thêm |
+|---|---|---|---|
+| Bộ 7 (mẫu nhỏ) | 71% điều, 4/7 | 86% điều, 5/7 | +15đ%, +1/7 (ẢO) |
+| **Bộ 20 (trung lập)** | 80% điều, 13/20 | 82% điều, 14/20 | **+2đ%, +1/20** |
+
+**Kết luận định đoạt:** graph (kể cả PPR tốt nhất) chỉ cứu thêm ~1 câu/20 trên mẫu trung lập. Dense-only đã mạnh (80%). Lợi ích graph là MARGINAL và FRAGILE (PPR không giữ dense floor thì recall tụt còn 71%).
+
+**Quyết định:**
+- Giữ **dense làm tầng retrieval chính**. Graph chỉ dùng cho giải thích/trích dẫn cấu trúc, không làm tầng truy hồi chính.
+- Nếu cần: PPR+blend bật có điều kiện cho câu đa-điều, dense floor bắt buộc.
+- "Embed bug" (114 điều) là báo động nhầm — đó là external stub, dense đã phủ 100% corpus thật.
+
+**Hướng tiếp theo (ưu tiên):**
+1. 🔜 Clause-vectors (`#khoan-N`) — 11/55 điều bị trượt do câu cần điều mịn cấp khoản; job embed lớn → chạy máy công ty.
+2. 🔜 Xử câu cần 3 gold (nhiều câu bộ 20 thiếu 1 điều).
+3. ⏸️ Graph traversal cho retrieval: dừng, đã chứng minh marginal.
+
+
+---
+
+## Giai đoạn 3c — clause-vectors ÂM TÍNH (2026-12-08)
+
+Thử backfill vector cấp Khoản (3194 khoản) → đo bộ 20 & bộ 7 → ÂM TÍNH (bộ 7 tụt 71%→64%, 86%→64%; bộ 20 gần như đứng yên). Nguyên nhân: cửa sổ fetch `top_k×6` bị khoản của điều dài chiếm chỗ, đẩy điều khác ra → giảm số điều phân biệt. Đã ROLLBACK về 984 vector.
+
+**Chốt tổng:** cả 3 đòn bẩy lớn đều KHÔNG nâng recall multi-article đáng kể trên mẫu trung lập:
+- Graph traversal (RRF / PPR / decompose): tốt nhất +1/20 (PPR+blend), marginal & fragile.
+- Clause-vectors: âm tính như hiện wiring.
+→ **Dense-only (~80% điều) là trần thực tế của hướng entry-point hiện tại.** Dư địa thật nếu muốn đi tiếp nằm ở: (a) retune clause (dedup trước cắt top_k), (b) câu cần 3 gold, (c) chấp nhận 80% và tối ưu generation/trích dẫn thay vì retrieval.
+
+
+---
+
+## Giai đoạn 4 — GENERATION cải thiện đo được (2026-12-08)
+
+Baseline chất lượng trả lời (không chỉ retrieval): LLM chỉ trích 16% gold, 0/20 câu đủ, bịa slug, từ chối-rồi-bịa. Sửa 4 việc ở `app/serving/api.py`: trích dẫn bằng [số khối] (hết bịa slug), từ chối sạch, trả lời đủ nhiều điều, nhãn trung thực.
+
+**Kết quả:** gold được trích 16%→44%, câu đủ 0→25%. Cải thiện ĐO ĐƯỢC đầu tiên. DoD đóng (nk-test 399 pass, /code-review 4 finding đã sửa). Chưa commit.
+
+**Dư địa còn:** của 71% gold vào ngữ cảnh, LLM trích 62% → còn room ở prompt/ngữ cảnh; retrieval 71% là trần. Có thể tiếp: ví dụ few-shot trong prompt, hoặc tăng MAX_CONTEXT_ARTICLES cho câu nhiều phần.
+
+
+---
+
+## Phần (c) tiếp — Dư địa generation + RERANKER (2026-12-09)
+
+Mục tiêu người dùng: gold-được-trích > 70%. Thử 3 đòn bẩy, đo kèm **precision trích dẫn** (chống tăng giả):
+
+| Cấu hình | gold vào ngữ cảnh | gold được trích | precision trích |
+|---|---|---|---|
+| Baseline ①②③④ (ctx10, rerank off) | 71% | 44% | — |
+| Nới ctx 14 + ép "mỗi phần một [số]" | 80% | 45% | 24% 🔴 nhồi |
+| **RERANKER ON (ctx10)** | **84%** | **53%** | **39%** |
+
+**Nút thắt tìm ra:** khi tắt rerank, `chat()` chỉ fetch **5** entry dense (`else 5`) → sửa thành `MAX_CONTEXT_ARTICLES`. Nhưng nới context (ctx14) làm model 7B **loạn → nhồi trích dẫn** (103 khối cho 55 gold, precision sụp 24%), recall KHÔNG lên. Reranker (lấy rộng 15 → chấm lại → giữ ít-mà-tinh) mới là lực đẩy thật: 44%→53%, in-context 84%, precision hồi 24%→39%.
+
+**Kết luận trung thực về mục tiêu 70%:** với **qwen2.5:7b**, 70% gold-cited KHÔNG đạt lành mạnh. Giờ 84% gold đã vào ngữ cảnh nhưng model chỉ trích 53% (tỉ lệ dùng 63%) → nút thắt là **khả năng phân biệt của 7B**, không phải dữ liệu. Mọi cách ép recall không đụng model đều làm precision sụp. Đường tới 70% = model mạnh hơn (14b không đủ VRAM RTX 3050 6GB → phải CPU/chậm, hoặc API ngoài). 53% là trần thực tế của 7B — adopt reranker-ON (vốn là mặc định) làm cấu hình chính thức.
+
+Eval harness nâng cấp: đo precision trích dẫn + chịu lỗi per-câu (Ollama timeout không crash cả run, nới timeout 300s).
