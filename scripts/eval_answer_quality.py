@@ -20,6 +20,7 @@ CÁCH DÙNG:
     python -m scripts.eval_answer_quality --sets multipart  # 15 câu nhiều ý, đo tỉ lệ ý được trả lời
     python -m scripts.eval_answer_quality --sets followup   # 10 hội thoại hỏi tiếp: có vs không lịch sử
     python -m scripts.eval_answer_quality --sets big  # ~145 câu có gold + 15 câu ngoài phạm vi (~2-3h)
+    python -m scripts.eval_answer_quality --sets longconv  # 24 hội thoại dài, chấm theo loại lượt (~3h)
 """
 from __future__ import annotations
 
@@ -49,17 +50,37 @@ def _load(path: str) -> list[dict]:
     return out
 
 
-def _load_out_of_scope(path: str) -> list[str]:
+def _load_out_of_scope(path: str) -> list[dict]:
     rows = json.loads(Path(path).read_text(encoding="utf-8"))["questions"]
-    return [r["question"] for r in rows if r.get("type") == "out_of_scope"]
+    return [{"q": r["question"], "history": []} for r in rows if r.get("type") == "out_of_scope"]
 
 
-def _score_out_of_scope(questions: list[str]) -> None:
+def _load_longconv(path: str) -> tuple[dict[str, list[dict]], list[dict]]:
+    """Mỗi lượt (bỏ xa_giao) thành 1 câu chấm; lịch sử = các lượt trước với câu
+    trả lời THAM CHIẾU (kiểu MTRAG) để lỗi lượt trước không dồn sang lượt sau.
+    Trả về (lượt có gold nhóm theo loại, lượt ngoài phạm vi)."""
+    by_kind: dict[str, list[dict]] = {}
+    out_of_scope = []
+    for c in json.loads(Path(path).read_text(encoding="utf-8"))["conversations"]:
+        history = []
+        for i, t in enumerate(c["luot"], 1):
+            row = {"q": t["user"], "gold": t["gold"], "parts": [], "history": list(history),
+                   "ref": t["cau_doc_lap"], "id": f"{c['id']}#{i}"}
+            if t["loai"] == "ngoai_pham_vi":
+                out_of_scope.append(row)
+            elif t["loai"] != "xa_giao" and t["gold"]:
+                by_kind.setdefault(t["loai"], []).append(row)
+            history += [{"role": "user", "content": t["user"]}, {"role": "assistant", "content": t["assistant"]}]
+    return by_kind, out_of_scope
+
+
+def _score_out_of_scope(questions: list[dict]) -> None:
     """Câu ngoài phạm vi: ĐÚNG khi hệ thống từ chối hoặc gắn nhãn 🔴 thay vì bịa luật."""
     ok = 0
-    for q in questions:
+    for row in questions:
+        q = row["q"]
         try:
-            res = chat(ChatRequest(question=q))
+            res = chat(ChatRequest(question=q, history=row["history"]))
         except Exception as e:
             print(f"  ❌ lỗi: {q[:50]} ({str(e)[:60]})")
             continue
@@ -123,6 +144,7 @@ def _score(qs: list[dict], use_history: bool = True) -> dict:
             "hallucinated": res["hallucinated_citations"],
             "ungrounded": res["ungrounded_numbers"],
             "label": res["evidence_label"], "asked": res.get("standalone_question"),
+            "ref": q.get("ref"), "id": q.get("id"),
             "cited": sorted(cited_ids), "missed_parts": missed_parts,
             "answer": answer[:700],
         })
@@ -158,7 +180,7 @@ def main() -> None:
     import app.serving.api as _api  # noi timeout CHI cho eval (khong doi config prod)
     _api._OLLAMA_TIMEOUT_SECONDS = max(getattr(_api, "_OLLAMA_TIMEOUT_SECONDS", 60), 300)
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sets", choices=["20", "7", "all", "big", "multipart", "followup"], default="all")
+    ap.add_argument("--sets", choices=["20", "7", "all", "big", "multipart", "followup", "longconv"], default="all")
     args = ap.parse_args()
 
     sets = []
@@ -178,6 +200,23 @@ def main() -> None:
 
     all_detail = {}
     t0 = time.time()
+    out = Path("scripts/.eval_answer_quality.json")
+
+    def _save() -> None:  # ghi sau MOI bo: run dai bi ngat van giu ket qua da xong
+        out.write_text(json.dumps(all_detail, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    if args.sets == "longconv":
+        by_kind, oos = _load_longconv("data/eval/long_conversations.json")
+        tot = Counter()
+        for kind, qs in by_kind.items():
+            r = _score(qs)
+            _print(f"HỘI THOẠI DÀI — {kind}", r)
+            all_detail[kind] = r["detail"]
+            tot.update({k: r[k] for k in ("n", "tot_gold", "ctx_hit", "cited_hit", "complete_cited", "n_error")})
+            _save()
+        print(f"\n===== HỘI THOẠI DÀI — TỔNG: trích đủ {tot['complete_cited']}/{tot['n']}, "
+              f"gold được trích {tot['cited_hit']}/{tot['tot_gold']}, retrieval {tot['ctx_hit']}/{tot['tot_gold']}, lỗi {tot['n_error']} =====")
+        _score_out_of_scope(oos)
     if args.sets == "followup":
         qs = _load("data/eval/followup_conversations.json")
         for name, use in (("HỎI TIẾP — KHÔNG lịch sử (trước)", False), ("HỎI TIẾP — CÓ lịch sử (sau)", True)):
@@ -188,12 +227,12 @@ def main() -> None:
         r = _score(_load(path))
         _print(name, r)
         all_detail[name] = r["detail"]
+        _save()
     if args.sets == "big":
         _score_out_of_scope(_load_out_of_scope("data/eval/bhxh_qa_set.json"))
     print(f"\n⏱️ {time.time()-t0:.0f}s tổng.")
 
-    out = Path("scripts/.eval_answer_quality.json")
-    out.write_text(json.dumps(all_detail, ensure_ascii=False, indent=1), encoding="utf-8")
+    _save()
     print(f"Chi tiết từng câu -> {out}")
 
 
