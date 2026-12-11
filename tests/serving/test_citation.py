@@ -139,3 +139,20 @@ def test_toi_da_3_trich_dan_lien_nhau_giu_nguyen():
 def test_nam_trong_ngoac_khong_bi_coi_la_chuoi_don():
     ans = "Áp dụng các năm [2025], [2026], [2027], [2028] [1]."
     assert api._collapse_citation_dumps(ans) == ans
+
+
+def test_cited_doc_ids_slug_tran_duoc_tinh_la_trich_dan():
+    assert api._cited_doc_ids("Theo [65-2020-nd-cp] thi...") == {"65-2020-nd-cp"}
+
+
+def test_cited_doc_ids_article_id_khong_sinh_slug_thua():
+    assert api._cited_doc_ids("xem 41-2024-qh15_dieu-70.") == {"41-2024-qh15"}
+
+
+def test_cited_doc_ids_trich_dan_da_resolve_khong_sinh_slug_thua():
+    assert api._cited_doc_ids("(Điều 3, 25-2008-qh12)") == {"25-2008-qh12"}
+
+
+def test_cited_doc_ids_bat_slug_viet_hoa():
+    from app.serving.api import _cited_doc_ids
+    assert _cited_doc_ids("Theo [65-2020-NĐ-CP] thì...") == {"65-2020-nd-cp"}

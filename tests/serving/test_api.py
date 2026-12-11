@@ -621,3 +621,97 @@ def test_chat_dong_dump_trich_dan_khong_keo_dieu_thua_vao_cited(monkeypatch, tes
     monkeypatch.setattr(api.config, "RERANK_ENABLED", False)
     body = test_client.post("/chat", json={"question": "hoi?"}).json()
     assert body["cited_article_ids"] == ["art_entry"]
+
+
+# --- Multi-turn: condense cau hoi noi tiep ----------------------------------
+
+_HIST = [
+    {"role": "user", "content": "nghi khong phep bi xu ly the nao"},
+    {"role": "assistant", "content": "Co the bi ky luat."},
+]
+
+
+def test_chat_khong_history_khong_goi_ollama_them(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung.", answer="ok [1]")
+    body = test_client.post("/chat", json={"question": "cau hoi moi"}).json()
+    assert api._call_ollama.call_count == 1  # chi cau tra loi, khong condense
+    assert body["standalone_question"] == "cau hoi moi"
+
+
+def test_chat_condense_viet_lai_dua_vao_retrieval_va_standalone(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung.", answer="ok [1]")
+    monkeypatch.setattr(api, "_call_ollama",
+                        MagicMock(side_effect=['"Nghi 2 ngay lien khong phep bi ky luat gi?"\nghi chu', "ok [1]"]))
+    body = test_client.post("/chat", json={"question": "the neu 2 ngay lien thi sao?", "history": _HIST}).json()
+    assert body["standalone_question"] == "Nghi 2 ngay lien khong phep bi ky luat gi?"
+    assert api.find_entry_points.call_args_list[0].args[0].startswith("Nghi 2 ngay lien")
+    assert api._call_ollama.call_count == 2
+    assert "CHƯA HIỂU" not in api._call_ollama.call_args.args[0]
+
+
+def test_chat_giai_thich_lai_dung_cau_hoi_cu_va_them_rule_8(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung.", answer="ok [1]")
+    monkeypatch.setattr(api, "_call_ollama",
+                        MagicMock(side_effect=["giai_thich_lai", "ok [1]"]))
+    body = test_client.post("/chat", json={"question": "noi de hieu hon di", "history": _HIST}).json()
+    assert body["standalone_question"] == _HIST[0]["content"]
+    assert api.find_entry_points.call_args_list[0].args[0].startswith(_HIST[0]["content"])
+    assert "8. Người hỏi CHƯA HIỂU" in api._call_ollama.call_args.args[0]
+
+
+def test_chat_condense_ollama_loi_dung_cau_hoi_goc(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung.", answer="ok [1]")
+    monkeypatch.setattr(api, "_call_ollama",
+                        MagicMock(side_effect=[RuntimeError("down"), "ok [1]"]))
+    body = test_client.post("/chat", json={"question": "cau goc", "history": _HIST}).json()
+    assert body["standalone_question"] == "cau goc"
+    assert "CHƯA HIỂU" not in api._call_ollama.call_args.args[0]
+
+
+def test_condense_chi_giu_max_history_messages_va_cat_noi_dung(monkeypatch):
+    mock = MagicMock(return_value="cau doc lap")
+    monkeypatch.setattr(api, "_call_ollama", mock)
+    hist = [api.ChatTurn(role="user", content=f"msg{i:02d}" + "x" * 3000) for i in range(10)]
+    asked, explain = api._condense_question("q", hist)
+    prompt = mock.call_args.args[0]
+    assert (asked, explain) == ("cau doc lap", False)
+    assert "msg03" not in prompt and "msg04" in prompt and "msg09" in prompt
+    assert "x" * (api.MAX_HISTORY_CHARS + 1) not in prompt
+
+
+def test_condense_output_rong_dung_cau_hoi_goc(monkeypatch):
+    monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value="  \n"))
+    hist = [api.ChatTurn(role="user", content="a")]
+    assert api._condense_question("q", hist) == ("q", False)
+
+
+def test_condense_khong_history_khong_goi_ollama(monkeypatch):
+    mock = MagicMock()
+    monkeypatch.setattr(api, "_call_ollama", mock)
+    assert api._condense_question("q", []) == ("q", False)
+    mock.assert_not_called()
+
+
+def test_condense_marker_co_dau_van_la_giai_thich_lai(monkeypatch):
+    monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value="GIẢI_THÍCH_LẠI"))
+    history = [api.ChatTurn(role="user", content="BHXH một lần là gì?"),
+               api.ChatTurn(role="assistant", content="...")]
+    assert api._condense_question("ý là sao?", history) == ("BHXH một lần là gì?", True)
+
+
+def test_condense_giai_thich_lai_luot_truoc_la_cau_noi_tiep_thi_viet_lai_tiep(monkeypatch):
+    llm = MagicMock(side_effect=["GIAI_THICH_LAI", "Nghỉ 2 ngày liền không phép có bị sa thải không?"])
+    monkeypatch.setattr(api, "_call_ollama", llm)
+    history = [api.ChatTurn(role="user", content="Tự ý nghỉ 5 ngày có bị đuổi không?"),
+               api.ChatTurn(role="assistant", content="Có thể bị sa thải."),
+               api.ChatTurn(role="user", content="thế nghỉ 2 ngày thì sao?"),
+               api.ChatTurn(role="assistant", content="Chưa đủ để sa thải.")]
+    asked, explain = api._condense_question("ý là sao?", history)
+    assert (asked, explain) == ("Nghỉ 2 ngày liền không phép có bị sa thải không?", True)
+    assert "Tự ý nghỉ 5 ngày" in llm.call_args_list[1].args[0]
+
+
+def test_condense_bo_nhan_cau_hoi_day_du_va_ngoac_kep(monkeypatch):
+    monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value="CÂU HỎI ĐẦY ĐỦ: “Lương thử việc bao nhiêu?”"))
+    history = [api.ChatTurn(role="user", content="Thử việc bao lâu?")]
+    assert api._condense_question("lương thì sao?", history) == ("Lương thử việc bao nhiêu?", False)

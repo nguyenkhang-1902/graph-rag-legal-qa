@@ -27,7 +27,9 @@ from __future__ import annotations
 
 import logging
 import re
+import unicodedata
 from dataclasses import dataclass
+from typing import Literal
 from datetime import date
 from itertools import zip_longest
 
@@ -35,7 +37,7 @@ import secrets
 
 import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app import config
 from app.graph_store.neo4j_client import Neo4jClient
@@ -99,8 +101,16 @@ _MISSING_ARTICLE_INFO_QUERY = (
 )
 
 
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=20_000)
+
+
 class ChatRequest(BaseModel):
     question: str
+    # Hoi thoai nhieu luot: client GUI LAI vai luot gan nhat (server stateless,
+    # khong luu PII). Rong = cau hoi doc lap nhu truoc.
+    history: list[ChatTurn] = Field(default=[], max_length=50)
 
 
 @dataclass
@@ -308,6 +318,7 @@ def _build_prompt(
     contexts: dict[str, _ArticleContext],
     article_order: list[str],
     calc_text: str | None = None,
+    explain_simply: bool = False,
 ) -> str:
     """Dung prompt tieng Viet: chi tra loi tu NGU CANH duoc cung cap, trich
     dan ro Dieu/article_id cho tung phan, va noi ro khi mot Dieu duoc nhac
@@ -355,6 +366,11 @@ def _build_prompt(
             f"KẾT QUẢ TÍNH TOÁN:\n{calc_text}\n\n"
             if calc_text else "\n"
         )
+        + (
+            "8. Người hỏi CHƯA HIỂU câu trả lời trước: giải thích lại THẬT đơn "
+            "giản — câu ngắn, từ ngữ đời thường, thêm 1 ví dụ cụ thể; vẫn kèm [số] "
+            "khối cho từng ý.\n\n" if explain_simply else ""
+        )
         + f"CÂU HỎI: {question}\n\n"
         f"NGỮ CẢNH:\n{context_text}\n\n"
         "TRẢ LỜI (mỗi ý kèm [số] khối):"
@@ -382,6 +398,8 @@ _SO_HIEU_CITE_RE = re.compile(
     r"\b(\d{1,4})/(\d{4})/([A-Za-zĐđ][A-Za-zĐđ0-9\-]*)\b"
 )
 _ARTICLE_ID_RE = re.compile(r"\b(\d{1,4}-\d{4}-[a-zđ0-9\-]+_dieu-\d+)\b")
+# doc_id tran (khong _dieu-), vd 7b tu go "[65-2020-nd-cp]".
+_DOC_SLUG_RE = re.compile(r"\b(\d{1,4}-\d{4}-[a-zđ][a-zđ0-9\-]*[a-zđ0-9])(?![\w-])", re.IGNORECASE)
 
 
 def _normalize_so_hieu(so: str, nam: str, ma: str) -> str:
@@ -401,6 +419,7 @@ def _cited_doc_ids(answer: str) -> set[str]:
     for aid in _ARTICLE_ID_RE.findall(answer):
         # article_id -> doc_id (bo "_dieu-N")
         cited.add(aid.split("_dieu-")[0])
+    cited.update(m.lower().replace("đ", "d") for m in _DOC_SLUG_RE.findall(answer))
     return cited
 
 
@@ -528,6 +547,58 @@ def _hyde_query(question: str) -> str:
     return f"{question}\n{hypo}" if hypo else question
 
 
+MAX_HISTORY_MESSAGES = 6  # ~3 luot hoi-dap
+MAX_HISTORY_CHARS = 1500  # moi tin nhan; cau tra loi dai chi can phan dau de hieu ngu canh
+_EXPLAIN_AGAIN = "GIAI_THICH_LAI"
+_CONDENSE_PROMPT = (
+    "Dưới đây là HỘI THOẠI giữa người lao động và trợ lý pháp luật, rồi tới TIN "
+    "NHẮN MỚI của người lao động.\n"
+    "Viết lại TIN NHẮN MỚI thành MỘT câu hỏi đầy đủ, đọc riêng vẫn hiểu (thay "
+    "\"thế\", \"vậy\", \"trường hợp đó\"... bằng nội dung cụ thể đang bàn).\n"
+    "Nếu TIN NHẮN MỚI chỉ nhờ giải thích lại / nói dễ hiểu hơn câu trả lời trước "
+    f"mà KHÔNG hỏi thêm điều gì mới: in ĐÚNG chữ {_EXPLAIN_AGAIN}.\n"
+    "Chỉ in câu hỏi đã viết lại, không giải thích.\n\n"
+    "HỘI THOẠI:\n{history}\n\nTIN NHẮN MỚI: {question}\n\nCÂU HỎI ĐẦY ĐỦ:"
+)
+
+
+_CONDENSE_LABEL_RE = re.compile(r"^\s*CÂU HỎI( ĐẦY ĐỦ)?\s*:\s*", re.IGNORECASE)
+
+
+def _fold_accents(text: str) -> str:
+    """'GIẢI_THÍCH_LẠI' -> 'GIAI_THICH_LAI' (7b hay tu them dau)."""
+    nfd = unicodedata.normalize("NFD", text.replace("Đ", "D").replace("đ", "d"))
+    return "".join(c for c in nfd if not unicodedata.combining(c))
+
+
+def _condense_question(question: str, history: list[ChatTurn]) -> tuple[str, bool]:
+    """Hoi noi tiep -> (cau hoi doc lap de retrieval, co_phai_nho_giai_thich_lai).
+
+    Retrieval chi thay TIN NHAN MOI nen "the neu nghi 2 ngay lien thi sao?"
+    bi keo sang Dieu nghi ngoi thay vi ky luat dang ban. Nho giai thich lai ->
+    chay lai CAU HOI GOC (giu nguyen grounding/trich dan) voi van phong don gian.
+    Ollama loi/rong -> dung nguyen cau hoi (nhu truoc khi co history)."""
+    recent = history[-MAX_HISTORY_MESSAGES:]
+    if not recent:
+        return question, False
+    convo = "\n".join(
+        f"{'Người lao động' if t.role == 'user' else 'Trợ lý'}: {t.content[:MAX_HISTORY_CHARS]}"
+        for t in recent
+    )
+    try:
+        out = _call_ollama(_CONDENSE_PROMPT.format(history=convo, question=question)).strip()
+    except Exception:
+        return question, False
+    if _EXPLAIN_AGAIN in _fold_accents(out).upper():
+        idx = next((i for i in range(len(recent) - 1, -1, -1) if recent[i].role == "user"), None)
+        if idx is None:
+            return question, True
+        # Luot truoc co the CHINH NO la cau noi tiep -> viet lai theo lich su truoc no.
+        return _condense_question(recent[idx].content, recent[:idx])[0], True
+    standalone = _CONDENSE_LABEL_RE.sub("", out.split("\n")[0]).strip().strip('"“”')
+    return (standalone or question), False
+
+
 def _merge_entry_points(a: list, b: list, top_k: int) -> list:
     """Gop 2 danh sach entry point XEN KE theo hang (a1, b1, a2, b2...), bo
     trung, cat top_k. Khong so similarity tho: query thuat ngu ngan cho diem
@@ -573,9 +644,10 @@ def chat(request: ChatRequest) -> dict:
     # khong phai 5 - de du gold dense lot vao ngu canh (loi that: 5 qua it).
     _entry_top_k = config.RERANK_FETCH_K if config.RERANK_ENABLED else config.MAX_CONTEXT_ARTICLES
     # Bac cau tu vung loi thuong -> thuat ngu luat cho CA retrieval, rerank, prompt.
-    question = expand_lay_terms(request.question)
+    asked, explain_simply = _condense_question(request.question, request.history)
+    question = expand_lay_terms(asked)
     entry_points = find_entry_points(_hyde_query(question), top_k=_entry_top_k)
-    legal_terms = lay_legal_terms(request.question)
+    legal_terms = lay_legal_terms(asked)
     if legal_terms:
         # Multi-query: chuoi thuat ngu THUAN khong bi tu doi thuong keo lech
         # (vd "nghi" keo ve Dieu nghi ngoi, che mat Dieu 125 "tu y bo viec").
@@ -593,10 +665,11 @@ def chat(request: ChatRequest) -> dict:
             "ungrounded_numbers": [],
             "evidence_label": CHUA_DU_CAN_CU,
             "evidence_label_text": LABEL_TEXT[CHUA_DU_CAN_CU],
+            "standalone_question": asked,
         }
 
     # Cau can TINH (thue, tuoi huu): code tinh, LLM chi dien giai (7b tinh sai).
-    calc = route_calculation(request.question)
+    calc = route_calculation(asked)
 
     # Thu tu theo similarity giam dan (find_entry_points da sap) - GIU thu tu
     # nay, khong dung set, vi `rank_article_ids` phu thuoc vao no.
@@ -641,7 +714,7 @@ def chat(request: ChatRequest) -> dict:
         temporal_warnings = _temporal_warnings(client, context_doc_ids, _today())
 
     calc_text = calc.text if calc else None
-    prompt = _build_prompt(question, contexts, ranked_ids, calc_text)
+    prompt = _build_prompt(question, contexts, ranked_ids, calc_text, explain_simply)
     answer = _call_ollama(prompt)
 
     # (2) Tu choi SACH: cat bo phan bia sau dong tu choi.
@@ -712,4 +785,5 @@ def chat(request: ChatRequest) -> dict:
         "evidence_label": label,
         "evidence_label_text": LABEL_TEXT[label],
         "calculation": calc_text,
+        "standalone_question": asked,
     }

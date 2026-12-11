@@ -17,6 +17,9 @@ CHỈ ĐO — không ghi gì vào Chroma/Neo4j. Ollama được gọi để sinh
 CÁCH DÙNG:
     python -m scripts.eval_answer_quality
     python -m scripts.eval_answer_quality --sets 20   # chỉ bộ 20
+    python -m scripts.eval_answer_quality --sets multipart  # 15 câu nhiều ý, đo tỉ lệ ý được trả lời
+    python -m scripts.eval_answer_quality --sets followup   # 10 hội thoại hỏi tiếp: có vs không lịch sử
+    python -m scripts.eval_answer_quality --sets big  # ~145 câu có gold + 15 câu ngoài phạm vi (~2-3h)
 """
 from __future__ import annotations
 
@@ -39,10 +42,32 @@ def _load(path: str) -> list[dict]:
     out = []
     for r in rows:
         q = r.get("q") or r.get("question")
-        gold = r.get("gold") or r.get("gold_article_ids") or []
+        parts = r.get("parts", [])
+        gold = r.get("gold") or r.get("gold_article_ids") or sorted({g for p in parts for g in p["gold"]})
         if q and gold:
-            out.append({"q": q, "gold": list(gold)})
+            out.append({"q": q, "gold": list(gold), "parts": parts, "history": r.get("history", [])})
     return out
+
+
+def _load_out_of_scope(path: str) -> list[str]:
+    rows = json.loads(Path(path).read_text(encoding="utf-8"))["questions"]
+    return [r["question"] for r in rows if r.get("type") == "out_of_scope"]
+
+
+def _score_out_of_scope(questions: list[str]) -> None:
+    """Câu ngoài phạm vi: ĐÚNG khi hệ thống từ chối hoặc gắn nhãn 🔴 thay vì bịa luật."""
+    ok = 0
+    for q in questions:
+        try:
+            res = chat(ChatRequest(question=q))
+        except Exception as e:
+            print(f"  ❌ lỗi: {q[:50]} ({str(e)[:60]})")
+            continue
+        handled = _REFUSAL in res["answer"] or res["evidence_label"] == CHUA_DU_CAN_CU
+        ok += handled
+        if not handled:
+            print(f"  ⚠️ trả lời bừa: {q[:60]} -> {res['answer'][:120]!r}")
+    print(f"\n===== NGOÀI PHẠM VI: từ chối đúng {ok}/{len(questions)} =====")
 
 
 def _cited_in_answer(answer: str, article_id: str) -> bool:
@@ -59,18 +84,19 @@ def _cited_in_answer(answer: str, article_id: str) -> bool:
     return has_doc and has_dieu
 
 
-def _score(qs: list[dict]) -> dict:
+def _score(qs: list[dict], use_history: bool = True) -> dict:
     tot_gold = sum(len(q["gold"]) for q in qs)
     ctx_hit = cited_hit = 0
     complete_cited = 0
     n_hallu = n_ungrounded = n_refuse = n_error = 0
     tot_cited = 0  # tong so dieu LLM trich (du dung/sai) -> tinh precision
+    parts_total = parts_hit = 0  # cau NHIEU Y: y duoc tra loi = trich >=1 gold cua y do
     labels = Counter()
     detail = []
     for q in qs:
         gold = set(q["gold"])
         try:
-            res = chat(ChatRequest(question=q["q"]))
+            res = chat(ChatRequest(question=q["q"], history=q["history"] if use_history else []))
         except Exception as e:  # Ollama timeout/loi mang -> ghi nhan, khong crash ca run
             n_error += 1
             detail.append({"q": q["q"][:70], "gold": q["gold"], "error": str(e)[:80]})
@@ -84,6 +110,9 @@ def _score(qs: list[dict]) -> dict:
         ctx_hit += len(g_in_ctx)
         cited_hit += len(g_cited)
         complete_cited += (len(g_cited) == len(gold))
+        parts_total += len(q["parts"])
+        missed_parts = [p["y"] for p in q["parts"] if not set(p["gold"]) & cited_ids]
+        parts_hit += len(q["parts"]) - len(missed_parts)
         n_hallu += bool(res["hallucinated_citations"])
         n_ungrounded += bool(res["ungrounded_numbers"])
         n_refuse += (_REFUSAL in answer)
@@ -93,8 +122,8 @@ def _score(qs: list[dict]) -> dict:
             "gold_in_ctx": sorted(g_in_ctx), "gold_cited": sorted(g_cited),
             "hallucinated": res["hallucinated_citations"],
             "ungrounded": res["ungrounded_numbers"],
-            "label": res["evidence_label"],
-            "cited": sorted(cited_ids),
+            "label": res["evidence_label"], "asked": res.get("standalone_question"),
+            "cited": sorted(cited_ids), "missed_parts": missed_parts,
             "answer": answer[:700],
         })
     return {
@@ -102,7 +131,8 @@ def _score(qs: list[dict]) -> dict:
         "ctx_hit": ctx_hit, "cited_hit": cited_hit,
         "complete_cited": complete_cited,
         "n_hallu": n_hallu, "n_ungrounded": n_ungrounded, "n_refuse": n_refuse,
-        "n_error": n_error, "tot_cited": tot_cited, "labels": dict(labels), "detail": detail,
+        "n_error": n_error, "tot_cited": tot_cited,
+        "parts_total": parts_total, "parts_hit": parts_hit, "labels": dict(labels), "detail": detail,
     }
 
 
@@ -118,6 +148,8 @@ def _print(name: str, r: dict) -> None:
     print(f"  câu có số liệu không căn cứ:   {r['n_ungrounded']}/{n}")
     print(f"  câu từ chối ('chưa tìm thấy'): {r['n_refuse']}/{n}")
     print(f"  câu lỗi (Ollama timeout...):   {r.get('n_error',0)}/{n}")
+    if r["parts_total"]:
+        print(f"  Ý ĐƯỢC TRẢ LỜI (trích gold của ý): {r['parts_hit']}/{r['parts_total']} ({r['parts_hit']/r['parts_total']:.0%})")
     lb = r["labels"]
     print(f"  nhãn căn cứ: 🟢{lb.get(CO_CAN_CU,0)}  🟡{lb.get(CAN_KIEM_CHUNG,0)}  🔴{lb.get(CHUA_DU_CAN_CU,0)}")
 
@@ -126,7 +158,7 @@ def main() -> None:
     import app.serving.api as _api  # noi timeout CHI cho eval (khong doi config prod)
     _api._OLLAMA_TIMEOUT_SECONDS = max(getattr(_api, "_OLLAMA_TIMEOUT_SECONDS", 60), 300)
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sets", choices=["20", "7", "all"], default="all")
+    ap.add_argument("--sets", choices=["20", "7", "all", "big", "multipart", "followup"], default="all")
     args = ap.parse_args()
 
     sets = []
@@ -135,12 +167,29 @@ def main() -> None:
     if args.sets in ("7", "all"):
         sets.append(("BỘ 7 (multi-article)", "data/eval/_multi7.json"))
 
+    if args.sets == "multipart":
+        sets = [("BỘ NHIỀU Ý (15 câu)", "data/eval/multi_part_questions.json")]
+    if args.sets == "big":
+        sets = [
+            ("BỘ 20 (multi-article)", "data/eval/_multi_expanded.json"),
+            ("BỘ QA BHXH (95 câu có gold)", "data/eval/bhxh_qa_set.json"),
+            ("BỘ EVAL BHXH (30)", "data/eval/bhxh_eval_set.json"),
+        ]
+
     all_detail = {}
     t0 = time.time()
+    if args.sets == "followup":
+        qs = _load("data/eval/followup_conversations.json")
+        for name, use in (("HỎI TIẾP — KHÔNG lịch sử (trước)", False), ("HỎI TIẾP — CÓ lịch sử (sau)", True)):
+            r = _score(qs, use_history=use)
+            _print(name, r)
+            all_detail[name] = r["detail"]
     for name, path in sets:
         r = _score(_load(path))
         _print(name, r)
         all_detail[name] = r["detail"]
+    if args.sets == "big":
+        _score_out_of_scope(_load_out_of_scope("data/eval/bhxh_qa_set.json"))
     print(f"\n⏱️ {time.time()-t0:.0f}s tổng.")
 
     out = Path("scripts/.eval_answer_quality.json")

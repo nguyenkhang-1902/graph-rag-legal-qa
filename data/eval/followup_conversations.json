@@ -1,0 +1,45 @@
+{
+ "_note": "Hội thoại nhiều lượt: `history` là các lượt trước (câu trả lời viết tay, ngắn), `q` là tin nhắn mới phụ thuộc ngữ cảnh. kind=followup: hỏi tiếp ý mới; kind=explain: nhờ giải thích lại. Gold là điều luật đúng cho câu hỏi ĐÃ HIỂU THEO NGỮ CẢNH. `check` đã đối chiếu nội dung gold 2026-12-11.",
+ "questions": [
+  {"kind": "followup", "history": [
+    {"role": "user", "content": "Tự ý nghỉ việc 5 ngày không báo công ty thì có bị đuổi việc không?"},
+    {"role": "assistant", "content": "Có thể bị sa thải nếu tự ý bỏ việc 05 ngày cộng dồn trong 30 ngày, hoặc 20 ngày cộng dồn trong 365 ngày mà không có lý do chính đáng."}],
+   "q": "thế nếu tôi nghỉ 2 ngày liền thì sao?", "gold": ["45-2019-qh14_dieu-125"], "check": "05 ngày cộng dồn"},
+  {"kind": "followup", "history": [
+    {"role": "user", "content": "Điều kiện hưởng trợ cấp thất nghiệp là gì?"},
+    {"role": "assistant", "content": "Bạn cần đã chấm dứt hợp đồng lao động (không phải tự ý nghỉ trái luật), đã đóng bảo hiểm thất nghiệp đủ 12 tháng trong 24 tháng trước khi nghỉ và nộp hồ sơ đúng hạn."}],
+   "q": "vậy được hưởng bao nhiêu tiền, trong mấy tháng?", "gold": ["74-2025-qh15_dieu-39"], "check": "60%"},
+  {"kind": "followup", "history": [
+    {"role": "user", "content": "Lao động nữ sinh con được nghỉ thai sản bao lâu?"},
+    {"role": "assistant", "content": "Lao động nữ sinh con được nghỉ trước và sau khi sinh tổng cộng 06 tháng."}],
+   "q": "nếu sinh đôi thì sao?", "gold": ["41-2024-qh15_dieu-53", "45-2019-qh14_dieu-139"], "check": "sinh đôi"},
+  {"kind": "followup", "history": [
+    {"role": "user", "content": "Thử việc tối đa được bao lâu?"},
+    {"role": "assistant", "content": "Tùy công việc: không quá 180 ngày với người quản lý doanh nghiệp, 60 ngày với việc cần trình độ cao đẳng trở lên, 30 ngày với trung cấp, 06 ngày làm việc với công việc khác."}],
+   "q": "lương thời gian đó được trả bao nhiêu?", "gold": ["45-2019-qh14_dieu-26"], "check": "85%"},
+  {"kind": "followup", "history": [
+    {"role": "user", "content": "Bao nhiêu tuổi thì được nghỉ hưu?"},
+    {"role": "assistant", "content": "Tuổi nghỉ hưu trong điều kiện bình thường tăng dần theo lộ trình, đến năm 2028 là đủ 62 tuổi với nam và năm 2035 là đủ 60 tuổi với nữ."}],
+   "q": "còn phải đóng bảo hiểm bao nhiêu năm mới được lương hưu?", "gold": ["41-2024-qh15_dieu-64"], "check": "15 năm"},
+  {"kind": "followup", "history": [
+    {"role": "user", "content": "Một tháng được làm thêm tối đa bao nhiêu giờ?"},
+    {"role": "assistant", "content": "Không quá 40 giờ trong 01 tháng và tổng số giờ làm thêm không quá 200 giờ trong 01 năm, trừ một số ngành nghề được làm đến 300 giờ."}],
+   "q": "làm thêm vào ngày lễ thì được trả lương thế nào?", "gold": ["45-2019-qh14_dieu-98"], "check": "300%"},
+  {"kind": "followup", "history": [
+    {"role": "user", "content": "Con em ốm thì em được nghỉ chăm con mấy ngày?"},
+    {"role": "assistant", "content": "Tối đa 20 ngày làm việc mỗi năm nếu con dưới 03 tuổi, 15 ngày nếu con từ đủ 03 tuổi đến dưới 07 tuổi."}],
+   "q": "thế mỗi ngày nghỉ được trả bao nhiêu tiền?", "gold": ["41-2024-qh15_dieu-45"], "check": "75%"},
+  {"kind": "followup", "history": [
+    {"role": "user", "content": "Bị tai nạn lao động thì công ty phải làm gì cho tôi?"},
+    {"role": "assistant", "content": "Công ty phải sơ cứu, cấp cứu kịp thời, thanh toán chi phí y tế và trả đủ tiền lương trong thời gian bạn nghỉ điều trị."}],
+   "q": "còn quỹ bảo hiểm thì trả cho tôi những gì?", "gold": ["84-2015-qh13_dieu-48", "84-2015-qh13_dieu-49"], "check": "suy giảm khả năng lao động"},
+  {"kind": "explain", "history": [
+    {"role": "user", "content": "Điều kiện hưởng bảo hiểm xã hội một lần là gì?"},
+    {"role": "assistant", "content": "Người lao động có yêu cầu hưởng bảo hiểm xã hội một lần nếu thuộc một trong các trường hợp: đủ tuổi nghỉ hưu mà chưa đủ 15 năm đóng và không tiếp tục tham gia; ra nước ngoài để định cư; mắc bệnh hiểm nghèo... (Điều 70, 41-2024-qh15)"}],
+   "q": "ý là sao, nói dễ hiểu hơn được không?", "gold": ["41-2024-qh15_dieu-70"], "check": "một lần"},
+  {"kind": "explain", "history": [
+    {"role": "user", "content": "Người sử dụng lao động đơn phương chấm dứt hợp đồng trái pháp luật thì phải làm gì?"},
+    {"role": "assistant", "content": "Phải nhận người lao động trở lại làm việc theo hợp đồng đã giao kết, trả tiền lương, đóng bảo hiểm trong những ngày không được làm việc và trả thêm ít nhất 02 tháng tiền lương theo hợp đồng. (Điều 41, 45-2019-qh14)"}],
+   "q": "em chưa hiểu lắm, giải thích lại giúp em với", "gold": ["45-2019-qh14_dieu-41"], "check": "trái pháp luật"}
+ ]
+}
