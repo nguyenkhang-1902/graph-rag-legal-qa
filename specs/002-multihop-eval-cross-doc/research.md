@@ -337,7 +337,7 @@ Luật Công đoàn 50/2024, NĐ 135/2020 (tuổi nghỉ hưu), TT 10/2020/TT-BL
 ## 🧮 Bộ tính tất định qua tool calling (2026-12-11, máy cty)
 
 LLM 7b **đọc đúng Điều nhưng tính nhiều bước sai** (thuế lương 20tr lẫn "trúng thưởng >20tr"; tuổi hưu nữ 1975 ra 55t4th). Chuẩn ngành: **code tính, LLM diễn giải**. `app/serving/calculators.py`:
-- `personal_income_tax`: lương − BH 10,5% (8% BHXH Đ33 Luật BHXH 2024 + 1,5% BHYT + 1% BHTN) − giảm trừ 15,5tr/6,2tr (Đ10) → biểu 5 bậc (Đ9 Luật 109/2025). Kiểm web: Luật 09/2026/QH16 **không** sửa giảm trừ/biểu thuế; ⚠️ Luật 33/2026/QH16 có sửa Luật TNCN — chưa đọc được.
+- `personal_income_tax`: lương − BH 10,5% (8% BHXH Đ33 Luật BHXH 2024 + 1,5% BHYT + 1% BHTN) − giảm trừ 15,5tr/6,2tr (Đ10) → biểu 5 bậc (Đ9 Luật 109/2025). Kiểm web: Luật 09/2026/QH16 **không** sửa giảm trừ/biểu thuế; Luật 33/2026/QH16 (thông qua 20/11/2026, hiệu lực 01/01/2027) cũng **không** — chỉ sửa cho cá nhân kinh doanh (miễn thuế suất ăn trường/bệnh viện; ngưỡng chọn phương pháp tính 3→10 tỷ từ kỳ 2027). Kiểm qua bài tóm tắt LuatVietnam + MISA, chưa đọc nguyên văn Điều 3.
 - `retirement_age`: lộ trình Đ4 NĐ 135/2020 (nam +3th/năm → 62t năm 2028; nữ +4th/năm → 60t năm 2035), có/không tháng sinh.
 - **Router** = tool calling qua endpoint OpenAI-compatible (mặc định Ollama `/v1`; đổi `CALC_ROUTER_BASE_URL/MODEL/API_KEY` để dùng LLM cloud — ⚠️ câu hỏi chứa lương/PII sẽ ra ngoài). Cổng từ khóa (thuế/tncn/hưu) chặn trước → câu thường không tốn thêm call.
 - Kết quả tính → prompt quy tắc 7 + Điều căn cứ đẩy lên đầu ngữ cảnh; số liệu bộ tính được coi là có căn cứ.
@@ -348,6 +348,6 @@ LLM 7b **đọc đúng Điều nhưng tính nhiều bước sai** (thuế lươn
 | Demo 4 câu tính (thuế 20tr, 35tr+2 con, nữ 1975, nam 8/1966) | **4/4 đúng đáp số** + đủ bước (trước: 0/2 câu thuế/hưu đúng) |
 | Eval bộ 20 | bộ tính **không kích hoạt câu nào** (kiểm router từng câu) → gold-cited 62% / retrieval 85% là **dao động HyDE** (các lần trước 64–69% / 85–89%) |
 
-Bẫy rút ra (review): (a) kết quả tính phải ghi **KẾT LUẬN + mọi số trung gian** — thiếu thì 7b tự tính lại & bịa mốc; (b) router tự suy năm sinh từ "62 tuổi" → bắt buộc năm sinh xuất hiện trong câu hỏi; (c) thêm tham số kỳ tháng/năm (không để LLM tự chia 12); (d) lương > 20×2,34tr vượt trần đóng BH → kết quả đánh dấu ƯỚC TÍNH (chưa áp trần vì mức 2026 chưa kiểm).
+Bẫy rút ra (review): (a) kết quả tính phải ghi **KẾT LUẬN + mọi số trung gian** — thiếu thì 7b tự tính lại & bịa mốc; (b) router tự suy năm sinh từ "62 tuổi" → bắt buộc năm sinh xuất hiện trong câu hỏi; (c) thêm tham số kỳ tháng/năm (không để LLM tự chia 12); (d) lương > 20×2,34tr vượt trần đóng BH → kết quả đánh dấu ƯỚC TÍNH (chưa áp trần vì mức 2026 chưa kiểm); (e) tin "giảm 30% thuế TNCN" (tờ trình QH 21/8/2026, chưa thấy nguồn xác nhận thông qua) chỉ áp **thu nhập kinh doanh** doanh thu ≤10 tỷ, kỳ 2026–2027 — **không** áp cho lương, bộ tính không trừ 30%.
 
 Còn lại: 7b vẫn dồn trích dẫn (cả 10 khối một dòng) và đôi khi thêm câu từ chối thừa; câu chung "tuổi hưu nữ quy định thế nào" (không năm sinh) vẫn đi luồng thường và còn đọc sai lộ trình.
