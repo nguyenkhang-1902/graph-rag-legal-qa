@@ -220,6 +220,35 @@ def _strip_refusal_citations(answer: str) -> str:
     return "\n".join(out)
 
 
+MAX_REFS_PER_RUN = 3
+_CITE_RUN_RE = re.compile(r"\[\d{1,2}\](?:[\s,;]*(?:và\s+)?\[\d{1,2}\])+")  # khong an [2026]
+_REFS_ONLY_LINE_RE = re.compile(r"^[\s\[\]\d,;.:-]*$")
+
+
+def _collapse_citation_dumps(answer: str) -> str:
+    """7b hay 'cho chac' liet ke ca [1]..[10] -> chuoi > MAX_REFS_PER_RUN [N] lien
+    nhau cat con MAX_REFS_PER_RUN cai DAU theo vi tri (7b thuong liet ke tang dan
+    = khoi xep hang cao nhat truoc). Dong CHI con
+    trich dan sau khi cat thi bo, mien phan con lai van con it nhat 1 [N]."""
+
+    def _cut(m):
+        refs = list(_CITE_NUM_RE.finditer(m.group(0)))
+        if len(refs) <= MAX_REFS_PER_RUN:
+            return m.group(0)
+        return m.group(0)[: refs[MAX_REFS_PER_RUN - 1].end()]
+
+    lines = answer.split("\n")
+    out = []
+    for i, line in enumerate(lines):
+        collapsed = _CITE_RUN_RE.sub(_cut, line)
+        was_dump = collapsed != line
+        rest = "\n".join(out + lines[i + 1:])
+        if was_dump and _REFS_ONLY_LINE_RE.match(collapsed) and _CITE_NUM_RE.search(rest):
+            continue
+        out.append(collapsed)
+    return "\n".join(out)
+
+
 def _resolve_citations(answer, article_order):
     """(1) Map [N] -> article_id theo thu tu khoi, viet lai [N] thanh
     '(Dieu X, doc)' do HE THONG sinh (slug luon dung). Tra ve (cited, answer_moi)."""
@@ -305,7 +334,9 @@ def _build_prompt(
         "ngoài, KHÔNG viện dẫn văn bản không có trong NGỮ CẢNH.\n"
         "3. Mỗi ý PHẢI kèm SỐ KHỐI ngữ cảnh đã dùng trong ngoặc vuông, ví dụ "
         "[1] hoặc [2][3]. CHỈ dùng số khối CÓ THẬT ở dưới. KHÔNG tự viết số "
-        "hiệu văn bản hay \"Điều X\" trong câu trả lời — chỉ cần [số].\n"
+        "hiệu văn bản hay \"Điều X\" trong câu trả lời — chỉ cần [số]. Mỗi ý "
+        "chỉ dẫn 1–3 khối liên quan NHẤT; KHÔNG liệt kê dồn hàng loạt số khối, "
+        "KHÔNG mở đầu câu trả lời bằng một dãy [số].\n"
         "4. Nếu NGỮ CẢNH không đủ để trả lời: in ĐÚNG MỘT dòng:\n"
         f"\"{_REFUSAL}\"\n"
         "rồi DỪNG LẠI — KHÔNG viết thêm bất cứ điều gì, KHÔNG đoán, KHÔNG bịa "
@@ -619,8 +650,9 @@ def chat(request: ChatRequest) -> dict:
 
     # Hau kiem so lieu tren answer THO (con [N], truoc khi viet lai citation).
     source_text = "\n".join([_block_body(c) for c in contexts.values() if c.content] + [calc_text or ""])
-    ungrounded = ungrounded_numbers(answer, source_text)
     bogus_refs = _bogus_block_refs(answer, len(ranked_ids))
+    answer = _collapse_citation_dumps(answer)
+    ungrounded = ungrounded_numbers(answer, source_text)
 
     # (1) Map [N] -> article_id + viet lai [N] thanh "(Dieu X, doc)".
     cited_article_ids, answer = _resolve_citations(answer, ranked_ids)

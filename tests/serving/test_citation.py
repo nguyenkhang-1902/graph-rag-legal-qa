@@ -114,3 +114,28 @@ def test_hyde_cau_gia_rong_tra_cau_goc(monkeypatch):
     monkeypatch.setattr(api.config, "HYDE_ENABLED", True)
     monkeypatch.setattr(api, "_call_ollama", lambda p: "   ")
     assert _hyde_query("abc") == "abc"
+
+
+def test_dong_dau_chi_toan_trich_dan_don_bi_bo_khi_than_bai_con_trich_dan():
+    ans = "[1][2][3][4][5][6][7][8][9][10]\nĐược hưởng 75% lương [2]."
+    assert api._collapse_citation_dumps(ans) == "Được hưởng 75% lương [2]."
+
+
+def test_dong_don_duy_nhat_mang_trich_dan_thi_giu_3_khoi_dau():
+    ans = "[1][2][3][4][5]\nĐược hưởng 75% lương."
+    assert api._collapse_citation_dumps(ans) == "[1][2][3]\nĐược hưởng 75% lương."
+
+
+def test_chuoi_don_giua_cau_cat_con_3_va_cau_van_doc_duoc():
+    ans = "Theo [1], [2], [3], [4], [5] và [8], bạn được nghỉ."
+    assert api._collapse_citation_dumps(ans) == "Theo [1], [2], [3], bạn được nghỉ."
+
+
+def test_toi_da_3_trich_dan_lien_nhau_giu_nguyen():
+    ans = "[4][5] Công ty phải bồi thường [1], [2] và [3]."
+    assert api._collapse_citation_dumps(ans) == ans
+
+
+def test_nam_trong_ngoac_khong_bi_coi_la_chuoi_don():
+    ans = "Áp dụng các năm [2025], [2026], [2027], [2028] [1]."
+    assert api._collapse_citation_dumps(ans) == ans

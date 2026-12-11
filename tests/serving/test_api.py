@@ -602,3 +602,22 @@ def test_chat_khong_lay_term_chi_goi_mot_query(monkeypatch, test_client):
     _setup_chat(monkeypatch, source_text="Noi dung Dieu 1.", answer="ok [1]")
     test_client.post("/chat", json={"question": "hop dong thu viec toi da bao lau"})
     assert api.find_entry_points.call_count == 1
+
+
+def test_chat_dong_dump_trich_dan_khong_keo_dieu_thua_vao_cited(monkeypatch, test_client):
+    """7b mo dau bang dong [1][2]..[5], than bai chi dan [1] -> chi art_entry duoc cited."""
+    monkeypatch.setattr(api, "find_entry_points",
+        MagicMock(return_value=[EntryPointResult(article_id="art_entry", similarity=0.9)]))
+    many = [f"art_t{i}" for i in range(4)]
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_entry", *many},
+        edges=[TraversalEdge("art_entry", t, "REFERENCES") for t in many],
+        external_article_ids=set(), visited_term_ids=set())))
+    monkeypatch.setattr(api.embedder, "get_texts",
+        MagicMock(return_value={a: f"noi dung {a}" for a in ["art_entry", *many]}))
+    monkeypatch.setattr(api, "Neo4jClient", lambda *a, **kw: _FakeNeo4jClient())
+    monkeypatch.setattr(api, "_call_ollama",
+        MagicMock(return_value="[1][2][3][4][5]\nBạn đủ điều kiện [1]."))
+    monkeypatch.setattr(api.config, "RERANK_ENABLED", False)
+    body = test_client.post("/chat", json={"question": "hoi?"}).json()
+    assert body["cited_article_ids"] == ["art_entry"]

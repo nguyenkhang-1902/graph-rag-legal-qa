@@ -351,3 +351,16 @@ LLM 7b **đọc đúng Điều nhưng tính nhiều bước sai** (thuế lươn
 Bẫy rút ra (review): (a) kết quả tính phải ghi **KẾT LUẬN + mọi số trung gian** — thiếu thì 7b tự tính lại & bịa mốc; (b) router tự suy năm sinh từ "62 tuổi" → bắt buộc năm sinh xuất hiện trong câu hỏi; (c) thêm tham số kỳ tháng/năm (không để LLM tự chia 12); (d) lương > 20×2,34tr vượt trần đóng BH → kết quả đánh dấu ƯỚC TÍNH (chưa áp trần vì mức 2026 chưa kiểm); (e) tin "giảm 30% thuế TNCN" (tờ trình QH 21/8/2026, chưa thấy nguồn xác nhận thông qua) chỉ áp **thu nhập kinh doanh** doanh thu ≤10 tỷ, kỳ 2026–2027 — **không** áp cho lương, bộ tính không trừ 30%.
 
 Còn lại: 7b vẫn dồn trích dẫn (cả 10 khối một dòng) và đôi khi thêm câu từ chối thừa; câu chung "tuổi hưu nữ quy định thế nào" (không năm sinh) vẫn đi luồng thường và còn đọc sai lộ trình.
+
+## ✂️ Thu gọn trích dẫn dồn (2026-12-11, máy cty)
+
+7b hay mở đầu bằng 1 dòng `[1][2]…[10]` (liệt kê mọi khối "cho chắc") → mọi khối bị tính là "đã trích", precision tụt. Sửa 2 lớp: (A) hậu xử lý `_collapse_citation_dumps` — chuỗi > 3 `[N]` liền nhau cắt còn 3 cái đầu; dòng chỉ còn trích dẫn thì bỏ nếu phần còn lại vẫn có `[N]`; chỉ bắt số 1–2 chữ số (không ăn `[2026]`); (B) luật 3 prompt: mỗi ý 1–3 khối, không mở đầu bằng dãy `[số]`.
+
+| Bộ 20 | Trước | Sau |
+|---|---|---|
+| Độ chính xác trích | 37% (34/91) | **48% (36/75)** |
+| Gold được trích | 62% | 65% |
+| Câu trích đủ gold | 5/20 | 7/20 |
+| Retrieval | 85% | 89% |
+
+Gold-cited **không giảm** → điều luật đúng thường nằm trong 3 khối đầu của chuỗi dồn. Gold-cited/retrieval vẫn trong dải dao động HyDE (bộ 20: 1 câu = 5 điểm) — precision tăng 11 điểm là vượt dao động.
