@@ -5582,6 +5582,618 @@
           "assistant": "Chúc đội xe của công ty anh luôn vạn dặm bình an!"
         }
       ]
+    },
+    {
+      "id": "HT63",
+      "nhan_vat": "Nữ lao động 34 tuổi tham gia tố tụng tại Tòa án nhân dân giải quyết tranh chấp lao động cá nhân",
+      "luot": [
+        {
+          "user": "Chào luật sư, em có tranh chấp với công ty cũ về việc công ty không chịu trả khoản tiền thưởng doanh số đã cam kết trong hợp đồng lao động. Vụ việc này em có bắt buộc phải thông qua thủ tục hòa giải của hòa giải viên lao động trước khi nộp đơn khởi kiện ra Tòa án nhân dân ko ạ?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Tranh chấp lao động cá nhân về tiền thưởng đã thỏa thuận trong hợp đồng lao động có bắt buộc phải qua thủ tục hòa giải của hòa giải viên lao động trước khi yêu cầu Hội đồng trọng tài lao động hoặc Tòa án giải quyết không?",
+          "gold": [
+            "45-2019-qh14_dieu-188"
+          ],
+          "assistant": "Có em nhé: tranh chấp lao động cá nhân phải được giải quyết thông qua thủ tục hòa giải của hòa giải viên lao động trước khi yêu cầu Hội đồng trọng tài lao động hoặc Tòa án giải quyết, trừ một số tranh chấp đặc thù (như về xử lý kỷ luật sa thải, đơn phương chấm dứt hợp đồng, bồi thường thiệt hại khi chấm dứt hợp đồng, bảo hiểm xã hội, cho thuê lại lao động)."
+        },
+        {
+          "user": "vậy sau khi em nộp đơn yêu cầu hòa giải đến hòa giải viên lao động thì trong thời hạn bao nhiêu ngày làm việc hòa giải viên phải kết thúc việc hòa giải và nếu hòa giải không thành thì em có quyền yêu cầu cơ quan nào giải quyết tiếp ạ?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Thời hạn hòa giải viên lao động phải kết thúc việc hòa giải tranh chấp lao động cá nhân là bao nhiêu ngày làm việc và khi hòa giải không thành thì các bên có quyền yêu cầu cơ quan, tổ chức nào giải quyết?",
+          "gold": [
+            "45-2019-qh14_dieu-188"
+          ],
+          "assistant": "Trong thời hạn 05 ngày làm việc kể từ ngày hòa giải viên lao động nhận được yêu cầu từ bên yêu cầu giải quyết tranh chấp hoặc từ cơ quan chuyên môn về lao động thuộc UBND, hòa giải viên lao động phải kết thúc việc hòa giải; trường hợp hòa giải không thành hoặc hết thời hạn hòa giải mà hòa giải viên không tiến hành hòa giải thì các bên tranh chấp có quyền lựa chọn yêu cầu Hội đồng trọng tài lao động hoặc Tòa án nhân dân giải quyết."
+        },
+        {
+          "user": "ý luật sư là sao ạ, em chưa hiểu nếu chọn Hội đồng trọng tài lao động giải quyết rồi thì sau đó có được kiện tiếp ra Tòa án nữa ko?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            2
+          ],
+          "cau_doc_lap": "Khi tranh chấp lao động cá nhân hòa giải không thành, các bên lựa chọn Hội đồng trọng tài lao động giải quyết thì mối quan hệ với thẩm quyền giải quyết của Tòa án được quy định như thế nào?",
+          "gold": [
+            "45-2019-qh14_dieu-188",
+            "45-2019-qh14_dieu-189"
+          ],
+          "assistant": "Nói dễ hiểu là trong thời gian Hội đồng trọng tài lao động đang tiến hành giải quyết tranh chấp thì em không được đồng thời yêu cầu Tòa án giải quyết; chỉ khi hết thời hạn quy định mà Ban trọng tài lao động không được thành lập hoặc không ra quyết định giải quyết, hoặc một trong các bên không thi hành quyết định của Ban trọng tài lao động thì mới có quyền yêu cầu Tòa án giải quyết."
+        },
+        {
+          "user": "à đổi chủ đề chút, ở công ty cũ em có tham gia quỹ bảo hiểm xã hội tự nguyện trước khi vào công ty, giờ em muốn tra cứu lại toàn bộ quá trình đóng BHXH của mình thì người tham gia BHXH có quyền được cơ quan BHXH cấp thông tin về việc đóng BHXH định kỳ thế nào ạ?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Quyền được cung cấp thông tin về việc đóng bảo hiểm xã hội của người tham gia BHXH được quy định như thế nào theo Luật Bảo hiểm xã hội 2024?",
+          "gold": [
+            "41-2024-qh15_dieu-10",
+            "41-2024-qh15_dieu-25"
+          ],
+          "assistant": "Người tham gia BHXH có quyền được cơ quan BHXH cung cấp thông tin về việc đóng BHXH định kỳ hằng tháng qua phương tiện điện tử (như ứng dụng VssID, tin nhắn) và được yêu cầu xác nhận thông tin đóng BHXH khi cần thiết."
+        },
+        {
+          "user": "quay lại chuyện kiện công ty ra Tòa án lúc nãy, em đính chính lại một chút là tranh chấp giữa em và công ty thực chất là về tiền trợ cấp thôi việc khi chấm dứt hợp đồng lao động chứ không phải tiền thưởng doanh số. Vậy tranh chấp về trợ cấp thôi việc khi chấm dứt hợp đồng lao động có cần qua hòa giải viên lao động trước khi kiện ra Tòa án ko luật sư?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Tranh chấp lao động cá nhân về trợ cấp thôi việc khi chấm dứt hợp đồng lao động có bắt buộc phải qua thủ tục hòa giải của hòa giải viên lao động trước khi yêu cầu Tòa án giải quyết không?",
+          "gold": [
+            "45-2019-qh14_dieu-188"
+          ],
+          "assistant": "Không bắt buộc phải qua hòa giải em nhé: tranh chấp về trợ cấp thôi việc, trợ cấp mất việc làm khi chấm dứt hợp đồng lao động thuộc nhóm tranh chấp lao động cá nhân không bắt buộc phải qua thủ tục hòa giải mà em có thể nộp đơn khởi kiện thẳng ra Tòa án nhân dân có thẩm quyền.",
+          "_sua": "vừa quay lại vừa đính chính → nhãn dinh_chinh"
+        },
+        {
+          "user": "vậy tức là với tranh chấp về trợ cấp thôi việc thì em được quyền nộp đơn khởi kiện trực tiếp lên Tòa án luôn mà không cần mất thời gian chờ hòa giải viên nữa đúng ko luật sư?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Người lao động tranh chấp về trợ cấp thôi việc khi chấm dứt hợp đồng lao động có quyền khởi kiện trực tiếp tại Tòa án nhân dân mà không cần qua thủ tục hòa giải lao động phải không?",
+          "gold": [
+            "45-2019-qh14_dieu-188"
+          ],
+          "assistant": "Đúng vậy em, em hoàn toàn có quyền nộp đơn khởi kiện trực tiếp ra Tòa án nhân dân luôn nhé."
+        },
+        {
+          "user": "dạ em cảm ơn luật sư rất nhiều, em sẽ chuẩn bị hồ sơ nộp ra Tòa ngay!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc em sớm đòi lại được đầy đủ quyền lợi chính đáng của mình!"
+        }
+      ]
+    },
+    {
+      "id": "HT64",
+      "nhan_vat": "Nữ nhân viên lễ tân sân bay 25 tuổi hỏi về chế độ bảo vệ lao động nữ trong thời gian hành kinh và phòng chống phân biệt đối xử",
+      "luot": [
+        {
+          "user": "Chào chị, em làm nhân viên phục vụ mặt đất tại sân bay, đặc thù công việc phải đứng liên tục nhiều giờ. Cho em hỏi lao động nữ trong thời gian hành kinh thì mỗi ngày được nghỉ bao nhiêu phút và tối thiểu bao nhiêu ngày một tháng mà vẫn hưởng đủ tiền lương theo Bộ luật Lao động ạ?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Lao động nữ trong thời gian hành kinh được nghỉ mỗi ngày bao nhiêu phút và số ngày được nghỉ tối thiểu trong một tháng là bao nhiêu ngày mà vẫn hưởng đủ tiền lương?",
+          "gold": [
+            "45-2019-qh14_dieu-137",
+            "145-2020-nd-cp_dieu-80"
+          ],
+          "assistant": "Lao động nữ trong thời gian hành kinh được nghỉ mỗi ngày 30 phút trong thời giờ làm việc, tối thiểu là 03 ngày trong một tháng và vẫn được hưởng đủ tiền lương theo hợp đồng lao động."
+        },
+        {
+          "user": "nếu trong những ngày hành kinh đó em không có nhu cầu nghỉ 30 phút mà vẫn làm việc bình thường theo yêu cầu của công ty thì em có được trả thêm tiền lương cho thời gian không nghỉ đó ko chị?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Trường hợp lao động nữ có nhu cầu nghỉ linh hoạt hơn hoặc không có nhu cầu nghỉ 30 phút mỗi ngày trong thời gian hành kinh và được người sử dụng lao động đồng ý để người lao động làm việc thì tiền lương được trả thêm như thế nào?",
+          "gold": [
+            "145-2020-nd-cp_dieu-80"
+          ],
+          "assistant": "Có em nhé: trường hợp lao động nữ không có nhu cầu nghỉ và được người sử dụng lao động đồng ý để người lao động làm việc thì ngoài tiền lương được hưởng theo quy định, người lao động được trả thêm tiền lương theo công việc mà người lao động đã làm trong thời gian được nghỉ đó."
+        },
+        {
+          "user": "ý chị là sao ạ, em chưa hiểu nếu em không nghỉ 30 phút đó thì số tiền trả thêm tính theo lương bình thường hay tính theo lương làm thêm giờ?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            2
+          ],
+          "cau_doc_lap": "Trường hợp lao động nữ có nhu cầu nghỉ linh hoạt hơn hoặc không có nhu cầu nghỉ 30 phút mỗi ngày trong thời gian hành kinh và được người sử dụng lao động đồng ý để người lao động làm việc thì tiền lương được trả thêm như thế nào?",
+          "gold": [
+            "145-2020-nd-cp_dieu-80"
+          ],
+          "assistant": "Nói dễ hiểu là em sẽ được nhận 100% lương của cả ngày hôm đó cộng thêm một khoản tiền lương tính theo đơn giá công việc bình thường tương ứng với 30 phút em đã làm thay vì nghỉ, và thời gian làm việc này không tính vào giờ làm thêm."
+        },
+        {
+          "user": "à đổi chủ đề sang điều kiện làm việc ở sân bay, công ty em đang chuẩn bị lắp đặt nhà tắm và buồng vệ sinh tại khu vực nhà ga hàng hóa. Pháp luật lao động quy định trách nhiệm của người sử dụng lao động về nhà tắm, buồng vệ sinh tại nơi làm việc thế nào chị?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Trách nhiệm của người sử dụng lao động trong việc bảo đảm buồng tắm, buồng vệ sinh phù hợp tại nơi làm việc cho người lao động được quy định như thế nào?",
+          "gold": [
+            "45-2019-qh14_dieu-136",
+            "145-2020-nd-cp_dieu-79"
+          ],
+          "assistant": "Người sử dụng lao động phải bảo đảm có đủ buồng tắm, buồng vệ sinh phù hợp tại nơi làm việc theo quy định của Bộ Y tế (tách biệt khu vực nam và nữ) để bảo đảm sức khỏe và quyền lợi của lao động nữ và người lao động nói chung."
+        },
+        {
+          "user": "quay lại chuyện chế độ nghỉ trong thời gian hành kinh lúc nãy, nếu công ty cố tình không cho lao động nữ nghỉ 30 phút mỗi ngày trong thời gian hành kinh và cũng không trả thêm tiền lương thì công ty bị xử phạt hành chính bao nhiêu tiền chị?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1,
+            2
+          ],
+          "cau_doc_lap": "Người sử dụng lao động không cho lao động nữ nghỉ 30 phút mỗi ngày trong thời gian hành kinh mà không có thỏa thuận trả thêm tiền lương thì bị xử phạt vi phạm hành chính như thế nào?",
+          "gold": [
+            "12-2022-nd-cp_dieu-28"
+          ],
+          "assistant": "Hành vi không cho lao động nữ nghỉ 30 phút mỗi ngày trong thời gian hành kinh (trừ trường hợp hai bên có thỏa thuận khác) sẽ bị xử phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với cá nhân, và phạt gấp đôi (từ 20.000.000 đồng đến 40.000.000 đồng) đối với tổ chức."
+        },
+        {
+          "user": "vậy tức là nếu công ty không cho nghỉ cũng không trả thêm tiền thì có thể bị phạt tới 40 triệu đồng đúng ko chị?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Tổ chức sử dụng lao động vi phạm quy định về thời gian nghỉ trong thời gian hành kinh của lao động nữ có thể bị phạt tiền từ 20 triệu đến 40 triệu đồng phải không?",
+          "gold": [
+            "12-2022-nd-cp_dieu-6",
+            "12-2022-nd-cp_dieu-28"
+          ],
+          "assistant": "Đúng rồi em, mức phạt tiền đối với tổ chức cho hành vi vi phạm này là từ 20.000.000 đồng đến 40.000.000 đồng ạ."
+        },
+        {
+          "user": "dạ em cảm ơn chị nhiều lắm, thông tin quá hữu ích luôn!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc em sức khỏe và công tác tốt tại sân bay nhé!"
+        }
+      ]
+    },
+    {
+      "id": "HT65",
+      "nhan_vat": "Giám đốc công ty xây dựng hạ tầng 46 tuổi hỏi về xử lý tai nạn lao động chết người và trách nhiệm bồi thường cho thân nhân",
+      "luot": [
+        {
+          "user": "Chào luật sư, hôm qua tại công trình cầu đường của công ty tôi xảy ra sự cố sập giàn giáo làm 1 công nhân tử vong tại chỗ (người lao động đang đóng BHXH bắt buộc được 8 năm). Ngoài việc khai báo khẩn cấp cho Thanh tra Sở Lao động và Công an thì công ty tôi có trách nhiệm bồi thường tai nạn lao động cho thân nhân người bị nạn mức tối thiểu bao nhiêu tháng tiền lương?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Khi người lao động bị chết do tai nạn lao động mà không hoàn toàn do lỗi của chính người đó gây ra thì người sử dụng lao động có trách nhiệm bồi thường cho thân nhân người lao động mức ít nhất bằng bao nhiêu tháng tiền lương?",
+          "gold": [
+            "84-2015-qh13_dieu-38"
+          ],
+          "assistant": "Khi người lao động bị chết do tai nạn lao động (không hoàn toàn do lỗi của chính người lao động gây ra), người sử dụng lao động có trách nhiệm bồi thường cho thân nhân người lao động ít nhất bằng 30 tháng tiền lương theo hợp đồng lao động."
+        },
+        {
+          "user": "còn về phía Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp thì thân nhân của người lao động tử vong do tai nạn lao động được nhận khoản trợ cấp một lần bằng bao nhiêu lần mức tham chiếu và người lo mai táng được nhận trợ cấp mai táng bằng bao nhiêu lần mức tham chiếu vậy luật sư?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động đang làm việc bị chết do tai nạn lao động thì thân nhân được hưởng trợ cấp một lần từ Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp bằng bao nhiêu lần mức tham chiếu và người lo mai táng được hưởng trợ cấp mai táng từ quỹ BHXH bằng bao nhiêu lần mức tham chiếu?",
+          "gold": [
+            "84-2015-qh13_dieu-53",
+            "41-2024-qh15_dieu-85"
+          ],
+          "assistant": "Thân nhân người lao động chết do tai nạn lao động được hưởng trợ cấp một lần từ Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp bằng 36 lần mức tham chiếu tại tháng người lao động bị chết; đồng thời người lo mai táng được nhận trợ cấp mai táng từ quỹ BHXH bằng 10 lần mức tham chiếu tại tháng mà người lao động chết."
+        },
+        {
+          "user": "ý luật sư là sao ạ, tôi chưa hiểu 36 lần mức tham chiếu và 10 lần mức tham chiếu là hai khoản chi trả riêng biệt hay gộp chung làm một?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            2
+          ],
+          "cau_doc_lap": "Người lao động đang làm việc bị chết do tai nạn lao động thì thân nhân được hưởng trợ cấp một lần từ Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp bằng bao nhiêu lần mức tham chiếu và người lo mai táng được hưởng trợ cấp mai táng từ quỹ BHXH bằng bao nhiêu lần mức tham chiếu?",
+          "gold": [
+            "84-2015-qh13_dieu-53",
+            "41-2024-qh15_dieu-85"
+          ],
+          "assistant": "Nói gọn là hai khoản tiền này tách bạch hoàn toàn anh nhé: người trực tiếp đứng ra lo hậu sự sẽ nhận 10 lần mức tham chiếu tiền mai táng phí, còn thân nhân người lao động nhận riêng khoản trợ cấp một lần do tai nạn lao động bằng 36 lần mức tham chiếu (cộng thêm chế độ tử tuất hằng tháng hoặc một lần tùy điều kiện)."
+        },
+        {
+          "user": "à đổi chủ đề sang công tác an toàn vệ sinh lao động tại công trường, với công trình xây dựng có sử dụng từ 300 lao động trở lên thì công ty có bắt buộc phải thành lập Hội đồng an toàn, vệ sinh lao động cơ sở ko luật sư?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người sử dụng lao động trong lĩnh vực xây dựng có sử dụng từ 300 lao động trở lên có bắt buộc phải thành lập Hội đồng an toàn, vệ sinh lao động cơ sở không?",
+          "gold": [
+            "84-2015-qh13_dieu-75"
+          ],
+          "assistant": "Có anh nhé: người sử dụng lao động có sử dụng từ 300 người lao động trở lên (hoặc theo quy định đối với một số ngành nghề có nguy cơ cao về tai nạn lao động, bệnh nghề nghiệp) phải thành lập Hội đồng an toàn, vệ sinh lao động cơ sở để tư vấn, phối hợp với người sử dụng lao động trong việc xây dựng quy chế, kế hoạch và giám sát thực hiện an toàn, vệ sinh lao động."
+        },
+        {
+          "user": "quay lại chuyện hồ sơ giải quyết chế độ tai nạn lao động chết người lúc nãy, công ty tôi cần nộp hồ sơ cho cơ quan BHXH trong thời hạn bao nhiêu ngày kể từ ngày nhận được đầy đủ hồ sơ của thân nhân người lao động?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1,
+            2
+          ],
+          "cau_doc_lap": "Thời hạn người sử dụng lao động phải nộp hồ sơ đề nghị hưởng chế độ tai nạn lao động cho cơ quan bảo hiểm xã hội kể từ ngày nhận đủ hồ sơ từ người lao động hoặc thân nhân là bao nhiêu ngày?",
+          "gold": [
+            "84-2015-qh13_dieu-59"
+          ],
+          "assistant": "Trong thời hạn 30 ngày kể từ ngày nhận được đầy đủ hồ sơ hưởng chế độ bảo hiểm tai nạn lao động, bệnh nghề nghiệp, người sử dụng lao động có trách nhiệm nộp hồ sơ cho cơ quan bảo hiểm xã hội."
+        },
+        {
+          "user": "tôi đính chính lại một chút ở câu đầu là qua kết luận của Đoàn điều tra tai nạn lao động cấp tỉnh thì vụ tai nạn sập giàn giáo này xảy ra hoàn toàn do lỗi của chính người lao động tự ý tháo chốt an toàn trái quy trình mặc dù đã được huấn luyện và ký cam kết. Vậy mức bồi thường 30 tháng lương của công ty có giảm xuống ko luật sư?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Khi người lao động bị chết do tai nạn lao động mà nguyên nhân xảy ra tai nạn hoàn toàn do lỗi của chính người lao động gây ra thì trách nhiệm trợ cấp của người sử dụng lao động đối với thân nhân người lao động là bao nhiêu tháng tiền lương?",
+          "gold": [
+            "84-2015-qh13_dieu-38"
+          ],
+          "assistant": "Có điều chỉnh giảm anh nhé: trường hợp tai nạn lao động xảy ra hoàn toàn do lỗi của chính người lao động gây ra thì công ty không phải bồi thường 30 tháng lương mà thực hiện trách nhiệm trợ cấp cho thân nhân người lao động một khoản tiền ít nhất bằng 40% mức quy định (tức là ít nhất bằng 12 tháng tiền lương theo hợp đồng lao động)."
+        },
+        {
+          "user": "cảm ơn luật sư rất nhiều, tôi đã nắm rõ quy trình giải quyết cho gia đình người lao động rồi!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Rất hân hạnh được hỗ trợ anh, mong công ty sớm khắc phục sự cố và hỗ trợ chu đáo cho gia đình nạn nhân!"
+        }
+      ]
+    },
+    {
+      "id": "HT66",
+      "nhan_vat": "Nữ nhân viên truyền thông 27 tuổi sinh con nhưng con mất sau khi sinh và hỏi về quyền lợi thai sản",
+      "luot": [
+        {
+          "user": "Chào chị, em đóng BHXH bắt buộc được 2 năm, tuần trước em sinh con nhưng không may bé bị bệnh bẩm sinh nặng nên đã mất sau khi sinh 10 ngày. Xin hỏi trường hợp sau khi sinh con mà con bị chết thì em được nghỉ việc hưởng chế độ thai sản mấy tháng và có còn được nhận trợ cấp một lần khi sinh con bằng 2 lần mức tham chiếu ko chị?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Lao động nữ sau khi sinh con dưới 02 tháng tuổi mà con bị chết thì được nghỉ việc hưởng chế độ thai sản trong thời gian bao nhiêu tháng và có còn được hưởng trợ cấp một lần khi sinh con không?",
+          "gold": [
+            "41-2024-qh15_dieu-53",
+            "41-2024-qh15_dieu-58"
+          ],
+          "assistant": "Trường hợp sau khi sinh con, nếu con dưới 02 tháng tuổi bị chết thì mẹ được nghỉ việc hưởng chế độ thai sản 04 tháng tính từ ngày sinh con; đồng thời em vẫn được hưởng đầy đủ khoản trợ cấp một lần khi sinh con bằng 02 lần mức tham chiếu tại tháng sinh con."
+        },
+        {
+          "user": "vậy trong thời gian em nghỉ 4 tháng tính từ ngày sinh con đó thì mức trợ cấp thai sản hằng tháng của em có bị giảm hay vẫn hưởng đủ 100% lương bình quân đóng BHXH 6 tháng trước khi nghỉ?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Mức hưởng chế độ thai sản hằng tháng của lao động nữ nghỉ việc sau khi sinh con dưới 02 tháng tuổi mà con bị chết có bằng 100% mức bình quân tiền lương làm căn cứ đóng BHXH của 06 tháng liền kề trước khi nghỉ việc không?",
+          "gold": [
+            "41-2024-qh15_dieu-59"
+          ],
+          "assistant": "Vẫn hưởng nguyên 100% em nhé: trong suốt 04 tháng nghỉ hưởng chế độ thai sản tính từ ngày sinh con, mỗi tháng em đều được nhận bằng 100% mức bình quân tiền lương làm căn cứ đóng BHXH của 06 tháng liền kề trước khi nghỉ việc."
+        },
+        {
+          "user": "à đổi chủ đề chút, nếu một cặp vợ chồng hiếm muộn nhờ người mang thai hộ vì mục đích nhân đạo thì cả người mang thai hộ và người mẹ nhờ mang thai hộ đều có quyền hưởng chế độ thai sản ko chị?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Chế độ thai sản đối với lao động nữ mang thai hộ và người mẹ nhờ mang thai hộ vì mục đích nhân đạo được quy định như thế nào theo Luật Bảo hiểm xã hội 2024?",
+          "gold": [
+            "41-2024-qh15_dieu-54",
+            "41-2024-qh15_dieu-55"
+          ],
+          "assistant": "Có em nhé: theo Luật Bảo hiểm xã hội 2024, cả lao động nữ mang thai hộ và người mẹ nhờ mang thai hộ (nếu đóng BHXH bắt buộc đủ điều kiện) đều được hưởng chế độ thai sản theo từng giai đoạn tương ứng (người mang thai hộ hưởng chế độ khám thai, sinh con cho đến thời điểm giao đứa trẻ cho người mẹ nhờ mang thai hộ, nhưng không vượt quá 06 tháng; sau đó người mẹ nhờ mang thai hộ tiếp tục hưởng chế độ thai sản cho đến khi con đủ 06 tháng tuổi).",
+          "_sua": "gold cũ có Đ56 (nuôi con nuôi) → Đ54 mang thai hộ + Đ55 nhờ mang thai hộ"
+        },
+        {
+          "user": "quay lại chuyện của em lúc nãy, sau khi em nghỉ hết 4 tháng tính từ ngày sinh con mà em đi làm lại nhưng tinh thần và sức khỏe chưa ổn định thì em có được nghỉ dưỡng sức, phục hồi sức khỏe tối đa bao nhiêu ngày chị?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Lao động nữ sau thời gian hưởng chế độ thai sản khi sinh con (sinh thường hoặc sinh phẫu thuật) mà sức khỏe chưa phục hồi thì được nghỉ dưỡng sức, phục hồi sức khỏe tối đa bao nhiêu ngày?",
+          "gold": [
+            "41-2024-qh15_dieu-60"
+          ],
+          "assistant": "Trong khoảng thời gian 30 ngày đầu làm việc kể từ ngày hết thời gian nghỉ hưởng chế độ thai sản mà sức khỏe chưa phục hồi thì em được nghỉ dưỡng sức, phục hồi sức khỏe tối đa 07 ngày nếu sinh con phải phẫu thuật, hoặc tối đa 05 ngày nếu sinh thường."
+        },
+        {
+          "user": "em đính chính lại một chút ở câu đầu là lúc bé nhà em mất thì bé đã được 2 tháng 10 ngày tuổi (tức là trên 2 tháng tuổi) chứ không phải 10 ngày tuổi. Vậy tổng thời gian em được nghỉ hưởng chế độ thai sản tính như thế nào chị?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Lao động nữ sau khi sinh con từ đủ 02 tháng tuổi trở lên mà con bị chết thì thời gian nghỉ việc hưởng chế độ thai sản được tính như thế nào?",
+          "gold": [
+            "41-2024-qh15_dieu-53"
+          ],
+          "assistant": "Nếu bé mất khi đã được 2 tháng 10 ngày tuổi (từ đủ 02 tháng tuổi trở lên) thì em được nghỉ việc hưởng chế độ thai sản 02 tháng tính từ ngày con chết (tổng cộng thời gian nghỉ trước và sau khi con chết là 4 tháng 10 ngày, bảo đảm không vượt quá 06 tháng)."
+        },
+        {
+          "user": "ý chị là sao ạ, em chưa hiểu tại sao bé mất trên 2 tháng tuổi thì tổng thời gian nghỉ của em lại dài hơn trường hợp bé mất dưới 2 tháng tuổi?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Lao động nữ sau khi sinh con từ đủ 02 tháng tuổi trở lên mà con bị chết thì thời gian nghỉ việc hưởng chế độ thai sản được tính như thế nào?",
+          "gold": [
+            "41-2024-qh15_dieu-53"
+          ],
+          "assistant": "Giải thích đơn giản là luật tính mốc 02 tháng kể từ ngày con mất để người mẹ ổn định sức khỏe và tâm lý; vì trước đó em đã nghỉ 2 tháng 10 ngày chăm con rồi, cộng thêm 2 tháng nghỉ tiếp kể từ ngày bé mất nên tổng thời gian nghỉ sẽ là 4 tháng 10 ngày (miễn tổng cộng không vượt quá 6 tháng)."
+        },
+        {
+          "user": "dạ em cảm ơn chị đã chia sẻ và tư vấn tận tình cho em ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Xin chia buồn cùng gia đình em, chúc em giữ gìn sức khỏe và sớm vượt qua nỗi buồn này nhé!"
+        }
+      ]
+    },
+    {
+      "id": "HT67",
+      "nhan_vat": "Nam quản lý phòng khám nha khoa 39 tuổi hỏi về bảo hiểm y tế hộ gia đình và thẻ BHYT điện tử",
+      "luot": [
+        {
+          "user": "Chào anh, gia đình tôi có 5 người cùng đăng ký thường trú chung một chỗ ở hợp pháp và cùng tham gia bảo hiểm y tế theo hình thức hộ gia đình trong năm tài chính. Xin hỏi mức đóng BHYT hằng tháng của người thứ nhất, thứ hai, thứ ba, thứ tư và từ người thứ năm trở đi được giảm trừ theo tỷ lệ phần trăm thế nào và thẻ BHYT mua lần đầu sau bao nhiêu ngày thì có giá trị sử dụng ạ?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Mức đóng bảo hiểm y tế theo hình thức hộ gia đình đối với từng thành viên được giảm trừ theo tỷ lệ như thế nào và thẻ BHYT hộ gia đình tham gia lần đầu có giá trị sử dụng sau bao nhiêu ngày kể từ ngày đóng đủ tiền?",
+          "gold": [
+            "25-2008-qh12_dieu-13",
+            "25-2008-qh12_dieu-16",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Mức đóng BHYT hộ gia đình của người thứ nhất bằng 4,5% mức tham chiếu (tối đa 6%); người thứ hai, thứ ba, thứ tư đóng lần lượt bằng 70%, 60%, 50% mức đóng của người thứ nhất; và từ người thứ năm trở đi đóng bằng 40% mức đóng của người thứ nhất. Đối với người tham gia BHYT hộ gia đình lần đầu hoặc gián đoạn từ 03 tháng trở lên, thẻ BHYT có giá trị sử dụng sau 30 ngày kể từ ngày đóng đủ tiền."
+        },
+        {
+          "user": "còn về hình thức thẻ BHYT, hiện nay người dân khi đi khám bệnh xuất trình thẻ BHYT điện tử trên ứng dụng VssID hoặc VNeID có giá trị sử dụng như thẻ BHYT bản giấy ko anh?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Thẻ bảo hiểm y tế bản điện tử có giá trị pháp lý và giá trị sử dụng như thẻ bảo hiểm y tế bản giấy khi đi khám bệnh, chữa bệnh không?",
+          "gold": [
+            "25-2008-qh12_dieu-17",
+            "25-2008-qh12_dieu-28",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Có anh nhé: theo Luật Bảo hiểm y tế sửa đổi, thẻ bảo hiểm y tế được cấp cho người tham gia dưới dạng bản điện tử hoặc bản giấy và có giá trị pháp lý như nhau; khi đi khám chữa bệnh người tham gia xuất trình thông tin về thẻ BHYT trên ứng dụng định danh điện tử hoặc thẻ giấy đều được chấp nhận."
+        },
+        {
+          "user": "à đổi chủ đề sang nhân sự phòng khám của tôi, phòng khám tôi mới nhận một bạn sinh viên y khoa năm cuối vào thực tập nghề nghiệp 2 tháng có ký hợp đồng đào tạo nghề với phòng khám. Trong thời gian học nghề, tập nghề đó nếu bạn ấy trực tiếp làm ra sản phẩm hoặc khám chữa bệnh mang lại doanh thu cho phòng khám thì phòng khám có phải trả lương cho bạn ấy ko anh?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Trong thời gian học nghề, tập nghề, nếu người học nghề, người tập nghề trực tiếp hoặc tham gia lao động thì có được người sử dụng lao động trả lương theo mức do hai bên thỏa thuận không?",
+          "gold": [
+            "45-2019-qh14_dieu-61"
+          ],
+          "assistant": "Có anh nhé: trong thời gian học nghề, tập nghề, nếu người học nghề, người tập nghề trực tiếp hoặc tham gia lao động thì được người sử dụng lao động trả lương theo mức do hai bên thỏa thuận."
+        },
+        {
+          "user": "quay lại chuyện bảo hiểm y tế lúc nãy, ở phòng khám nha khoa của tôi có nhiều khách hàng đến khám nhổ răng khôn hoặc điều trị viêm tủy răng muốn dùng thẻ BHYT. Xin hỏi chi phí khám, điều trị bệnh lý về răng (như nhổ răng, điều trị tủy) có nằm trong phạm vi được hưởng BHYT hay bị loại trừ như thẩm mỹ răng sứ vậy anh?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            2
+          ],
+          "cau_doc_lap": "Chi phí khám bệnh, chữa bệnh các bệnh lý về răng (nhổ răng, điều trị tủy) có thuộc phạm vi được hưởng của bảo hiểm y tế không?",
+          "gold": [
+            "25-2008-qh12_dieu-21",
+            "25-2008-qh12_dieu-23",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Nếu là khám bệnh, chữa bệnh các bệnh lý về răng (như sâu răng, viêm tủy, nhổ răng bệnh lý) tại cơ sở có ký hợp đồng khám chữa bệnh BHYT thì thuộc phạm vi được hưởng BHYT; quỹ BHYT chỉ loại trừ trường hợp sử dụng dịch vụ thẩm mỹ (như làm răng sứ thẩm mỹ, tẩy trắng răng)."
+        },
+        {
+          "user": "ý anh là sao ạ, tôi chưa hiểu nếu khách hàng đến làm răng sứ thẩm mỹ nhưng kết hợp điều trị sâu răng thì phần nào được BHYT trả và phần nào khách tự trả?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            4
+          ],
+          "cau_doc_lap": "Chi phí khám bệnh, chữa bệnh các bệnh lý về răng (nhổ răng, điều trị tủy) có thuộc phạm vi được hưởng của bảo hiểm y tế không?",
+          "gold": [
+            "25-2008-qh12_dieu-21",
+            "25-2008-qh12_dieu-23",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Nói gọn là phần dịch vụ y tế điều trị bệnh lý (như khám, chụp phim, điều trị tủy, nhổ răng sâu) nằm trong danh mục BHYT sẽ được quỹ BHYT thanh toán theo mức hưởng của thẻ; còn toàn bộ chi phí làm răng sứ thẩm mỹ phục vụ nhu cầu làm đẹp thì người bệnh phải tự thanh toán 100%."
+        },
+        {
+          "user": "vậy tức là điều trị bệnh lý về răng tại phòng khám có ký hợp đồng BHYT thì được quỹ BHYT chi trả theo quy định, còn thẩm mỹ răng thì không được hưởng BHYT đúng ko anh?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            4,
+            5
+          ],
+          "cau_doc_lap": "Khám chữa bệnh lý về răng tại cơ sở y tế có hợp đồng BHYT thì được quỹ BHYT thanh toán theo phạm vi được hưởng, còn dịch vụ thẩm mỹ răng thì không thuộc phạm vi chi trả của BHYT phải không?",
+          "gold": [
+            "25-2008-qh12_dieu-21",
+            "25-2008-qh12_dieu-23"
+          ],
+          "assistant": "Đúng rồi anh, tiêu chí phân định chính là mục đích điều trị bệnh lý hay mục đích thẩm mỹ ạ."
+        },
+        {
+          "user": "cảm ơn anh đã giải thích rất rõ ràng và dễ hiểu!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc phòng khám của anh ngày càng phát triển và đông khách!"
+        }
+      ]
+    },
+    {
+      "id": "HT68",
+      "nhan_vat": "Nữ nhân viên thu ngân siêu thị 31 tuổi hỏi về các trường hợp bị thu hồi, tạm giữ thẻ BHYT và xử phạt trốn đóng BHYT",
+      "luot": [
+        {
+          "user": "Chào chị, tuần trước ở siêu thị em có một khách hàng mượn thẻ BHYT của chị gái đi khám bệnh thì bị nhân viên y tế phát hiện và thu giữ thẻ. Xin hỏi những trường hợp nào thì thẻ BHYT bị thu hồi hoặc tạm giữ và người mượn thẻ của người khác đi khám bệnh có bị xử phạt ko chị?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Những trường hợp nào thì thẻ bảo hiểm y tế bị thu hồi hoặc tạm giữ và hành vi sử dụng thẻ bảo hiểm y tế của người khác để khám bệnh, chữa bệnh bị xử lý như thế nào?",
+          "gold": [
+            "25-2008-qh12_dieu-20",
+            "25-2008-qh12_dieu-49",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Thẻ BHYT bị thu hồi trong trường hợp gian lận trong việc cấp thẻ BHYT hoặc người có tên trong thẻ không tiếp tục tham gia BHYT; còn thẻ BHYT bị tạm giữ trong trường hợp người đi khám bệnh, chữa bệnh sử dụng thẻ BHYT của người khác. Người mượn thẻ và người cho mượn thẻ đều bị xử phạt vi phạm hành chính bằng tiền và phải hoàn trả toàn bộ chi phí khám chữa bệnh đã được quỹ BHYT chi trả trái quy định (nếu có)."
+        },
+        {
+          "user": "sau khi người vi phạm nộp phạt xong thì chủ thẻ BHYT thật có được nhận lại thẻ BHYT bị tạm giữ đó ko chị?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Thẻ bảo hiểm y tế bị tạm giữ do người khác sử dụng thì có được trả lại cho chủ thẻ sau khi người vi phạm chấp hành xong quyết định xử phạt không?",
+          "gold": [
+            "25-2008-qh12_dieu-20"
+          ],
+          "assistant": "Có em nhé: thẻ bảo hiểm y tế bị tạm giữ sẽ được trả lại cho người có tên trong thẻ sau khi người vi phạm đã chấp hành xong quyết định xử phạt vi phạm hành chính và hoàn trả chi phí khám chữa bệnh (nếu có) theo quy định."
+        },
+        {
+          "user": "à đổi chủ đề sang chuyện tiền lương và bảo hiểm xã hội ở siêu thị, nếu siêu thị hằng tháng vẫn trừ 10,5% tiền lương của nhân viên để đóng bảo hiểm nhưng thực tế lại không nộp tiền đó cho cơ quan bảo hiểm suốt 6 tháng thì hành vi đó bị xử lý như thế nào chị?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người sử dụng lao động hằng tháng khấu trừ tiền lương của người lao động để đóng BHXH, BHYT nhưng không nộp cho cơ quan bảo hiểm xã hội thì bị xử lý vi phạm hành chính và truy thu như thế nào?",
+          "gold": [
+            "41-2024-qh15_dieu-39",
+            "41-2024-qh15_dieu-41",
+            "25-2008-qh12_dieu-49"
+          ],
+          "assistant": "Hành vi này là hành vi trốn đóng BHXH, BHYT bắt buộc: doanh nghiệp sẽ bị buộc đóng đủ số tiền trốn đóng, nộp thêm số tiền bằng 0,03%/ngày tính trên số tiền và số ngày trốn đóng vào quỹ BHXH, BHYT, bị xử phạt vi phạm hành chính nặng (hoặc bị truy cứu trách nhiệm hình sự nếu đủ yếu tố cấu thành tội phạm)."
+        },
+        {
+          "user": "quay lại chuyện thẻ BHYT lúc nãy, nếu một người được cấp thẻ BHYT nhưng trên thẻ ghi sai thông tin họ tên, ngày tháng năm sinh hoặc đối tượng hưởng thì thủ tục đổi lại thẻ BHYT thực hiện như thế nào và trong bao lâu chị?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Thủ tục và thời hạn đổi thẻ bảo hiểm y tế khi thẻ ghi không đúng thông tin cá nhân hoặc đối tượng hưởng được quy định như thế nào?",
+          "gold": [
+            "25-2008-qh12_dieu-19",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Khi phát hiện thẻ BHYT ghi không đúng thông tin cá nhân hoặc đối tượng tham gia, người tham gia nộp tờ khai điều chỉnh thông tin và thẻ BHYT cũ cho cơ quan bảo hiểm xã hội; trong thời hạn 05 ngày làm việc kể từ ngày nhận đủ hồ sơ, cơ quan BHXH phải đổi thẻ mới cho người tham gia và người đổi thẻ không phải nộp lệ phí."
+        },
+        {
+          "user": "vậy tức là nếu thẻ BHYT bị sai tên hay ngày sinh thì mình đi đổi lại hoàn toàn miễn phí và chỉ chờ tối đa 5 ngày làm việc là có thẻ mới đúng ko chị?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            4
+          ],
+          "cau_doc_lap": "Đổi thẻ bảo hiểm y tế do sai thông tin cá nhân trên thẻ thì người tham gia không phải nộp lệ phí và thời hạn giải quyết là 05 ngày làm việc phải không?",
+          "gold": [
+            "25-2008-qh12_dieu-19",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Đúng rồi em, thủ tục đổi thẻ BHYT do sai thông tin không thu lệ phí và giải quyết trong vòng 5 ngày làm việc nhé."
+        },
+        {
+          "user": "dạ em cảm ơn chị nhiều lắm, chúc chị một ngày làm việc vui vẻ ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Không có gì em nhé, chúc em sức khỏe và công việc thuận lợi!"
+        }
+      ]
+    },
+    {
+      "id": "HT69",
+      "nhan_vat": "Trưởng phòng nhân sự công ty điện tử 40 tuổi hỏi về đình công, giải quyết tranh chấp lao động tập thể về lợi ích và quyền lợi lao động nữ",
+      "luot": [
+        {
+          "user": "Chào anh, công ty điện tử bên tôi đang trong quá trình thương lượng tập thể định kỳ với công đoàn cơ sở về việc tăng mức phụ cấp chuyên cần và tiền ăn giữa ca. Hai bên thương lượng mãi không thống nhất được thì đây được gọi là tranh chấp lao động tập thể về quyền hay về lợi ích, và cơ quan nào có thẩm quyền giải quyết tranh chấp này?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Tranh chấp phát sinh trong quá trình thương lượng tập thể về việc tăng phụ cấp và tiền ăn giữa ca là tranh chấp lao động tập thể về quyền hay về lợi ích và cơ quan, tổ chức nào có thẩm quyền giải quyết?",
+          "gold": [
+            "45-2019-qh14_dieu-179",
+            "45-2019-qh14_dieu-195"
+          ],
+          "assistant": "Tranh chấp phát sinh trong quá trình thương lượng tập thể để xác lập điều kiện lao động mới (như tăng phụ cấp, tiền ăn) là tranh chấp lao động tập thể về lợi ích; cơ quan, tổ chức có thẩm quyền giải quyết loại tranh chấp này là Hòa giải viên lao động và Hội đồng trọng tài lao động (Tòa án nhân dân không giải quyết tranh chấp lao động tập thể về lợi ích)."
+        },
+        {
+          "user": "vậy nếu hòa giải viên lao động hòa giải không thành thì tổ chức công đoàn cơ sở tại công ty có quyền tiến hành thủ tục đình công ngay lập tức hay phải lấy ý kiến biểu quyết của người lao động trước?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Trước khi tổ chức và lãnh đạo đình công trong trường hợp hòa giải tranh chấp lao động tập thể về lợi ích không thành, tổ chức đại diện người lao động có bắt buộc phải lấy ý kiến của người lao động không?",
+          "gold": [
+            "45-2019-qh14_dieu-199",
+            "45-2019-qh14_dieu-200",
+            "45-2019-qh14_dieu-201"
+          ],
+          "assistant": "Bắt buộc phải lấy ý kiến trước anh nhé: trước khi tiến hành đình công, tổ chức đại diện người lao động có quyền tổ chức và lãnh đạo đình công phải lấy ý kiến của toàn thể người lao động hoặc thành viên ban lãnh đạo các tổ chức đại diện người lao động tại cơ sở; chỉ khi có trên 50% số người được lấy ý kiến đồng ý thì mới được ra quyết định đình công và phải thông báo bằng văn bản trước ít nhất 05 ngày làm việc."
+        },
+        {
+          "user": "và trong thời gian trước và trong khi đình công, công ty tôi có được phép tuyển dụng người lao động mới từ bên ngoài vào làm thay thế cho những công nhân đang đình công ko anh?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            2
+          ],
+          "cau_doc_lap": "Người sử dụng lao động có được phép tuyển dụng người lao động mới để thay thế những người lao động đang tham gia đình công không?",
+          "gold": [
+            "45-2019-qh14_dieu-208"
+          ],
+          "assistant": "Nghiêm cấm anh nhé: Bộ luật Lao động nghiêm cấm người sử dụng lao động tuyển dụng người lao động mới để thay thế những người lao động đang tham gia đình công, trừ trường hợp pháp luật có quy định khác."
+        },
+        {
+          "user": "à đổi chủ đề sang chính sách thuế thu nhập cá nhân cho nhân viên công ty, cuối năm nay công ty tôi có chi trả khoản trợ cấp thôi việc và trợ cấp mất việc làm cho một số nhân viên nghỉ việc đúng quy định của Bộ luật Lao động. Hai khoản trợ cấp này có phải tính vào thu nhập chịu thuế TNCN của nhân viên ko anh?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Khoản trợ cấp thôi việc, trợ cấp mất việc làm chi trả theo quy định của Bộ luật Lao động có tính vào thu nhập chịu thuế thu nhập cá nhân từ tiền lương, tiền công không?",
+          "gold": [
+            "109-2025-qh15_dieu-3",
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Không tính vào thu nhập chịu thuế TNCN anh nhé: các khoản trợ cấp thôi việc, trợ cấp mất việc làm chi trả theo đúng mức quy định của Bộ luật Lao động được trừ khỏi thu nhập chịu thuế từ tiền lương, tiền công.",
+          "_sua": "gold cũ dẫn Luật thuế Đ7 (kinh doanh), NĐ253 Đ4 (cá nhân cư trú) → điều về thu nhập tiền lương và khoản loại trừ"
+        },
+        {
+          "user": "quay lại chuyện đình công lúc nãy, giả sử công ty tôi thuộc danh mục nơi sử dụng lao động không được đình công (ví dụ cung cấp điện, nước sạch, vận tải hàng không thiết yếu) thì khi hòa giải tranh chấp lao động tập thể về lợi ích không thành, vụ việc được giải quyết tiếp như thế nào anh?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1,
+            2
+          ],
+          "cau_doc_lap": "Tại nơi sử dụng lao động không được đình công, khi tranh chấp lao động tập thể về lợi ích hòa giải không thành thì giải quyết tiếp theo trình tự nào?",
+          "gold": [
+            "45-2019-qh14_dieu-197",
+            "45-2019-qh14_dieu-209"
+          ],
+          "assistant": "Tại nơi sử dụng lao động không được đình công (do hoạt động đình công có thể đe dọa đến quốc phòng, an ninh, trật tự công cộng, sức khỏe của con người), khi hòa giải không thành hoặc hết thời hạn hòa giải mà hòa giải viên không tiến hành hòa giải thì một trong các bên có quyền yêu cầu Hội đồng trọng tài lao động giải quyết (và nếu không đồng ý với quyết định của Ban trọng tài hoặc Ban trọng tài không ra quyết định thì các bên có quyền yêu cầu Tòa án giải quyết)."
+        },
+        {
+          "user": "ý anh là sao ạ, tôi chưa hiểu tại sao ở doanh nghiệp bình thường thì Tòa án không giải quyết tranh chấp về lợi ích, nhưng riêng ở doanh nghiệp thuộc danh mục cấm đình công thì lại được đưa ra Tòa án?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            1,
+            5
+          ],
+          "cau_doc_lap": "Tại nơi sử dụng lao động không được đình công, khi tranh chấp lao động tập thể về lợi ích hòa giải không thành thì giải quyết tiếp theo trình tự nào?",
+          "gold": [
+            "45-2019-qh14_dieu-195",
+            "45-2019-qh14_dieu-197"
+          ],
+          "assistant": "Giải thích đơn giản là ở doanh nghiệp bình thường, nếu trọng tài giải quyết không xong thì công nhân có quyền đình công để gây sức ép thương lượng; còn ở các đơn vị thiết yếu bị cấm đình công (như điện, nước, y tế), để bù lại việc người lao động không được đình công thì luật mở cơ chế đặc biệt cho phép đưa vụ việc ra Tòa án nhân dân phán quyết cuối cùng."
+        },
+        {
+          "user": "tôi đính chính lại một chút ở câu đầu là tranh chấp giữa công ty tôi và công đoàn hiện tại không phải về việc đòi tăng phụ cấp mới, mà là công ty đã ký thỏa ước lao động tập thể cam kết trả phụ cấp chuyên cần 500.000 đồng/tháng rồi nhưng 2 tháng nay công ty không trả đúng cam kết. Vậy tranh chấp này chuyển thành loại tranh chấp nào anh?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Tranh chấp giữa tập thể người lao động với người sử dụng lao động về việc người sử dụng lao động không thực hiện đúng cam kết trong thỏa ước lao động tập thể đã ký kết là tranh chấp lao động tập thể về quyền hay về lợi ích?",
+          "gold": [
+            "45-2019-qh14_dieu-179"
+          ],
+          "assistant": "Khi tranh chấp phát sinh từ việc công ty không thực hiện đúng các quy định đã được cam kết trong thỏa ước lao động tập thể có hiệu lực thì đây là tranh chấp lao động tập thể về quyền (chứ không còn là tranh chấp về lợi ích nữa anh nhé)."
+        },
+        {
+          "user": "cảm ơn anh đã giải thích vô cùng sâu sắc và dễ hiểu, tôi đã nắm vững toàn bộ quy trình rồi!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Rất hân hạnh được đồng hành và tư vấn cho anh, chúc công ty anh hoạt động ổn định và hài hòa quan hệ lao động!"
+        }
+      ]
     }
   ]
 }
