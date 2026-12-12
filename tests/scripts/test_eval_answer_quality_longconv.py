@@ -28,3 +28,39 @@ def test_load_longconv_lich_su_tham_chieu_nhom_loai_bo_xa_giao(tmp_path):
     assert [m["content"] for m in q4["history"]] == ["q1", "a1", "q2", "a2", "q3", "a3"]
     assert by_kind["mo_dau"][0]["history"] == []
     assert [r["q"] for r in oos] == ["q3"] and len(oos[0]["history"]) == 4
+
+
+def test_chat_cached_resume_khong_goi_lai_llm_va_bo_dong_ghi_do(tmp_path, monkeypatch):
+    import scripts.eval_answer_quality as ev
+
+    cache = tmp_path / "c.jsonl"
+    monkeypatch.setattr(ev, "_CACHE_PATH", cache)
+    monkeypatch.setattr(ev, "_cache", {})
+    calls = []
+
+    def fake_chat(req):
+        calls.append(req.question)
+        if req.question == "boom":
+            raise TimeoutError("ollama")
+        return {"answer": "a", "citation_path": [{"article_id": "d_dieu-1", "text": "dai"}],
+                "cited_article_ids": ["d_dieu-1"], "hallucinated_citations": [],
+                "ungrounded_numbers": [], "evidence_label": "x", "standalone_question": "s"}
+
+    monkeypatch.setattr(ev, "chat", fake_chat)
+    hist = [{"role": "user", "content": "h"}]
+    r1 = ev._chat_cached("q", hist)
+    assert ev._chat_cached("q", hist) == r1 and calls == ["q"]
+    assert r1["citation_path"] == [{"article_id": "d_dieu-1"}]
+    ev._chat_cached("q", [])  # lich su khac -> key khac
+    assert calls == ["q", "q"]
+    try:
+        ev._chat_cached("boom", [])
+    except TimeoutError:
+        pass
+    with cache.open("a", encoding="utf-8") as f:
+        f.write('{"key": "cut')  # dong ghi do khi bi kill
+
+    monkeypatch.setattr(ev, "_cache", {})
+    ev._load_cache()
+    assert len(ev._cache) == 2  # loi khong bi cache, dong do bi bo qua
+    assert ev._chat_cached("q", hist) == r1 and calls == ["q", "q", "boom"]

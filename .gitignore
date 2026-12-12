@@ -39,3 +39,4 @@ docs/diagrams/*.png
 out/
 scripts/.poc_*
 scripts/.eval_answer_quality.json
+scripts/.eval_answer_quality.cache.jsonl

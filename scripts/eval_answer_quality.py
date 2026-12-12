@@ -20,11 +20,13 @@ CÁCH DÙNG:
     python -m scripts.eval_answer_quality --sets multipart  # 15 câu nhiều ý, đo tỉ lệ ý được trả lời
     python -m scripts.eval_answer_quality --sets followup   # 10 hội thoại hỏi tiếp: có vs không lịch sử
     python -m scripts.eval_answer_quality --sets big  # ~145 câu có gold + 15 câu ngoài phạm vi (~2-3h)
-    python -m scripts.eval_answer_quality --sets longconv  # 24 hội thoại dài, chấm theo loại lượt (~3h)
+    python -m scripts.eval_answer_quality --sets longconv  # 69 hội thoại dài, chấm theo loại lượt (~7h)
+    python -m scripts.eval_answer_quality --sets longconv --resume  # chạy tiếp sau khi bị ngắt
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import time
@@ -35,6 +37,41 @@ from app.serving.api import ChatRequest, chat
 from app.serving.evidence import CO_CAN_CU, CAN_KIEM_CHUNG, CHUA_DU_CAN_CU
 
 _REFUSAL = "Chưa tìm thấy quy định cụ thể trong dữ liệu"
+
+# Checkpoint tung luot: run dai bi ngat -> `--resume` bo qua luot da cham, khong goi lai LLM.
+# ponytail: key chi gom (cau hoi, lich su), khong gom config/code pipeline -> doi prompt/HyDE thi chay lai KHONG --resume.
+_CACHE_PATH = Path("scripts/.eval_answer_quality.cache.jsonl")
+_CACHED_FIELDS = ("answer", "cited_article_ids", "hallucinated_citations", "ungrounded_numbers",
+                  "evidence_label", "standalone_question")
+_cache: dict[str, dict] = {}
+
+
+def _cache_key(question: str, history: list) -> str:
+    return hashlib.sha1(json.dumps([question, history], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def _load_cache() -> None:
+    if not _CACHE_PATH.exists():
+        return
+    for line in _CACHE_PATH.read_text(encoding="utf-8").splitlines():
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:  # dong cuoi ghi do khi bi kill
+            continue
+        _cache[row["key"]] = row["res"]
+
+
+def _chat_cached(question: str, history: list) -> dict:
+    key = _cache_key(question, history)
+    if key in _cache:
+        return _cache[key]
+    res = chat(ChatRequest(question=question, history=history))
+    keep = {k: res.get(k) for k in _CACHED_FIELDS}
+    keep["citation_path"] = [{"article_id": c["article_id"]} for c in res["citation_path"]]
+    _cache[key] = keep
+    with _CACHE_PATH.open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"key": key, "res": keep}, ensure_ascii=False) + "\n")
+    return keep
 
 
 def _load(path: str) -> list[dict]:
@@ -80,7 +117,7 @@ def _score_out_of_scope(questions: list[dict]) -> None:
     for row in questions:
         q = row["q"]
         try:
-            res = chat(ChatRequest(question=q, history=row["history"]))
+            res = _chat_cached(q, row["history"])
         except Exception as e:
             print(f"  ❌ lỗi: {q[:50]} ({str(e)[:60]})")
             continue
@@ -117,7 +154,7 @@ def _score(qs: list[dict], use_history: bool = True) -> dict:
     for q in qs:
         gold = set(q["gold"])
         try:
-            res = chat(ChatRequest(question=q["q"], history=q["history"] if use_history else []))
+            res = _chat_cached(q["q"], q["history"] if use_history else [])
         except Exception as e:  # Ollama timeout/loi mang -> ghi nhan, khong crash ca run
             n_error += 1
             detail.append({"q": q["q"][:70], "gold": q["gold"], "error": str(e)[:80]})
@@ -181,7 +218,13 @@ def main() -> None:
     _api._OLLAMA_TIMEOUT_SECONDS = max(getattr(_api, "_OLLAMA_TIMEOUT_SECONDS", 60), 300)
     ap = argparse.ArgumentParser()
     ap.add_argument("--sets", choices=["20", "7", "all", "big", "multipart", "followup", "longconv"], default="all")
+    ap.add_argument("--resume", action="store_true", help="dung lai ket qua tung luot da cham o lan chay truoc bi ngat")
     args = ap.parse_args()
+    if args.resume:
+        _load_cache()
+        print(f"↻ resume: {len(_cache)} lượt đã chấm sẵn trong {_CACHE_PATH}")
+    else:
+        _CACHE_PATH.unlink(missing_ok=True)
 
     sets = []
     if args.sets in ("20", "all"):
