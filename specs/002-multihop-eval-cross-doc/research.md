@@ -399,3 +399,24 @@ v2 = prompt condense thêm 3 ví dụ (chủ đề KHÁC bộ eval để tránh 
 | QReCC / MTRAG (bộ chuẩn) | ~6 / 7,7 |
 
 → Đa số hội thoại thật ngắn; 5–10 lượt là phần đuôi khó mà benchmark ngành nhắm vào. ⚠️ Điểm mù: condense chỉ thấy 6 tin nhắn gần nhất (~3 lượt) → "quay lại chuyện lúc đầu" ở lượt 7+ sẽ mất. Đã soạn `prompt_soan_hoi_thoai_dai.md` (20 hội thoại × 5–10 lượt, loại lượt: hỏi tiếp / đổi chủ đề / quay lại / giải thích lại / đính chính / nhiều ý / ngoài phạm vi) và dựng lại `data/eval/_corpus_index.json` đủ 24 văn bản / 1148 Điều.
+
+### Kết quả hội thoại dài (`--sets longconv`, 24 hội thoại / 153 lượt, 2026-12-12)
+Lịch sử mỗi lượt = câu trả lời **mẫu** của bộ eval (kiểu MTRAG, không cộng dồn lỗi). ⚠️ Câu trả lời mẫu do AI ngoài soạn, chưa kiểm số liệu. 0 lỗi/timeout, ~2,5h.
+
+| Loại lượt | n | Retrieval | Trích ĐỦ |
+|---|---|---|---|
+| Quay lại | 16 | 91% | **69%** |
+| Đính chính | 6 | 88% | 67% |
+| Hỏi tiếp | 73 | 75% | 55% |
+| Mở đầu | 22 | 94% | 50% |
+| Đổi chủ đề | 17 | 82% | 41% |
+| Giải thích lại | 9 | 69% | 22% |
+| Nhiều ý | 6 | 86% | 17% |
+| **Tổng** | 149 | 81% | **51%** |
+| Ngoài phạm vi | 4 | — | từ chối đúng 4/4 |
+
+- ✅ **Điểm mù cửa sổ 6 tin nhắn KHÔNG lộ ra**: trích đủ theo vị trí lượt 1 → 46%, 2–3 → 50%, 4–6 → 52%, 7+ → 58%. Người dùng khi quay lại thường tự nhắc chủ đề → condense không cần lịch sử xa. Chưa cần nới cửa sổ.
+- 🐛 **Condense làm rơi "diện pháp lý"** — căn nguyên chính của 13 lượt retrieval 0 gold (10 ở hỏi tiếp): giữ tên riêng/đời thường ("chủ nhà", "công ty A/nhà máy B", "chồng em") mà bỏ diện từ hội thoại ("người giúp việc gia đình", "lao động thuê lại", "thử việc", "thai sản vợ sinh mổ") → vector kéo về Điều chung. 🔜 Hướng: luật + 1 ví dụ "thay tên riêng bằng diện pháp lý, mang diện từ hội thoại sang".
+- 🐛 **Câu từ chối thừa ở cuối**: 16 câu chứa "Chưa tìm thấy quy định", chỉ 3 là từ chối thật (cả 3 đều có gold trong ngữ cảnh → 7b quá dè dặt); 13 câu đã trả lời đúng + có trích dẫn rồi chêm câu từ chối ở cuối → người đọc mất tin. 🔜 Hướng: hậu xử lý bỏ câu từ chối khi câu trả lời đã có trích dẫn.
+- ⚠️ Giải thích lại (9) và nhiều ý (6) quá ít lượt để kết luận; precision trích ~46–50% (vẫn trích thêm Điều liên quan).
+- 💡 Quyết định (2026-12-12): **chưa sửa 2 lỗi trên**, ưu tiên mở rộng bộ eval lên 50–100 hội thoại trước để số đáng tin hơn (mỗi loại lượt hiếm cần ≥20 lượt).
