@@ -3553,6 +3553,1338 @@
           "assistant": "Rất hân hạnh được tư vấn cho anh, chúc nhà máy sản xuất thuận lợi!"
         }
       ]
+    },
+    {
+      "id": "HT40",
+      "nhan_vat": "Chuyên viên phân tích dữ liệu 28 tuổi có thu nhập từ 2 nơi hỏi về quyết toán và biểu thuế TNCN",
+      "luot": [
+        {
+          "user": "Chào anh, năm nay em làm chính thức ở một công ty công nghệ tại TP.HCM và có nhận thêm hợp đồng tư vấn dự án ngoài giờ cho một công ty khác (mỗi lần nhận thù lao bị khấu trừ 10%). Xin hỏi thu nhập từ tiền lương, tiền công của cá nhân cư trú chịu thuế theo biểu thuế nào và bậc thuế thấp nhất với cao nhất là bao nhiêu phần trăm ạ?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Thu nhập tính thuế từ tiền lương, tiền công của cá nhân cư trú được áp dụng theo biểu thuế nào và mức thuế suất thấp nhất, cao nhất là bao nhiêu phần trăm theo Luật Thuế thu nhập cá nhân 2025?",
+          "gold": [
+            "109-2025-qh15_dieu-8",
+            "109-2025-qh15_dieu-9"
+          ],
+          "assistant": "Thu nhập tính thuế từ tiền lương, tiền công của cá nhân cư trú áp dụng theo Biểu thuế lũy tiến từng phần gồm 5 bậc, với mức thuế suất thấp nhất là 5% và cao nhất là 35%.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-7', '109-2025-qh15_dieu-9'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "thế mức giảm trừ gia cảnh cho bản thân em và cho mỗi người phụ thuộc hiện nay được tính bao nhiêu tiền một tháng vậy anh?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Mức giảm trừ gia cảnh đối với bản thân người nộp thuế và đối với mỗi người phụ thuộc được quy định là bao nhiêu tiền một tháng theo Luật Thuế thu nhập cá nhân 2025?",
+          "gold": [
+            "109-2025-qh15_dieu-10",
+            "253-2026-nd-cp_dieu-47"
+          ],
+          "assistant": "Mức giảm trừ gia cảnh cho bản thân người nộp thuế là 15,5 triệu đồng/tháng và mức giảm trừ cho mỗi người phụ thuộc là 6,2 triệu đồng/tháng.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-10', '253-2026-nd-cp_dieu-7'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "à em đính chính lại một chút ở câu đầu là ngoài làm ở công ty chính thức ra, tháng này em không làm dự án ngoài giờ nữa mà mới chuyển hẳn sang công ty mới theo hợp đồng lao động 2 năm. Vậy cuối năm em có được ủy quyền cho công ty mới quyết toán thuế thay cho cả phần thu nhập ở công ty cũ ko?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động chuyển nơi làm việc trong năm và có thu nhập từ tiền lương, tiền công ở hai công ty khác nhau có được ủy quyền quyết toán thuế thu nhập cá nhân cho tổ chức trả thu nhập mới không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-51"
+          ],
+          "assistant": "Không em nhé: vì trong năm em có thu nhập từ tiền lương, tiền công tại hai nơi khác nhau (trừ trường hợp điều chuyển trong cùng hệ thống) nên em không thuộc diện ủy quyền quyết toán thay mà phải trực tiếp khai quyết toán thuế với cơ quan thuế nếu có số thuế phải nộp thêm hoặc có nhu cầu hoàn thuế.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-26', '253-2026-nd-cp_dieu-24', '87-2026-tt-btc_dieu-21'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "vậy thời hạn chậm nhất để cá nhân trực tiếp đi nộp hồ sơ quyết toán thuế thu nhập cá nhân năm là ngày nào anh?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            3
+          ],
+          "cau_doc_lap": "Thời hạn nộp hồ sơ quyết toán thuế thu nhập cá nhân đối với cá nhân trực tiếp quyết toán thuế với cơ quan thuế chậm nhất là ngày nào?",
+          "gold": [],
+          "assistant": "Đối với cá nhân trực tiếp quyết toán thuế với cơ quan thuế, thời hạn nộp hồ sơ quyết toán chậm nhất là ngày cuối cùng của tháng thứ 4 kể từ ngày kết thúc năm dương lịch.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-26', '253-2026-nd-cp_dieu-24'] → không có điều luật trong kho, bỏ chấm (giữ làm lịch sử)"
+        },
+        {
+          "user": "à đổi chủ đề sang bảo hiểm thất nghiệp một chút, khi em nghỉ ở công ty cũ sang công ty mới liền ngay tháng sau mà không bị gián đoạn ngày nào thì số tháng đã đóng bảo hiểm thất nghiệp ở công ty cũ có được bảo lưu cộng dồn tiếp ko?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người lao động chấm dứt hợp đồng lao động ở công ty cũ và chuyển sang làm việc tại công ty mới mà chưa hưởng trợ cấp thất nghiệp thì thời gian đóng bảo hiểm thất nghiệp trước đó có được bảo lưu cộng dồn không?",
+          "gold": [
+            "74-2025-qh15_dieu-35"
+          ],
+          "assistant": "Có em nhé, toàn bộ thời gian đã đóng bảo hiểm thất nghiệp nhưng chưa hưởng trợ cấp thất nghiệp ở công ty cũ sẽ được bảo lưu để làm căn cứ tính hưởng trợ cấp thất nghiệp cho lần sau khi đủ điều kiện.",
+          "_sua": "gold cũ ['74-2025-qh15_dieu-45', '374-2025-nd-cp_dieu-9'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "quay lại chuyện thuế thu nhập cá nhân lúc nãy, nếu công ty mới có chi trả khoản tiền phụ cấp ăn trưa hằng tháng cho em (nằm trong mức quy định) và khoản tiền hỗ trợ khám sức khỏe định kỳ thì hai khoản đó có phải cộng vào thu nhập chịu thuế ko anh?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1,
+            2
+          ],
+          "cau_doc_lap": "Khoản tiền ăn giữa ca, ăn trưa và khoản chi khám sức khỏe định kỳ cho người lao động có được trừ khỏi thu nhập chịu thuế từ tiền lương, tiền công không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Không phải tính vào thu nhập chịu thuế em nhé: khoản tiền ăn giữa ca, ăn trưa (theo mức quy định) và khoản chi khám sức khỏe định kỳ cho người lao động được loại trừ khi xác định thu nhập chịu thuế từ tiền lương, tiền công.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-7', '253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "vậy tức là tiền ăn trưa và tiền khám sức khỏe định kỳ của công ty sẽ được miễn tính thuế TNCN hoàn toàn đúng ko anh?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            6
+          ],
+          "cau_doc_lap": "Khoản tiền ăn giữa ca, ăn trưa trong mức quy định và chi phí khám sức khỏe định kỳ của công ty dành cho người lao động không tính vào thu nhập chịu thuế TNCN phải không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Đúng rồi em, cả hai khoản này đều không tính vào thu nhập chịu thuế thu nhập cá nhân của người lao động.",
+          "_sua": "gold cũ ['253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "dạ em cảm ơn anh đã tư vấn rất chi tiết ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc em gặt hái nhiều thành công ở môi trường làm việc mới!"
+        }
+      ]
+    },
+    {
+      "id": "HT41",
+      "nhan_vat": "Nam kỹ sư dầu khí 54 tuổi làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn hỏi về tuổi nghỉ hưu theo lộ trình",
+      "luot": [
+        {
+          "user": "Chào cháu, chú sinh tháng 5 năm 1972, làm việc tại vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn được 16 năm và tổng thời gian đóng BHXH bắt buộc đến nay là 25 năm. Xin hỏi theo lộ trình tăng tuổi nghỉ hưu của Chính phủ thì chú được nghỉ hưu ở tuổi bao nhiêu và vào năm nào?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Lao động nam sinh tháng 5 năm 1972 có từ đủ 15 năm trở lên làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn thì tuổi nghỉ hưu thấp nhất theo lộ trình Nghị định 135/2020/NĐ-CP là bao nhiêu tuổi và thời điểm hưởng lương hưu là khi nào?",
+          "gold": [
+            "135-2020-nd-cp_dieu-5",
+            "41-2024-qh15_dieu-64"
+          ],
+          "assistant": "Theo lộ trình tại Nghị định 135/2020/NĐ-CP, lao động nam làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn từ đủ 15 năm trở lên có thể nghỉ hưu ở tuổi thấp hơn tối đa 05 tuổi so với tuổi nghỉ hưu trong điều kiện bình thường; với người sinh tháng 5/1972, tuổi nghỉ hưu thấp nhất tương ứng là 57 tuổi và thời điểm bắt đầu hưởng lương hưu là từ ngày 01/6/2029."
+        },
+        {
+          "user": "thế tuổi nghỉ hưu của lao động nam trong điều kiện bình thường tăng mỗi năm mấy tháng và đến năm nào thì chạm mốc đủ 62 tuổi vậy cháu?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Lộ trình điều chỉnh tăng tuổi nghỉ hưu của người lao động trong điều kiện lao động bình thường theo Nghị định 135/2020/NĐ-CP được thực hiện mỗi năm tăng thêm bao nhiêu tháng và đến năm nào đạt đủ 62 tuổi đối với nam?",
+          "gold": [
+            "135-2020-nd-cp_dieu-4"
+          ],
+          "assistant": "Kể từ ngày 01/01/2021, tuổi nghỉ hưu của người lao động trong điều kiện lao động bình thường là đủ 60 tuổi 03 tháng đối với nam, sau đó cứ mỗi năm tăng thêm 03 tháng đối với lao động nam cho đến khi đủ 62 tuổi vào năm 2028."
+        },
+        {
+          "user": "à chú đính chính lại một chút ở câu đầu là chú chỉ làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn được 10 năm thôi, còn 15 năm còn lại chú làm ở thành phố bình thường. Vậy chú có còn được nghỉ hưu ở tuổi 57 ko cháu?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Lao động nam sinh tháng 5/1972 đóng BHXH 25 năm nhưng chỉ có 10 năm làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn (chưa đủ 15 năm) thì tuổi nghỉ hưu theo Nghị định 135/2020/NĐ-CP là bao nhiêu tuổi?",
+          "gold": [
+            "135-2020-nd-cp_dieu-4",
+            "135-2020-nd-cp_dieu-5"
+          ],
+          "assistant": "Không được nghỉ hưu ở tuổi 57 chú ạ: vì điều kiện được nghỉ hưu ở tuổi thấp hơn theo Nghị định 135/2020/NĐ-CP yêu cầu phải có từ đủ 15 năm trở lên làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn; chú mới có 10 năm nên tuổi nghỉ hưu của chú tính theo điều kiện bình thường là đủ 62 tuổi (vào năm 2034)."
+        },
+        {
+          "user": "ý cháu là sao ạ, chú chưa hiểu nếu thiếu 5 năm ở vùng đặc biệt khó khăn thì chú không được giảm tuổi nào hết hay được giảm một nửa?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            3
+          ],
+          "cau_doc_lap": "Lao động nam sinh tháng 5/1972 đóng BHXH 25 năm nhưng chỉ có 10 năm làm việc ở vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn (chưa đủ 15 năm) thì tuổi nghỉ hưu theo Nghị định 135/2020/NĐ-CP là bao nhiêu tuổi?",
+          "gold": [
+            "135-2020-nd-cp_dieu-4",
+            "135-2020-nd-cp_dieu-5"
+          ],
+          "assistant": "Nói dễ hiểu là luật không chia tỷ lệ để giảm lẻ từng năm mà quy định mốc cứng phải đủ trọn 15 năm trở lên làm ở vùng đặc biệt khó khăn mới được giảm tuổi nghỉ hưu; chú mới có 10 năm nên không được giảm năm nào và phải tính đủ 62 tuổi như bình thường."
+        },
+        {
+          "user": "à đổi chủ đề sang công đoàn một chút, ở xí nghiệp chú nhiều anh em thắc mắc kinh phí công đoàn và đoàn phí công đoàn được sử dụng vào những việc gì cho người lao động?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Tài chính công đoàn (bao gồm đoàn phí công đoàn và kinh phí công đoàn) được quản lý và sử dụng cho những nhiệm vụ chi nào theo Luật Công đoàn 2024?",
+          "gold": [
+            "50-2024-qh15_dieu-29",
+            "50-2024-qh15_dieu-31"
+          ],
+          "assistant": "Tài chính công đoàn được sử dụng để đại diện, bảo vệ quyền và lợi ích hợp pháp, chính đáng của đoàn viên và người lao động; chăm lo, thăm hỏi, trợ cấp khi ốm đau, thai sản, khó khăn; tổ chức hoạt động văn hóa, thể thao, tuyên truyền phổ biến pháp luật và đào tạo cán bộ công đoàn."
+        },
+        {
+          "user": "quay lại chuyện tuổi nghỉ hưu của chú lúc nãy, nếu đến năm chú 57 tuổi mà chú đi giám định y khoa có kết quả suy giảm khả năng lao động 62% thì chú có được nghỉ hưu sớm ở tuổi 57 theo diện suy giảm sức khỏe ko cháu?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1,
+            3
+          ],
+          "cau_doc_lap": "Lao động nam sinh tháng 5/1972 đã đóng BHXH 25 năm bị suy giảm khả năng lao động 62% thì tuổi nghỉ hưu thấp nhất theo Nghị định 135/2020/NĐ-CP là bao nhiêu tuổi?",
+          "gold": [
+            "135-2020-nd-cp_dieu-5",
+            "41-2024-qh15_dieu-65"
+          ],
+          "assistant": "Được chú nhé: nếu có kết quả giám định suy giảm khả năng lao động từ 61% đến dưới 81% và đã đóng BHXH từ đủ 20 năm trở lên thì chú thuộc diện được nghỉ hưu ở tuổi thấp hơn tối đa 05 tuổi so với tuổi nghỉ hưu bình thường (tức là đủ 57 tuổi đối với người sinh năm 1972)."
+        },
+        {
+          "user": "cảm ơn cháu nhiều lắm, chú đã nắm rất rõ rồi!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Dạ không có gì ạ, chúc chú luôn dồi dào sức khỏe!"
+        }
+      ]
+    },
+    {
+      "id": "HT42",
+      "nhan_vat": "Nữ nhân viên kinh doanh 32 tuổi có thu nhập từ hoa hồng và tiền thưởng hỏi về thuế TNCN",
+      "luot": [
+        {
+          "user": "Chào chị, em làm nhân viên kinh doanh bất động sản, ngoài lương cứng 10 triệu/tháng em còn nhận tiền hoa hồng môi giới theo doanh số và tiền thưởng quý. Cho em hỏi tiền hoa hồng và tiền thưởng quý đó có tính chung vào thu nhập chịu thuế từ tiền lương, tiền công ko ạ?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Các khoản tiền hoa hồng môi giới và tiền thưởng nhận được từ người sử dụng lao động có thuộc thu nhập chịu thuế từ tiền lương, tiền công theo Luật Thuế thu nhập cá nhân 2025 không?",
+          "gold": [
+            "109-2025-qh15_dieu-3",
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Có em nhé: tiền hoa hồng môi giới, tiền thưởng dưới các hình thức (trừ một số giải thưởng đặc thù được miễn thuế) nhận được từ người sử dụng lao động đều thuộc diện thu nhập chịu thuế từ tiền lương, tiền công.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-3', '253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "thế nếu tháng vừa rồi em được công ty tặng một phiếu du lịch nghỉ dưỡng trị giá 8 triệu đồng cho cả gia đình thì giá trị phiếu nghỉ dưỡng đó có phải tính thuế TNCN ko chị?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Khoản lợi ích bằng tiền hoặc không bằng tiền như chi phí nghỉ dưỡng, du lịch do người sử dụng lao động chi trả cho cá nhân người lao động có tính vào thu nhập chịu thuế từ tiền lương, tiền công không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Có em nhé: khoản chi dịch vụ nghỉ dưỡng, du lịch do công ty chi trả ghi rõ tên cá nhân được hưởng (hoặc phiếu quà tặng đích danh cho cá nhân) được tính vào thu nhập chịu thuế từ tiền lương, tiền công.",
+          "_sua": "gold cũ ['253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "à em đính chính lại một chút là chuyến du lịch đó không phải tặng riêng phiếu cho gia đình em mà là công ty tổ chức đi nghỉ mát tập thể chung cho toàn bộ nhân viên công ty thì có tính thuế cho từng người ko chị?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            2
+          ],
+          "cau_doc_lap": "Khoản chi tổ chức đi nghỉ mát, du lịch tập thể chung cho người lao động mà không ghi rõ tên cá nhân được hưởng có tính vào thu nhập chịu thuế từ tiền lương, tiền công không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Nếu công ty tổ chức đi nghỉ mát tập thể chung cho người lao động và khoản chi không ghi rõ tên cá nhân được hưởng thì không tính vào thu nhập chịu thuế thu nhập cá nhân của từng nhân viên em nhé.",
+          "_sua": "gold cũ ['253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "vậy tức là đi du lịch chung cả công ty thì không bị tính thuế, còn tặng voucher riêng đích danh cho cá nhân thì mới phải tính thuế TNCN đúng ko chị?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            2,
+            3
+          ],
+          "cau_doc_lap": "Chi phí đi du lịch tập thể chung của công ty không ghi tên cá nhân thì không tính thuế TNCN, còn tặng phiếu nghỉ dưỡng riêng cho cá nhân thì mới tính vào thu nhập chịu thuế TNCN phải không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Đúng rồi em, phân biệt chính xác là dựa trên việc khoản lợi ích đó chi chung cho tập thể hay chi đích danh cho riêng cá nhân người lao động.",
+          "_sua": "gold cũ ['253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "à đổi chủ đề chút, trong năm em có tự nguyện đóng góp 5 triệu đồng ủng hộ đồng bào bị bão lụt qua Ủy ban Mặt trận Tổ quốc Việt Nam có đầy đủ chứng từ hợp lệ thì khoản từ thiện đó có được giảm trừ trước khi tính thuế TNCN ko chị?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Khoản đóng góp từ thiện, nhân đạo qua các tổ chức hợp pháp (như Mặt trận Tổ quốc Việt Nam) có chứng từ hợp lệ có được giảm trừ vào thu nhập chịu thuế khi tính thuế thu nhập cá nhân không?",
+          "gold": [
+            "109-2025-qh15_dieu-11",
+            "253-2026-nd-cp_dieu-49"
+          ],
+          "assistant": "Được giảm trừ em nhé: các khoản đóng góp từ thiện, nhân đạo vào quỹ do cơ quan nhà nước có thẩm quyền cho phép thành lập hoặc qua Mặt trận Tổ quốc Việt Nam có chứng từ thu hợp pháp được trừ vào thu nhập chịu thuế trước khi tính thuế thu nhập cá nhân.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-11', '253-2026-nd-cp_dieu-9', '87-2026-tt-btc_dieu-11'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "quay lại chuyện thu nhập tại công ty lúc nãy, nếu em có tham gia mua bảo hiểm hưu trí tự nguyện (mức đóng 1 triệu đồng/tháng) thì khoản đóng bảo hiểm hưu trí tự nguyện này có được trừ khi tính thuế TNCN ko chị?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Khoản đóng góp vào quỹ hưu trí tự nguyện của người lao động có được trừ khỏi thu nhập chịu thuế thu nhập cá nhân và mức tối đa là bao nhiêu?",
+          "gold": [
+            "253-2026-nd-cp_dieu-46"
+          ],
+          "assistant": "Được trừ em nhé: khoản mua bảo hiểm hưu trí tự nguyện được trừ khỏi thu nhập khi tính thuế TNCN, tổng tối đa không quá 3 triệu đồng/tháng cho các hình thức bảo hiểm hưu trí bổ sung, hưu trí tự nguyện, nhân thọ (gồm cả phần công ty đóng và phần em tự đóng).",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-10', '253-2026-nd-cp_dieu-8', '87-2026-tt-btc_dieu-10'] → sửa theo nội dung điều luật; sửa câu trả lời mẫu sai số liệu"
+        },
+        {
+          "user": "dạ em cảm ơn chị rất nhiều, thông tin quá rõ ràng ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc em chốt được nhiều giao dịch thành công và đạt doanh số cao nhé!"
+        }
+      ]
+    },
+    {
+      "id": "HT43",
+      "nhan_vat": "Trưởng ban thanh tra nhân dân công ty dệt may 40 tuổi hỏi về quyền giám sát và tổ chức công đoàn cơ sở",
+      "luot": [
+        {
+          "user": "Chào bạn, mình đang công tác tại ban chấp hành công đoàn cơ sở ở một doanh nghiệp có vốn đầu tư nước ngoài. Theo Luật Công đoàn mới, người lao động làm việc trong doanh nghiệp có tối thiểu bao nhiêu đoàn viên thì đủ điều kiện thành lập công đoàn cơ sở và thủ tục gia nhập công đoàn thế nào?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Điều kiện thành lập tổ chức công đoàn cơ sở tại doanh nghiệp và quyền gia nhập, hoạt động công đoàn của người lao động được quy định như thế nào theo Luật Công đoàn 2024?",
+          "gold": [
+            "50-2024-qh15_dieu-5"
+          ],
+          "assistant": "Người lao động Việt Nam làm việc trong các cơ quan, tổ chức, doanh nghiệp có quyền thành lập, gia nhập và hoạt động công đoàn; công đoàn cơ sở được thành lập tại cơ quan, tổ chức, doanh nghiệp khi có từ đủ 05 đoàn viên công đoàn hoặc 05 người lao động có đơn tự nguyện gia nhập Công đoàn Việt Nam.",
+          "_sua": "gold cũ ['50-2024-qh15_dieu-5', '50-2024-qh15_dieu-12'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "thế người lao động là công dân nước ngoài đang làm việc hợp pháp tại doanh nghiệp ở Việt Nam theo hợp đồng lao động từ đủ 12 tháng trở lên thì có quyền gia nhập công đoàn cơ sở ko bạn?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động là công dân nước ngoài làm việc tại Việt Nam theo hợp đồng lao động có thời hạn từ đủ 12 tháng trở lên có quyền gia nhập và hoạt động công đoàn tại công đoàn cơ sở không?",
+          "gold": [
+            "50-2024-qh15_dieu-5"
+          ],
+          "assistant": "Có bạn nhé: theo Luật Công đoàn 2024, người lao động là công dân nước ngoài làm việc trong các đơn vị sử dụng lao động trên lãnh thổ Việt Nam theo hợp đồng lao động có thời hạn từ đủ 12 tháng trở lên có quyền gia nhập và hoạt động công đoàn tại công đoàn cơ sở."
+        },
+        {
+          "user": "còn về quyền giám sát của công đoàn, khi doanh nghiệp thực hiện chính sách tiền lương, đóng BHXH và an toàn vệ sinh lao động thì công đoàn cơ sở có quyền giám sát như thế nào?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Quyền và trách nhiệm giám sát của Công đoàn đối với việc thực hiện pháp luật về lao động, tiền lương và bảo hiểm xã hội tại doanh nghiệp được quy định như thế nào theo Luật Công đoàn 2024?",
+          "gold": [
+            "50-2024-qh15_dieu-16"
+          ],
+          "assistant": "Công đoàn có quyền giám sát việc thực hiện chính sách, pháp luật về lao động, tiền lương, BHXH, BHYT, BHTN, an toàn vệ sinh lao động; yêu cầu người sử dụng lao động cung cấp thông tin, giải trình và kiến nghị cơ quan có thẩm quyền xử lý khi phát hiện vi phạm."
+        },
+        {
+          "user": "à đổi chủ đề chút, ở xưởng mình có một công nhân nữ bị công ty chấm dứt hợp đồng lao động trong thời gian đang nuôi con nhỏ dưới 12 tháng tuổi. Bạn ấy nhờ công đoàn hỗ trợ thì công đoàn có quyền đại diện khởi kiện vụ án lao động tại Tòa án để bảo vệ quyền lợi cho bạn ấy ko?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Tổ chức công đoàn có quyền đại diện cho người lao động khởi kiện vụ án lao động tại Tòa án để bảo vệ quyền, lợi ích hợp pháp của người lao động không?",
+          "gold": [
+            "50-2024-qh15_dieu-11"
+          ],
+          "assistant": "Có bạn nhé: Công đoàn có quyền đại diện cho tập thể người lao động khởi kiện tại Tòa án khi quyền, lợi ích hợp pháp, chính đáng của tập thể người lao động bị xâm phạm, và đại diện cho người lao động khởi kiện, tham gia tố tụng tại Tòa án khi được người lao động ủy quyền."
+        },
+        {
+          "user": "quay lại chuyện người lao động nước ngoài gia nhập công đoàn lúc nãy, nếu người lao động nước ngoài đó được bầu vào ban chấp hành công đoàn cơ sở thì có được ứng cử làm chủ tịch công đoàn cơ sở ko bạn?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            2
+          ],
+          "cau_doc_lap": "Người lao động là công dân nước ngoài gia nhập công đoàn tại Việt Nam có được ứng cử, nhận đề cử làm cán bộ công đoàn không?",
+          "gold": [
+            "50-2024-qh15_dieu-5"
+          ],
+          "assistant": "Không bạn nhé: người lao động là công dân nước ngoài có quyền gia nhập và hoạt động công đoàn tại công đoàn cơ sở nhưng không được ứng cử, nhận đề cử làm cán bộ công đoàn."
+        },
+        {
+          "user": "ý bạn là sao ạ, mình chưa hiểu tại sao người nước ngoài được vào công đoàn nhưng lại không được làm cán bộ công đoàn?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Người lao động là công dân nước ngoài gia nhập công đoàn tại Việt Nam có được ứng cử, nhận đề cử làm cán bộ công đoàn không?",
+          "gold": [
+            "50-2024-qh15_dieu-5"
+          ],
+          "assistant": "Nói gọn là luật mở rộng quyền cho lao động nước ngoài được tham gia sinh hoạt và hưởng quyền lợi đoàn viên tại công đoàn cơ sở, nhưng các vị trí lãnh đạo, điều hành (cán bộ công đoàn) thì vẫn quy định dành riêng cho đoàn viên là công dân Việt Nam."
+        },
+        {
+          "user": "cảm ơn bạn đã giải thích rất rõ ràng nhé!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc bạn và ban chấp hành công đoàn công ty hoạt động ngày càng hiệu quả!"
+        }
+      ]
+    },
+    {
+      "id": "HT44",
+      "nhan_vat": "Nữ thủ thư trường đại học 55 tuổi sắp đến tuổi nghỉ hưu hỏi về lộ trình tuổi nghỉ hưu của nữ",
+      "luot": [
+        {
+          "user": "Chào em, chị sinh tháng 8 năm 1971, làm nhân viên thư viện ở trường đại học (điều kiện làm việc bình thường), đã đóng BHXH được 26 năm. Theo lộ trình Nghị định 135/2020/NĐ-CP thì chị bao nhiêu tuổi mới được nghỉ hưu và bắt đầu hưởng lương hưu từ tháng nào?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Lao động nữ sinh tháng 8 năm 1971 làm việc trong điều kiện lao động bình thường thì tuổi nghỉ hưu theo lộ trình Nghị định 135/2020/NĐ-CP là bao nhiêu tuổi và thời điểm hưởng lương hưu là khi nào?",
+          "gold": [
+            "135-2020-nd-cp_dieu-4",
+            "41-2024-qh15_dieu-64"
+          ],
+          "assistant": "Theo lộ trình tại Nghị định 135/2020/NĐ-CP, tuổi nghỉ hưu của lao động nữ làm việc trong điều kiện bình thường tăng mỗi năm 04 tháng cho đến khi đủ 60 tuổi vào năm 2035; với người sinh tháng 8/1971, tuổi nghỉ hưu là 58 tuổi (đủ tuổi vào tháng 8/2029) và hưởng lương hưu từ ngày 01/9/2029.",
+          "_sua": "sửa câu trả lời mẫu sai số liệu"
+        },
+        {
+          "user": "thế trường hợp chị là viên chức có trình độ chuyên môn kỹ thuật cao (thạc sĩ, tiến sĩ) thì có được thỏa thuận nghỉ hưu ở tuổi cao hơn tuổi nghỉ hưu bình thường ko em?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động có trình độ chuyên môn, kỹ thuật cao có thể nghỉ hưu ở tuổi cao hơn tuổi nghỉ hưu trong điều kiện bình thường tối đa bao nhiêu tuổi?",
+          "gold": [
+            "45-2019-qh14_dieu-169"
+          ],
+          "assistant": "Có chị nhé: người lao động có trình độ chuyên môn, kỹ thuật cao và một số trường hợp đặc biệt có thể nghỉ hưu ở tuổi cao hơn nhưng không quá 05 tuổi so với tuổi nghỉ hưu trong điều kiện bình thường tại thời điểm nghỉ hưu, trừ trường hợp pháp luật có quy định khác."
+        },
+        {
+          "user": "à chị đính chính lại một chút ở câu đầu là chị sinh tháng 8 năm 1969 chứ không phải năm 1971 (hồi nãy chị gõ nhầm năm sinh). Vậy với năm sinh tháng 8/1969 thì chị nghỉ hưu ở tuổi bao nhiêu và tháng nào chị nhận lương hưu đầu tiên?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Lao động nữ sinh tháng 8 năm 1969 làm việc trong điều kiện lao động bình thường thì tuổi nghỉ hưu theo lộ trình Nghị định 135/2020/NĐ-CP là bao nhiêu tuổi và thời điểm hưởng lương hưu là khi nào?",
+          "gold": [
+            "135-2020-nd-cp_dieu-4",
+            "41-2024-qh15_dieu-64"
+          ],
+          "assistant": "Theo bảng lộ trình của Nghị định 135/2020/NĐ-CP, lao động nữ sinh tháng 8/1969 làm việc trong điều kiện bình thường có tuổi nghỉ hưu là 57 tuổi và thời điểm bắt đầu hưởng lương hưu là từ ngày 01/9/2026."
+        },
+        {
+          "user": "à đổi chủ đề chút, nhà chị có căn chung cư cho sinh viên thuê, năm nay tổng tiền cho thuê nhà của chị khoảng 120 triệu đồng thì thuế thu nhập cá nhân từ cho thuê tài sản tính tỷ lệ bao nhiêu phần trăm vậy em?",
+          "loai": "ngoai_pham_vi",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Thuế suất thuế thu nhập cá nhân đối với cá nhân có thu nhập từ hoạt động cho thuê nhà trên 100 triệu đồng/năm là bao nhiêu phần trăm?",
+          "gold": [],
+          "assistant": "Xin lỗi chị, câu hỏi về thuế đối với hoạt động cho thuê nhà/kinh doanh tài sản không thuộc phạm vi tư vấn pháp luật lao động, bảo hiểm xã hội và thuế TNCN từ tiền lương, tiền công của tôi."
+        },
+        {
+          "user": "quay lại chuyện hồ sơ nghỉ hưu của chị lúc nãy, trường đại học nơi chị công tác phải nộp hồ sơ đề nghị hưởng lương hưu cho cơ quan BHXH trước thời điểm chị nghỉ hưu bao nhiêu ngày?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1,
+            3
+          ],
+          "cau_doc_lap": "Thời hạn người sử dụng lao động phải nộp hồ sơ đề nghị hưởng lương hưu cho cơ quan BHXH trước thời điểm người lao động hưởng lương hưu là bao nhiêu ngày?",
+          "gold": [
+            "41-2024-qh15_dieu-77",
+            "41-2024-qh15_dieu-79"
+          ],
+          "assistant": "Trong thời hạn 20 ngày trước thời điểm người lao động đủ điều kiện hưởng lương hưu, người sử dụng lao động có trách nhiệm nộp hồ sơ đề nghị hưởng lương hưu cho cơ quan BHXH để giải quyết kịp thời."
+        },
+        {
+          "user": "vậy tức là trước ngày 01/9/2026 khoảng 20 ngày thì phòng tổ chức của trường sẽ nộp hồ sơ cho bảo hiểm để chị nhận lương hưu đúng tháng 9 luôn phải ko em?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            3,
+            5
+          ],
+          "cau_doc_lap": "Người sử dụng lao động nộp hồ sơ đề nghị hưởng lương hưu trước thời điểm đủ điều kiện hưởng 20 ngày để người lao động được giải quyết hưởng lương hưu ngay từ tháng kế tiếp phải không?",
+          "gold": [
+            "41-2024-qh15_dieu-79"
+          ],
+          "assistant": "Đúng rồi chị, nhà trường sẽ nộp hồ sơ trước 20 ngày và cơ quan BHXH có trách nhiệm giải quyết trong thời hạn 20 ngày làm việc kể từ ngày nhận đủ hồ sơ để chị nhận lương hưu đúng hạn."
+        },
+        {
+          "user": "chị cảm ơn em nhiều lắm, chúc em công tác tốt nhé!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Dạ không có gì ạ, chúc chị thật nhiều sức khỏe và niềm vui!"
+        }
+      ]
+    },
+    {
+      "id": "HT45",
+      "nhan_vat": "Nam kiến trúc sư 35 tuổi có thu nhập từ tiền lương ở Việt Nam và công tác ngắn hạn ở nước ngoài hỏi về thuế TNCN",
+      "luot": [
+        {
+          "user": "Chào bạn, mình là kiến trúc sư làm việc cho một công ty thiết kế tại Hà Nội. Năm nay mình được cử sang văn phòng chi nhánh bên Singapore làm việc 4 tháng và nhận lương tại bên đó, còn 8 tháng còn lại mình ở Việt Nam. Xin hỏi điều kiện xác định cá nhân cư trú tại Việt Nam theo Luật Thuế thu nhập cá nhân mới là như thế nào?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Cá nhân đáp ứng điều kiện nào thì được xác định là cá nhân cư trú tại Việt Nam theo Luật Thuế thu nhập cá nhân 2025?",
+          "gold": [
+            "109-2025-qh15_dieu-2",
+            "253-2026-nd-cp_dieu-4"
+          ],
+          "assistant": "Cá nhân cư trú là người đáp ứng một trong các điều kiện: có mặt tại Việt Nam từ 183 ngày trở lên tính trong một năm dương lịch hoặc tính theo 12 tháng liên tục kể từ ngày đầu tiên có mặt tại Việt Nam; hoặc có nơi ở thường xuyên tại Việt Nam (có nơi ở đăng ký thường trú hoặc có nhà thuê để ở tại Việt Nam theo hợp đồng thuê có thời hạn từ 183 ngày trở lên).",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-2'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "vậy với tư cách là cá nhân cư trú tại Việt Nam thì phần thu nhập tiền lương mình nhận được bên Singapore trong 4 tháng đó có phải kê khai tính thuế TNCN tại Việt Nam ko?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Đối với cá nhân cư trú tại Việt Nam thì thu nhập chịu thuế thu nhập cá nhân có bao gồm cả thu nhập phát sinh ngoài lãnh thổ Việt Nam không?",
+          "gold": [
+            "109-2025-qh15_dieu-2"
+          ],
+          "assistant": "Có bạn nhé: đối với cá nhân cư trú, thu nhập chịu thuế là thu nhập phát sinh trong và ngoài lãnh thổ Việt Nam, không phân biệt nơi trả thu nhập.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-2'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "nhưng trong 4 tháng làm bên Singapore đó mình đã bị khấu trừ và nộp thuế thu nhập cá nhân tại Singapore rồi thì khi kê khai ở Việt Nam có bị đánh thuế hai lần ko bạn?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            2
+          ],
+          "cau_doc_lap": "Cá nhân cư trú có thu nhập phát sinh tại nước ngoài đã nộp thuế thu nhập cá nhân ở nước ngoài thì có được trừ số thuế đã nộp ở nước ngoài khi tính thuế tại Việt Nam không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-6"
+          ],
+          "assistant": "Không bị đánh thuế hai lần bạn nhé: cá nhân cư trú có thu nhập phát sinh tại nước ngoài đã nộp thuế thu nhập ở nước ngoài thì được trừ số thuế đã nộp ở nước ngoài, nhưng số thuế được trừ không vượt quá số thuế phải nộp tính theo biểu thuế của Việt Nam tính phân bổ cho phần thu nhập phát sinh tại nước ngoài.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-25', '253-2026-nd-cp_dieu-22', '87-2026-tt-btc_dieu-20'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "ý bạn là sao ạ, mình chưa hiểu đoạn số thuế được trừ không vượt quá số thuế tính theo biểu thuế Việt Nam?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            3
+          ],
+          "cau_doc_lap": "Cá nhân cư trú có thu nhập phát sinh tại nước ngoài đã nộp thuế thu nhập cá nhân ở nước ngoài thì có được trừ số thuế đã nộp ở nước ngoài khi tính thuế tại Việt Nam không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-6"
+          ],
+          "assistant": "Giải thích dễ hiểu là: giả sử phần lương bên Singapore tính theo thuế Việt Nam phải nộp 20 triệu, nếu bạn đã nộp bên Singapore 15 triệu thì ở Việt Nam chỉ nộp thêm 5 triệu chênh lệch; còn nếu bạn đã nộp bên Singapore 25 triệu thì Việt Nam trừ tối đa 20 triệu (bạn không phải nộp thêm ở Việt Nam nhưng cũng không được hoàn lại 5 triệu nộp dư ở nước ngoài).",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-25', '253-2026-nd-cp_dieu-22', '87-2026-tt-btc_dieu-20'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "à đổi chủ đề sang hợp đồng lao động một chút, hồi đầu năm công ty mình có ký phụ lục hợp đồng để điều chỉnh tăng lương và bổ sung địa điểm làm việc sang chi nhánh nước ngoài. Cho mình hỏi thời hạn của hợp đồng lao động có được sửa đổi bằng phụ lục hợp đồng lao động ko?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Phụ lục hợp đồng lao động có được dùng để sửa đổi thời hạn của hợp đồng lao động đã giao kết không?",
+          "gold": [
+            "45-2019-qh14_dieu-22"
+          ],
+          "assistant": "Không được bạn nhé: phụ lục hợp đồng lao động quy định chi tiết, sửa đổi, bổ sung một số điều, khoản của hợp đồng lao động nhưng không được sửa đổi thời hạn của hợp đồng lao động."
+        },
+        {
+          "user": "quay lại chuyện thuế thu nhập cá nhân lúc nãy, mình xin đính chính lại một chút là năm nay mình chỉ ở Việt Nam tổng cộng có 120 ngày thôi và cũng không có nhà thuê hay đăng ký thường trú ở Việt Nam (mình là chuyên gia nước ngoài sang công tác). Vậy mức thuế suất tính trên tiền lương phát sinh tại Việt Nam của cá nhân không cư trú là bao nhiêu phần trăm?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1,
+            2
+          ],
+          "cau_doc_lap": "Thuế suất thuế thu nhập cá nhân đối với thu nhập từ tiền lương, tiền công của cá nhân không cư trú tại Việt Nam là bao nhiêu phần trăm?",
+          "gold": [
+            "109-2025-qh15_dieu-21",
+            "253-2026-nd-cp_dieu-64"
+          ],
+          "assistant": "Nếu bạn được xác định là cá nhân không cư trú tại Việt Nam thì thuế thu nhập cá nhân đối với thu nhập từ tiền lương, tiền công phát sinh tại Việt Nam được xác định bằng thu nhập chịu thuế nhân (x) với thuế suất toàn phần là 20% (và không được tính giảm trừ gia cảnh).",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-20', '253-2026-nd-cp_dieu-18'] → sửa theo nội dung điều luật; vừa quay lại vừa đính chính → nhãn dinh_chinh"
+        },
+        {
+          "user": "cảm ơn bạn rất nhiều, giải đáp cực kỳ chuẩn xác luôn!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Rất hân hạnh được hỗ trợ bạn, chúc công việc của bạn thuận lợi!"
+        }
+      ]
+    },
+    {
+      "id": "HT46",
+      "nhan_vat": "Nữ nhân viên tổ chức sự kiện 29 tuổi hỏi về bảo hiểm thất nghiệp khi nghỉ việc và các trường hợp bị chấm dứt hưởng",
+      "luot": [
+        {
+          "user": "Chào chị, em làm tổ chức sự kiện, vừa nghỉ việc theo thỏa thuận chấm dứt hợp đồng lao động với công ty cũ. Em đã đóng bảo hiểm thất nghiệp liên tục được 6 năm (72 tháng). Xin hỏi thời gian hưởng trợ cấp thất nghiệp tối đa của một lần hưởng theo Luật Việc làm mới là bao nhiêu tháng và với 72 tháng đóng thì em được hưởng mấy tháng ạ?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Thời gian hưởng trợ cấp thất nghiệp tối đa theo Luật Việc làm 2025 là bao nhiêu tháng và người lao động đã đóng bảo hiểm thất nghiệp 72 tháng thì được hưởng bao nhiêu tháng trợ cấp thất nghiệp?",
+          "gold": [
+            "74-2025-qh15_dieu-39",
+            "374-2025-nd-cp_dieu-15"
+          ],
+          "assistant": "Thời gian hưởng trợ cấp thất nghiệp được tính theo số tháng đóng bảo hiểm thất nghiệp, cứ đóng đủ 12 tháng đến đủ 36 tháng thì được hưởng 03 tháng trợ cấp thất nghiệp, sau đó cứ đóng đủ thêm 12 tháng thì được hưởng thêm 01 tháng nhưng tối đa không quá 12 tháng; với 72 tháng đóng, em sẽ được hưởng 06 tháng trợ cấp thất nghiệp."
+        },
+        {
+          "user": "thế mức trợ cấp thất nghiệp hằng tháng của em có bị giới hạn mức trần tối đa là bao nhiêu tiền ko chị?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Mức hưởng trợ cấp thất nghiệp hằng tháng tối đa của người lao động bị khống chế không quá bao nhiêu lần mức lương tối thiểu vùng?",
+          "gold": [
+            "74-2025-qh15_dieu-39"
+          ],
+          "assistant": "Có em nhé: mức hưởng trợ cấp thất nghiệp hằng tháng bằng 60% mức bình quân tiền lương tháng đóng bảo hiểm thất nghiệp của 06 tháng liền kề trước khi thất nghiệp, nhưng tối đa không quá 05 lần mức lương tối thiểu vùng do Chính phủ công bố được áp dụng tại tháng cuối cùng đóng bảo hiểm thất nghiệp."
+        },
+        {
+          "user": "nếu em đang hưởng trợ cấp thất nghiệp được 2 tháng thì em đi làm nghĩa vụ quân sự hoặc đi học tập có thời hạn từ đủ 12 tháng trở lên, vậy em có bị chấm dứt hưởng trợ cấp thất nghiệp và mất luôn 4 tháng còn lại ko?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người đang hưởng trợ cấp thất nghiệp thực hiện nghĩa vụ quân sự hoặc đi học tập có thời hạn từ đủ 12 tháng trở lên thì bị chấm dứt hưởng trợ cấp thất nghiệp và thời gian đóng bảo hiểm thất nghiệp tương ứng với số tháng chưa hưởng có được bảo lưu không?",
+          "gold": [
+            "74-2025-qh15_dieu-41",
+            "374-2025-nd-cp_dieu-19"
+          ],
+          "assistant": "Khi thực hiện nghĩa vụ quân sự hoặc đi học tập có thời hạn từ đủ 12 tháng trở lên thì em sẽ bị chấm dứt hưởng trợ cấp thất nghiệp, nhưng thời gian đóng bảo hiểm thất nghiệp tương ứng với 04 tháng chưa hưởng sẽ được bảo lưu để tính cho lần hưởng sau (không bị mất đi).",
+          "_sua": "gold cũ ['74-2025-qh15_dieu-41', '74-2025-qh15_dieu-45'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "à đổi chủ đề chút, ở công ty cũ em có làm thêm giờ vào ban ngày ngày thường, nhưng công ty không trả tiền làm thêm giờ mà cho em nghỉ bù vào ngày làm việc khác. Theo quy định thì nếu cho nghỉ bù thì công ty có phải trả thêm phần tiền chênh lệch làm thêm giờ ko chị?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Khi người lao động làm thêm giờ và được người sử dụng lao động bố trí nghỉ bù thì người sử dụng lao động có phải trả phần tiền lương chênh lệch giữa tiền lương làm thêm giờ và tiền lương của giờ làm việc bình thường không?",
+          "gold": [
+            "45-2019-qh14_dieu-98",
+            "145-2020-nd-cp_dieu-55"
+          ],
+          "assistant": "Pháp luật lao động quy định tiền lương làm thêm giờ được tính theo đơn giá tiền lương thực trả ít nhất bằng 150% (ngày thường), 200% (ngày nghỉ hằng tuần) hoặc 300% (ngày lễ, tết); việc thỏa thuận nghỉ bù không làm mất đi quyền lợi được hưởng phần chênh lệch tiền lương làm thêm giờ theo quy định."
+        },
+        {
+          "user": "quay lại chuyện bảo hiểm thất nghiệp của em lúc nãy, em xin đính chính lại một chút là em nghỉ việc ở công ty cũ không phải do hai bên thỏa thuận chấm dứt hợp đồng, mà là do em tự ý đơn phương chấm dứt hợp đồng lao động trái pháp luật (bỏ việc không báo trước). Vậy trường hợp nghỉ việc trái luật này em có được hưởng trợ cấp thất nghiệp ko chị?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động đơn phương chấm dứt hợp đồng lao động trái pháp luật thì có đủ điều kiện được hưởng trợ cấp thất nghiệp không?",
+          "gold": [
+            "74-2025-qh15_dieu-38"
+          ],
+          "assistant": "Không được em nhé: một trong những điều kiện bắt buộc để hưởng trợ cấp thất nghiệp là phải chấm dứt hợp đồng lao động hợp pháp; người lao động đơn phương chấm dứt hợp đồng lao động trái pháp luật không thuộc diện được hưởng trợ cấp thất nghiệp.",
+          "_sua": "vừa quay lại vừa đính chính → nhãn dinh_chinh"
+        },
+        {
+          "user": "ý chị là sao ạ, em chưa hiểu nếu nghỉ việc trái luật không được lãnh tiền thất nghiệp thì 6 năm đóng BHTN trước đó của em có bị xóa trắng ko?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Người lao động đơn phương chấm dứt hợp đồng lao động trái pháp luật thì có đủ điều kiện được hưởng trợ cấp thất nghiệp không?",
+          "gold": [
+            "74-2025-qh15_dieu-38"
+          ],
+          "assistant": "Nói dễ hiểu là lần nghỉ việc trái luật này em không được nộp hồ sơ lãnh tiền trợ cấp thất nghiệp ngay, nhưng toàn bộ 72 tháng đã đóng BHTN của em vẫn nằm nguyên trên sổ bảo hiểm; sau này em xin vào công ty mới đóng tiếp và nghỉ việc đúng luật thì sẽ được cộng dồn để hưởng bình thường."
+        },
+        {
+          "user": "dạ em cảm ơn chị rất nhiều, may mà em hỏi kỹ trước khi quyết định ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc em sáng suốt và luôn thuận lợi trong công việc nhé!"
+        }
+      ]
+    },
+    {
+      "id": "HT47",
+      "nhan_vat": "Kế toán doanh nghiệp xuất nhập khẩu 36 tuổi hỏi về nghĩa vụ khấu trừ, kê khai thuế TNCN của tổ chức trả thu nhập",
+      "luot": [
+        {
+          "user": "Chào bạn, mình làm kế toán cho doanh nghiệp xuất nhập khẩu. Hằng tháng bên mình trả lương cho nhân viên chính thức và trả thù lao dịch vụ cho một số cộng tác viên tự do (không ký hợp đồng lao động). Xin hỏi mức chi trả từ bao nhiêu tiền trở lên thì công ty phải khấu trừ 10% thuế TNCN đối với cộng tác viên tự do?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Tổ chức trả thu nhập khi chi trả tiền công, tiền thù lao cho cá nhân cư trú không ký hợp đồng lao động hoặc ký hợp đồng lao động dưới 03 tháng thì mức chi trả từ bao nhiêu tiền trở lên phải khấu trừ thuế 10%?",
+          "gold": [
+            "253-2026-nd-cp_dieu-50"
+          ],
+          "assistant": "Tổ chức trả tiền công, tiền thù lao cho cá nhân cư trú không ký hợp đồng lao động hoặc ký hợp đồng lao động dưới 03 tháng với mức chi trả từ 05 triệu đồng/lần trở lên thì phải khấu trừ thuế theo tỷ lệ 10% trên thu nhập trước khi trả; dưới 05 triệu đồng/lần thì chỉ khấu trừ khi cá nhân có yêu cầu.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-26', '253-2026-nd-cp_dieu-23', '87-2026-tt-btc_dieu-19'] → sửa theo nội dung điều luật; sửa câu trả lời mẫu sai số liệu"
+        },
+        {
+          "user": "nếu cộng tác viên đó chỉ có duy nhất nguồn thu nhập tại công ty mình, ước tính tổng thu nhập chịu thuế cả năm sau khi trừ gia cảnh chưa đến mức phải nộp thuế thì bạn ấy có thể làm cam kết để công ty tạm thời chưa khấu trừ 10% ko?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Cá nhân cư trú không ký hợp đồng lao động có tổng mức thu nhập từ 2.000.000 đồng/lần trở lên nhưng ước tính tổng thu nhập chịu thuế trong năm chưa đến mức phải nộp thuế thì có được làm bản cam kết để tổ chức trả thu nhập tạm thời chưa khấu trừ thuế 10% không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-50"
+          ],
+          "assistant": "Được bạn nhé: nếu cá nhân chỉ có duy nhất thu nhập thuộc đối tượng phải khấu trừ thuế theo tỷ lệ 10% nhưng ước tính tổng mức thu nhập chịu thuế của cá nhân sau khi trừ gia cảnh chưa đến mức phải nộp thuế thì cá nhân có thể làm bản cam kết gửi tổ chức trả thu nhập để làm căn cứ tạm thời chưa khấu trừ thuế TNCN.",
+          "_sua": "gold cũ ['87-2026-tt-btc_dieu-19'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "và công ty mình phải cấp chứng từ khấu trừ thuế TNCN cho những cá nhân bị khấu trừ thuế trong trường hợp nào?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Trách nhiệm cấp chứng từ khấu trừ thuế thu nhập cá nhân của tổ chức trả thu nhập được quy định như thế nào?",
+          "gold": [],
+          "assistant": "Tổ chức trả thu nhập đã khấu trừ thuế có trách nhiệm cấp chứng từ khấu trừ thuế theo yêu cầu của cá nhân bị khấu trừ thuế (trường hợp cá nhân ủy quyền quyết toán thuế thì không cấp chứng từ khấu trừ).",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-26', '87-2026-tt-btc_dieu-19'] → không có điều luật trong kho, bỏ chấm (giữ làm lịch sử)"
+        },
+        {
+          "user": "à đổi chủ đề sang BHXH một chút, với những cộng tác viên ký hợp đồng dịch vụ dân sự tự do mà thực chất có quản lý, điều hành, giám sát và trả lương thường xuyên tại công ty thì có bị cơ quan bảo hiểm coi là quan hệ lao động để truy thu BHXH bắt buộc ko?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Trường hợp hai bên thỏa thuận bằng tên gọi khác (như hợp đồng dịch vụ, cộng tác viên) nhưng có nội dung thể hiện về việc làm có trả công, tiền lương và sự quản lý, điều hành, giám sát của một bên thì có thuộc đối tượng tham gia BHXH bắt buộc không?",
+          "gold": [
+            "45-2019-qh14_dieu-13",
+            "41-2024-qh15_dieu-2"
+          ],
+          "assistant": "Có bạn nhé: theo Bộ luật Lao động và Luật BHXH 2024, trường hợp thỏa thuận bằng tên gọi khác nhưng có nội dung thể hiện việc làm có trả công, tiền lương và sự quản lý, điều hành, giám sát của một bên thì được coi là hợp đồng lao động và thuộc đối tượng tham gia BHXH bắt buộc nếu có thời hạn từ đủ 01 tháng trở lên."
+        },
+        {
+          "user": "quay lại chuyện khấu trừ thuế TNCN lúc nãy, mình xin đính chính lại một chút là cộng tác viên thiết kế đồ họa này là chuyên gia người nước ngoài không cư trú tại Việt Nam (làm từ xa ở nước ngoài và gửi sản phẩm về Việt Nam). Vậy tỷ lệ khấu trừ thuế TNCN đối với cá nhân không cư trú là bao nhiêu phần trăm?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Tổ chức trả thu nhập từ tiền lương, tiền công cho cá nhân không cư trú tại Việt Nam thì phải khấu trừ thuế thu nhập cá nhân theo thuế suất bao nhiêu phần trăm?",
+          "gold": [
+            "109-2025-qh15_dieu-21",
+            "253-2026-nd-cp_dieu-64"
+          ],
+          "assistant": "Đối với cá nhân không cư trú có thu nhập từ tiền lương, tiền công phát sinh tại Việt Nam, tổ chức trả thu nhập có trách nhiệm khấu trừ thuế thu nhập cá nhân theo thuế suất toàn phần là 20% trước khi chi trả thu nhập (không áp dụng mức 10% của cá nhân cư trú).",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-20', '109-2025-qh15_dieu-26', '87-2026-tt-btc_dieu-19'] → sửa theo nội dung điều luật; vừa quay lại vừa đính chính → nhãn dinh_chinh"
+        },
+        {
+          "user": "vậy tức là nếu cộng tác viên là người nước ngoài không cư trú thì mỗi lần trả tiền công từ Việt Nam công ty phải khấu trừ ngay 20% bất kể số tiền lớn hay nhỏ đúng ko bạn?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Đối với cá nhân không cư trú có thu nhập từ tiền lương, tiền công phát sinh tại Việt Nam thì tổ chức trả thu nhập phải khấu trừ thuế theo thuế suất 20% trên mọi khoản chi trả phải không?",
+          "gold": [
+            "109-2025-qh15_dieu-21",
+            "253-2026-nd-cp_dieu-64"
+          ],
+          "assistant": "Đúng vậy, đối với thu nhập từ tiền lương, tiền công của cá nhân không cư trú phát sinh tại Việt Nam, công ty khấu trừ thuế theo mức 20% trên số thu nhập chịu thuế trước khi chi trả.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-20', '87-2026-tt-btc_dieu-19'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "cảm ơn bạn rất nhiều, mình đã rõ quy định để làm việc với bộ phận nhân sự!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc bạn hoàn thành tốt công việc kế toán của công ty!"
+        }
+      ]
+    },
+    {
+      "id": "HT48",
+      "nhan_vat": "Nữ bác sĩ bệnh viện công 50 tuổi hỏi về chế độ hưu trí khi nghỉ việc bảo lưu thời gian đóng BHXH",
+      "luot": [
+        {
+          "user": "Chào em, chị là bác sĩ bệnh viện công năm nay 50 tuổi, đã đóng BHXH bắt buộc được 22 năm. Giờ chị muốn xin nghỉ việc để chuyển sang làm phòng khám tư nhỏ của gia đình và không đóng BHXH nữa, chờ đến đủ tuổi nghỉ hưu mới lĩnh lương hưu. Xin hỏi người lao động nghỉ việc bảo lưu thời gian đóng BHXH thì cần tối thiểu bao nhiêu năm đóng để sau này đủ tuổi được hưởng lương hưu?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người lao động nghỉ việc bảo lưu thời gian đóng bảo hiểm xã hội cần có tối thiểu bao nhiêu năm đóng bảo hiểm xã hội để khi đủ tuổi nghỉ hưu được hưởng lương hưu theo Luật Bảo hiểm xã hội 2024?",
+          "gold": [
+            "41-2024-qh15_dieu-64"
+          ],
+          "assistant": "Theo Luật Bảo hiểm xã hội 2024, người lao động khi nghỉ việc có thời gian đóng BHXH bắt buộc từ đủ 15 năm trở lên và đủ tuổi nghỉ hưu theo quy định thì được hưởng lương hưu (giảm từ 20 năm xuống còn 15 năm)."
+        },
+        {
+          "user": "vậy trong thời gian chị nghỉ việc bảo lưu sổ BHXH chờ đủ tuổi nghỉ hưu mà chẳng may chị qua đời thì gia đình chị có được hưởng chế độ tử tuất ko em?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động đang bảo lưu thời gian đóng BHXH bắt buộc từ đủ 15 năm trở lên mà qua đời thì thân nhân có được hưởng trợ cấp mai táng và chế độ tử tuất không?",
+          "gold": [
+            "41-2024-qh15_dieu-85",
+            "41-2024-qh15_dieu-86"
+          ],
+          "assistant": "Có chị nhé: người đang bảo lưu thời gian đóng BHXH bắt buộc mà có thời gian đóng từ đủ 12 tháng trở lên khi qua đời thì người lo mai táng được nhận trợ cấp mai táng, và vì chị đã đóng đủ từ 15 năm trở lên nên thân nhân đủ điều kiện còn được hưởng trợ cấp tuất hằng tháng (hoặc trợ cấp tuất một lần)."
+        },
+        {
+          "user": "còn nếu trong thời gian bảo lưu đó chị chẳng may bị bệnh hiểm nghèo hoặc tai nạn rủi ro dẫn đến suy giảm khả năng lao động 81% trở lên thì chị có được nghỉ hưu sớm ngay trước tuổi ko em?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động đã đóng BHXH bắt buộc từ đủ 15 năm trở lên bị suy giảm khả năng lao động từ 81% trở lên thì có được hưởng lương hưu sớm mà không bị giới hạn độ tuổi không?",
+          "gold": [
+            "41-2024-qh15_dieu-65"
+          ],
+          "assistant": "Có chị nhé: theo Luật BHXH 2024, người lao động đã đóng BHXH bắt buộc từ đủ 15 năm trở lên mà bị suy giảm khả năng lao động từ 81% trở lên thì được hưởng lương hưu ngay khi đủ điều kiện về mức suy giảm khả năng lao động mà không bị khống chế điều kiện tuổi."
+        },
+        {
+          "user": "à đổi chủ đề chút, ở phòng khám tư nhân của gia đình chị có thuê 2 điều dưỡng làm việc toàn thời gian và có ký hợp đồng lao động. Xin hỏi người sử dụng lao động có phải trả thêm khoản phụ cấp độc hại cho nhân viên y tế làm việc tiếp xúc với bệnh truyền nhiễm ko em?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Mức lương của người lao động làm nghề, công việc nặng nhọc, độc hại, nguy hiểm được quy định cao hơn ít nhất bao nhiêu phần trăm so với mức lương của công việc có độ phức tạp tương đương trong điều kiện bình thường?",
+          "gold": [
+            "45-2019-qh14_dieu-90",
+            "45-2019-qh14_dieu-93"
+          ],
+          "assistant": "Khi xây dựng thang lương, bảng lương, người sử dụng lao động phải bảo đảm mức lương của nghề, công việc nặng nhọc, độc hại, nguy hiểm cao hơn ít nhất 5%, và công việc đặc biệt nặng nhọc, độc hại, nguy hiểm cao hơn ít nhất 7% so với mức lương của công việc có độ phức tạp tương đương trong điều kiện lao động bình thường."
+        },
+        {
+          "user": "quay lại chuyện bảo lưu đóng BHXH của chị lúc nãy, chị xin đính chính lại một chút là chị không nghỉ hưu ngay ở tuổi 50 mà chị muốn đóng tiếp BHXH tự nguyện ở phòng khám gia đình cho đủ trọn 30 năm đóng để được hưởng tỷ lệ lương hưu tối đa 75% khi đủ tuổi nghỉ hưu. Vậy lao động nữ đóng đủ 30 năm BHXH thì có đạt tỷ lệ lương hưu 75% ko em?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Lao động nữ đóng bảo hiểm xã hội đủ 30 năm thì tỷ lệ hưởng lương hưu hằng tháng có đạt mức tối đa 75% không?",
+          "gold": [
+            "41-2024-qh15_dieu-66",
+            "41-2024-qh15_dieu-99"
+          ],
+          "assistant": "Đạt mức tối đa 75% chị nhé: đối với lao động nữ, 15 năm đầu đóng BHXH tính bằng 45%, sau đó cứ thêm mỗi năm đóng tính thêm 2%, nên đóng đủ 30 năm là 45% + (15 x 2%) = 75% mức bình quân tiền lương và thu nhập tháng đóng BHXH.",
+          "_sua": "vừa quay lại vừa đính chính → nhãn dinh_chinh"
+        },
+        {
+          "user": "vậy tức là chị đóng thêm 8 năm BHXH tự nguyện nữa cho tròn 30 năm là khi đến tuổi nghỉ hưu chị sẽ được hưởng kịch khung 75% lương hưu đúng ko em?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Lao động nữ có 22 năm đóng BHXH bắt buộc và đóng thêm 8 năm BHXH tự nguyện cho đủ 30 năm thì tỷ lệ hưởng lương hưu hằng tháng đạt mức tối đa 75% phải không?",
+          "gold": [
+            "41-2024-qh15_dieu-66",
+            "41-2024-qh15_dieu-111"
+          ],
+          "assistant": "Đúng rồi chị, tổng thời gian đóng 30 năm của lao động nữ sẽ được hưởng mức lương hưu hằng tháng tối đa là 75% ạ."
+        },
+        {
+          "user": "chị cảm ơn em nhiều lắm, chúc em luôn vui vẻ và công tác tốt!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Dạ không có gì ạ, chúc chị nhiều sức khỏe và phòng khám hoạt động thuận lợi!"
+        }
+      ]
+    },
+    {
+      "id": "HT49",
+      "nhan_vat": "Giám đốc công ty khởi nghiệp (startup) 31 tuổi hỏi về các khoản thu nhập được miễn thuế TNCN và hỗ trợ của quỹ BHTN cho doanh nghiệp",
+      "luot": [
+        {
+          "user": "Chào anh, công ty startup của tôi năm nay gặp khó khăn do thay đổi công nghệ sản xuất nên phải tổ chức đào tạo lại tay nghề cho 15 kỹ thuật viên để duy trì việc làm cho anh em. Theo Luật Việc làm mới, doanh nghiệp đào tạo, bồi dưỡng nâng cao trình độ kỹ năng nghề để duy trì việc làm cho người lao động thì có được hỗ trợ kinh phí từ Quỹ bảo hiểm thất nghiệp ko?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người sử dụng lao động tổ chức đào tạo, bồi dưỡng, nâng cao trình độ kỹ năng nghề để duy trì việc làm cho người lao động thì có được hỗ trợ kinh phí từ Quỹ bảo hiểm thất nghiệp theo Luật Việc làm 2025 không?",
+          "gold": [
+            "74-2025-qh15_dieu-42",
+            "374-2025-nd-cp_dieu-22"
+          ],
+          "assistant": "Được hỗ trợ anh nhé: người sử dụng lao động thuộc trường hợp gặp khó khăn do suy giảm kinh tế hoặc vì lý do bất khả kháng, thay đổi cơ cấu, công nghệ sản xuất kinh doanh buộc phải thay đổi cơ cấu hoặc công nghệ sản xuất, kinh doanh và không đủ kinh phí để tổ chức đào tạo thì được hỗ trợ kinh phí đào tạo, bồi dưỡng nâng cao trình độ kỹ năng nghề để duy trì việc làm cho người lao động từ Quỹ bảo hiểm thất nghiệp.",
+          "_sua": "gold cũ ['74-2025-qh15_dieu-30', '74-2025-qh15_dieu-36', '374-2025-nd-cp_dieu-7'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "vậy doanh nghiệp cần đáp ứng những điều kiện gì và mức hỗ trợ tối đa cho mỗi người lao động mỗi tháng là bao nhiêu tiền anh?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Điều kiện để người sử dụng lao động được hỗ trợ kinh phí đào tạo, bồi dưỡng nâng cao trình độ kỹ năng nghề duy trì việc làm và mức hỗ trợ tối đa theo Nghị định 374/2025/NĐ-CP là bao nhiêu?",
+          "gold": [
+            "374-2025-nd-cp_dieu-22",
+            "374-2025-nd-cp_dieu-23"
+          ],
+          "assistant": "Doanh nghiệp phải thuộc diện phải cắt giảm hoặc có nguy cơ cắt giảm lao động theo ngưỡng quy định (vì thay đổi cơ cấu, công nghệ, lý do kinh tế...), đóng đủ bảo hiểm thất nghiệp từ 12 tháng trở lên trong 24 tháng gần nhất và có phương án đào tạo, duy trì việc làm; mức hỗ trợ tối đa 1.000.000 đồng/người/tháng, không quá 06 tháng.",
+          "_sua": "gold cũ ['74-2025-qh15_dieu-36', '374-2025-nd-cp_dieu-7', '374-2025-nd-cp_dieu-8'] → sửa theo nội dung điều luật; sửa câu trả lời mẫu sai số liệu"
+        },
+        {
+          "user": "thế khoản tiền chi phí đào tạo nâng cao trình độ chuyên môn nghiệp vụ phù hợp với công việc mà công ty chi trả cho 15 nhân viên đó có bị tính vào thu nhập chịu thuế TNCN của nhân viên ko anh?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Khoản chi trả hộ tiền đào tạo nâng cao trình độ, tay nghề cho người lao động phù hợp với công việc chuyên môn, nghiệp vụ của người lao động có tính vào thu nhập chịu thuế thu nhập cá nhân không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Không tính vào thu nhập chịu thuế TNCN anh nhé: khoản chi trả hộ tiền đào tạo nâng cao trình độ, tay nghề cho người lao động phù hợp với công việc chuyên môn, nghiệp vụ của người lao động hoặc theo kế hoạch của đơn vị sử dụng lao động được trừ khỏi thu nhập chịu thuế.",
+          "_sua": "gold cũ ['253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "à đổi chủ đề sang nhân sự cao cấp, công ty tôi đang thuê một chuyên gia công nghệ AI là người nước ngoài sang Việt Nam làm việc theo giấy phép lao động. Tiền vé máy bay khứ hồi về nước nghỉ phép mỗi năm một lần và tiền học phí cho con của chuyên gia nước ngoài học tại trường quốc tế ở Việt Nam do công ty chi trả hộ có được miễn tính thuế TNCN ko anh?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Khoản tiền vé máy bay khứ hồi về nước nghỉ phép hằng năm và tiền học phí cho con của người lao động nước ngoài làm việc tại Việt Nam học tại Việt Nam do người sử dụng lao động trả hộ có tính vào thu nhập chịu thuế TNCN không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Cả hai khoản này đều không tính vào thu nhập chịu thuế TNCN anh nhé: khoản tiền mua vé máy bay khứ hồi do người sử dụng lao động trả hộ cho người lao động là người nước ngoài về phép mỗi năm một lần và khoản tiền học phí cho con của người lao động nước ngoài học tại Việt Nam theo bậc học từ mầm non đến trung học phổ thông do người sử dụng lao động trả hộ không tính vào thu nhập chịu thuế.",
+          "_sua": "gold cũ ['253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "nhưng nếu công ty tôi thuê nhà ở cho vị chuyên gia nước ngoài đó ở với giá 25 triệu/tháng trong khi lương của anh ấy là 100 triệu/tháng thì tiền thuê nhà trả hộ đó có bị tính thuế TNCN ko?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            4
+          ],
+          "cau_doc_lap": "Khoản tiền thuê nhà do người sử dụng lao động trả hộ cho người lao động được tính vào thu nhập chịu thuế từ tiền lương, tiền công theo mức giới hạn bao nhiêu phần trăm?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Khoản tiền thuê nhà do người sử dụng lao động trả hộ tính vào thu nhập chịu thuế theo số thực tế trả hộ nhưng không vượt quá 15% tổng thu nhập chịu thuế phát sinh (chưa bao gồm tiền thuê nhà) tại đơn vị; với mức 25 triệu so với 100 triệu (vượt 15%), phần tính vào thu nhập chịu thuế là 15 triệu đồng.",
+          "_sua": "gold cũ ['253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "quay lại chuyện xin hỗ trợ kinh phí đào tạo nghề cho nhân viên từ Quỹ bảo hiểm thất nghiệp lúc nãy, tôi xin đính chính lại một chút là công ty tôi mới thành lập được 8 tháng nên mới đóng bảo hiểm thất nghiệp cho nhân viên được 8 tháng thôi. Vậy công ty tôi có đủ điều kiện nộp hồ sơ xin hỗ trợ kinh phí đào tạo ko anh?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1,
+            2
+          ],
+          "cau_doc_lap": "Người sử dụng lao động mới đóng bảo hiểm thất nghiệp cho người lao động được 8 tháng (chưa đủ 12 tháng) có đủ điều kiện được hỗ trợ kinh phí đào tạo, bồi dưỡng nâng cao trình độ kỹ năng nghề để duy trì việc làm không?",
+          "gold": [
+            "74-2025-qh15_dieu-42",
+            "374-2025-nd-cp_dieu-22"
+          ],
+          "assistant": "Chưa đủ điều kiện anh ạ: theo quy định của Luật Việc làm 2025 và Nghị định 374/2025/NĐ-CP, doanh nghiệp phải đóng đủ bảo hiểm thất nghiệp cho người lao động thuộc đối tượng tham gia liên tục từ đủ 12 tháng trở lên tính đến thời điểm đề nghị hỗ trợ mới được xét duyệt.",
+          "_sua": "gold cũ ['74-2025-qh15_dieu-36', '374-2025-nd-cp_dieu-7'] → sửa theo nội dung điều luật; vừa quay lại vừa đính chính → nhãn dinh_chinh"
+        },
+        {
+          "user": "cảm ơn anh đã tư vấn rất chi tiết và chính xác!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc công ty startup của anh phát triển vững mạnh và vượt qua giai đoạn chuyển đổi!"
+        }
+      ]
+    },
+    {
+      "id": "HT50",
+      "nhan_vat": "Cán bộ công đoàn cấp trên cơ sở 43 tuổi hỏi về các hành vi bị nghiêm cấm và thẩm quyền quản lý công đoàn",
+      "luot": [
+        {
+          "user": "Chào bạn, mình công tác tại Liên đoàn Lao động cấp huyện/tỉnh. Gần đây có một doanh nghiệp tư nhân gây khó dễ, không bố trí địa điểm làm việc và cản trở người lao động thành lập công đoàn cơ sở. Theo Luật Công đoàn 2024 thì những hành vi cản trở, phân biệt đối xử chống công đoàn của người sử dụng lao động bị nghiêm cấm cụ thể thế nào?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Những hành vi bị nghiêm cấm đối với người sử dụng lao động liên quan đến việc thành lập, gia nhập và hoạt động công đoàn theo Luật Công đoàn 2024 được quy định như thế nào?",
+          "gold": [
+            "50-2024-qh15_dieu-10"
+          ],
+          "assistant": "Luật Công đoàn 2024 nghiêm cấm các hành vi cản trở, gây khó khăn trong việc thực hiện quyền công đoàn; phân biệt đối xử hoặc có hành vi gây bất lợi đối với người lao động, cán bộ công đoàn vì lý do thành lập, gia nhập hoặc hoạt động công đoàn; sử dụng biện pháp kinh tế hoặc biện pháp khác gây bất lợi đối với tổ chức và hoạt động công đoàn."
+        },
+        {
+          "user": "thế người sử dụng lao động có trách nhiệm bảo đảm điều kiện hoạt động cho công đoàn cơ sở tại doanh nghiệp như thế nào về nơi làm việc và phương tiện làm việc?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Trách nhiệm của người sử dụng lao động trong việc bảo đảm điều kiện hoạt động cho tổ chức công đoàn cơ sở được quy định như thế nào theo Luật Công đoàn 2024?",
+          "gold": [
+            "50-2024-qh15_dieu-27"
+          ],
+          "assistant": "Người sử dụng lao động có trách nhiệm bố trí nơi làm việc và bảo đảm các phương tiện làm việc cần thiết cho công đoàn cùng cấp hoạt động theo quy định của pháp luật."
+        },
+        {
+          "user": "và trong trường hợp doanh nghiệp không bố trí nơi làm việc hoặc cản trở việc thành lập công đoàn thì bị xử phạt vi phạm hành chính mức tiền bao nhiêu?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1,
+            2
+          ],
+          "cau_doc_lap": "Người sử dụng lao động có hành vi không bố trí nơi làm việc, phương tiện làm việc cần thiết cho công đoàn cơ sở hoặc cản trở việc thành lập công đoàn bị xử phạt vi phạm hành chính như thế nào?",
+          "gold": [
+            "12-2022-nd-cp_dieu-35",
+            "12-2022-nd-cp_dieu-36"
+          ],
+          "assistant": "Hành vi không bố trí nơi làm việc và bảo đảm các phương tiện làm việc cần thiết cho công đoàn cơ sở bị phạt tiền từ 1.000.000 đồng đến 3.000.000 đồng; còn hành vi cản trở việc thành lập, gia nhập và hoạt động công đoàn bị phạt tiền từ 15.000.000 đồng đến 20.000.000 đồng đối với cá nhân (và phạt gấp đôi đối với tổ chức)."
+        },
+        {
+          "user": "à đổi chủ đề chút, ở doanh nghiệp có 1.500 lao động thì công đoàn cơ sở có được bố trí cán bộ công đoàn chuyên trách tại doanh nghiệp ko và tiền lương của cán bộ chuyên trách này do quỹ công đoàn hay doanh nghiệp trả?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Cán bộ công đoàn chuyên trách tại doanh nghiệp được bố trí như thế nào và nguồn chi trả tiền lương cho cán bộ công đoàn chuyên trách do tổ chức công đoàn hay người sử dụng lao động chi trả theo Luật Công đoàn 2024?",
+          "gold": [
+            "50-2024-qh15_dieu-26",
+            "50-2024-qh15_dieu-31"
+          ],
+          "assistant": "Cán bộ công đoàn chuyên trách là người được tuyển dụng, bổ nhiệm hoặc bầu giữ chức danh cán bộ công đoàn thường xuyên và hưởng lương từ nguồn tài chính công đoàn; việc bố trí cán bộ công đoàn chuyên trách tại đơn vị sử dụng lao động thực hiện theo quy định của Tổng Liên đoàn Lao động Việt Nam."
+        },
+        {
+          "user": "quay lại chuyện xử lý doanh nghiệp vi phạm quyền công đoàn lúc nãy, nếu công đoàn đã kiến nghị nhiều lần nhưng doanh nghiệp vẫn cố tình vi phạm pháp luật lao động và công đoàn thì công đoàn có quyền kiến nghị cơ quan nhà nước thanh tra, kiểm tra doanh nghiệp đó ko?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1,
+            3
+          ],
+          "cau_doc_lap": "Công đoàn có quyền kiến nghị cơ quan nhà nước có thẩm quyền thanh tra, kiểm tra và xử lý vi phạm pháp luật về lao động, công đoàn của người sử dụng lao động không?",
+          "gold": [
+            "50-2024-qh15_dieu-15",
+            "50-2024-qh15_dieu-16"
+          ],
+          "assistant": "Có bạn nhé: Công đoàn có quyền tham gia, phối hợp với cơ quan nhà nước có thẩm quyền thanh tra, kiểm tra, giám sát việc thực hiện chế độ, chính sách, pháp luật về lao động, công đoàn và kiến nghị cơ quan có thẩm quyền xử lý nghiêm các hành vi vi phạm."
+        },
+        {
+          "user": "ý bạn là sao ạ, mình chưa hiểu công đoàn có được tự mình ra quyết định xử phạt hành chính doanh nghiệp ko hay phải chuyển sang thanh tra lao động?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Công đoàn có quyền kiến nghị cơ quan nhà nước có thẩm quyền thanh tra, kiểm tra và xử lý vi phạm pháp luật về lao động, công đoàn của người sử dụng lao động không?",
+          "gold": [
+            "50-2024-qh15_dieu-15",
+            "50-2024-qh15_dieu-16"
+          ],
+          "assistant": "Nói rõ hơn là tổ chức công đoàn không có thẩm quyền tự ra quyết định xử phạt vi phạm hành chính bằng tiền, mà công đoàn thực hiện quyền giám sát, lập kiến nghị và chuyển hồ sơ sang cơ quan quản lý nhà nước (như Thanh tra lao động, UBND) để ra quyết định xử phạt theo thẩm quyền."
+        },
+        {
+          "user": "cảm ơn bạn rất nhiều, mình rõ thẩm quyền phối hợp rồi!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc bạn công tác tốt và bảo vệ hiệu quả quyền lợi của người lao động!"
+        }
+      ]
+    },
+    {
+      "id": "HT51",
+      "nhan_vat": "Nữ nhân viên kiểm toán 31 tuổi hỏi về các khoản thu nhập được miễn thuế TNCN từ tiền lương và thưởng sáng kiến",
+      "luot": [
+        {
+          "user": "Chào chị, năm nay em có cải tiến quy trình kiểm toán tự động giúp công ty tiết kiệm chi phí lớn và được cơ quan nhà nước có thẩm quyền công nhận là sáng kiến cải tiến kỹ thuật, kèm theo tiền thưởng sáng kiến 30 triệu đồng. Xin hỏi tiền thưởng sáng kiến được cơ quan nhà nước công nhận có được miễn thuế thu nhập cá nhân ko chị?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Thu nhập từ tiền thưởng kèm theo sáng kiến cải tiến kỹ thuật, phát minh, sáng chế được cơ quan nhà nước có thẩm quyền công nhận có được miễn thuế thu nhập cá nhân theo Luật Thuế thu nhập cá nhân 2025 không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Được miễn thuế em nhé: thu nhập từ tiền thưởng kèm theo các danh hiệu được Nhà nước phong tặng và tiền thưởng kèm theo sáng kiến cải tiến kỹ thuật, phát minh, sáng chế được cơ quan nhà nước có thẩm quyền công nhận thuộc diện được miễn thuế thu nhập cá nhân.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-4', '253-2026-nd-cp_dieu-5'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "thế còn khoản tiền phụ cấp độc hại, nguy hiểm (nếu nhân viên kiểm toán phải đi kiểm toán thực địa tại các mỏ khoáng sản độc hại) và tiền công tác phí, lưu trú khách sạn theo quy chế công ty thì có được trừ khỏi thu nhập chịu thuế TNCN ko chị?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Các khoản phụ cấp độc hại, nguy hiểm và khoản tiền công tác phí theo quy chế của đơn vị sử dụng lao động có được trừ khi xác định thu nhập chịu thuế thu nhập cá nhân từ tiền lương, tiền công không?",
+          "gold": [
+            "109-2025-qh15_dieu-3",
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Cả hai khoản đều không tính vào thu nhập chịu thuế TNCN em nhé: các khoản phụ cấp độc hại, nguy hiểm đối với ngành, nghề hoặc công việc ở nơi làm việc có yếu tố độc hại, nguy hiểm theo quy định của Nhà nước và khoản thanh toán tiền công tác phí phù hợp với quy chế tài chính của công ty đều được loại trừ khi xác định thu nhập chịu thuế.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-7', '253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "à em đính chính lại một chút ở câu đầu là sáng kiến cải tiến quy trình đó mới chỉ do giám đốc công ty em tự khen thưởng nội bộ thôi chứ chưa đăng ký với cơ quan nhà nước có thẩm quyền công nhận. Vậy khoản thưởng 30 triệu đó có còn được miễn thuế TNCN ko chị?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Tiền thưởng sáng kiến nội bộ do doanh nghiệp tự khen thưởng mà chưa được cơ quan nhà nước có thẩm quyền công nhận có được miễn thuế thu nhập cá nhân không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Không được miễn thuế em nhé: điều kiện để được miễn thuế TNCN đối với tiền thưởng sáng kiến cải tiến kỹ thuật là phải được cơ quan nhà nước có thẩm quyền công nhận; nếu chỉ là thưởng nội bộ của công ty thì phải cộng vào thu nhập chịu thuế từ tiền lương, tiền công.",
+          "_sua": "gold cũ ['109-2025-qh15_dieu-4', '253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "à đổi chủ đề sang BHXH một chút, nếu trong năm em đi công tác nước ngoài dài hạn và tham gia đóng BHXH ở nước ngoài theo hiệp định song phương về BHXH giữa Việt Nam và nước đó thì em có phải đóng trùng BHXH bắt buộc tại Việt Nam nữa ko chị?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người lao động đi làm việc ở nước ngoài thuộc trường hợp áp dụng điều ước quốc tế về bảo hiểm xã hội mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên thì việc tham gia BHXH được thực hiện như thế nào?",
+          "gold": [
+            "41-2024-qh15_dieu-8"
+          ],
+          "assistant": "Không phải đóng trùng em nhé: trường hợp điều ước quốc tế mà Việt Nam là thành viên (như hiệp định song phương về BHXH) có quy định khác về đối tượng tham gia, đóng và hưởng BHXH thì áp dụng theo quy định của điều ước quốc tế đó để tránh đóng trùng bảo hiểm xã hội."
+        },
+        {
+          "user": "quay lại chuyện thuế thu nhập cá nhân lúc nãy, nếu công ty em chi trả khoản tiền hỗ trợ đám hiếu, đám hỉ cho bản thân và gia đình người lao động (với mức chi bằng một tháng lương bình quân thực tế) thì khoản tiền hiếu hỉ đó có bị tính thuế TNCN ko chị?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1,
+            2
+          ],
+          "cau_doc_lap": "Khoản tiền nhận được do tổ chức trả thu nhập chi đám hiếu, hỉ cho bản thân và gia đình người lao động có tính vào thu nhập chịu thuế thu nhập cá nhân không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Không tính vào thu nhập chịu thuế em nhé: khoản tiền nhận được do tổ chức trả thu nhập chi đám hiếu, hỉ cho bản thân và gia đình người lao động theo quy định chung của tổ chức trả thu nhập và phù hợp với mức xác định thu nhập chịu thuế thu nhập doanh nghiệp (không vượt quá 01 tháng lương bình quân thực tế thực hiện trong năm tính thuế) thì không tính vào thu nhập chịu thuế TNCN.",
+          "_sua": "gold cũ ['253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "vậy tức là tiền mừng cưới hoặc tiền phúng điếu của công ty chi cho nhân viên nằm trong định mức 1 tháng lương bình quân thì được miễn tính thuế TNCN hoàn toàn đúng ko chị?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Khoản chi đám hiếu, hỉ của công ty cho bản thân và gia đình người lao động không vượt quá 01 tháng lương bình quân thực tế trong năm thì không tính vào thu nhập chịu thuế TNCN phải không?",
+          "gold": [
+            "253-2026-nd-cp_dieu-8"
+          ],
+          "assistant": "Đúng rồi em, khoản chi hiếu hỉ đúng quy chế công ty và không vượt quá 1 tháng lương bình quân thực tế trong năm sẽ không tính vào thu nhập chịu thuế TNCN.",
+          "_sua": "gold cũ ['253-2026-nd-cp_dieu-4', '87-2026-tt-btc_dieu-6'] → sửa theo nội dung điều luật"
+        },
+        {
+          "user": "dạ em cảm ơn chị rất nhiều, thông tin quá rõ ràng ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc em luôn mạnh khỏe và gặt hái nhiều thành công trong nghề kiểm toán!"
+        }
+      ]
+    },
+    {
+      "id": "HT52",
+      "nhan_vat": "Nam huấn luyện viên thể hình (PT) 27 tuổi ký hợp đồng theo mùa giải / dưới 12 tháng hỏi về loại hợp đồng và BHXH",
+      "luot": [
+        {
+          "user": "Chào anh, em làm huấn luyện viên thể hình tại một trung tâm fitness, họ ký với em hợp đồng lao động có thời hạn 6 tháng. Cho em hỏi theo Bộ luật Lao động hiện hành thì còn tồn tại loại hợp đồng lao động theo mùa vụ hoặc theo một công việc nhất định có thời hạn dưới 12 tháng nữa ko anh?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Bộ luật Lao động 2019 quy định có những loại hợp đồng lao động nào và còn loại hợp đồng lao động theo mùa vụ hoặc theo một công việc nhất định có thời hạn dưới 12 tháng không?",
+          "gold": [
+            "45-2019-qh14_dieu-20"
+          ],
+          "assistant": "Không còn loại hợp đồng theo mùa vụ riêng biệt nữa em nhé: Bộ luật Lao động 2019 chỉ quy định 02 loại hợp đồng lao động là hợp đồng lao động không xác định thời hạn và hợp đồng lao động xác định thời hạn (trong đó hai bên xác định thời hạn, thời điểm chấm dứt hiệu lực của hợp đồng trong thời gian không quá 36 tháng)."
+        },
+        {
+          "user": "vậy hợp đồng xác định thời hạn 6 tháng của em thì trung tâm fitness có bắt buộc phải đóng BHXH bắt buộc, BHYT và bảo hiểm thất nghiệp cho em ko anh?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động giao kết hợp đồng lao động xác định thời hạn 6 tháng có thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc, bảo hiểm y tế và bảo hiểm thất nghiệp không?",
+          "gold": [
+            "41-2024-qh15_dieu-2",
+            "25-2008-qh12_dieu-12",
+            "74-2025-qh15_dieu-31"
+          ],
+          "assistant": "Có đầy đủ cả 3 loại em nhé: người lao động làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ đủ 01 tháng trở lên thuộc đối tượng tham gia cả BHXH bắt buộc, BHYT và bảo hiểm thất nghiệp."
+        },
+        {
+          "user": "nếu hợp đồng 6 tháng này ký qua hình thức hợp đồng điện tử trên phần mềm của công ty bằng chữ ký số thì có giá trị pháp lý như hợp đồng giấy ký tay ko anh?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Hợp đồng lao động được giao kết thông qua phương tiện điện tử dưới hình thức thông điệp dữ liệu theo quy định của pháp luật về giao dịch điện tử có giá trị pháp lý như hợp đồng lao động bằng văn bản không?",
+          "gold": [
+            "45-2019-qh14_dieu-14"
+          ],
+          "assistant": "Có giá trị pháp lý tương đương em nhé: hợp đồng lao động được giao kết thông qua phương tiện điện tử dưới hình thức thông điệp dữ liệu theo quy định của pháp luật về giao dịch điện tử có giá trị như hợp đồng lao động bằng văn bản."
+        },
+        {
+          "user": "à đổi chủ đề chút, em mới mua một căn hộ chung cư trả góp, chủ đầu tư bàn giao nhà chậm tiến độ 4 tháng so với hợp đồng mua bán thì em phạt vi phạm hợp đồng chủ đầu tư theo luật nào và thủ tục khởi kiện ra tòa dân sự thế nào anh?",
+          "loai": "ngoai_pham_vi",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Thủ tục xử lý vi phạm hợp đồng mua bán căn hộ chung cư chậm bàn giao và khởi kiện tranh chấp hợp đồng dân sự tại Tòa án được thực hiện như thế nào?",
+          "gold": [],
+          "assistant": "Xin lỗi em, tranh chấp về hợp đồng mua bán căn hộ chung cư thuộc lĩnh vực pháp luật dân sự và kinh doanh bất động sản, nằm ngoài phạm vi tư vấn pháp luật lao động và bảo hiểm xã hội của tôi."
+        },
+        {
+          "user": "quay lại chuyện hợp đồng lao động 6 tháng của em lúc nãy, em xin đính chính lại một chút là trung tâm không ký hợp đồng lao động 6 tháng mà họ chỉ giao kết hợp đồng lao động bằng lời nói có thời hạn đúng 20 ngày để dạy thay cho một huấn luyện viên khác nghỉ phép. Vậy giao kết bằng lời nói với thời hạn 20 ngày có hợp pháp ko anh?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1,
+            3
+          ],
+          "cau_doc_lap": "Hai bên có được phép giao kết hợp đồng lao động bằng lời nói đối với hợp đồng có thời hạn dưới 01 tháng không?",
+          "gold": [
+            "45-2019-qh14_dieu-14"
+          ],
+          "assistant": "Hợp pháp em nhé: hai bên có thể giao kết hợp đồng lao động bằng lời nói đối với hợp đồng có thời hạn dưới 01 tháng (trừ trường hợp giao kết hợp đồng với nhóm người lao động từ đủ 18 tuổi trở lên làm công việc theo mùa vụ dưới 12 tháng, lao động chưa đủ 15 tuổi và lao động là người giúp việc gia đình).",
+          "_sua": "vừa quay lại vừa đính chính → nhãn dinh_chinh"
+        },
+        {
+          "user": "và với hợp đồng 20 ngày đó thì trung tâm không phải đóng BHXH bắt buộc cho em đúng ko anh?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            2,
+            5
+          ],
+          "cau_doc_lap": "Người lao động giao kết hợp đồng lao động có thời hạn dưới 01 tháng (20 ngày) thì có thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc không?",
+          "gold": [
+            "41-2024-qh15_dieu-2"
+          ],
+          "assistant": "Đúng rồi em, đối tượng tham gia BHXH bắt buộc áp dụng đối với hợp đồng lao động xác định thời hạn có thời hạn từ đủ 01 tháng trở lên nên hợp đồng 20 ngày không thuộc diện đóng BHXH bắt buộc."
+        },
+        {
+          "user": "dạ em cảm ơn anh nhiều lắm, thông tin quá rõ ràng ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc em sức khỏe và công việc huấn luyện viên ngày càng phát triển!"
+        }
+      ]
+    },
+    {
+      "id": "HT53",
+      "nhan_vat": "Nữ nhân viên lễ tân 24 tuổi hỏi về bảo hiểm y tế khi chuyển nơi đăng ký khám chữa bệnh ban đầu và đi cấp cứu",
+      "luot": [
+        {
+          "user": "Chào chị, em mới chuyển chỗ ở từ quận Thủ Đức sang quận Tân Bình nên muốn đổi nơi đăng ký khám bệnh, chữa bệnh bảo hiểm y tế ban đầu về bệnh viện gần nhà mới. Xin hỏi người tham gia BHYT được quyền thay đổi cơ sở khám bệnh, chữa bệnh ban đầu vào thời điểm nào trong năm ạ?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người tham gia bảo hiểm y tế có quyền thay đổi cơ sở đăng ký khám bệnh, chữa bệnh ban đầu vào thời điểm nào theo Luật Bảo hiểm y tế?",
+          "gold": [
+            "25-2008-qh12_dieu-26",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Người tham gia bảo hiểm y tế có quyền đăng ký khám bệnh, chữa bệnh bảo hiểm y tế ban đầu tại cơ sở khám bệnh, chữa bệnh cấp ban đầu hoặc cấp cơ bản và được thay đổi cơ sở đăng ký khám bệnh, chữa bệnh ban đầu trong 15 ngày đầu của mỗi quý."
+        },
+        {
+          "user": "thế trong trường hợp em bị đau ruột thừa cấp cứu ban đêm và người nhà đưa thẳng vào một bệnh viện bất kỳ không phải nơi đăng ký ban đầu thì quỹ BHYT có thanh toán như đúng tuyến ko chị?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người tham gia bảo hiểm y tế đi cấp cứu tại bất kỳ cơ sở khám bệnh, chữa bệnh nào có được quỹ bảo hiểm y tế thanh toán mức hưởng như đúng quy định không?",
+          "gold": [
+            "25-2008-qh12_dieu-22",
+            "25-2008-qh12_dieu-28",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Có em nhé: trường hợp cấp cứu, người tham gia BHYT được đến khám bệnh, chữa bệnh tại bất kỳ cơ sở khám bệnh, chữa bệnh nào và phải xuất trình thông tin thẻ BHYT cùng giấy tờ chứng minh nhân thân trước khi ra viện để được hưởng đầy đủ quyền lợi BHYT như đúng tuyến."
+        },
+        {
+          "user": "nếu bệnh viện tuyến dưới không đủ điều kiện chuyên môn điều trị bệnh của em và cấp giấy chuyển cơ sở khám bệnh, chữa bệnh lên bệnh viện tuyến trên thì mức hưởng BHYT của em có bị giảm ko?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người tham gia bảo hiểm y tế được chuyển cơ sở khám bệnh, chữa bệnh theo yêu cầu chuyên môn thì mức hưởng bảo hiểm y tế có được giữ nguyên không?",
+          "gold": [
+            "25-2008-qh12_dieu-22",
+            "25-2008-qh12_dieu-27",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Không bị giảm em nhé: khi chuyển cơ sở khám bệnh, chữa bệnh theo yêu cầu chuyên môn và có phiếu chuyển cơ sở khám chữa bệnh theo quy định, em được hưởng nguyên mức hưởng BHYT đúng tuyến của đối tượng tham gia."
+        },
+        {
+          "user": "à đổi chủ đề sang nghỉ việc riêng có hưởng lương theo Bộ luật Lao động, tháng sau em tổ chức đám cưới thì em được nghỉ bao nhiêu ngày hưởng nguyên lương, và nếu bố mẹ đẻ của em mất thì được nghỉ mấy ngày hưởng nguyên lương ạ?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người lao động kết hôn thì được nghỉ bao nhiêu ngày hưởng nguyên lương và khi cha đẻ, mẹ đẻ qua đời thì được nghỉ bao nhiêu ngày hưởng nguyên lương theo Bộ luật Lao động?",
+          "gold": [
+            "45-2019-qh14_dieu-115"
+          ],
+          "assistant": "Theo Bộ luật Lao động, người lao động kết hôn được nghỉ 03 ngày và hưởng nguyên lương; trường hợp cha đẻ, mẹ đẻ qua đời thì người lao động cũng được nghỉ 03 ngày và hưởng nguyên lương (và phải thông báo với người sử dụng lao động)."
+        },
+        {
+          "user": "quay lại chuyện bảo hiểm y tế lúc nãy, nếu em nghỉ việc ở công ty hiện tại để nghỉ ngơi 2 tháng rồi mới đi làm công ty mới thì trong 2 tháng nghỉ đó thẻ BHYT cũ của em có còn giá trị sử dụng ko chị?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động chấm dứt hợp đồng lao động thì thẻ bảo hiểm y tế do người sử dụng lao động đóng có còn giá trị sử dụng trong những tháng sau khi nghỉ việc không?",
+          "gold": [
+            "25-2008-qh12_dieu-16",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Không em nhé: thẻ BHYT của nhóm người lao động đóng theo công ty chỉ có giá trị sử dụng tương ứng với số tiền đã đóng BHYT (hết tháng chấm dứt đóng bảo hiểm tại công ty cũ); để không bị gián đoạn quá trình tham gia BHYT 5 năm liên tục, em nên đăng ký đóng BHYT hộ gia đình ngay trong thời gian chờ việc."
+        },
+        {
+          "user": "ý chị là sao ạ, em chưa hiểu nếu không mua BHYT hộ gia đình trong 2 tháng nghỉ việc đó thì quá trình đóng liên tục trước đây của em có sao ko?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Người lao động chấm dứt hợp đồng lao động thì thẻ bảo hiểm y tế do người sử dụng lao động đóng có còn giá trị sử dụng trong những tháng sau khi nghỉ việc không?",
+          "gold": [
+            "25-2008-qh12_dieu-16",
+            "25-2008-qh12_dieu-22",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Nói gọn là: trong 2 tháng không đóng BHYT em sẽ không có thẻ để đi khám bảo hiểm, và nếu gián đoạn quá 03 tháng thì thời gian đóng liên tục 5 năm trước đó của em sẽ bị đứt quãng phải tính lại từ đầu."
+        },
+        {
+          "user": "dạ em cảm ơn chị nhiều lắm, chúc chị nhiều sức khỏe ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc em chuẩn bị đám cưới thật suôn sẻ và hạnh phúc nhé!"
+        }
+      ]
+    },
+    {
+      "id": "HT54",
+      "nhan_vat": "Giám đốc nhân sự tập đoàn bán lẻ 42 tuổi hỏi về báo cáo tình hình sử dụng lao động và quản lý sổ lao động",
+      "luot": [
+        {
+          "user": "Chào anh, tập đoàn bán lẻ bên tôi mới khai trương thêm 3 chi nhánh mới tại các tỉnh và tuyển thêm 150 nhân viên. Xin hỏi khi bắt đầu hoạt động hoặc có thay đổi về lao động, người sử dụng lao động phải khai trình việc sử dụng lao động và báo cáo tình hình thay đổi về lao động định kỳ mấy lần trong năm?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Trách nhiệm khai trình việc sử dụng lao động khi bắt đầu hoạt động và báo cáo tình hình thay đổi về lao động định kỳ hằng năm của người sử dụng lao động được quy định như thế nào?",
+          "gold": [
+            "45-2019-qh14_dieu-12",
+            "145-2020-nd-cp_dieu-4"
+          ],
+          "assistant": "Người sử dụng lao động phải khai trình việc sử dụng lao động trong thời hạn 30 ngày kể từ ngày bắt đầu hoạt động và định kỳ báo cáo tình hình thay đổi về lao động 06 tháng (trước ngày 05/6) và hằng năm (trước ngày 05/12) với cơ quan chuyên môn về lao động thuộc UBND cấp tỉnh thông qua Cổng Dịch vụ công Quốc gia và thông báo cho cơ quan bảo hiểm xã hội."
+        },
+        {
+          "user": "và công ty có bắt buộc phải lập sổ quản lý lao động ngay từ khi bắt đầu hoạt động ko, nếu lập dưới dạng bản điện tử thì có hợp lệ ko anh?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Thời hạn lập sổ quản lý lao động và hình thức lập sổ quản lý lao động (bản giấy hoặc bản điện tử) của người sử dụng lao động được quy định như thế nào?",
+          "gold": [
+            "45-2019-qh14_dieu-12",
+            "145-2020-nd-cp_dieu-3"
+          ],
+          "assistant": "Trong thời hạn 30 ngày kể từ ngày bắt đầu hoạt động, người sử dụng lao động phải lập sổ quản lý lao động ở nơi đặt trụ sở, chi nhánh, văn phòng đại diện; sổ quản lý lao động được lập bằng bản giấy hoặc bản điện tử nhưng phải bảo đảm các nội dung cơ bản theo quy định."
+        },
+        {
+          "user": "nếu chi nhánh công ty không báo cáo tình hình thay đổi về lao động định kỳ hoặc không lập sổ quản lý lao động thì bị xử phạt vi phạm hành chính bao nhiêu tiền?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1,
+            2
+          ],
+          "cau_doc_lap": "Người sử dụng lao động không báo cáo tình hình thay đổi về lao động hoặc không lập sổ quản lý lao động đúng thời hạn sẽ bị xử phạt vi phạm hành chính như thế nào?",
+          "gold": [
+            "12-2022-nd-cp_dieu-8"
+          ],
+          "assistant": "Hành vi không lập sổ quản lý lao động đúng thời hạn hoặc không báo cáo tình hình thay đổi về lao động theo quy định bị xử phạt tiền từ 5.000.000 đồng đến 10.000.000 đồng đối với cá nhân, và phạt gấp đôi (từ 10.000.000 đồng đến 20.000.000 đồng) đối với tổ chức."
+        },
+        {
+          "user": "à đổi chủ đề sang bảo hiểm xã hội, khi có nhân viên mới vào làm việc thì chậm nhất bao nhiêu ngày kể từ ngày giao kết hợp đồng lao động công ty phải nộp hồ sơ đăng ký tham gia BHXH bắt buộc cho nhân viên?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Thời hạn người sử dụng lao động phải nộp hồ sơ đăng ký tham gia bảo hiểm xã hội bắt buộc cho người lao động kể từ ngày người lao động thuộc đối tượng tham gia BHXH bắt buộc là bao nhiêu ngày?",
+          "gold": [
+            "41-2024-qh15_dieu-28"
+          ],
+          "assistant": "Trong thời hạn 30 ngày kể từ ngày người lao động thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc, người sử dụng lao động có trách nhiệm nộp hồ sơ đăng ký tham gia BHXH bắt buộc cho cơ quan bảo hiểm xã hội."
+        },
+        {
+          "user": "và nếu nhân viên có thay đổi thông tin nhân thân (như đổi số căn cước công dân) hoặc công ty thay đổi thông tin pháp nhân thì công ty phải thông báo điều chỉnh thông tin tham gia BHXH trong bao nhiêu ngày?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            4
+          ],
+          "cau_doc_lap": "Thời hạn người sử dụng lao động phải thông báo điều chỉnh thông tin tham gia bảo hiểm xã hội khi có thay đổi thông tin của người lao động hoặc người sử dụng lao động là bao nhiêu ngày?",
+          "gold": [
+            "41-2024-qh15_dieu-29"
+          ],
+          "assistant": "Trong thời hạn 30 ngày kể từ ngày có sự thay đổi thông tin của người sử dụng lao động hoặc thông tin của người lao động đang tham gia BHXH, người sử dụng lao động phải thông báo bằng văn bản hoặc dữ liệu điện tử kèm giấy tờ liên quan cho cơ quan BHXH."
+        },
+        {
+          "user": "quay lại chuyện báo cáo sử dụng lao động lúc nãy, tôi xin đính chính lại một chút là 3 chi nhánh mới đó đều đặt cùng một tỉnh/thành phố với trụ sở chính của tập đoàn chứ không phải ở các tỉnh khác. Vậy công ty chỉ cần báo cáo gộp chung một bản tại Sở Lao động nơi đặt trụ sở chính hay phải nộp riêng cho từng chi nhánh?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Doanh nghiệp có nhiều chi nhánh đặt trên cùng địa bàn tỉnh, thành phố trực thuộc Trung ương thì thực hiện báo cáo tình hình thay đổi về lao động như thế nào?",
+          "gold": [
+            "145-2020-nd-cp_dieu-4"
+          ],
+          "assistant": "Khi doanh nghiệp có chi nhánh hoạt động trên địa bàn tỉnh, thành phố trực thuộc Trung ương thì người sử dụng lao động vẫn phải báo cáo tình hình thay đổi về lao động của đơn vị/chi nhánh tại địa phương đó theo quy định phân cấp quản lý lao động tại địa bàn.",
+          "_sua": "vừa quay lại vừa đính chính → nhãn dinh_chinh"
+        },
+        {
+          "user": "cảm ơn anh đã tư vấn rất đầy đủ và kịp thời!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Rất hân hạnh được hỗ trợ anh, chúc tập đoàn khai trương các chi nhánh mới hồng phát!"
+        }
+      ]
     }
   ]
 }
