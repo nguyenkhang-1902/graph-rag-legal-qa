@@ -4885,6 +4885,703 @@
           "assistant": "Rất hân hạnh được hỗ trợ anh, chúc tập đoàn khai trương các chi nhánh mới hồng phát!"
         }
       ]
+    },
+    {
+      "id": "HT55",
+      "nhan_vat": "Nữ nhân viên thiết kế thời trang 28 tuổi nhận nuôi con nuôi sơ sinh dưới 6 tháng tuổi",
+      "luot": [
+        {
+          "user": "Chào chị, vợ chồng em mới hoàn tất thủ tục nhận nuôi một bé sơ sinh 2 tháng tuổi có giấy chứng nhận nuôi con nuôi hợp pháp. Em đóng BHXH bắt buộc ở công ty được 3 năm rồi thì em có được nghỉ việc hưởng chế độ thai sản khi nhận nuôi con nuôi dưới 6 tháng tuổi ko chị?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người lao động đang đóng BHXH bắt buộc nhận nuôi con nuôi dưới 06 tháng tuổi có được nghỉ việc hưởng chế độ thai sản không và được nghỉ đến khi con đủ bao nhiêu tháng tuổi?",
+          "gold": [
+            "41-2024-qh15_dieu-50",
+            "41-2024-qh15_dieu-56"
+          ],
+          "assistant": "Được chị nhé: người lao động nhận nuôi con nuôi dưới 06 tháng tuổi đã đóng BHXH bắt buộc từ đủ 06 tháng trở lên trong 12 tháng trước khi nhận nuôi con nuôi thì được nghỉ việc hưởng chế độ thai sản cho đến khi con đủ 06 tháng tuổi.",
+          "_sua": "gold cũ ['41-2024-qh15_dieu-50', '41-2024-qh15_dieu-54'] (Điều 54 = mang thai hộ) → Điều 56 nhận nuôi con nuôi"
+        },
+        {
+          "user": "thế nếu cả hai vợ chồng em đều tham gia BHXH bắt buộc thì cả hai người cùng được nghỉ hưởng chế độ thai sản hay chỉ một người được nghỉ thôi chị?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Trường hợp cả cha và mẹ nuôi đều tham gia bảo hiểm xã hội bắt buộc và đủ điều kiện hưởng chế độ thai sản khi nhận nuôi con nuôi dưới 06 tháng tuổi thì cả hai người cùng được nghỉ hay chỉ một người được nghỉ?",
+          "gold": [
+            "41-2024-qh15_dieu-56"
+          ],
+          "assistant": "Trường hợp cả cha và mẹ cùng tham gia BHXH bắt buộc đủ điều kiện thì chỉ có một người (cha hoặc mẹ) được nghỉ việc hưởng chế độ thai sản khi nhận nuôi con nuôi dưới 06 tháng tuổi.",
+          "_sua": "gold cũ ['41-2024-qh15_dieu-54'] (Điều 54 = mang thai hộ) → Điều 56 nhận nuôi con nuôi"
+        },
+        {
+          "user": "vậy trong thời gian nghỉ nuôi con nuôi đó em có được nhận trợ cấp một lần khi nhận nuôi con nuôi và mức trợ cấp hằng tháng tính như thế nào chị?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động nhận nuôi con nuôi dưới 06 tháng tuổi có được hưởng trợ cấp một lần và mức hưởng chế độ thai sản hằng tháng được tính như thế nào?",
+          "gold": [
+            "41-2024-qh15_dieu-58",
+            "41-2024-qh15_dieu-59"
+          ],
+          "assistant": "Có chị nhé: người lao động nhận nuôi con nuôi dưới 06 tháng tuổi được hưởng trợ cấp một lần cho mỗi con bằng 02 lần mức tham chiếu tại tháng nhận nuôi con nuôi, và mức hưởng chế độ thai sản hằng tháng bằng 100% mức bình quân tiền lương làm căn cứ đóng BHXH của 06 tháng liền kề trước khi nghỉ việc."
+        },
+        {
+          "user": "ý chị là sao ạ, em chưa hiểu lắm về khoản trợ cấp một lần khi nhận nuôi con nuôi có giống với tiền trợ cấp sinh con bình thường ko?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            3
+          ],
+          "cau_doc_lap": "Người lao động nhận nuôi con nuôi dưới 06 tháng tuổi có được hưởng trợ cấp một lần và mức hưởng chế độ thai sản hằng tháng được tính như thế nào?",
+          "gold": [
+            "41-2024-qh15_dieu-58",
+            "41-2024-qh15_dieu-59"
+          ],
+          "assistant": "Nói gọn là quyền lợi tiền bạc giống hệt người tự sinh con chị ạ: chị vừa được nhận 100% lương bình quân đóng BHXH mỗi tháng trong thời gian nghỉ, vừa được nhận thêm một khoản tiền hỗ trợ một lần bằng 2 lần mức tham chiếu."
+        },
+        {
+          "user": "à đổi chủ đề sang chăm sóc con nhỏ tại công ty, khi hết thời gian nghỉ thai sản em đi làm lại và nuôi con dưới 12 tháng tuổi thì công ty có được bắt em làm thêm giờ hay đi công tác xa ko chị?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người sử dụng lao động có được sử dụng lao động nữ đang nuôi con dưới 12 tháng tuổi làm việc ban đêm, làm thêm giờ và đi công tác xa không?",
+          "gold": [
+            "45-2019-qh14_dieu-137"
+          ],
+          "assistant": "Không được chị nhé: người sử dụng lao động không được sử dụng người lao động làm việc ban đêm, làm thêm giờ và đi công tác xa trong trường hợp người lao động đang nuôi con dưới 12 tháng tuổi, trừ trường hợp được người lao động đồng ý."
+        },
+        {
+          "user": "quay lại chuyện hồ sơ hưởng thai sản nhận nuôi con nuôi lúc nãy, em đính chính lại một chút là bé nhà em lúc làm giấy nhận nuôi đã tròn 5 tháng rưỡi tuổi rồi chứ không phải 2 tháng tuổi. Vậy em chỉ được nghỉ hưởng chế độ thai sản đúng nửa tháng cho đến khi bé tròn 6 tháng tuổi thôi đúng ko chị?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động nhận nuôi con nuôi đã được 5,5 tháng tuổi thì thời gian nghỉ việc hưởng chế độ thai sản kéo dài bao lâu?",
+          "gold": [
+            "41-2024-qh15_dieu-56"
+          ],
+          "assistant": "Đúng rồi chị: vì chế độ thai sản khi nhận nuôi con nuôi chỉ tính cho đến khi con đủ 06 tháng tuổi nên nếu bé đã 5,5 tháng tuổi thì chị chỉ nghỉ hưởng chế độ thai sản phần thời gian còn lại cho đến ngày bé tròn 06 tháng tuổi.",
+          "_sua": "gold cũ ['41-2024-qh15_dieu-54'] (Điều 54 = mang thai hộ) → Điều 56 nhận nuôi con nuôi; vừa quay lại vừa đính chính → nhãn dinh_chinh"
+        },
+        {
+          "user": "dạ em cảm ơn chị nhiều lắm, chúc chị luôn mạnh khỏe ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc bé mau ăn chóng lớn và gia đình chị luôn tràn ngập niềm vui!"
+        }
+      ]
+    },
+    {
+      "id": "HT56",
+      "nhan_vat": "Nam công nhân đóng tàu 36 tuổi bị tai nạn giao thông trên tuyến đường đi làm về nhà",
+      "luot": [
+        {
+          "user": "Anh ơi hôm qua tan ca chiều em chạy xe máy từ nhà máy về nhà theo đúng tuyến đường hằng ngày thì bị một xe tải quệt ngã gãy xương đòn phải đi cấp cứu. Cho em hỏi tai nạn trên tuyến đường đi và về từ nơi ở đến nơi làm việc có được coi là tai nạn lao động ko ạ?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người lao động bị tai nạn trên tuyến đường đi và về từ nơi ở đến nơi làm việc trong khoảng thời gian và tuyến đường hợp lý có được hưởng chế độ tai nạn lao động không?",
+          "gold": [
+            "84-2015-qh13_dieu-45"
+          ],
+          "assistant": "Có anh nhé: người lao động bị tai nạn trên tuyến đường đi và về từ nơi ở đến nơi làm việc trong khoảng thời gian và tuyến đường hợp lý, nếu bị suy giảm khả năng lao động từ 5% trở lên thì thuộc điều kiện hưởng chế độ tai nạn lao động từ Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp."
+        },
+        {
+          "user": "thế trường hợp tai nạn giao thông trên đường đi làm về như vậy thì công ty có phải bồi thường tai nạn lao động cho em ko hay chỉ được hưởng trợ cấp thôi anh?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động bị tai nạn trên tuyến đường đi và về từ nơi ở đến nơi làm việc nếu do lỗi của người khác gây ra hoặc không xác định được người gây ra tai nạn thì người sử dụng lao động có trách nhiệm trợ cấp như thế nào?",
+          "gold": [
+            "84-2015-qh13_dieu-38",
+            "84-2015-qh13_dieu-39"
+          ],
+          "assistant": "Trường hợp người lao động bị tai nạn khi đi từ nơi ở đến nơi làm việc hoặc từ nơi làm việc về nơi ở theo tuyến đường và thời gian hợp lý, nếu do lỗi của người khác gây ra hoặc không xác định được người gây ra tai nạn thì người sử dụng lao động thực hiện trách nhiệm trợ cấp cho người lao động (mức trợ cấp ít nhất bằng 40% mức quy định tùy tỷ lệ suy giảm khả năng lao động)."
+        },
+        {
+          "user": "ý anh là sao ạ, em chưa hiểu sự khác nhau giữa tiền bồi thường và tiền trợ cấp của công ty trong vụ tai nạn trên đường đi về này?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            2
+          ],
+          "cau_doc_lap": "Người lao động bị tai nạn trên tuyến đường đi và về từ nơi ở đến nơi làm việc nếu do lỗi của người khác gây ra hoặc không xác định được người gây ra tai nạn thì người sử dụng lao động có trách nhiệm trợ cấp như thế nào?",
+          "gold": [
+            "84-2015-qh13_dieu-38",
+            "84-2015-qh13_dieu-39"
+          ],
+          "assistant": "Nói dễ hiểu là nếu tai nạn xảy ra ngay trong xưởng làm việc thì công ty phải bồi thường mức cao (100% khung quy định); còn tai nạn xảy ra ở ngoài đường lúc đi làm về do xe khác đâm phải thì công ty không có lỗi trực tiếp nên luật gọi là trợ cấp tai nạn lao động với mức bằng 40% mức bồi thường."
+        },
+        {
+          "user": "à đổi chủ đề sang bảo hiểm y tế, khi em nằm viện điều trị gãy xương đòn này thì quỹ bảo hiểm y tế có thanh toán chi phí khám chữa bệnh cho em ko hay chỉ quỹ tai nạn lao động trả?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Chi phí khám bệnh, chữa bệnh đối với trường hợp tai nạn lao động có thuộc phạm vi được hưởng của bảo hiểm y tế không?",
+          "gold": [
+            "25-2008-qh12_dieu-21",
+            "25-2008-qh12_dieu-23",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Quỹ bảo hiểm y tế vẫn thanh toán chi phí khám bệnh, chữa bệnh theo phạm vi và mức hưởng BHYT của anh; sau đó phần chi phí đồng chi trả và các chi phí y tế nằm ngoài danh mục BHYT chi trả sẽ do người sử dụng lao động thanh toán theo trách nhiệm của Luật An toàn, vệ sinh lao động."
+        },
+        {
+          "user": "và ngoài khoản trợ cấp giám định ra, nếu tay em bị yếu sau khi tháo bột mà phải lắp tay giả hoặc dụng cụ chỉnh hình thì có được quỹ tai nạn lao động cấp tiền mua phương tiện trợ giúp sinh hoạt ko anh?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động bị tai nạn lao động làm tổn thương chức năng hoạt động của cơ thể có được Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp cấp tiền mua phương tiện trợ giúp sinh hoạt, dụng cụ chỉnh hình không?",
+          "gold": [
+            "84-2015-qh13_dieu-51"
+          ],
+          "assistant": "Có anh nhé: người lao động bị tai nạn lao động mà bị tổn thương các chức năng hoạt động của cơ thể thì được cấp tiền để mua các phương tiện trợ giúp sinh hoạt, dụng cụ chỉnh hình theo niên hạn căn cứ vào tình trạng thương tật của từng người và theo chỉ định của cơ sở khám chữa bệnh."
+        },
+        {
+          "user": "quay lại chuyện vụ tai nạn trên đường lúc nãy, em đính chính lại một chút là hôm qua tan ca em không chạy thẳng về nhà mà rẽ sang quán nhậu ngồi uống bia với bạn đến 10 giờ đêm rồi mới chạy xe về và tự ngã. Vậy trường hợp đó có còn được coi là tai nạn lao động ko anh?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động sau giờ tan ca đi ăn nhậu đến 10 giờ đêm mới về nhà và tự gây tai nạn thì có được coi là tai nạn lao động trên tuyến đường và thời gian hợp lý không?",
+          "gold": [
+            "84-2015-qh13_dieu-45"
+          ],
+          "assistant": "Không được coi là tai nạn lao động anh nhé: vì tai nạn xảy ra vào lúc 10 giờ đêm sau khi anh đi ăn nhậu, không nằm trong khoảng thời gian hợp lý từ nơi làm việc về nơi ở theo quy định."
+        },
+        {
+          "user": "vậy tức là nếu tai nạn xảy ra ngoài khoảng thời gian đi về hợp lý thì em chỉ được hưởng quyền lợi khám chữa bệnh theo thẻ BHYT thông thường chứ không được hưởng chế độ tai nạn lao động đúng ko anh?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            4,
+            6
+          ],
+          "cau_doc_lap": "Người lao động bị tai nạn giao thông ngoài khoảng thời gian hợp lý từ nơi làm việc về nơi ở thì không được hưởng chế độ tai nạn lao động mà chỉ được hưởng quyền lợi BHYT phải không?",
+          "gold": [
+            "84-2015-qh13_dieu-45",
+            "25-2008-qh12_dieu-21"
+          ],
+          "assistant": "Đúng rồi anh, trường hợp này không đủ điều kiện hưởng chế độ tai nạn lao động nên anh sẽ sử dụng thẻ BHYT để thanh toán chi phí điều trị theo quy định."
+        },
+        {
+          "user": "dạ em hiểu rồi, cảm ơn anh đã tư vấn thẳng thắn và rõ ràng ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc anh mau bình phục xương đòn và luôn lái xe an toàn nhé!"
+        }
+      ]
+    },
+    {
+      "id": "HT57",
+      "nhan_vat": "Nữ nhân viên kiểm soát chất lượng (QC) 33 tuổi mắc bệnh viêm gan B nghề nghiệp và hỏi về chế độ dưỡng sức",
+      "luot": [
+        {
+          "user": "Chào chị, em làm kỹ thuật viên xét nghiệm tại bệnh viện được 6 năm và vừa được hội đồng giám định y khoa kết luận bị bệnh viêm gan B nghề nghiệp với tỷ lệ suy giảm khả năng lao động 18%. Xin hỏi với mức suy giảm 18% thì em được nhận trợ cấp một lần bằng bao nhiêu tháng mức tham chiếu ạ?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người lao động bị bệnh nghề nghiệp suy giảm 18% khả năng lao động thì mức hưởng trợ cấp một lần được tính bằng bao nhiêu tháng mức tham chiếu (lương cơ sở)?",
+          "gold": [
+            "84-2015-qh13_dieu-46",
+            "84-2015-qh13_dieu-48"
+          ],
+          "assistant": "Với mức suy giảm 18% khả năng lao động, em được hưởng trợ cấp một lần từ Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp: suy giảm 5% được hưởng 05 tháng mức tham chiếu, sau đó cứ suy giảm thêm 1% thì được hưởng thêm 0,5 tháng mức tham chiếu (tổng cộng 5 + 13 x 0,5 = 11,5 tháng mức tham chiếu), cộng thêm khoản trợ cấp tính theo số năm đã đóng vào quỹ."
+        },
+        {
+          "user": "còn khoản trợ cấp tính theo số năm đã đóng vào Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp của em (đóng được 6 năm) thì tính thêm bao nhiêu tháng tiền lương ạ?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Khoản trợ cấp tính theo số năm đã đóng vào Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp đối với người lao động đóng quỹ 6 năm khi hưởng trợ cấp một lần được tính như thế nào?",
+          "gold": [
+            "84-2015-qh13_dieu-48"
+          ],
+          "assistant": "Khoản trợ cấp tính theo số năm đã đóng vào quỹ được tính: từ 01 năm trở xuống tính bằng 0,5 tháng, sau đó cứ thêm mỗi năm đóng vào quỹ được tính thêm 0,3 tháng tiền lương đóng vào quỹ của tháng liền kề trước tháng bị bệnh nghề nghiệp; với 6 năm đóng, em được cộng thêm 0,5 + (5 x 0,3) = 2 tháng tiền lương đóng quỹ."
+        },
+        {
+          "user": "sau khi điều trị ổn định bệnh nghề nghiệp lần đầu mà sức khỏe em chưa phục hồi thì em có được nghỉ dưỡng sức, phục hồi sức khỏe tối đa bao nhiêu ngày?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động bị bệnh nghề nghiệp suy giảm 18% khả năng lao động sau khi điều trị ổn định mà sức khỏe chưa phục hồi thì được nghỉ dưỡng sức, phục hồi sức khỏe tối đa bao nhiêu ngày?",
+          "gold": [
+            "84-2015-qh13_dieu-54"
+          ],
+          "assistant": "Sau khi điều trị ổn định bệnh nghề nghiệp lần đầu mà sức khỏe chưa phục hồi, em được nghỉ dưỡng sức, phục hồi sức khỏe tối đa 05 ngày trong một năm đối với trường hợp bị suy giảm khả năng lao động từ 15% đến 30%."
+        },
+        {
+          "user": "à đổi chủ đề sang chuyện thai sản, em đang có dự định cuối năm nay mang thai thì trong thời gian mang thai em được đi khám thai tối đa mấy lần hưởng chế độ bảo hiểm xã hội và mỗi lần nghỉ mấy ngày ạ?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Lao động nữ mang thai được nghỉ việc để đi khám thai tối đa bao nhiêu lần và thời gian nghỉ mỗi lần là bao nhiêu ngày theo Luật Bảo hiểm xã hội 2024?",
+          "gold": [
+            "41-2024-qh15_dieu-51"
+          ],
+          "assistant": "Theo Luật Bảo hiểm xã hội 2024, trong thời gian mang thai, lao động nữ được nghỉ việc để đi khám thai tối đa 05 lần, mỗi lần không quá 02 ngày làm việc."
+        },
+        {
+          "user": "vậy tức là theo luật BHXH mới, mỗi lần đi khám thai em đều được nghỉ tối đa 2 ngày làm việc chứ không còn phân biệt đi khám ở xa hay ở gần cơ sở y tế như trước đây đúng ko chị?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            4
+          ],
+          "cau_doc_lap": "Theo Luật Bảo hiểm xã hội 2024, mỗi lần đi khám thai lao động nữ đều được nghỉ tối đa 02 ngày làm việc mà không phân biệt khoảng cách địa lý với cơ sở khám chữa bệnh phải không?",
+          "gold": [
+            "41-2024-qh15_dieu-51"
+          ],
+          "assistant": "Đúng rồi em, Luật BHXH 2024 đã thống nhất mức nghỉ tối đa là 02 ngày làm việc cho mỗi lần khám thai (tối đa 5 lần) mà không còn chia trường hợp 1 ngày hay 2 ngày như luật cũ."
+        },
+        {
+          "user": "quay lại chuyện bệnh nghề nghiệp của em lúc nãy, giả sử 2 năm sau bệnh viêm gan B nghề nghiệp của em tái phát nặng hơn và em đi giám định lại có kết quả suy giảm tăng lên 35% thì em có được chuyển sang hưởng trợ cấp hằng tháng ko chị?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động bị bệnh nghề nghiệp đã hưởng trợ cấp một lần, sau đó đi giám định lại có mức suy giảm khả năng lao động tăng lên 35% thì có được chuyển sang hưởng trợ cấp hằng tháng không?",
+          "gold": [
+            "84-2015-qh13_dieu-47",
+            "84-2015-qh13_dieu-49"
+          ],
+          "assistant": "Có em nhé: người lao động sau khi điều trị ổn định bệnh nghề nghiệp tái phát được đi giám định lại mức suy giảm khả năng lao động; nếu kết quả giám định lại từ 31% trở lên (35%) thì em sẽ được chuyển sang hưởng trợ cấp bệnh nghề nghiệp hằng tháng kể từ tháng có kết luận của Hội đồng giám định y khoa."
+        },
+        {
+          "user": "dạ em cảm ơn chị đã tư vấn rất tận tình và chi tiết ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc em giữ gìn sức khỏe thật tốt và sớm đón tin vui nhé!"
+        }
+      ]
+    },
+    {
+      "id": "HT58",
+      "nhan_vat": "Chuyên viên nhân sự công ty logistics 35 tuổi hỏi về hình thức xử lý kỷ luật lao động và thời hiệu xử lý",
+      "luot": [
+        {
+          "user": "Chào bạn, bên công ty logistics mình có một nhân viên điều phối hay đi làm muộn và làm sai quy trình giao nhận gây thiệt hại nhẹ. Ban giám đốc muốn ra quyết định trừ 30% lương tháng này của bạn ấy như một hình thức kỷ luật phạt tiền thì luật lao động có cho phép ko?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người sử dụng lao động có được phép dùng hình thức phạt tiền, cắt lương thay việc xử lý kỷ luật lao động đối với người lao động không?",
+          "gold": [
+            "45-2019-qh14_dieu-127"
+          ],
+          "assistant": "Tuyệt đối không được bạn nhé: Bộ luật Lao động nghiêm cấm hành vi phạt tiền, cắt lương thay việc xử lý kỷ luật lao động."
+        },
+        {
+          "user": "vậy theo Bộ luật Lao động hiện hành thì công ty chỉ được áp dụng những hình thức xử lý kỷ luật lao động nào thôi bạn?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Bộ luật Lao động 2019 quy định có những hình thức xử lý kỷ luật lao động nào?",
+          "gold": [
+            "45-2019-qh14_dieu-124"
+          ],
+          "assistant": "Bộ luật Lao động chỉ quy định 04 hình thức xử lý kỷ luật lao động gồm: Khiển trách; Kéo dài thời hạn nâng lương không quá 06 tháng; Cách chức; và Sa thải."
+        },
+        {
+          "user": "thời hiệu để công ty tiến hành xử lý kỷ luật lao động kể từ ngày xảy ra hành vi vi phạm thông thường là bao nhiêu tháng?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1,
+            2
+          ],
+          "cau_doc_lap": "Thời hiệu xử lý kỷ luật lao động thông thường là bao nhiêu tháng kể từ ngày xảy ra hành vi vi phạm?",
+          "gold": [
+            "45-2019-qh14_dieu-123"
+          ],
+          "assistant": "Thời hiệu xử lý kỷ luật lao động là 06 tháng kể từ ngày xảy ra hành vi vi phạm; trường hợp hành vi vi phạm liên quan trực tiếp đến tài chính, tài sản, tiết lộ bí mật công nghệ, bí mật kinh doanh của người sử dụng lao động thì thời hiệu xử lý kỷ luật lao động là 12 tháng."
+        },
+        {
+          "user": "à đổi chủ đề chút, ở kho hàng bên mình có một nhân viên mới sinh con nhỏ được 8 tháng tuổi, công ty có được điều chuyển bạn ấy đi làm việc ban đêm ở kho ngoại tỉnh hoặc xử lý kỷ luật lao động đối với bạn ấy ko?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người sử dụng lao động có được xử lý kỷ luật lao động đối với người lao động đang nuôi con dưới 12 tháng tuổi và có được sử dụng họ làm việc ban đêm không?",
+          "gold": [
+            "45-2019-qh14_dieu-122",
+            "45-2019-qh14_dieu-137"
+          ],
+          "assistant": "Không được xử lý kỷ luật lao động đối với người lao động đang nuôi con dưới 12 tháng tuổi (thời gian này không tính vào thời hiệu xử lý kỷ luật); đồng thời công ty cũng không được sử dụng lao động đang nuôi con dưới 12 tháng tuổi làm việc ban đêm, làm thêm giờ hay đi công tác xa nếu không có sự đồng ý của người lao động."
+        },
+        {
+          "user": "quay lại chuyện xử lý kỷ luật nhân viên điều phối lúc nãy, nếu công ty bị thanh tra phát hiện đã ra quyết định phạt tiền 2 triệu đồng trừ vào lương nhân viên thay cho việc xử lý kỷ luật thì công ty bị phạt hành chính bao nhiêu tiền?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người sử dụng lao động có hành vi phạt tiền, cắt lương thay việc xử lý kỷ luật lao động thì bị xử phạt vi phạm hành chính như thế nào?",
+          "gold": [
+            "12-2022-nd-cp_dieu-19"
+          ],
+          "assistant": "Hành vi phạt tiền, cắt lương thay việc xử lý kỷ luật lao động bị xử phạt tiền từ 20.000.000 đồng đến 40.000.000 đồng đối với cá nhân (và phạt gấp đôi từ 40.000.000 đồng đến 80.000.000 đồng đối với tổ chức), đồng thời buộc phải trả lại khoản tiền đã thu hoặc trả đủ tiền lương cho người lao động."
+        },
+        {
+          "user": "ý bạn là sao ạ, mình chưa hiểu tại sao mức phạt đối với công ty lại gấp đôi mức phạt trong nghị định?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Người sử dụng lao động có hành vi phạt tiền, cắt lương thay việc xử lý kỷ luật lao động thì bị xử phạt vi phạm hành chính như thế nào?",
+          "gold": [
+            "12-2022-nd-cp_dieu-6",
+            "12-2022-nd-cp_dieu-19"
+          ],
+          "assistant": "Vì theo quy định chung về xử phạt hành chính trong lĩnh vực lao động, khung tiền phạt ghi trong các điều khoản là mức phạt áp dụng đối với cá nhân vi phạm, còn đối với tổ chức (như công ty của bạn) thì mức phạt tiền luôn bằng 02 lần mức phạt tiền đối với cá nhân."
+        },
+        {
+          "user": "cảm ơn bạn rất nhiều, mình sẽ báo sếp hủy ngay cái thông báo phạt tiền đó!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Rất vui được hỗ trợ bạn xử lý tình huống đúng quy định pháp luật!"
+        }
+      ]
+    },
+    {
+      "id": "HT59",
+      "nhan_vat": "Nữ nhân viên kế toán 26 tuổi mang thai đôi và hỏi về chế độ dưỡng sức sau sinh, thời gian nghỉ khám thai",
+      "luot": [
+        {
+          "user": "Chào chị, em đang mang thai đôi được 6 tháng, công ty em ở cách bệnh viện phụ sản tỉnh khá xa nên mỗi lần đi khám thai em phải xin nghỉ 2 ngày. Cho em hỏi cả thai kỳ em được nghỉ khám thai tối đa mấy lần và mức tiền hưởng những ngày khám thai tính như thế nào chị?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Lao động nữ mang thai được nghỉ việc hưởng chế độ thai sản khi đi khám thai tối đa bao nhiêu lần trong suốt thai kỳ và mức hưởng chế độ khi đi khám thai được tính như thế nào?",
+          "gold": [
+            "41-2024-qh15_dieu-51",
+            "41-2024-qh15_dieu-59"
+          ],
+          "assistant": "Trong thời gian mang thai, em được nghỉ việc để đi khám thai tối đa 05 lần, mỗi lần không quá 02 ngày làm việc; mức hưởng một ngày khi đi khám thai bằng mức trợ cấp thai sản theo tháng (100% mức bình quân tiền lương đóng BHXH 6 tháng liền kề) chia cho 24 ngày."
+        },
+        {
+          "user": "còn sau khi em sinh đôi xong (tổng thời gian nghỉ thai sản 7 tháng) mà em quay lại đi làm nhưng sức khỏe còn yếu thì em được nghỉ dưỡng sức, phục hồi sức khỏe tối đa bao nhiêu ngày và mức hưởng một ngày tính sao chị?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Lao động nữ sinh đôi sau thời gian hưởng chế độ thai sản mà sức khỏe chưa phục hồi thì được nghỉ dưỡng sức, phục hồi sức khỏe tối đa bao nhiêu ngày và mức hưởng một ngày được tính bằng bao nhiêu phần trăm mức tham chiếu?",
+          "gold": [
+            "41-2024-qh15_dieu-60"
+          ],
+          "assistant": "Trong khoảng thời gian 30 ngày đầu làm việc kể từ ngày hết thời gian nghỉ hưởng chế độ sinh con mà sức khỏe chưa phục hồi, trường hợp sinh một lần từ hai con trở lên em được nghỉ dưỡng sức, phục hồi sức khỏe tối đa 10 ngày (tính cả ngày nghỉ lễ, tết, nghỉ hằng tuần), và mức hưởng cho một ngày nghỉ dưỡng sức bằng 30% mức tham chiếu."
+        },
+        {
+          "user": "vậy tức là tiền nghỉ dưỡng sức sau sinh tính cố định bằng 30% mức tham chiếu mỗi ngày chứ không tính theo mức lương đóng BHXH của em đúng ko chị?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            2
+          ],
+          "cau_doc_lap": "Mức hưởng chế độ dưỡng sức, phục hồi sức khỏe sau thai sản cho một ngày nghỉ được tính cố định bằng 30% mức tham chiếu chứ không tính theo tiền lương đóng BHXH của người lao động phải không?",
+          "gold": [
+            "41-2024-qh15_dieu-60"
+          ],
+          "assistant": "Đúng rồi em, mức hưởng dưỡng sức, phục hồi sức khỏe sau thai sản cho một ngày bằng 30% mức tham chiếu áp dụng chung cho mọi người lao động đủ điều kiện."
+        },
+        {
+          "user": "à đổi chủ đề sang quyền lợi thai sản trong công việc, hiện tại em bầu 6 tháng nhưng công việc kế toán kho của em phải bê vác sổ sách và leo cầu thang liên tục rất mệt. Em có quyền yêu cầu công ty chuyển sang công việc nhẹ nhàng hơn hoặc giảm bớt giờ làm việc hằng ngày ko chị?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Lao động nữ mang thai làm nghề, công việc nặng nhọc, độc hại hoặc ảnh hưởng xấu tới chức năng sinh sản khi thông báo cho người sử dụng lao động thì có được chuyển sang công việc nhẹ hơn, an toàn hơn hoặc giảm bớt 01 giờ làm việc hằng ngày không?",
+          "gold": [
+            "45-2019-qh14_dieu-137"
+          ],
+          "assistant": "Có em nhé: lao động nữ làm nghề, công việc nặng nhọc, độc hại, nguy hiểm hoặc có ảnh hưởng xấu tới chức năng sinh sản và nuôi con khi mang thai và có thông báo cho người sử dụng lao động biết thì được người sử dụng lao động chuyển sang làm công việc nhẹ hơn, an toàn hơn hoặc giảm bớt 01 giờ làm việc hằng ngày mà không bị cắt giảm tiền lương và quyền, lợi ích cho đến hết thời gian nuôi con dưới 12 tháng tuổi."
+        },
+        {
+          "user": "quay lại chuyện tiền trợ cấp một lần khi sinh đôi của em lúc nãy, mỗi bé khi sinh ra em được nhận trợ cấp một lần bằng bao nhiêu lần mức tham chiếu vậy chị?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Lao động nữ sinh đôi khi sinh con thì mức trợ cấp một lần cho mỗi con được tính bằng bao nhiêu lần mức tham chiếu theo Luật Bảo hiểm xã hội 2024?",
+          "gold": [
+            "41-2024-qh15_dieu-58"
+          ],
+          "assistant": "Lao động nữ sinh con được trợ cấp một lần cho mỗi con bằng 02 lần mức tham chiếu tại tháng lao động nữ sinh con; vì em sinh đôi nên tổng trợ cấp một lần cho 2 bé sẽ bằng 04 lần mức tham chiếu."
+        },
+        {
+          "user": "em đính chính lại một chút ở câu đầu là từ đầu năm tới giờ em đã nghỉ 5 lần đi khám thai rồi, giờ em còn 2 tháng cuối thai kỳ muốn đi khám định kỳ thêm 2 lần nữa thì 2 lần đó có được hưởng tiền bảo hiểm thai sản nữa ko chị?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Lao động nữ mang thai đã nghỉ hết 05 lần đi khám thai hưởng chế độ thai sản thì những lần đi khám thai tiếp theo trong thai kỳ đó có được quỹ BHXH thanh toán trợ cấp thai sản nữa không?",
+          "gold": [
+            "41-2024-qh15_dieu-51"
+          ],
+          "assistant": "Không được hưởng trợ cấp thai sản nữa em nhé: vì quỹ BHXH chỉ giải quyết tối đa 05 lần đi khám thai trong suốt một thai kỳ, nên từ lần thứ 6 trở đi em sẽ nghỉ theo thỏa thuận nghỉ phép năm hoặc nghỉ không lương với công ty."
+        },
+        {
+          "user": "dạ em cảm ơn chị đã giải thích cặn kẽ từng chi tiết ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc hai mẹ con có một thai kỳ khỏe mạnh và mẹ tròn con vuông nhé!"
+        }
+      ]
+    },
+    {
+      "id": "HT60",
+      "nhan_vat": "Nam nhân viên kinh doanh 30 tuổi mắc bệnh hiểm nghèo nằm viện dài ngày hỏi về chế độ ốm đau theo Luật BHXH 2024",
+      "luot": [
+        {
+          "user": "Chào anh, em năm nay 30 tuổi, đóng BHXH bắt buộc được 7 năm. Tháng trước em phát hiện mắc bệnh ung thư tuyến giáp (thuộc danh mục bệnh cần chữa trị dài ngày) và phải nghỉ việc để phẫu thuật, điều trị liên tục. Theo Luật BHXH mới thì thời gian hưởng chế độ ốm đau đối với người mắc bệnh cần chữa trị dài ngày được tính như thế nào ạ?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Thời gian hưởng chế độ ốm đau đối với người lao động nghỉ việc do mắc bệnh thuộc danh mục bệnh cần chữa trị dài ngày được quy định như thế nào theo Luật Bảo hiểm xã hội 2024?",
+          "gold": [
+            "41-2024-qh15_dieu-43"
+          ],
+          "assistant": "Theo Luật Bảo hiểm xã hội 2024, người lao động nghỉ việc do mắc bệnh thuộc danh mục bệnh cần chữa trị dài ngày do Bộ trưởng Bộ Y tế ban hành được hưởng chế độ ốm đau không bị giới hạn số ngày nghỉ tối đa trong một năm như bệnh thông thường, mà được hưởng liên tục theo chỉ định điều trị."
+        },
+        {
+          "user": "vậy mức hưởng trợ cấp ốm đau của em trong 180 ngày đầu tiên và sau khi hết 180 ngày điều trị liên tục tính bao nhiêu phần trăm lương vậy anh?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Mức hưởng trợ cấp ốm đau đối với người lao động mắc bệnh thuộc danh mục bệnh cần chữa trị dài ngày trong 180 ngày đầu và sau 180 ngày được tính bằng bao nhiêu phần trăm tiền lương làm căn cứ đóng BHXH?",
+          "gold": [
+            "41-2024-qh15_dieu-45"
+          ],
+          "assistant": "Trong 180 ngày đầu điều trị bệnh cần chữa trị dài ngày, mức hưởng trợ cấp ốm đau bằng 75% mức tiền lương làm căn cứ đóng BHXH của tháng gần nhất trước khi nghỉ việc; sau khi hết thời hạn 180 ngày mà vẫn tiếp tục điều trị thì mức hưởng thấp hơn: bằng 65% nếu đã đóng BHXH bắt buộc từ đủ 30 năm trở lên, bằng 55% nếu đã đóng từ đủ 15 năm đến dưới 30 năm, và bằng 50% nếu đã đóng dưới 15 năm (trường hợp của em đóng 7 năm sẽ hưởng 50%)."
+        },
+        {
+          "user": "ý anh là sao ạ, em chưa hiểu tại sao sau 180 ngày thì tiền trợ cấp ốm đau của em lại giảm từ 75% xuống còn 50%?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            2
+          ],
+          "cau_doc_lap": "Mức hưởng trợ cấp ốm đau đối với người lao động mắc bệnh thuộc danh mục bệnh cần chữa trị dài ngày trong 180 ngày đầu và sau 180 ngày được tính bằng bao nhiêu phần trăm tiền lương làm căn cứ đóng BHXH?",
+          "gold": [
+            "41-2024-qh15_dieu-45"
+          ],
+          "assistant": "Giải thích đơn giản là luật bảo đảm mức hỗ trợ cao nhất (75% lương) trong 6 tháng đầu (180 ngày) để người bệnh trang trải giai đoạn điều trị cấp tính; từ tháng thứ 7 trở đi nếu bệnh kéo dài liên tục, quỹ BHXH vẫn tiếp tục chi trả hằng tháng nhưng điều chỉnh mức hưởng theo thâm niên đóng BHXH của từng người (dưới 15 năm đóng thì nhận 50% lương)."
+        },
+        {
+          "user": "à đổi chủ đề sang quyền lợi khám chữa bệnh bảo hiểm y tế, khi em đi điều trị bệnh ung thư tại bệnh viện tuyến trung ương thì em có bắt buộc phải xin giấy chuyển tuyến từ cơ sở đăng ký khám chữa bệnh ban đầu ko hay được lên thẳng tuyến chuyên sâu?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người tham gia bảo hiểm y tế mắc bệnh hiếm, bệnh hiểm nghèo được lên thẳng cơ sở khám bệnh, chữa bệnh cấp chuyên sâu mà không cần phiếu chuyển cơ sở khám bệnh, chữa bệnh có được hưởng 100% mức hưởng BHYT không?",
+          "gold": [
+            "25-2008-qh12_dieu-22",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Theo quy định sửa đổi của Luật Bảo hiểm y tế, người tham gia BHYT mắc một số bệnh hiếm, bệnh hiểm nghèo, bệnh cần phẫu thuật hoặc sử dụng kỹ thuật cao theo danh mục của Bộ Y tế khi tự đến khám bệnh, chữa bệnh tại cơ sở khám chữa bệnh cấp chuyên sâu mà không cần phiếu chuyển tuyến vẫn được quỹ BHYT thanh toán 100% mức hưởng theo đối tượng."
+        },
+        {
+          "user": "quay lại chuyện nghỉ ốm điều trị dài ngày của em lúc nãy, nếu em nghỉ ốm điều trị liên tục cả năm trời thì công ty có quyền lấy lý do em ốm đau lâu ngày để đơn phương chấm dứt hợp đồng lao động với em ko anh?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động khi người lao động bị ốm đau, tai nạn đã điều trị 12 tháng liên tục (đối với hợp đồng không xác định thời hạn) mà khả năng lao động chưa hồi phục không?",
+          "gold": [
+            "45-2019-qh14_dieu-36"
+          ],
+          "assistant": "Có anh nhé: người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động khi người lao động bị ốm đau, tai nạn đã điều trị 12 tháng liên tục đối với người làm việc theo hợp đồng không xác định thời hạn (hoặc đã điều trị 06 tháng liên tục đối với hợp đồng xác định thời hạn từ 12 đến 36 tháng) mà khả năng lao động chưa hồi phục."
+        },
+        {
+          "user": "vậy tức là nếu em ký hợp đồng không xác định thời hạn thì công ty phải chờ hết đủ 12 tháng điều trị liên tục mà sức khỏe em chưa hồi phục mới có quyền chấm dứt hợp đồng đúng ko anh?",
+          "loai": "xac_nhan",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Đối với người lao động làm việc theo hợp đồng không xác định thời hạn bị ốm đau điều trị liên tục thì người sử dụng lao động chỉ có quyền đơn phương chấm dứt hợp đồng sau khi đã điều trị đủ 12 tháng liên tục mà khả năng lao động chưa hồi phục phải không?",
+          "gold": [
+            "45-2019-qh14_dieu-36"
+          ],
+          "assistant": "Đúng vậy anh, công ty không được chấm dứt hợp đồng trước mốc 12 tháng điều trị liên tục nếu anh đang làm việc theo hợp đồng lao động không xác định thời hạn."
+        },
+        {
+          "user": "dạ em cảm ơn anh nhiều lắm, em đã rõ mọi quyền lợi của mình rồi!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc anh vững tâm điều trị và sớm chiến thắng bệnh tật!"
+        }
+      ]
+    },
+    {
+      "id": "HT61",
+      "nhan_vat": "Nữ nhân viên thu mua 29 tuổi hỏi về bảo hiểm y tế khi đi khám chữa bệnh ngoại trú, nội trú tại cơ sở cấp cơ bản",
+      "luot": [
+        {
+          "user": "Chào chị, năm 2025 Luật Bảo hiểm y tế sửa đổi phân chia lại các cơ sở khám chữa bệnh thành cấp ban đầu, cấp cơ bản và cấp chuyên sâu. Cho em hỏi nếu em tự đi khám bệnh, chữa bệnh nội trú tại một bệnh viện cấp cơ bản (không phải nơi đăng ký khám chữa bệnh ban đầu và không có giấy chuyển tuyến) thì em được hưởng bao nhiêu phần trăm mức hưởng BHYT ạ?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người tham gia bảo hiểm y tế tự đi khám bệnh, chữa bệnh nội trú tại cơ sở khám bệnh, chữa bệnh cấp cơ bản mà không có phiếu chuyển cơ sở khám bệnh, chữa bệnh thì được quỹ BHYT thanh toán bao nhiêu phần trăm mức hưởng?",
+          "gold": [
+            "25-2008-qh12_dieu-22",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Theo quy định sửa đổi của Luật Bảo hiểm y tế, người tham gia BHYT tự đi khám bệnh, chữa bệnh nội trú tại cơ sở khám bệnh, chữa bệnh cấp cơ bản trên toàn quốc được quỹ BHYT thanh toán 100% mức hưởng theo quy định (tức là 80% chi phí khám chữa bệnh đối với nhóm người lao động)."
+        },
+        {
+          "user": "thế còn nếu em chỉ đi khám ngoại trú (khám lấy thuốc về trong ngày) tại bệnh viện cấp cơ bản không phải nơi đăng ký ban đầu thì có được hưởng 100% mức hưởng ko chị?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người tham gia bảo hiểm y tế tự đi khám bệnh, chữa bệnh ngoại trú tại cơ sở khám bệnh, chữa bệnh cấp cơ bản không phải nơi đăng ký ban đầu thì mức hưởng BHYT được quy định như thế nào?",
+          "gold": [
+            "25-2008-qh12_dieu-22",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Đối với khám bệnh, chữa bệnh ngoại trú tại cơ sở khám bệnh, chữa bệnh cấp cơ bản, việc hưởng 100% mức hưởng áp dụng đối với cơ sở cấp cơ bản được xác định dưới 50 điểm hoặc đã được cơ quan có thẩm quyền xác định là tuyến huyện trước ngày 01/01/2025; các cơ sở cấp cơ bản còn lại thực hiện theo lộ trình và tỷ lệ hưởng do Chính phủ quy định."
+        },
+        {
+          "user": "à đổi chủ đề sang chuyện lương làm thêm giờ, cuối tuần vừa rồi công ty yêu cầu em đi làm thêm vào ngày Chủ nhật (ngày nghỉ hằng tuần) và làm cả ca đêm từ 22h đến 2h sáng hôm sau. Vậy tiền lương làm thêm giờ vào ban đêm của ngày nghỉ hằng tuần tính tổng cộng bao nhiêu phần trăm so với lương giờ ngày thường chị?",
+          "loai": "doi_chu_de",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người lao động làm thêm giờ vào ban đêm trong ngày nghỉ hằng tuần thì tiền lương làm thêm giờ được tính bằng bao nhiêu phần trăm so với đơn giá tiền lương của ngày làm việc bình thường?",
+          "gold": [
+            "45-2019-qh14_dieu-98",
+            "145-2020-nd-cp_dieu-57"
+          ],
+          "assistant": "Khi làm thêm giờ vào ban đêm trong ngày nghỉ hằng tuần, em được hưởng tổng cộng 270% đơn giá tiền lương ngày bình thường (gồm: 200% lương làm thêm ngày nghỉ hằng tuần + 30% phụ cấp làm việc ban đêm + 20% của đơn giá làm thêm ban ngày ngày nghỉ hằng tuần là 40%)."
+        },
+        {
+          "user": "ý chị là sao ạ, em chưa hiểu sao cộng 200% với 30% rồi lại cộng thêm 40% nữa?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            3
+          ],
+          "cau_doc_lap": "Người lao động làm thêm giờ vào ban đêm trong ngày nghỉ hằng tuần thì tiền lương làm thêm giờ được tính bằng bao nhiêu phần trăm so với đơn giá tiền lương của ngày làm việc bình thường?",
+          "gold": [
+            "45-2019-qh14_dieu-98",
+            "145-2020-nd-cp_dieu-57"
+          ],
+          "assistant": "Giải thích đơn giản là luật tính thêm 20% của chính đơn giá làm thêm ban ngày (20% của 200% chính là 40%), nên khi cộng 200% + 30% + 40% sẽ ra tổng mức hưởng là 270% lương giờ bình thường em nhé."
+        },
+        {
+          "user": "quay lại chuyện bảo hiểm y tế lúc nãy, nếu em đi khám tại bệnh viện tư nhân có ký hợp đồng khám chữa bệnh BHYT thì em có được quỹ BHYT thanh toán theo mức hưởng quy định ko chị?",
+          "loai": "quay_lai",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người tham gia bảo hiểm y tế đi khám bệnh, chữa bệnh tại cơ sở khám bệnh, chữa bệnh tư nhân có ký hợp đồng khám bệnh, chữa bệnh BHYT thì có được quỹ BHYT thanh toán không?",
+          "gold": [
+            "25-2008-qh12_dieu-22",
+            "25-2008-qh12_dieu-24",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Có em nhé: cơ sở khám bệnh, chữa bệnh tư nhân đã ký hợp đồng khám bệnh, chữa bệnh BHYT với cơ quan bảo hiểm xã hội và được xếp cấp chuyên môn kỹ thuật thì người tham gia BHYT đến khám chữa bệnh tại đó được quỹ BHYT thanh toán theo đúng cấp chuyên môn kỹ thuật và mức hưởng quy định."
+        },
+        {
+          "user": "em đính chính lại một chút ở câu đầu là thẻ BHYT của em thuộc đối tượng người thuộc hộ gia đình cận nghèo chứ không phải người lao động đi làm công ty. Vậy mức hưởng BHYT của người thuộc hộ gia đình cận nghèo khi đi khám chữa bệnh đúng quy định là bao nhiêu phần trăm chị?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người thuộc hộ gia đình cận nghèo tham gia bảo hiểm y tế khi đi khám bệnh, chữa bệnh đúng quy định thì mức hưởng BHYT là bao nhiêu phần trăm chi phí khám bệnh, chữa bệnh?",
+          "gold": [
+            "25-2008-qh12_dieu-22",
+            "51-2024-qh15_dieu-1"
+          ],
+          "assistant": "Với đối tượng người thuộc hộ gia đình cận nghèo, mức hưởng BHYT khi đi khám bệnh, chữa bệnh đúng quy định là 95% chi phí khám bệnh, chữa bệnh trong phạm vi được hưởng (cao hơn mức 80% của người lao động thông thường)."
+        },
+        {
+          "user": "dạ em cảm ơn chị nhiều lắm, chúc chị luôn mạnh khỏe ạ!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Không có gì em nhé, chúc em luôn khỏe mạnh và gặp nhiều may mắn!"
+        }
+      ]
+    },
+    {
+      "id": "HT62",
+      "nhan_vat": "Nam quản lý đội xe tải đường dài 41 tuổi hỏi về tai nạn lao động trên đường đi công tác và giám định thương tật",
+      "luot": [
+        {
+          "user": "Chào anh, công ty vận tải bên tôi có một tài xế xe tải được cử chạy chuyến hàng từ TP.HCM đi Đà Nẵng theo lệnh điều động của công ty. Dọc đường ở Phú Yên xe gặp tai nạn giao thông khiến tài xế bị thương nặng. Xin hỏi tai nạn xảy ra ngoài nơi làm việc khi người lao động thực hiện công việc theo yêu cầu của công ty có được coi là tai nạn lao động ko?",
+          "loai": "mo_dau",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Người lao động bị tai nạn ở ngoài nơi làm việc khi thực hiện công việc theo yêu cầu của người sử dụng lao động có được hưởng chế độ tai nạn lao động không?",
+          "gold": [
+            "84-2015-qh13_dieu-45"
+          ],
+          "assistant": "Có anh nhé: người lao động bị tai nạn ở ngoài nơi làm việc khi thực hiện công việc theo yêu cầu của người sử dụng lao động hoặc người được người sử dụng lao động ủy quyền bằng văn bản trực tiếp quản lý lao động, nếu bị suy giảm khả năng lao động từ 5% trở lên thì được hưởng chế độ tai nạn lao động."
+        },
+        {
+          "user": "vậy trong trường hợp này công ty tôi phải khai báo tai nạn lao động cho cơ quan nào và trong thời hạn bao lâu kể từ khi biết tin tai nạn xảy ra?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Khi xảy ra tai nạn lao động làm bị thương nặng người lao động, người sử dụng lao động có trách nhiệm khai báo cho cơ quan nào và trong thời hạn bao lâu?",
+          "gold": [
+            "84-2015-qh13_dieu-34"
+          ],
+          "assistant": "Khi biết tin xảy ra tai nạn lao động chết người hoặc làm bị thương nặng từ 02 người lao động trở lên, người sử dụng lao động phải khai báo ngay bằng cách nhanh nhất (trực tiếp hoặc điện thoại, fax, công điện, thư điện tử) với Thanh tra Sở Lao động - Thương binh và Xã hội nơi xảy ra tai nạn (nếu chỉ có 01 người bị thương nặng thì công ty thành lập Đoàn điều tra tai nạn lao động cấp cơ sở và lập biên bản theo quy định)."
+        },
+        {
+          "user": "nếu sau khi điều trị xuất viện, tài xế của công ty tôi bị suy giảm 85% khả năng lao động và bị liệt cột sống không tự đi lại được thì ngoài trợ cấp hằng tháng ra anh ấy có được hưởng thêm trợ cấp phục vụ ko anh?",
+          "loai": "hoi_tiep",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động bị tai nạn lao động suy giảm khả năng lao động từ 81% trở lên mà bị liệt cột sống hoặc mù hai mắt hoặc cụt, liệt hai chi hoặc bị bệnh tâm thần thì được hưởng trợ cấp phục vụ hằng tháng bằng bao nhiêu?",
+          "gold": [
+            "84-2015-qh13_dieu-52"
+          ],
+          "assistant": "Có anh nhé: người lao động bị suy giảm khả năng lao động từ 81% trở lên mà bị liệt cột sống hoặc mù hai mắt hoặc cụt, liệt hai chi hoặc bị bệnh tâm thần thì ngoài mức hưởng trợ cấp hằng tháng còn được hưởng trợ cấp phục vụ hằng tháng bằng mức lương cơ sở (mức tham chiếu)."
+        },
+        {
+          "user": "à đổi chủ đề sang thời giờ làm việc của tài xế đường dài, Bộ luật Lao động quy định thời giờ làm việc bình thường của người lao động tối đa bao nhiêu giờ trong 1 ngày và 1 tuần, và thời gian làm thêm giờ tối đa trong 1 ngày là bao nhiêu giờ?",
+          "loai": "nhieu_y",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "Thời giờ làm việc bình thường tối đa trong 01 ngày, 01 tuần và số giờ làm thêm tối đa trong 01 ngày được quy định như thế nào theo Bộ luật Lao động?",
+          "gold": [
+            "45-2019-qh14_dieu-105",
+            "45-2019-qh14_dieu-107"
+          ],
+          "assistant": "Thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần (nếu quy định làm việc theo tuần thì thời giờ làm việc bình thường không quá 10 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần); số giờ làm thêm của người lao động không quá 50% số giờ làm việc bình thường trong 01 ngày."
+        },
+        {
+          "user": "quay lại chuyện tai nạn lao động lúc nãy, tôi đính chính lại một chút là qua điều tra của công an giao thông thì vụ tai nạn đó xảy ra là do tài xế của công ty tôi tự ý sử dụng rượu bia khi đang lái xe (nồng độ cồn vượt mức cho phép) nên tự tông vào dải phân cách. Vậy trường hợp tai nạn do lỗi sử dụng rượu bia của người lao động thì quỹ bảo hiểm tai nạn lao động có chi trả ko anh?",
+          "loai": "dinh_chinh",
+          "phu_thuoc_luot": [
+            1
+          ],
+          "cau_doc_lap": "Người lao động bị tai nạn do sử dụng rượu, bia hoặc chất ma túy, tiền chất ma túy trái quy định của pháp luật thì có được hưởng chế độ tai nạn lao động từ Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp không?",
+          "gold": [
+            "84-2015-qh13_dieu-40"
+          ],
+          "assistant": "Không được hưởng anh nhé: người lao động không được hưởng chế độ từ người sử dụng lao động và Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp nếu bị tai nạn thuộc một trong các nguyên nhân do mâu thuẫn của chính nạn nhân với người gây ra tai nạn không liên quan đến công việc, do người lao động cố ý tự hủy hoại sức khỏe bản thân, hoặc do sử dụng ma túy, chất gây nghiện khác trái với quy định của pháp luật (và đối với trường hợp tai nạn hoàn toàn do lỗi của chính người lao động gây ra thì trách nhiệm bồi thường của công ty chuyển thành trợ cấp tối thiểu 40%).",
+          "_sua": "vừa quay lại vừa đính chính → nhãn dinh_chinh"
+        },
+        {
+          "user": "ý anh là sao ạ, tôi chưa hiểu nếu tài xế uống rượu bia lái xe gây tai nạn thì công ty tôi vẫn phải trợ cấp ít nhất 40% mức bồi thường cho anh ấy hay là không phải trả gì cả?",
+          "loai": "giai_thich_lai",
+          "phu_thuoc_luot": [
+            5
+          ],
+          "cau_doc_lap": "Người lao động bị tai nạn do sử dụng rượu, bia hoặc chất ma túy, tiền chất ma túy trái quy định của pháp luật thì có được hưởng chế độ tai nạn lao động từ Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp không?",
+          "gold": [
+            "84-2015-qh13_dieu-38",
+            "84-2015-qh13_dieu-40"
+          ],
+          "assistant": "Nói rõ hơn là luật chỉ loại trừ hoàn toàn quyền lợi nếu tai nạn do dùng ma túy/chất gây nghiện trái phép, cố ý tự gây thương tích hoặc mâu thuẫn cá nhân; còn trường hợp vi phạm quy định an toàn lao động (như uống rượu bia khi lái xe) thuộc diện tai nạn hoàn toàn do lỗi của chính người lao động gây ra nên công ty vẫn phải trợ cấp một khoản tiền ít nhất bằng 40% mức quy định nếu người lao động suy giảm từ 5% khả năng lao động trở lên."
+        },
+        {
+          "user": "cảm ơn anh đã giải thích rất thấu đáo, tôi sẽ phổ biến lại quy định an toàn giao thông nghiêm ngặt cho đội xe!",
+          "loai": "xa_giao",
+          "phu_thuoc_luot": [],
+          "cau_doc_lap": "",
+          "gold": [],
+          "assistant": "Chúc đội xe của công ty anh luôn vạn dặm bình an!"
+        }
+      ]
     }
   ]
 }
