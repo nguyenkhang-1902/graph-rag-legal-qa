@@ -420,3 +420,28 @@ Lịch sử mỗi lượt = câu trả lời **mẫu** của bộ eval (kiểu M
 - 🐛 **Câu từ chối thừa ở cuối**: 16 câu chứa "Chưa tìm thấy quy định", chỉ 3 là từ chối thật (cả 3 đều có gold trong ngữ cảnh → 7b quá dè dặt); 13 câu đã trả lời đúng + có trích dẫn rồi chêm câu từ chối ở cuối → người đọc mất tin. 🔜 Hướng: hậu xử lý bỏ câu từ chối khi câu trả lời đã có trích dẫn.
 - ⚠️ Giải thích lại (9) và nhiều ý (6) quá ít lượt để kết luận; precision trích ~46–50% (vẫn trích thêm Điều liên quan).
 - 💡 Quyết định (2026-12-12): **chưa sửa 2 lỗi trên**, ưu tiên mở rộng bộ eval lên 50–100 hội thoại trước để số đáng tin hơn (mỗi loại lượt hiếm cần ≥20 lượt).
+
+### Kết quả hội thoại dài MỞ RỘNG (`--sets longconv`, 69 hội thoại / 428 lượt, 2026-12-12)
+HT25–HT69 do AI ngoài soạn theo `prompt_soan_hoi_thoai_dai_mo_rong.md`, đã soát gold (53 lượt sửa id, 3 câu trả lời mẫu sửa số liệu). HyDE + reranker bật, 0 lỗi/timeout, **7,5h** (~64 s/lượt). Từ lần này có checkpoint từng lượt (`--resume`).
+
+| Loại lượt | n | Retrieval | Trích ĐỦ | (24 HT cũ) |
+|---|---|---|---|---|
+| Quay lại | 40 | 78% | **57%** | 69% |
+| Mở đầu | 54 | 91% | 56% | 50% |
+| Hỏi tiếp | 148 | 80% | 53% | 55% |
+| Đính chính | 34 | 85% | 53% | 67% |
+| Đổi chủ đề | 52 | 82% | 52% | 41% |
+| Xác nhận (mới) | 22 | 72% | 45% | — |
+| Nhiều ý | 36 | 85% | 44% | 17% |
+| Giải thích lại | 34 | 78% | **35%** | 22% |
+| **Tổng** | 420 | 82% | **51%** (215/420) | 51% |
+| Ngoài phạm vi | 8 | — | từ chối đúng 8/8 | 4/4 |
+
+- 📌 **Nhiễu giữa 2 lần chạy ~5 điểm**: chính 24 hội thoại cũ lần này chỉ 46% (lần trước 51%) dù dữ liệu y hệt → chênh lệch < ~5 điểm giữa các thử nghiệm là KHÔNG có ý nghĩa. Mức tổng 51% ổn định.
+- ✅ Số loại lượt hiếm giờ đủ dày (≥22) → xếp hạng đáng tin hơn: **giải thích lại (35%) và nhiều ý (44%) là 2 điểm yếu thật**, không phải do mẫu ít. Xác nhận (45%) có retrieval thấp nhất (72%) — câu "vậy là … đúng không?" ít từ khóa pháp lý.
+- ✅ Cửa sổ 6 tin nhắn vẫn không lộ vấn đề: vị trí lượt 1 → 54%, 2–3 → 50%, 4–6 → 51%, 7+ → 48%.
+- 🐛 **Condense rơi diện pháp lý — vẫn còn**: 33 lượt retrieval 0 gold (18 ở hỏi tiếp); mẫu cũ lặp lại ("chủ nhà", "công ty A/nhà máy B") + dạng mới: câu condense mang ví dụ cụ thể ("chuyến du lịch", "thưởng 30 triệu", "tiền mừng cưới") thay vì tên khoản thu nhập pháp lý.
+- 🐛 **Câu từ chối thừa — vẫn còn, rõ hơn**: 69/420 câu chứa "Chưa tìm thấy quy định"; chỉ 12 là từ chối thật (10/12 có gold trong ngữ cảnh), **57 câu đã trích dẫn rồi vẫn chêm câu từ chối** (26 trong số đó trích đủ gold).
+- ⚠️ **Văn bản sửa đổi kiểu "Điều 1" (51-2024-qh15, Luật BHYT sửa đổi)**: 23 gold, retrieval 43%, trích **4%**. Cả luật sửa đổi nằm trong 1 Điều 1 dài → chunk loãng, LLM trích theo số điều được sửa ("Điều 22 Luật BHYT") nên chấm theo id `dieu-1` gần như luôn trượt. Vừa lỗi retrieval vừa lỗi cách chấm.
+- Văn bản mới: Luật Công đoàn 50-2024 tốt nhất (ctx 95%, trích 90%); thuế 253-2026 ctx 74% / trích 63%; Luật Thuế TNCN 109-2025 ctx 75% / trích 44%; Luật Việc làm 74-2025 ctx 86% / trích 55%.
+- 🔜 Thứ tự sửa đề xuất: (1) hậu xử lý bỏ câu từ chối khi đã có trích dẫn — rẻ, ảnh hưởng 57 câu; (2) condense giữ diện pháp lý; (3) tách luật sửa đổi Điều 1 theo khoản/điều được sửa.
