@@ -156,3 +156,42 @@ def test_cited_doc_ids_trich_dan_da_resolve_khong_sinh_slug_thua():
 def test_cited_doc_ids_bat_slug_viet_hoa():
     from app.serving.api import _cited_doc_ids
     assert _cited_doc_ids("Theo [65-2020-NĐ-CP] thì...") == {"65-2020-nd-cp"}
+
+
+_R = "Chưa tìm thấy quy định cụ thể trong dữ liệu"
+
+
+def test_dong_tu_choi_tron_o_cuoi_bi_bo_khi_da_tra_loi_co_trich_dan():
+    ans = f"HĐ xác định thời hạn chỉ ký tối đa 2 lần [1].\n\n{_R}"
+    assert api._drop_bare_refusal(ans) == "HĐ xác định thời hạn chỉ ký tối đa 2 lần [1]."
+
+
+def test_bien_the_tron_ngoac_cham_ngoai_phan_va_N_dinh_kem_deu_bi_bo():
+    for tail in (f"[{_R}]", f"{_R}.", f"{_R} [ngoài phần ].", f"[2] {_R}", f"{_R}   "):
+        assert api._drop_bare_refusal(f"Được nghỉ 6 tháng [2].\n{tail}") == "Được nghỉ 6 tháng [2]."
+
+
+def test_cau_hoi_nhieu_y_tu_choi_co_neu_y_thieu_duoc_giu():
+    ans = f"1. Mức hưởng là 75% [1].\n2. {_R} về việc rút tiền ký quỹ khi doanh nghiệp giải thể."
+    assert api._drop_bare_refusal(ans) == ans
+
+
+def test_tu_choi_tron_giu_khi_khong_con_trich_dan_nao():
+    ans = f"Luật không nói rõ trường hợp này.\n{_R}"
+    assert api._drop_bare_refusal(ans) == ans
+
+
+def test_tu_choi_toan_phan_giu_nguyen():
+    assert api._drop_bare_refusal(_R) == _R
+
+
+def test_tu_choi_tron_giua_dong_co_noi_dung_khac_thi_chi_cat_cum_tu_choi():
+    ans = f"Theo [3] được hưởng trợ cấp. {_R}"
+    assert api._drop_bare_refusal(ans) == "Theo [3] được hưởng trợ cấp."
+
+
+def test_tu_choi_tron_la_cau_tra_loi_cua_y_co_tieu_de_duoc_giu():
+    xuong_dong = f"1. Về mức hưởng: 75% lương [1].\n2. Về tiền ký quỹ:\n{_R}"
+    cung_dong = f"1. Về mức hưởng: 75% lương [1].\n2. Về tiền ký quỹ: {_R}."
+    assert api._drop_bare_refusal(xuong_dong) == xuong_dong
+    assert api._drop_bare_refusal(cung_dong) == cung_dong

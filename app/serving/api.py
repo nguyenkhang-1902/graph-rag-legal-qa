@@ -230,6 +230,33 @@ def _strip_refusal_citations(answer: str) -> str:
     return "\n".join(out)
 
 
+_BARE_REFUSAL_RE = re.compile(
+    r"[\[(\"'*]*" + re.escape(_REFUSAL) + r"[\s\])\"'*]*(?:\[ngoài phần[^\]]*\][\s\])]*)?[.!]?[\s\])\"'*]*$",
+    re.IGNORECASE,
+)
+
+
+def _drop_bare_refusal(answer: str) -> str:
+    """7b hay tra loi xong (co [N]) roi chem 1 dong tu choi TRON (khong noi thieu y
+    nao) -> nguoi doc mat tin. Bo dong tron do khi phan con lai van co trich dan.
+    GIU: tu choi toan phan (== _REFUSAL), tu choi co neu y thieu ('... ve <y>') - la
+    cach bao 1 y trong cau hoi nhieu y khong co can cu."""
+    if answer == _REFUSAL:
+        return answer
+    out = []
+    for line in answer.split("\n"):
+        kept = _BARE_REFUSAL_RE.sub("", line)
+        prev = next((x for x in reversed(out) if x.strip()), "")
+        if kept != line and (kept.rstrip().endswith(":") or (not kept.strip() and prev.rstrip().endswith(":"))):
+            out.append(line)  # tu choi la cau tra loi cua 1 y co tieu de "2. Ve ...:" -> giu
+            continue
+        if kept != line and _REFS_ONLY_LINE_RE.match(kept):
+            continue  # dong chi con tu choi tron (+ [N] dinh kem no)
+        out.append(kept)
+    result = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+    return result if result != answer.strip() and _CITE_NUM_RE.search(result) else answer
+
+
 MAX_REFS_PER_RUN = 3
 _CITE_RUN_RE = re.compile(r"\[\d{1,2}\](?:[\s,;]*(?:và\s+)?\[\d{1,2}\])+")  # khong an [2026]
 _REFS_ONLY_LINE_RE = re.compile(r"^[\s\[\]\d,;.:-]*$")
@@ -352,6 +379,9 @@ def _build_prompt(
         f"\"{_REFUSAL}\"\n"
         "rồi DỪNG LẠI — KHÔNG viết thêm bất cứ điều gì, KHÔNG đoán, KHÔNG bịa "
         "số hiệu văn bản.\n"
+        "   Nếu chỉ MỘT PHẦN câu hỏi thiếu căn cứ: trả lời các phần có căn cứ, "
+        f"còn phần thiếu thì viết ngay tại phần đó \"{_REFUSAL} về <phần đó>.\" "
+        "— KHÔNG thêm dòng từ chối trơn ở cuối khi đã trả lời.\n"
         "5. Khối ghi [ngoài dữ liệu] hoặc [preview] thì nói rõ, không bịa nội "
         "dung của nó.\n"
         "6. Nếu CÂU HỎI có phần \"(thuật ngữ luật: ...)\": người hỏi dùng cách "
@@ -735,7 +765,7 @@ def chat(request: ChatRequest) -> dict:
     answer = _call_ollama(prompt)
 
     # (2) Tu choi SACH: cat bo phan bia sau dong tu choi.
-    answer = _strip_refusal_citations(_truncate_at_refusal(answer))
+    answer = _drop_bare_refusal(_strip_refusal_citations(_truncate_at_refusal(answer)))
     refused = answer == _REFUSAL
 
     # Hau kiem so lieu tren answer THO (con [N], truoc khi viet lai citation).

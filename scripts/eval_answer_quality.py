@@ -22,6 +22,7 @@ CÁCH DÙNG:
     python -m scripts.eval_answer_quality --sets big  # ~145 câu có gold + 15 câu ngoài phạm vi (~2-3h)
     python -m scripts.eval_answer_quality --sets longconv  # 69 hội thoại dài, chấm theo loại lượt (~7h)
     python -m scripts.eval_answer_quality --sets longconv --resume  # chạy tiếp sau khi bị ngắt
+    python -m scripts.eval_answer_quality --sets longconv --ids ids.json  # chỉ chấm các lượt trong danh sách
 """
 from __future__ import annotations
 
@@ -218,6 +219,7 @@ def main() -> None:
     _api._OLLAMA_TIMEOUT_SECONDS = max(getattr(_api, "_OLLAMA_TIMEOUT_SECONDS", 60), 300)
     ap = argparse.ArgumentParser()
     ap.add_argument("--sets", choices=["20", "7", "all", "big", "multipart", "followup", "longconv"], default="all")
+    ap.add_argument("--ids", help="longconv: file JSON danh sach id luot (vd HT05#3) -> chi cham cac luot nay")
     ap.add_argument("--resume", action="store_true", help="dung lai ket qua tung luot da cham o lan chay truoc bi ngat")
     args = ap.parse_args()
     if args.resume:
@@ -250,6 +252,11 @@ def main() -> None:
 
     if args.sets == "longconv":
         by_kind, oos = _load_longconv("data/eval/long_conversations.json")
+        if args.ids:
+            keep = set(json.loads(Path(args.ids).read_text(encoding="utf-8")))
+            by_kind = {k: [q for q in qs if q["id"] in keep] for k, qs in by_kind.items()}
+            by_kind = {k: qs for k, qs in by_kind.items() if qs}
+            oos = [q for q in oos if q["id"] in keep]
         tot = Counter()
         for kind, qs in by_kind.items():
             r = _score(qs)
