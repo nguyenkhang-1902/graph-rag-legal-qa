@@ -31,24 +31,28 @@ from app.serving.refusal_check import TOPICAL_REFUSAL_RE, hypothesis, premise_se
 _CONVS = "data/eval/long_conversations.json"
 _CACHE = Path("scripts/.judge_refusals.cache.jsonl")
 _OUT = Path("scripts/.judge_refusals.json")
-_DEFAULT_JUDGES = "gemma3:4b,llama3.1:8b,qwen2.5:7b-instruct"
+_DEFAULT_JUDGES = ("gemma3:4b,llama3.1:8b,qwen2.5:7b-instruct,"
+                   "hf.co/mradermacher/Vi-Qwen2-7B-RAG-GGUF:Q4_K_M,nxphi47/seallm-7b-v2:q4_0")
+_LABELS = "data/eval/refusal_judge_labels.json"
+# v2: KHONG nhac cau tu choi trong de (v1 bi "moi" -> judge dong tinh voi tu choi, 29/31
+# "chua tra loi"); bat trich cau bang chung TRUOC roi moi phan (evidence-first).
+_PROMPT_VERSION = "v2"
 _SCHEMA = {
     "type": "object",
-    "properties": {"ly_do": {"type": "string"}, "verdict": {"type": "string", "enum": ["answered", "not_answered"]}},
-    "required": ["ly_do", "verdict"],
+    "properties": {"bang_chung": {"type": "string"}, "verdict": {"type": "string", "enum": ["answered", "not_answered"]}},
+    "required": ["bang_chung", "verdict"],
 }
 _PROMPT = """Bạn là người chấm. Dưới đây là CÂU HỎI của người lao động và PHẦN TRẢ LỜI của trợ lý pháp luật.
-Ngay sau phần trả lời, trợ lý viết thêm: "Chưa tìm thấy quy định cụ thể trong dữ liệu về {topic}".
 
 CÂU HỎI: {question}
 
 PHẦN TRẢ LỜI:
 {above}
 
-Hỏi: PHẦN TRẢ LỜI ở trên đã đưa ra nội dung trả lời cho "{topic}" chưa (nêu được quy định, con số, mức, điều kiện, thời hạn... về đúng ý đó, kể cả trả lời một phần)?
-- "answered": đã trả lời ý đó, nên câu "chưa tìm thấy" là tự mâu thuẫn.
-- "not_answered": chưa trả lời ý đó, nên câu "chưa tìm thấy" là đúng.
-Trả về JSON gồm ly_do (1 câu ngắn) và verdict."""
+Nhiệm vụ: xét riêng ý "{topic}".
+1. bang_chung: chép NGUYÊN VĂN câu trong PHẦN TRẢ LỜI có nêu nội dung trả lời cho ý đó (quy định, con số, mức, điều kiện, thời hạn, ai chịu...). Nếu không có câu nào như vậy, hoặc PHẦN TRẢ LỜI chỉ nói luật không quy định/không đề cập ý đó, để chuỗi rỗng "".
+2. verdict: "answered" nếu bang_chung có nội dung trả lời; "not_answered" nếu bang_chung rỗng.
+Trả về JSON gồm bang_chung và verdict."""
 
 
 def load_items(result_paths: list[str], convs_path: str = _CONVS) -> list[dict]:
@@ -85,7 +89,9 @@ def _unload_all() -> None:
 def ask_judge(model: str, item: dict) -> str:
     res = _ollama({"model": model, "prompt": _PROMPT.format(**item), "format": _SCHEMA, "stream": False,
                    "options": {"temperature": 0, "num_ctx": 4096}, "keep_alive": "10m"})
-    return json.loads(res["response"])["verdict"]
+    out = json.loads(res["response"])
+    # judge noi "answered" ma khong dua duoc bang chung -> khong tin
+    return out["verdict"] if out.get("bang_chung", "").strip() else "not_answered"
 
 
 def run_panel(items: list[dict], judges: list[str], ask=ask_judge, unload=_unload_all) -> dict[str, dict]:
@@ -97,7 +103,9 @@ def run_panel(items: list[dict], judges: list[str], ask=ask_judge, unload=_unloa
                 row = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            cache.setdefault(row["key"], {})[row["judge"]] = row["verdict"]
+            judge, _, ver = row["judge"].partition("|")
+            if ver == _PROMPT_VERSION:
+                cache.setdefault(row["key"], {})[judge] = row["verdict"]
     for judge in judges:
         todo = [it for it in items if judge not in cache.get(it["key"], {})]
         if not todo:
@@ -112,7 +120,8 @@ def run_panel(items: list[dict], judges: list[str], ask=ask_judge, unload=_unloa
                 continue
             cache.setdefault(it["key"], {})[judge] = verdict
             with _CACHE.open("a", encoding="utf-8") as f:
-                f.write(json.dumps({"key": it["key"], "judge": judge, "verdict": verdict}, ensure_ascii=False) + "\n")
+                f.write(json.dumps({"key": it["key"], "judge": f"{judge}|{_PROMPT_VERSION}", "verdict": verdict},
+                                   ensure_ascii=False) + "\n")
     unload()
     return cache
 
@@ -151,6 +160,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", nargs="+", required=True, help="file ket qua eval_answer_quality (.json)")
     ap.add_argument("--judges", default=_DEFAULT_JUDGES)
+    ap.add_argument("--labels", default=_LABELS, help="nhan tham chieu (answered/not_answered/unclear)")
     args = ap.parse_args()
     judges = [j.strip() for j in args.judges.split(",") if j.strip()]
 
@@ -168,6 +178,15 @@ def main() -> None:
         va, vb = [votes[k][a] for k in keys], [votes[k][b] for k in keys]
         agree = sum(x == y for x, y in zip(va, vb))
         print(f"  {a} × {b}: đồng ý {agree}/{len(keys)}, kappa {cohen_kappa(va, vb):.2f}")
+    if Path(args.labels).exists():
+        ref = {lb["key"]: lb["label"] for lb in json.loads(Path(args.labels).read_text(encoding="utf-8"))["labels"]
+               if lb["label"] != "unclear"}
+        print(f"\nKhớp NHÃN THAM CHIẾU ({len(ref)} câu rõ):")
+        for j in judges:
+            hit = [votes[k][j] == v for k, v in ref.items() if j in votes.get(k, {})]
+            print(f"  {j}: {sum(hit)}/{len(hit)}")
+        hit = [gold[k] == v for k, v in ref.items() if k in gold]
+        print(f"  ĐA SỐ hội đồng: {sum(hit)}/{len(hit)}")
     print("\nNLI so với đa số hội đồng (FP = bỏ nhầm câu từ chối ĐÚNG):")
     table = nli_vs_panel(nli, gold)
     for r in table:
