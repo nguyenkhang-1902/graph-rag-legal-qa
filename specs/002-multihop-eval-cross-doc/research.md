@@ -479,3 +479,22 @@ Bối cảnh: sau khi bỏ từ chối trơn, 7b chuyển sang viết "Chưa tì
 - 💡 Bài học: **judge phải được hiệu chuẩn với nhãn người trước khi tin** (chuẩn ngành: khớp ≥80% với nhãn người). Ở đây chưa model nhỏ nào đạt.
 - Hạ tầng giữ lại: `app/serving/refusal_check.py` (cờ `REFUSAL_NLI_ENABLED`, **mặc định TẮT**), `scripts/judge_refusals.py` (hội đồng chạy tuần tự theo model, có cache).
 - 🔜 Hướng: (1) xử lý tận gốc bằng **tách câu hỏi nhiều ý** (mỗi ý trả lời riêng → từ chối chỉ gắn đúng ý thiếu); (2) nếu vẫn cần judge: prompt "trích câu làm bằng chứng trước, rồi mới phán", thử model tiếng Việt (Vi-Qwen2-7B-RAG, SeaLLM-7B-v2), đo lại trên nhãn đã duyệt.
+
+#### Lần 2 — prompt judge v2 + thêm 2 model tiếng Việt (2026-12-13)
+Prompt v2: **không nhắc câu từ chối** trong đề (v1 "mồi" judge đồng tình) + **trích câu bằng chứng trước rồi mới phán** (không trích được → tính "chưa trả lời").
+
+| Judge | Khớp nhãn tham chiếu (23) |
+|---|---|
+| **gemma3:4b** | **19 (83%)** |
+| **Vi-Qwen2-7B-RAG** (AITeamVN, Q4_K_M) | **19 (83%)** |
+| qwen2.5:7b | 15 |
+| llama3.1:8b | 12 |
+| SeaLLM-7B-v2 | 12 (đồng ý với judge khác ~ngẫu nhiên, kappa ≈ 0) |
+| Đa số 5 judge | 17 |
+| Đa số gemma + qwen + Vi-Qwen2 | 18 |
+| **gemma + Vi-Qwen2 CÙNG kết luận** | đồng ý 19/23, khi đồng ý đúng **17/19 (89%)** |
+
+- ✅ Prompt quan trọng hơn số lượng judge: cùng gemma 13 → 19 chỉ nhờ đổi prompt.
+- 💡 Judge yếu kéo đa số xuống → **ít mà tốt > nhiều mà nhiễu**. Cấu hình chọn: **cặp gemma3:4b + Vi-Qwen2-7B-RAG, chỉ tin khi cả 2 cùng kết luận; bất đồng → "không rõ", để người soát** (agreement-gated).
+- ⚠️ Mẫu nhỏ (23 câu, ±~15 điểm) và nhãn tham chiếu do Claude gán, **chưa người duyệt** → cần duyệt nhãn + mở rộng ≥50 câu trước khi dùng con số này để ra quyết định.
+- ❌ NLI so với đa số mới: precision ~60% → vẫn KHÔNG bật lúc chạy thật.
