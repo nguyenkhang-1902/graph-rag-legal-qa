@@ -445,3 +445,20 @@ HT25–HT69 do AI ngoài soạn theo `prompt_soan_hoi_thoai_dai_mo_rong.md`, đ�
 - ⚠️ **Văn bản sửa đổi kiểu "Điều 1" (51-2024-qh15, Luật BHYT sửa đổi)**: 23 gold, retrieval 43%, trích **4%**. Cả luật sửa đổi nằm trong 1 Điều 1 dài → chunk loãng, LLM trích theo số điều được sửa ("Điều 22 Luật BHYT") nên chấm theo id `dieu-1` gần như luôn trượt. Vừa lỗi retrieval vừa lỗi cách chấm.
 - Văn bản mới: Luật Công đoàn 50-2024 tốt nhất (ctx 95%, trích 90%); thuế 253-2026 ctx 74% / trích 63%; Luật Thuế TNCN 109-2025 ctx 75% / trích 44%; Luật Việc làm 74-2025 ctx 86% / trích 55%.
 - 🔜 Thứ tự sửa đề xuất: (1) hậu xử lý bỏ câu từ chối khi đã có trích dẫn — rẻ, ảnh hưởng 57 câu; (2) condense giữ diện pháp lý; (3) tách luật sửa đổi Điều 1 theo khoản/điều được sửa.
+
+### 🔧 Sửa câu từ chối thừa (2026-12-13, commit `bfbec94`)
+- Hậu xử lý `_drop_bare_refusal`: bỏ dòng "Chưa tìm thấy…" **trơn** khi câu trả lời đã có [N]. **Giữ**: từ chối toàn phần; từ chối có nêu ý thiếu ("… về <ý>") — câu hỏi 2–3 ý mà 1 ý không có căn cứ; từ chối ngay sau tiêu đề ý ("2. Về ký quỹ:").
+- Prompt quy tắc 4: thiếu căn cứ 1 phần → viết "{từ chối} về <phần đó>" tại phần đó, không gắn dòng trơn ở cuối.
+- Eval lại 95 lượt (nhóm nhiều ý + mọi lượt từng có câu từ chối) + 8 ngoài phạm vi, ~1h40:
+
+| | Trước | Sau |
+|---|---|---|
+| Câu chứa cụm từ chối | 69 | **29** |
+| — từ chối trơn chêm sau câu đã trích dẫn | 45 | **0** |
+| — từ chối có nêu ý thiếu ("về …") | 12 | 21 |
+| — từ chối toàn phần | 12 | 7 |
+| Trích ĐỦ gold | 39/95 | 44/95 (+5, sát ngưỡng nhiễu) |
+| Ngoài phạm vi từ chối đúng | 8/8 | 8/8 |
+
+- ⚠️ Mặt trái: 7b chuyển một phần dòng trơn thành "về <ý>" kể cả khi ý đó **đã trả lời** (vd HT57#4 vừa nêu "05 lần, mỗi lần ≤02 ngày" rồi lại "chưa tìm thấy về thời gian nghỉ mỗi lần khám thai"; HT31#4 tương tự). Theo nguyên tắc giữ mọi từ chối có nêu ý thiếu nên không lọc bằng regex được. 🔜 Hướng nếu cần: kiểm tra mâu thuẫn bằng 1 lượt LLM/NLI nhỏ — chưa làm.
+- 2 lượt chuyển sang từ chối toàn phần (HT17#3, HT51#1) nhưng tổng từ chối toàn phần giảm 12 → 7.
