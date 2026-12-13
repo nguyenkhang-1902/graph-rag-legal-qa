@@ -67,7 +67,7 @@ def looks_multi_part(question: str) -> bool:
     return question.count("?") >= 2 or bool(_CONJ_RE.search(question))
 
 
-def call_ollama_json(prompt: str, schema: dict) -> str:
+def call_ollama_json(prompt: str, schema: dict, timeout: float | None = None) -> str:
     response = httpx.post(
         f"{config.OLLAMA_BASE_URL}/api/generate",
         json={
@@ -77,7 +77,7 @@ def call_ollama_json(prompt: str, schema: dict) -> str:
             "format": schema,
             "options": {"num_ctx": config.OLLAMA_NUM_CTX, "temperature": 0},
         },
-        timeout=config.OLLAMA_TIMEOUT_SECONDS,
+        timeout=timeout or config.OLLAMA_TIMEOUT_SECONDS,
     )
     response.raise_for_status()
     return response.json()["response"]

@@ -902,9 +902,14 @@ def _answer_decomposed(analysis: Analysis, explain_simply: bool, asked: str) -> 
                 "KẾT QUẢ CÁC Ý TRƯỚC (dùng làm dữ kiện):\n" + "\n".join(prior_lines)
                 if analysis.kind == "noi_tiep" and prior_lines else ""
             )
-            part = _answer_part(
-                part_question + profile, explain_simply, config.DECOMPOSE_PART_ARTICLES, prior
-            )
+            try:
+                part = _answer_part(
+                    part_question + profile, explain_simply, config.DECOMPOSE_PART_ARTICLES, prior
+                )
+            except Exception:
+                # 1 y loi khong duoc lam mat cac y da tra loi -> coi nhu tu choi y do.
+                logger.exception("decompose: part %d failed", i)
+                part = None
         if part is None or part.refused:
             body = _DEPENDENT_SKIPPED.format(prev=blocked_by) if blocked_by else _REFUSAL + "."
             if analysis.kind == "noi_tiep" and blocked_by is None:
@@ -932,7 +937,11 @@ def _answer_decomposed(analysis: Analysis, explain_simply: bool, asked: str) -> 
 def _analyze_question(asked: str) -> Analysis | None:
     if not config.DECOMPOSE_ENABLED or not looks_multi_part(asked):
         return None
-    analysis = analyze(asked, call_ollama_json, config.DECOMPOSE_MAX_PARTS)
+    analysis = analyze(
+        asked,
+        lambda prompt, schema: call_ollama_json(prompt, schema, _OLLAMA_TIMEOUT_SECONDS),
+        config.DECOMPOSE_MAX_PARTS,
+    )
     return analysis if analysis and analysis.kind != "don" else None
 
 

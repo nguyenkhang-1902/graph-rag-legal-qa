@@ -835,3 +835,37 @@ def test_chat_skips_analysis_when_disabled_or_prefilter_misses(monkeypatch):
     monkeypatch.setattr(api.config, "DECOMPOSE_ENABLED", True)
     api.chat(api.ChatRequest(question="Nghỉ phép mấy ngày?"))
     assert analyze_calls == []
+
+
+def test_finalize_merges_warnings_once_and_dedups_across_parts():
+    w1 = {"so_hieu": "B", "message": "VB B het hieu luc"}
+    w2 = {"so_hieu": "A", "message": "VB A het hieu luc"}
+    p1, p2 = _part("a"), _part("b", aid="45-2019-qh14_dieu-2")
+    p1.temporal_warnings, p1.ungrounded = [w1], ["30"]
+    p2.temporal_warnings, p2.ungrounded = [w2, w1], ["30", "40"]
+    out = api._finalize([p1, p2], "Tra loi", "Q")
+    assert out["temporal_warnings"] == [w2, w1]  # dedup + sort theo so_hieu
+    assert out["ungrounded_numbers"] == ["30", "40"]
+    assert out["answer"].count("VB A het hieu luc") == 1 and out["answer"].count("VB B het hieu luc") == 1
+    assert out["answer"].count(api._UNGROUNDED_WARNING.format(nums="30, 40")) == 1
+
+
+def test_finalize_refused_all_suppresses_warnings():
+    p = _part(api._REFUSAL, refused=True)
+    p.temporal_warnings, p.ungrounded = [{"so_hieu": "A", "message": "VB A het hieu luc"}], ["30"]
+    out = api._finalize([p], api._REFUSAL, "Q")
+    assert out["answer"] == api._REFUSAL
+
+
+def test_decomposed_part_error_keeps_other_parts(monkeypatch):
+    results = iter([_part("Đáp A"), RuntimeError("ollama timeout")])
+
+    def fake(*a, **k):
+        r = next(results)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+    monkeypatch.setattr(api, "_answer_part", fake)
+    out = api._answer_decomposed(Analysis("doc_lap", ["a?", "b?"], "", False), False, "Q")
+    assert "Đáp A" in out["answer"] and "**2. b?**\n" + api._REFUSAL in out["answer"]
