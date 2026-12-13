@@ -462,3 +462,20 @@ HT25–HT69 do AI ngoài soạn theo `prompt_soan_hoi_thoai_dai_mo_rong.md`, đ�
 
 - ⚠️ Mặt trái: 7b chuyển một phần dòng trơn thành "về <ý>" kể cả khi ý đó **đã trả lời** (vd HT57#4 vừa nêu "05 lần, mỗi lần ≤02 ngày" rồi lại "chưa tìm thấy về thời gian nghỉ mỗi lần khám thai"; HT31#4 tương tự). Theo nguyên tắc giữ mọi từ chối có nêu ý thiếu nên không lọc bằng regex được. 🔜 Hướng nếu cần: kiểm tra mâu thuẫn bằng 1 lượt LLM/NLI nhỏ — chưa làm.
 - 2 lượt chuyển sang từ chối toàn phần (HT17#3, HT51#1) nhưng tổng từ chối toàn phần giảm 12 → 7.
+
+### ⚖️ Kiểm tra câu từ chối "về <ý>" tự mâu thuẫn: NLI + hội đồng judge (2026-12-13) — ❌ CHƯA DÙNG ĐƯỢC
+Bối cảnh: sau khi bỏ từ chối trơn, 7b chuyển sang viết "Chưa tìm thấy … về <ý>" kể cả khi ý đó vừa được trả lời. Thử 2 cách tự động phát hiện trên 31 câu (lấy từ 2 lần eval trước), so với nhãn tham chiếu `data/eval/refusal_judge_labels.json` (Claude gán nháp, 23 câu rõ: 13 tự mâu thuẫn / 10 từ chối đúng / 8 không rõ — ⏸️ chờ người duyệt).
+
+| Cách | Khớp nhãn tham chiếu (23 câu) |
+|---|---|
+| NLI mDeBERTa-xnli, hypothesis "Có quy định về <ý>." (ngưỡng 0,5 / 0,7 / 0,9) | 10 / 11 / 10 |
+| gemma3:4b | 13 |
+| llama3.1:8b | 10 |
+| qwen2.5:7b | 11 |
+| Đa số 3 judge | 11 |
+
+- ❌ Tất cả ≈ **tung đồng xu** (~50%). Hội đồng nghiêng hẳn về "chưa trả lời" (đa số 29/31), kappa giữa các cặp judge 0,00–0,13 → các judge KHÔNG cung cấp thông tin (đồng ý cao chỉ vì cùng mặc định 1 nhãn).
+- ❌ NLI không phân biệt được "đoạn trên nói X" với "đoạn trên nói *không có quy định về* X" — cả hai đều cho entailment cao (vd HT37#5 0,99 dù là từ chối đúng). Phủ định tiếng Việt + hypothesis quá chung.
+- 💡 Bài học: **judge phải được hiệu chuẩn với nhãn người trước khi tin** (chuẩn ngành: khớp ≥80% với nhãn người). Ở đây chưa model nhỏ nào đạt.
+- Hạ tầng giữ lại: `app/serving/refusal_check.py` (cờ `REFUSAL_NLI_ENABLED`, **mặc định TẮT**), `scripts/judge_refusals.py` (hội đồng chạy tuần tự theo model, có cache).
+- 🔜 Hướng: (1) xử lý tận gốc bằng **tách câu hỏi nhiều ý** (mỗi ý trả lời riêng → từ chối chỉ gắn đúng ý thiếu); (2) nếu vẫn cần judge: prompt "trích câu làm bằng chứng trước, rồi mới phán", thử model tiếng Việt (Vi-Qwen2-7B-RAG, SeaLLM-7B-v2), đo lại trên nhãn đã duyệt.

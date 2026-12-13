@@ -50,6 +50,7 @@ from app.serving.evidence import (
 )
 from app.serving.calculators import route_calculation
 from app.serving.grounding import ungrounded_numbers
+from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
 from app.retrieval.lay_terms import expand_lay_terms, lay_legal_terms
@@ -766,6 +767,8 @@ def chat(request: ChatRequest) -> dict:
 
     # (2) Tu choi SACH: cat bo phan bia sau dong tu choi.
     answer = _drop_bare_refusal(_strip_refusal_citations(_truncate_at_refusal(answer)))
+    if config.REFUSAL_NLI_ENABLED and answer != _REFUSAL:
+        answer = drop_answered_refusals(answer)
     refused = answer == _REFUSAL
 
     # Hau kiem so lieu tren answer THO (con [N], truoc khi viet lai citation).

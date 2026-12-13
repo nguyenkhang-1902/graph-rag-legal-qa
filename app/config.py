@@ -88,6 +88,14 @@ RERANKER_MAX_LENGTH: int = int(os.getenv("RERANKER_MAX_LENGTH", "1024"))
 # du lua chon truoc khi cat).
 RERANK_FETCH_K: int = int(os.getenv("RERANK_FETCH_K", "15"))
 
+# --- Kiem tra cau tu choi "Chua tim thay ... ve <y>" tu mau thuan (NLI) ---
+# 7b hay tra loi 1 y roi lai noi "chua tim thay quy dinh ve <chinh y do>". Model NLI
+# nho (CPU, <1s) xem phan tra loi phia tren da noi ve <y> chua -> roi thi bo cau tu choi.
+# Mac dinh OFF cho toi khi hoi dong judge xac nhan do chinh xac (scripts/judge_refusals.py).
+REFUSAL_NLI_ENABLED: bool = os.getenv("REFUSAL_NLI_ENABLED", "false").lower() == "true"
+REFUSAL_NLI_MODEL: str = os.getenv("REFUSAL_NLI_MODEL", "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7")
+REFUSAL_NLI_THRESHOLD: float = float(os.getenv("REFUSAL_NLI_THRESHOLD", "0.5"))
+
 # --- HyDE (Hypothetical Document Embeddings) ---
 # Sinh câu trả lời giả định (văn phong luật) rồi ghép vào câu hỏi trước khi
 # embed, để thu hẹp khoảng cách từ vựng câu-hỏi-đời-thường vs văn-bản-luật.
