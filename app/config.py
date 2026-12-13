@@ -96,6 +96,13 @@ REFUSAL_NLI_ENABLED: bool = os.getenv("REFUSAL_NLI_ENABLED", "false").lower() ==
 REFUSAL_NLI_MODEL: str = os.getenv("REFUSAL_NLI_MODEL", "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7")
 REFUSAL_NLI_THRESHOLD: float = float(os.getenv("REFUSAL_NLI_THRESHOLD", "0.5"))
 
+# --- Tach cau hoi nhieu y (specs/003) ---
+# Bo loc re nghi nhieu y -> 1 loi goi LLM JSON phan loai don/doc_lap/noi_tiep
+# -> moi y chay pipeline rieng voi ngu canh nho hon. OFF toi khi eval A/B dat.
+DECOMPOSE_ENABLED: bool = os.getenv("DECOMPOSE_ENABLED", "false").lower() == "true"
+DECOMPOSE_PART_ARTICLES: int = int(os.getenv("DECOMPOSE_PART_ARTICLES", "5"))
+DECOMPOSE_MAX_PARTS: int = int(os.getenv("DECOMPOSE_MAX_PARTS", "4"))
+
 # --- HyDE (Hypothetical Document Embeddings) ---
 # Sinh câu trả lời giả định (văn phong luật) rồi ghép vào câu hỏi trước khi
 # embed, để thu hẹp khoảng cách từ vựng câu-hỏi-đời-thường vs văn-bản-luật.

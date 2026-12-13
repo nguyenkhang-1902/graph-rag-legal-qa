@@ -41,3 +41,4 @@ scripts/.poc_*
 scripts/.eval_answer_quality.json
 scripts/.eval_answer_quality.cache.jsonl
 scripts/.judge_refusals*
+scripts/.eval_router.json

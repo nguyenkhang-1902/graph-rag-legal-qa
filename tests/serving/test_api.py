@@ -736,3 +736,102 @@ def test_condense_marker_o_dong_sau_khong_tinh_la_giai_thich_lai(monkeypatch):
     monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value=out))
     history = [api.ChatTurn(role="user", content="Thử việc bao lâu?")]
     assert api._condense_question("lương thì sao?", history) == ("Lương thử việc được trả bao nhiêu?", False)
+
+
+# --- specs/003: tach cau hoi nhieu y ----------------------------------------
+
+from app.serving.decompose import Analysis  # noqa: E402
+
+
+def _part(answer, refused=False, aid="45-2019-qh14_dieu-1"):
+    ctx = api._ArticleContext(article_id=aid, is_external=False, content="x", is_preview=False)
+    return api._PartAnswer(
+        answer=answer, refused=refused, cited_article_ids=[] if refused else [aid],
+        ranked_ids=[aid], contexts={aid: ctx}, entry_point_ids={aid}, edges=[],
+        context_doc_ids={aid.split("_dieu-")[0]}, temporal_warnings=[], ungrounded=[],
+        bogus_refs=[], calc_text=None,
+    )
+
+
+def _fake_parts(monkeypatch, results):
+    calls = []
+
+    def fake(asked, explain_simply=False, max_articles=None, prior=""):
+        calls.append({"asked": asked, "max_articles": max_articles, "prior": prior})
+        return results[len(calls) - 1]
+
+    monkeypatch.setattr(api, "_answer_part", fake)
+    return calls
+
+
+def test_decomposed_independent_parts_are_sectioned_and_merged(monkeypatch):
+    calls = _fake_parts(monkeypatch, [_part("Đáp A"), _part("Đáp B", aid="45-2019-qh14_dieu-2")])
+    analysis = Analysis("doc_lap", ["Ý một?", "Ý hai?"], "nữ, 30 tuổi", False)
+    out = api._answer_decomposed(analysis, False, "Câu gốc")
+    assert out["answer"].startswith("**1. Ý một?**\nĐáp A\n\n**2. Ý hai?**\nĐáp B")
+    assert out["cited_article_ids"] == ["45-2019-qh14_dieu-1", "45-2019-qh14_dieu-2"]
+    assert [c["article_id"] for c in out["citation_path"]] == out["cited_article_ids"]
+    assert out["parts"] == [{"y": "Ý một?", "loai": "doc_lap"}, {"y": "Ý hai?", "loai": "doc_lap"}]
+    assert all(c["max_articles"] == api.config.DECOMPOSE_PART_ARTICLES and c["prior"] == "" for c in calls)
+    assert "nữ, 30 tuổi" in calls[0]["asked"]
+
+
+def test_decomposed_refusal_stays_in_its_own_section(monkeypatch):
+    _fake_parts(monkeypatch, [_part("Đáp A"), _part(api._REFUSAL, refused=True)])
+    out = api._answer_decomposed(Analysis("doc_lap", ["Ý một?", "Ý hai?"], "", False), False, "Q")
+    assert "**2. Ý hai?**\n" + api._REFUSAL in out["answer"]
+    assert out["answer"].count(api._REFUSAL) == 1 and "Đáp A" in out["answer"]
+
+
+def test_decomposed_all_refused_or_not_found(monkeypatch):
+    _fake_parts(monkeypatch, [_part(api._REFUSAL, refused=True), None])
+    out = api._answer_decomposed(Analysis("doc_lap", ["a?", "b?"], "", False), False, "Q")
+    assert out["answer"] == api._REFUSAL
+    _fake_parts(monkeypatch, [None, None])
+    assert api._answer_decomposed(Analysis("doc_lap", ["a?", "b?"], "", False), False, "Q") is None
+
+
+def test_decomposed_chained_passes_prior_and_stops_after_refusal(monkeypatch):
+    calls = _fake_parts(monkeypatch, [_part("Nghỉ hưu ở 61 tuổi"), _part("Tỷ lệ 65%")])
+    api._answer_decomposed(Analysis("noi_tiep", ["Tuổi hưu?", "Tỷ lệ?"], "", False), False, "Q")
+    assert calls[0]["prior"] == "" and "Nghỉ hưu ở 61 tuổi" in calls[1]["prior"]
+
+    calls = _fake_parts(monkeypatch, [_part("Đáp A"), _part(api._REFUSAL, refused=True)])
+    chain = Analysis("noi_tiep", ["A?", "Tuổi hưu?", "Tỷ lệ?"], "", False)
+    out = api._answer_decomposed(chain, False, "Q")
+    assert len(calls) == 2
+    assert "**3. Tỷ lệ?**\nKhông xác định được vì thiếu căn cứ cho ý: Tuổi hưu?" in out["answer"]
+
+    # Ca chuoi khong y nao tra loi duoc -> tu choi 1 dong nhu luong cu (giu ngoai pham vi).
+    _fake_parts(monkeypatch, [_part(api._REFUSAL, refused=True)])
+    out = api._answer_decomposed(Analysis("noi_tiep", ["A?", "B?"], "", False), False, "Q")
+    assert out["answer"] == api._REFUSAL
+
+
+def test_decomposed_overflow_note(monkeypatch):
+    _fake_parts(monkeypatch, [_part("A"), _part("B")])
+    out = api._answer_decomposed(Analysis("doc_lap", ["a?", "b?"], "", True), False, "Q")
+    assert "nhiều hơn 2 ý" in out["answer"]
+
+
+@pytest.mark.parametrize("analysis", [None, Analysis("don", ["q"], "", False)])
+def test_chat_falls_back_to_single_flow(monkeypatch, analysis):
+    monkeypatch.setattr(api.config, "DECOMPOSE_ENABLED", True)
+    monkeypatch.setattr(api, "_condense_question", lambda q, h: (q, False))
+    monkeypatch.setattr(api, "analyze", lambda q, call, max_parts: analysis)
+    calls = _fake_parts(monkeypatch, [_part("Một ý")])
+    out = api.chat(api.ChatRequest(question="A và B?"))
+    assert out["answer"] == "Một ý" and "parts" not in out
+    assert calls == [{"asked": "A và B?", "max_articles": None, "prior": ""}]
+
+
+def test_chat_skips_analysis_when_disabled_or_prefilter_misses(monkeypatch):
+    monkeypatch.setattr(api, "_condense_question", lambda q, h: (q, False))
+    analyze_calls = []
+    monkeypatch.setattr(api, "analyze", lambda *a: analyze_calls.append(a))
+    _fake_parts(monkeypatch, [_part("x"), _part("y")])
+    monkeypatch.setattr(api.config, "DECOMPOSE_ENABLED", False)
+    api.chat(api.ChatRequest(question="A và B?"))
+    monkeypatch.setattr(api.config, "DECOMPOSE_ENABLED", True)
+    api.chat(api.ChatRequest(question="Nghỉ phép mấy ngày?"))
+    assert analyze_calls == []

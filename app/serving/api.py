@@ -49,6 +49,7 @@ from app.serving.evidence import (
     evidence_label,
 )
 from app.serving.calculators import route_calculation
+from app.serving.decompose import Analysis, analyze, call_ollama_json, looks_multi_part
 from app.serving.grounding import ungrounded_numbers
 from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
@@ -677,22 +678,37 @@ def _require_token(authorization: str | None = Header(default=None)) -> None:
         raise HTTPException(status_code=401, detail="Token không hợp lệ.")
 
 
-@app.post("/chat", dependencies=[Depends(_require_token)])
-def chat(request: ChatRequest) -> dict:
-    """POST /chat (spec.md FR-006, User Story 1): tra loi cau hoi phap luat
-    tieng Viet, kem citation path (danh sach Article da dung + relationship
-    da traverse) de con nguoi kiem chung duoc.
+@dataclass
+class _PartAnswer:
+    """Ket qua pipeline cho MOT cau hoi (hoac mot y), chua gan canh bao."""
 
-    Khong co entry point nao tim duoc -> tra ve som (HTTP 200, answer giai
-    thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
-    gi de traverse/tra loi tu)."""
+    answer: str
+    refused: bool
+    cited_article_ids: list[str]
+    ranked_ids: list[str]
+    contexts: dict[str, _ArticleContext]
+    entry_point_ids: set[str]
+    edges: list
+    context_doc_ids: set[str]
+    temporal_warnings: list[dict]
+    ungrounded: list[str]
+    bogus_refs: list[int]
+    calc_text: str | None
+
+
+def _answer_part(
+    asked: str, explain_simply: bool = False, max_articles: int | None = None, prior: str = ""
+) -> _PartAnswer | None:
+    """Retrieval -> sinh -> hau xu ly tu choi -> resolve citation cho MOT cau
+    hoi. None = khong tim duoc entry point nao. `prior`: ket qua cac y truoc
+    (luong noi tiep) - chi dua vao prompt, khong dua vao retrieval."""
+    max_articles = max_articles or config.MAX_CONTEXT_ARTICLES
     # Khi rerank: fetch RONG hon (RERANK_FETCH_K) de cross-encoder co du ung
-    # vien cham diem lai truoc khi cat MAX_CONTEXT_ARTICLES.
-    # Khong rerank: van fetch RONG bang so dieu se giu (MAX_CONTEXT_ARTICLES),
+    # vien cham diem lai truoc khi cat max_articles.
+    # Khong rerank: van fetch RONG bang so dieu se giu (max_articles),
     # khong phai 5 - de du gold dense lot vao ngu canh (loi that: 5 qua it).
-    _entry_top_k = config.RERANK_FETCH_K if config.RERANK_ENABLED else config.MAX_CONTEXT_ARTICLES
+    _entry_top_k = config.RERANK_FETCH_K if config.RERANK_ENABLED else max_articles
     # Bac cau tu vung loi thuong -> thuat ngu luat cho CA retrieval, rerank, prompt.
-    asked, explain_simply = _condense_question(request.question, request.history)
     question = expand_lay_terms(asked)
     entry_points = find_entry_points(_hyde_query(question), top_k=_entry_top_k)
     legal_terms = lay_legal_terms(asked)
@@ -703,18 +719,7 @@ def chat(request: ChatRequest) -> dict:
             entry_points, find_entry_points("; ".join(legal_terms), top_k=_entry_top_k), _entry_top_k
         )
     if not entry_points:
-        return {
-            "answer": _NOT_FOUND_ANSWER,
-            "cited_article_ids": [],
-            "citation_path": [],
-            "edges_used": [],
-            "hallucinated_citations": [],
-            "temporal_warnings": [],
-            "ungrounded_numbers": [],
-            "evidence_label": CHUA_DU_CAN_CU,
-            "evidence_label_text": LABEL_TEXT[CHUA_DU_CAN_CU],
-            "standalone_question": asked,
-        }
+        return None
 
     # Cau can TINH (thue, tuoi huu): code tinh, LLM chi dien giai (7b tinh sai).
     calc = route_calculation(asked)
@@ -726,34 +731,21 @@ def chat(request: ChatRequest) -> dict:
 
     with Neo4jClient() as client:
         traversal_result = traverse(client, sorted(entry_point_ids))
-        # T028: xep hang roi CAT o config.MAX_CONTEXT_ARTICLES.
-        # Sau khi them vector cap Khoan, so ung vien trung binh tang 6.0 ->
-        # 17.1 Article/cau hoi; do that tren 793 cau Zalo gold cho thay recall
-        # BAO HOA o muc cat 10 (75.4% tu k=10 tro len), nen cat o day khong mat
-        # gi ve recall ma giam 41% ngu canh dua cho LLM.
-        # Cat theo THU TU XEP HANG, khong theo chu cai: entry point (co diem
-        # similarity that) truoc, roi Article traversal theo thu tu xuat hien.
-        # Khi rerank: lay pool rong (RERANK_FETCH_K) roi cross-encoder cham
-        # diem lai -> cat MAX_CONTEXT_ARTICLES; nguoc lai cat thang nhu cu.
-        _pool_limit = (
-            config.RERANK_FETCH_K
-            if config.RERANK_ENABLED
-            else config.MAX_CONTEXT_ARTICLES
-        )
-        ranked_pool = rank_article_ids(
-            ranked_entry_ids, traversal_result, limit=_pool_limit
-        )
+        # T028: xep hang roi CAT o max_articles (recall bao hoa o muc cat 10,
+        # do tren 793 cau Zalo gold). Cat theo THU TU XEP HANG: entry point
+        # truoc, roi Article traversal. Khi rerank: lay pool rong
+        # (RERANK_FETCH_K) roi cross-encoder cham diem lai -> cat max_articles.
+        _pool_limit = config.RERANK_FETCH_K if config.RERANK_ENABLED else max_articles
+        ranked_pool = rank_article_ids(ranked_entry_ids, traversal_result, limit=_pool_limit)
         texts = embedder.get_texts(ranked_pool)
         if config.RERANK_ENABLED:
-            ranked_ids = rerank_ids(
-                question, ranked_pool, texts, config.MAX_CONTEXT_ARTICLES
-            )
+            ranked_ids = rerank_ids(question, ranked_pool, texts, max_articles)
         else:
             ranked_ids = ranked_pool
         if calc:
             # Dieu luat lam can cu cho phep tinh PHAI co trong ngu canh de LLM trich.
             sources = calc.source_article_ids
-            ranked_ids = (sources + [i for i in ranked_ids if i not in sources])[: config.MAX_CONTEXT_ARTICLES]
+            ranked_ids = (sources + [i for i in ranked_ids if i not in sources])[:max_articles]
             texts = {**texts, **embedder.get_texts([i for i in sources if i not in texts])}
         contexts = _classify_articles(client, set(ranked_ids), texts)
         # Temporal Resolver (GD2): soat hieu luc cac van ban trong ngu canh -
@@ -762,7 +754,8 @@ def chat(request: ChatRequest) -> dict:
         temporal_warnings = _temporal_warnings(client, context_doc_ids, _today())
 
     calc_text = calc.text if calc else None
-    prompt = _build_prompt(question, contexts, ranked_ids, calc_text, explain_simply)
+    prompt_question = f"{question}\n{prior}" if prior else question
+    prompt = _build_prompt(prompt_question, contexts, ranked_ids, calc_text, explain_simply)
     answer = _call_ollama(prompt)
 
     # (2) Tu choi SACH: cat bo phan bia sau dong tu choi.
@@ -779,6 +772,34 @@ def chat(request: ChatRequest) -> dict:
 
     # (1) Map [N] -> article_id + viet lai [N] thanh "(Dieu X, doc)".
     cited_article_ids, answer = _resolve_citations(answer, ranked_ids)
+    return _PartAnswer(
+        answer=answer, refused=refused, cited_article_ids=cited_article_ids,
+        ranked_ids=ranked_ids, contexts=contexts, entry_point_ids=entry_point_ids,
+        edges=traversal_result.edges, context_doc_ids=context_doc_ids,
+        temporal_warnings=temporal_warnings, ungrounded=ungrounded,
+        bogus_refs=bogus_refs, calc_text=calc_text,
+    )
+
+
+def _unique(items) -> list:
+    out = []
+    for item in items:
+        if item not in out:
+            out.append(item)
+    return out
+
+
+def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
+    """Gan canh bao (1 lan cho ca cau tra loi) + nhan can cu + dung response.
+    Nhieu phan -> trich dan/ngu canh/canh bao la HOP cac phan."""
+    refused = all(p.refused for p in parts)
+    entry_point_ids = set().union(*(p.entry_point_ids for p in parts))
+    context_doc_ids = set().union(*(p.context_doc_ids for p in parts))
+    ungrounded = _unique(n for p in parts for n in p.ungrounded)
+    bogus_refs = _unique(n for p in parts for n in p.bogus_refs)
+    temporal_warnings = sorted(
+        _unique(w for p in parts for w in p.temporal_warnings), key=lambda w: w["so_hieu"]
+    )
 
     # Guardrail: bat slug LLM lo go (ngoai [N]) ma khong co trong ngu canh.
     answer, hallucinated = _guard_hallucinated_citations(answer, context_doc_ids)
@@ -792,26 +813,31 @@ def chat(request: ChatRequest) -> dict:
             lines="\n".join(f"- {w['message']}" for w in temporal_warnings)
         )
 
-    citation_path = [
+    # Theo THU TU XEP HANG (khong phai sorted() theo chu cai): entry point
+    # truoc roi Article traversal - de nguoi doc thay dung thu tu uu tien
+    # ma he thong da dung, va de khop voi thu tu trong prompt.
+    citation_path = _unique(
         {
             "article_id": article_id,
             "is_entry_point": article_id in entry_point_ids,
-            "is_external": contexts[article_id].is_external,
-            "is_preview": contexts[article_id].is_preview,
+            "is_external": p.contexts[article_id].is_external,
+            "is_preview": p.contexts[article_id].is_preview,
         }
-        # Theo THU TU XEP HANG (khong phai sorted() theo chu cai): entry point
-        # truoc roi Article traversal - de nguoi doc thay dung thu tu uu tien
-        # ma he thong da dung, va de khop voi thu tu trong prompt.
-        for article_id in ranked_ids
-    ]
+        for p in parts
+        for article_id in p.ranked_ids
+    )
     edges_used = [
         {
             "from_article_id": edge.from_article_id,
             "to_id": edge.to_id,
             "relationship_type": edge.relationship_type,
         }
-        for edge in traversal_result.edges
+        for p in parts
+        for edge in p.edges
     ]
+    if len(parts) > 1:
+        edges_used = _unique(edges_used)
+    cited_article_ids = _unique(a for p in parts for a in p.cited_article_ids)
 
     # Nhan can cu (muon tu NK support): muc yeu nhat trong cac tin hieu tren.
     label = evidence_label(
@@ -824,6 +850,7 @@ def chat(request: ChatRequest) -> dict:
     if bogus_refs:  # dau ra hong -> khong bao gio xanh/vang
         label = CHUA_DU_CAN_CU
 
+    calc_texts = [p.calc_text for p in parts if p.calc_text]
     return {
         "answer": answer,
         "cited_article_ids": cited_article_ids,
@@ -834,6 +861,99 @@ def chat(request: ChatRequest) -> dict:
         "ungrounded_numbers": ungrounded,
         "evidence_label": label,
         "evidence_label_text": LABEL_TEXT[label],
-        "calculation": calc_text,
+        "calculation": "\n\n".join(calc_texts) or None,
         "standalone_question": asked,
     }
+
+
+def _not_found_response(asked: str) -> dict:
+    return {
+        "answer": _NOT_FOUND_ANSWER,
+        "cited_article_ids": [],
+        "citation_path": [],
+        "edges_used": [],
+        "hallucinated_citations": [],
+        "temporal_warnings": [],
+        "ungrounded_numbers": [],
+        "evidence_label": CHUA_DU_CAN_CU,
+        "evidence_label_text": LABEL_TEXT[CHUA_DU_CAN_CU],
+        "standalone_question": asked,
+    }
+
+
+_PRIOR_CHARS = 400  # tom tat y truoc dua sang y sau (luong noi tiep)
+_OVERFLOW_NOTE = "\n\n_Câu hỏi có nhiều hơn {n} ý — vui lòng hỏi tiếp phần còn lại._"
+_DEPENDENT_SKIPPED = "Không xác định được vì thiếu căn cứ cho ý: {prev}"
+
+
+def _answer_decomposed(analysis: Analysis, explain_simply: bool, asked: str) -> dict | None:
+    """Moi y chay pipeline rieng (ngu canh nho hon), ghep thanh cac phan
+    "**N. <y>**". None = khong y nao tim duoc entry point (caller tra not-found).
+    Noi tiep: y truoc tu choi -> cac y sau khong doan (spec US2 AS2)."""
+    profile = f" (Hoàn cảnh người hỏi: {analysis.profile})" if analysis.profile else ""
+    parts: list[_PartAnswer] = []
+    sections: list[str] = []
+    prior_lines: list[str] = []
+    blocked_by = None
+    for i, part_question in enumerate(analysis.parts, 1):
+        part = None
+        if blocked_by is None:
+            prior = (
+                "KẾT QUẢ CÁC Ý TRƯỚC (dùng làm dữ kiện):\n" + "\n".join(prior_lines)
+                if analysis.kind == "noi_tiep" and prior_lines else ""
+            )
+            part = _answer_part(
+                part_question + profile, explain_simply, config.DECOMPOSE_PART_ARTICLES, prior
+            )
+        if part is None or part.refused:
+            body = _DEPENDENT_SKIPPED.format(prev=blocked_by) if blocked_by else _REFUSAL + "."
+            if analysis.kind == "noi_tiep" and blocked_by is None:
+                blocked_by = part_question
+        else:
+            body = part.answer
+            prior_lines.append(f"- {part_question} -> {' '.join(body.split())[:_PRIOR_CHARS]}")
+        if part is not None:
+            parts.append(part)
+        sections.append(f"**{i}. {part_question}**\n{body}")
+
+    if not parts:
+        return None
+    if all(p.refused for p in parts):
+        answer = _REFUSAL
+    else:
+        answer = "\n\n".join(sections)
+        if analysis.overflow:
+            answer += _OVERFLOW_NOTE.format(n=len(analysis.parts))
+    result = _finalize(parts, answer, asked)
+    result["parts"] = [{"y": q, "loai": analysis.kind} for q in analysis.parts]
+    return result
+
+
+def _analyze_question(asked: str) -> Analysis | None:
+    if not config.DECOMPOSE_ENABLED or not looks_multi_part(asked):
+        return None
+    analysis = analyze(asked, call_ollama_json, config.DECOMPOSE_MAX_PARTS)
+    return analysis if analysis and analysis.kind != "don" else None
+
+
+@app.post("/chat", dependencies=[Depends(_require_token)])
+def chat(request: ChatRequest) -> dict:
+    """POST /chat (spec.md FR-006, User Story 1): tra loi cau hoi phap luat
+    tieng Viet, kem citation path (danh sach Article da dung + relationship
+    da traverse) de con nguoi kiem chung duoc.
+
+    Cau nhieu y (specs/003, cờ DECOMPOSE_ENABLED) -> tach va tra loi tung y;
+    moi loi o buoc tach -> luong 1 y.
+
+    Khong co entry point nao tim duoc -> tra ve som (HTTP 200, answer giai
+    thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
+    gi de traverse/tra loi tu)."""
+    asked, explain_simply = _condense_question(request.question, request.history)
+    analysis = _analyze_question(asked)
+    if analysis:
+        result = _answer_decomposed(analysis, explain_simply, asked)
+        return result or _not_found_response(asked)
+    part = _answer_part(asked, explain_simply)
+    if part is None:
+        return _not_found_response(asked)
+    return _finalize([part], part.answer, asked)
