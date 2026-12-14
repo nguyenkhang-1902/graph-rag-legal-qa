@@ -42,7 +42,7 @@ from pathlib import Path
 from playwright.sync_api import TimeoutError as PWTimeout
 from playwright.sync_api import sync_playwright
 
-from app.extraction.doc_identity import build_doc_identity
+from app.extraction.doc_identity import _SO_HIEU_SLUG_RE, build_doc_identity, so_hieu_from_slug  # noqa: F401
 from app.extraction.vbpl_parser import _strip_page_chrome, parse_vbpl_content
 from app.graph_store.neo4j_client import Neo4jClient
 from app.graph_store.upsert import upsert_document
@@ -214,25 +214,6 @@ def _slug_from_url(url: str) -> str:
     # nhan ~230 ky tu) -> vuot MAX_PATH ~260 cua Windows khi ghep vao out_dir.
     # Cat con 100 ky tu (van du phan biet trong danh muc BHXH nho).
     return slug[:100]
-
-
-# "-so-{N}-{YYYY}-{ma}" trong slug URL (ma = "qh15"/"nd-cp"/"tt-byt"/
-# "vbhn-vpqh"...). Van ban hop nhat co 2 cum (vd "so-19-vbhn-vpqh-2026" roi
-# "so-41-2024-qh15") -> cum "19-vbhn" khong khop "\d{4}" ke sau nen chi cum
-# luat nen (41-2024-qh15) khop; lay match CUOI cho chac.
-_SO_HIEU_SLUG_RE = re.compile(r"-so-(\d+)-(\d{4})-(qh\d+|[a-z]+-[a-z]+)")
-
-
-def so_hieu_from_slug(slug: str) -> tuple[str, str, str] | None:
-    """Rut (so, nam, ma_hieu) AUTHORITATIVE tu URL slug curated. Danh muc
-    BHXH_CORPUS_URLS do nguoi chon chu dich, slug luon mang so hieu that cua
-    van ban -> dang tin hon doan tu body (co the vo nham so hieu van ban
-    DUOC DAN CHIEU) hoac tab Thuoc tinh (co the crawl rong). Tra None neu
-    slug khong theo khuon (de caller fallback ve parse body)."""
-    matches = list(_SO_HIEU_SLUG_RE.finditer(slug))
-    if not matches:
-        return None
-    return matches[-1].groups()
 
 
 def fetch_bhxh_corpus(urls: list[str], out_dir: str | Path) -> list[Path]:

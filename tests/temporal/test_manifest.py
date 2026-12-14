@@ -30,3 +30,14 @@ def test_repo_manifest_loads():
 def test_repo_manifest_flags_law_53_as_delegating_repeal_to_government():
     flagged = [e.url for e in load_manifest() if e.bai_bo_giao_chinh_phu]
     assert len(flagged) == 1 and "so-53-2026-qh16" in flagged[0]
+
+
+def test_repeal_to_gov_ids_real_manifest():
+    from app.temporal.manifest import repeal_to_gov_ids
+    assert repeal_to_gov_ids() == {"53-2026-qh16"}
+
+
+def test_repeal_to_gov_ids_unparsable_url_raises():
+    from app.temporal.manifest import ManifestEntry, repeal_to_gov_ids
+    with pytest.raises(ValueError, match="https://vbpl.vn/x"):
+        repeal_to_gov_ids([ManifestEntry(url="https://vbpl.vn/x", che_do=[], bai_bo_giao_chinh_phu=True)])

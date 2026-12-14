@@ -81,3 +81,8 @@ def test_upcoming_repeal_delegated_to_government():
 
 def test_no_upcoming_note_when_no_future_change():
     assert upcoming_notes({"x_dieu-3": [OLD, NEW]}, 20261214, set()) == []
+
+
+def test_upcoming_repeal_with_legacy_version_without_dong_boi():
+    note = upcoming_notes({"x_dieu-3": [OLD, CUR]}, 20261214, {"53-2026-qh16"})[0]
+    assert "bãi bỏ" in note and "01/03/2027" in note and "Chính phủ" not in note

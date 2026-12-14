@@ -178,3 +178,22 @@ def identity_from_doc_prefix(doc_prefix: str) -> DocIdentity | None:
     return build_doc_identity(
         match.group("so"), match.group("nam"), match.group("ma_hieu")
     )
+
+
+# "-so-{N}-{YYYY}-{ma}" trong slug URL (ma = "qh15"/"nd-cp"/"tt-byt"/
+# "vbhn-vpqh"...). Van ban hop nhat co 2 cum (vd "so-19-vbhn-vpqh-2026" roi
+# "so-41-2024-qh15") -> cum "19-vbhn" khong khop "\d{4}" ke sau nen chi cum
+# luat nen (41-2024-qh15) khop; lay match CUOI cho chac.
+_SO_HIEU_SLUG_RE = re.compile(r"-so-(\d+)-(\d{4})-(qh\d+|[a-z]+-[a-z]+)")
+
+
+def so_hieu_from_slug(slug: str) -> tuple[str, str, str] | None:
+    """Rut (so, nam, ma_hieu) AUTHORITATIVE tu URL slug curated. Danh muc
+    BHXH_CORPUS_URLS do nguoi chon chu dich, slug luon mang so hieu that cua
+    van ban -> dang tin hon doan tu body (co the vo nham so hieu van ban
+    DUOC DAN CHIEU) hoac tab Thuoc tinh (co the crawl rong). Tra None neu
+    slug khong theo khuon (de caller fallback ve parse body)."""
+    matches = list(_SO_HIEU_SLUG_RE.finditer(slug))
+    if not matches:
+        return None
+    return matches[-1].groups()

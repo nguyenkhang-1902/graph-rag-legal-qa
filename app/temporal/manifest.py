@@ -3,6 +3,8 @@ import json
 from dataclasses import dataclass, field, fields
 from pathlib import Path
 
+from app.extraction.doc_identity import build_doc_identity, so_hieu_from_slug
+
 MANIFEST_PATH = Path("data/corpus_manifest.json")
 
 
@@ -37,3 +39,15 @@ def load_manifest(path: Path = MANIFEST_PATH) -> list[ManifestEntry]:
                 raise ValueError(f"manifest: sua_doi phai la doc_id hoac {{so muc: doc_id}} tai {row.get('url')}")
         out.append(ManifestEntry(**row))
     return out
+
+
+def repeal_to_gov_ids(entries: list[ManifestEntry] | None = None) -> frozenset[str]:
+    """doc_id cac van ban bai bo Dieu va giao Chinh phu quy dinh (FR-037); doc_id suy tu slug URL."""
+    out = set()
+    for e in load_manifest() if entries is None else entries:
+        if e.bai_bo_giao_chinh_phu:
+            parts = so_hieu_from_slug(e.url)
+            if parts is None:
+                raise ValueError(f"manifest: khong rut duoc so hieu tu URL {e.url}")
+            out.add(build_doc_identity(*parts).doc_id)
+    return frozenset(out)

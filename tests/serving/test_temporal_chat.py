@@ -230,6 +230,7 @@ def test_future_question_is_answered_by_today_with_notice(client, wired, monkeyp
     body = client.post("/chat", json={"question": "q"}).json()
     assert body["nguon_ngay"] == "tuong_lai" and body["ngay_ap_dung"] == "2026-12-14"
     assert "Câu hỏi nêu thời điểm 15/05/2027: hiện quy định mới chưa có hiệu lực" in body["answer"]
+    assert len(body["canh_bao_sap_hieu_luc"]) == 1 and "Câu hỏi nêu" not in body["canh_bao_sap_hieu_luc"][0]
     assert _FUT_TEXT not in wired["llm"].call_args.args[0]
 
 
