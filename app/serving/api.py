@@ -757,11 +757,16 @@ def _answer_part(
         # truoc, roi Article traversal. Khi rerank: lay pool rong (RERANK_FETCH_K,
         # +_SUB_QUERY_POOL/y khi nhieu y) roi cross-encoder cham diem lai -> cat max_articles.
         _pool_limit = _entry_top_k if config.RERANK_ENABLED else max_articles
-        ranked_pool = rank_article_ids(ranked_entry_ids, traversal_result, limit=_pool_limit)
-        texts = embedder.get_texts(ranked_pool)
+        # as_of: bo ban het hieu luc TRUOC khi cat pool de khong chiem cho.
+        ranked_pool = rank_article_ids(
+            ranked_entry_ids, traversal_result, limit=None if as_of is not None else _pool_limit
+        )
         versions: dict[str, dict] = {}
         if as_of is not None:
             ranked_pool, versions = filter_valid_versions(ranked_pool, as_of)
+            ranked_pool = ranked_pool[:_pool_limit]
+        texts = embedder.get_texts(ranked_pool)
+        if as_of is not None:
             texts = {**texts, **{i: v["text"] for i, v in versions.items()}}
         if config.RERANK_ENABLED:
             # Nhieu y: xep hang rieng theo cau goc + tung y roi XEN KE -> moi y
@@ -963,6 +968,7 @@ def chat(request: ChatRequest) -> dict:
     try:
         coverage_start = to_int(config.TEMPORAL_COVERAGE_START)
     except Exception:
+        logger.exception("invalid TEMPORAL_COVERAGE_START; skipping coverage check")
         coverage_start = 0
     if applicable.value < coverage_start:
         out = _not_found_response(asked)

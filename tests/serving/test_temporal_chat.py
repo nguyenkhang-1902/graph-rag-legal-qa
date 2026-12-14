@@ -128,3 +128,18 @@ def test_retirement_calculator_validity(monkeypatch):
     assert RETIREMENT_VALID == (20210101, OPEN_END)
     assert route_calculation("nam sinh 1970 khi nào hưu", as_of=20200101) is None
     assert route_calculation("nam sinh 1970 khi nào hưu", as_of=20250101) is not None
+
+
+def test_expired_neighbour_does_not_take_a_pool_slot(client, wired, monkeypatch):
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1", "art_2", "art_3"},
+        edges=[TraversalEdge("art_1", "art_2", "REFERENCES"), TraversalEdge("art_1", "art_3", "REFERENCES")],
+        external_article_ids=set(), visited_term_ids=set())))
+    monkeypatch.setattr(api.embedder, "get_versions", MagicMock(return_value={
+        "art_1": [_version("a", 20200101, OPEN_END)],
+        "art_2": [_version("b", 20200101, 20240101)],
+        "art_3": [_version("c", 20200101, OPEN_END)],
+    }))
+    monkeypatch.setattr(api.config, "MAX_CONTEXT_ARTICLES", 2)
+    ids = [p["article_id"] for p in client.post("/chat", json={"question": "q"}).json()["citation_path"]]
+    assert ids == ["art_1", "art_3"]
