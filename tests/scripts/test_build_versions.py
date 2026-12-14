@@ -161,3 +161,16 @@ def test_multi_law_article_routes_items_and_records_skipped_targets(raw_dir, tmp
 def test_manifest_rejects_malformed_sua_doi(tmp_path):
     with pytest.raises(ValueError, match="sua_doi"):
         manifest(tmp_path, [{"url": url(AMEND_SLUG), "che_do": ["y_te"], "sua_doi": {"1": ["x"]}}])
+
+
+def test_patch_on_an_amending_article_is_recorded_not_applied(raw_dir, tmp_path):
+    # real case: 53/2026 "Bai bo cac diem d, d va e khoan 1 Dieu 139" hits 41/2024 Dieu 139 (amends other laws)
+    slug = "luat-sua-doi-so-99-2026-qh16"
+    (raw_dir / f"{slug}.txt").write_text(
+        "Luật sửa đổi\nNội dung\nQUỐC HỘI\nLuật số: 99/2026/QH16\n\n"
+        "Điều 1. Sửa đổi, bổ sung một số điều\n\n1. Bãi bỏ khoản 1 Điều 1.\n", encoding="utf-8")
+    rs = rows() + [{"url": url(slug), "che_do": ["y_te"], "ngay_hieu_luc": "2026-01-01", "sua_doi": {"1": AMEND_ID}}]
+    r = build_all_versions(raw_dir, manifest(tmp_path, rs))
+    assert r.errors == [] and r.unparsed == []
+    assert [(s["source_article_id"], s["target"], s["reason"]) for s in r.skipped_targets] == [
+        ("99-2026-qh16_dieu-1", f"{AMEND_ID}_dieu-1", "dich la Dieu sua doi")]

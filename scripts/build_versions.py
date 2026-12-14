@@ -108,6 +108,14 @@ def build_all_versions(raw_dir: Path, manifest: list[ManifestEntry]) -> BuildRes
                 res.suspect_amending.append(article.article_id)
             snapshots[article.article_id] = snapshot_from_article(article, doc_id)
 
+    # ban va nham vao chinh mot Dieu sua doi (53/2026 bai bo diem cua 41/2024 Dieu 139): khong co phien ban
+    # de va; ghi lai thay vi loi/mat tham - hieu luc phap ly (co khoi phuc van ban cu?) can quyet dinh rieng
+    amending = set(res.amending_article_ids)
+    for p in (p for p in patches if f"{p.target_doc_id}_dieu-{p.so_dieu}" in amending):
+        res.skipped_targets.append({
+            "source_article_id": p.source_article_id, "item": None, "target": f"{p.target_doc_id}_dieu-{p.so_dieu}",
+            "header": f"{p.action} khoan {p.so_khoan} diem {p.diem}", "reason": "dich la Dieu sua doi"})
+    patches = [p for p in patches if f"{p.target_doc_id}_dieu-{p.so_dieu}" not in amending]
     res.versions, errs = build_versions(snapshots, res.spans, patches, article_start)
     res.errors += errs + validate_versions(res.versions, res.spans)
     return res

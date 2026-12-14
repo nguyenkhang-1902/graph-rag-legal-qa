@@ -198,6 +198,11 @@ def build_versions(snapshots, spans, patches, article_start=None):
                 if (k := _target_missing(nxt, p)) is not None:
                     errors.append(f"ban va tro toi khoan khong ton tai: {aid} khoan {k} ({p.source_article_id})")
                     continue
+                if p.action in ("replace_point", "repeal_point") and not re.search(
+                        rf"^{p.diem}\)\s", nxt.clauses[p.so_khoan], re.M):
+                    errors.append(f"ban va tro toi diem khong ton tai: {aid} khoan {p.so_khoan} diem {p.diem}"
+                                  f" ({p.source_article_id})")
+                    continue
                 if p.action == "insert_clause" and p.so_khoan in nxt.clauses:
                     errors.append(f"ban va bo sung khoan da ton tai: {aid} khoan {p.so_khoan} ({p.source_article_id})")
                     continue
