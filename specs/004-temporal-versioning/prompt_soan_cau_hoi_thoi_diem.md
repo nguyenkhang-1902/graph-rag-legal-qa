@@ -1,9 +1,9 @@
 # 📝 Prompt soạn bộ câu hỏi eval "theo thời điểm" — soạn mù (spec 004 §7)
 
-> **Khi nào chạy:** ngay khi **danh mục thay đổi** (`data/eval/temporal_change_catalog.json`, mẫu ở `temporal_change_catalog.template.json`) đã được **người duyệt** — không cần chờ dựng kho.
+> **Khi nào chạy:** danh mục `data/eval/temporal_change_catalog.json` **đã duyệt 2026-12-14** (104 dòng đã duyệt: 50 thay đổi đã có hiệu lực + 54 dòng sắp có hiệu lực từ 01/03/2027) — chạy được ngay, không cần chờ dựng kho. `{MOC_DU_LIEU_SOM_NHAT}` = 01/01/2016.
 > **Dán cho ai:** một mô hình ngôn ngữ mạnh bên ngoài (người soạn ≠ hệ thống được đo).
 > **Đính kèm DUY NHẤT** file danh mục thay đổi. **Không** đính kèm nguyên văn điều luật hay bất kỳ dữ liệu nào của hệ thống (bảng phiên bản, mã phiên bản) — đây là điều kiện chống điểm ảo (spec §7.0).
-> **Cách chạy:** **5 lượt × 50 câu** (đổi `{LUOT}` = 1…5 và `{ID_BAT_DAU}` = 001, 051, 101, 151, 201). Chỉ dùng các dòng có `nguoi_duyet` khác rỗng.
+> **Cách chạy:** **6 lượt × 50 câu** (đổi `{LUOT}` = 1…6 và `{ID_BAT_DAU}` = 001, 051, 101, 151, 201, 251). Lượt 1–5: nhóm A–E; **lượt 6: nhóm G** (luật đã ban hành chưa có hiệu lực). Chỉ dùng các dòng có `nguoi_duyet` khác rỗng.
 
 ---
 
@@ -16,9 +16,12 @@ Bạn đóng vai **người thiết kế đề kiểm tra** cho một hệ thố
 Tôi đính kèm `temporal_change_catalog.json` gồm:
 - `hieu_luc_van_ban`: các văn bản và khoảng hiệu lực (`hieu_luc_den` là ngày cuối còn hiệu lực; `null` = còn hiệu lực).
 - `thay_doi`: mỗi dòng là một thay đổi pháp lý — `ma`, `chu_de`, `loai`, Điều/khoản cũ và mới, ngày đổi, tóm tắt cũ/mới bằng lời thường, dấu hiệu nội dung cũ/mới.
+- `quy_tac_nghiep_vu`: các quy tắc bắt buộc khi soạn câu hỏi và đáp án.
 
 ### Nhiệm vụ
-Soạn **50 câu hỏi** (lượt {LUOT}/5, mã từ `TD{ID_BAT_DAU}`):
+Soạn **50 câu hỏi** (lượt {LUOT}/6, mã từ `TD{ID_BAT_DAU}`).
+
+**Lượt 1–5** — chỉ dùng các dòng KHÔNG có `sap_hieu_luc = true`, theo phân bổ:
 
 | Nhóm | Số câu | Định nghĩa |
 |---|---|---|
@@ -30,6 +33,15 @@ Soạn **50 câu hỏi** (lượt {LUOT}/5, mã từ `TD{ID_BAT_DAU}`):
 
 Ít nhất **10 câu** (trong nhóm A–D) dùng thay đổi có `loai = "sua_khoan"` — gắn `co_F: true`.
 
+**Lượt 6 — nhóm G** — chỉ dùng các dòng có `sap_hieu_luc = true`, cộng dòng có `phien_ban_ke_tiep` (vd BHXH-03: phía `moi` là bản đang áp dụng, `phien_ban_ke_tiep` là bản sắp áp dụng) — quy định ĐÃ BAN HÀNH nhưng CHƯA CÓ HIỆU LỰC:
+
+| Nhóm | Số câu | Định nghĩa |
+|---|---|---|
+| **G1** | 30 | Hỏi về quy định sắp đổi, **không nêu thời điểm** hoặc nêu thời điểm **trước** ngày luật mới có hiệu lực. |
+| **G2** | 20 | Hỏi cho một thời điểm **từ ngày luật mới có hiệu lực trở đi** (vd "tháng 5/2027 tôi nộp hồ sơ thì…"). |
+
+**Đáp án nhóm G (cả G1 và G2):** hệ thống LUÔN trả lời theo quy định **đang áp dụng hôm nay** (phía `cu`), và nêu quy định sắp áp dụng **chỉ trong khối lưu ý** kèm tên văn bản, số hiệu, ngày hiệu lực. Vì vậy: `ngay_ap_dung_dung` = `"hom_nay"`; `gold_dieu` lấy từ phía `cu`; `dau_hieu_dung` = `dau_hieu_cu`; `dau_hieu_sai` = `[]`; thêm `dau_hieu_luu_y` = `dau_hieu_moi` (phải xuất hiện trong khối lưu ý) — riêng dòng có `phien_ban_ke_tiep`: `gold_dieu`/`dau_hieu_dung` lấy từ phía `moi`, `dau_hieu_luu_y` lấy từ `phien_ban_ke_tiep.dau_hieu`; `ky_vong.canh_bao_sap_hieu_luc` = `true`; `loai_moc` = `"sap_hieu_luc"`. Ít nhất 8 câu dùng dòng `loai = "bai_bo"` (khối lưu ý phải nói quy định bị bãi bỏ khỏi Luật và sẽ do Chính phủ quy định).
+
 ### Quy tắc viết câu hỏi (quan trọng nhất)
 1. **Viết như người thật**: xưng hô tự nhiên (em, tôi, chị, chú…), lời lẽ đời thường, có thể viết tắt (bh, bhxh, HĐLĐ, cty), có thể thiếu dấu câu hoặc sai chính tả nhẹ, có thể kể hoàn cảnh dài dòng trước khi hỏi.
 2. **KHÔNG dùng lại từ ngữ trong `tom_tat_cu`/`tom_tat_moi`/`chu_de`**. Diễn đạt nhu cầu bằng tình huống đời thật — người hỏi không biết tên điều luật hay thuật ngữ pháp lý. Ví dụ: thay vì "điều kiện về số năm đóng BHXH để hưởng lương hưu" → "tôi mới đóng bảo hiểm được 16 năm, giờ 61 tuổi thì có lãnh lương hưu hàng tháng được không hay phải rút một lần?".
@@ -40,9 +52,10 @@ Soạn **50 câu hỏi** (lượt {LUOT}/5, mã từ `TD{ID_BAT_DAU}`):
 
 ### Quy tắc đáp án
 7. `ngay_ap_dung_dung`: ngày phát sinh sự việc. Nêu tháng/năm → ngày 15 của tháng; chỉ nêu năm → `"YYYY"`; không nêu → `"hom_nay"`.
-8. `gold_dieu`: lấy **đúng** `so_hieu` + `dieu` từ `cu` hoặc `moi` của dòng `ma` tương ứng — bên nào có hiệu lực tại `ngay_ap_dung_dung`. Không thêm Điều ngoài danh mục. Nhóm E: `[]`.
+8. `gold_dieu`: lấy **đúng** `so_hieu` + `dieu` từ `cu` hoặc `moi` của dòng `ma` tương ứng — bên nào có hiệu lực tại `ngay_ap_dung_dung` — **cộng mọi Điều trong `dieu_phu`** của bên đó (cùng số hiệu). Không thêm Điều ngoài danh mục. Nhóm E: `[]`.
 9. `dau_hieu_dung` / `dau_hieu_sai`: chép từ `dau_hieu_moi` / `dau_hieu_cu` (hoặc ngược lại) tuỳ bên nào đúng tại thời điểm. Nhóm D (chỉ nêu năm) và E: để `[]`.
 10. Không bịa ngày, số liệu, quy định ngoài danh mục.
+11. **Tuân thủ mọi quy tắc trong `quy_tac_nghiep_vu`** và trường **`quy_tac_rieng`** của từng dòng (nếu có) trong file đính kèm (vd không soạn câu ngụ ý mức đóng BHTN đã giảm; câu về BHXH-03/BHXH-06 phải nêu hoàn cảnh để chọn đúng quy định chuyển tiếp).
 
 ### Định dạng đầu ra
 Trả về **duy nhất một mảng JSON**, mỗi phần tử:
@@ -61,15 +74,16 @@ Trả về **duy nhất một mảng JSON**, mỗi phần tử:
   "gold_dieu": [{"so_hieu": "58/2014/QH13", "dieu": 54}],
   "dau_hieu_dung": ["20 năm"],
   "dau_hieu_sai": ["15 năm"],
-  "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": false, "tu_choi_ngoai_vung": false},
+  "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": false, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
   "giai_thich": "Sự việc (nghỉ hưu) xảy ra 3/2025, trước ngày Luật BHXH 2024 có hiệu lực 01/7/2025, nên áp dụng quy định cũ (cần đủ 20 năm)."
 }
 ```
 
-`loai_moc` ∈ `khong_neu` (A) · `ro_rang` (B) · `nhieu_moc` (C) · `chi_nam` (D) · `ngoai_vung` (E). Ví dụ trên chỉ minh hoạ định dạng — nội dung thật lấy theo danh mục.
+`loai_moc` ∈ `khong_neu` (A) · `ro_rang` (B) · `nhieu_moc` (C) · `chi_nam` (D) · `ngoai_vung` (E) · `sap_hieu_luc` (G1, G2). Ví dụ trên chỉ minh hoạ định dạng — nội dung thật lấy theo danh mục.
 
 ### Tự kiểm trước khi trả lời
-- [ ] Đúng 50 câu, đúng phân bổ nhóm, ≥ 10 câu `co_F`.
+- [ ] Lượt 1–5: đúng 50 câu, đúng phân bổ nhóm A–E, ≥ 10 câu `co_F`, không dùng dòng `sap_hieu_luc`.
+- [ ] Lượt 6: đúng 30 câu G1 + 20 câu G2, ≥ 8 câu dùng dòng `bai_bo`; mọi câu G có `ngay_ap_dung_dung = "hom_nay"`, gold theo phía `cu`, `canh_bao_sap_hieu_luc = true`.
 - [ ] Không câu nào chứa từ ngữ chép từ `tom_tat_*`/`chu_de`, số Điều hay số hiệu văn bản.
 - [ ] `gold_dieu` đúng bên (cũ/mới) có hiệu lực tại `ngay_ap_dung_dung`; nhóm E rỗng.
 - [ ] Nhóm C: mốc được chọn là mốc phát sinh quyền lợi/nghĩa vụ. Nhóm D: ngày đổi thật sự nằm trong năm được nêu.

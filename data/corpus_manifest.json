@@ -125,7 +125,8 @@
       "xu_phat"
     ],
     "ngay_hieu_luc": "2022-01-17",
-    "ngay_het_hieu_luc": "2026-09-10"
+    "ngay_het_hieu_luc": "2026-09-10",
+    "thay_the_boi": "283-2026-nd-cp"
   },
   {
     "url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-145-2020-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-bo-luat-lao-dong-ve-dieu-kien-lao-dong-va-quan-he-lao-dong--152668",
@@ -148,7 +149,8 @@
       "lao_dong"
     ],
     "ngay_hieu_luc": "2025-08-07",
-    "ngay_het_hieu_luc": "2026-12-05"
+    "ngay_het_hieu_luc": "2026-12-05",
+    "thay_the_boi": "393-2026-nd-cp"
   },
   {
     "url": "https://vbpl.vn/van-ban/chi-tiet/luat-cong-doan-so-50-2024-qh15--172553",
@@ -260,5 +262,26 @@
     ],
     "thay_the_boi": "374-2025-nd-cp",
     "ngay_hieu_luc": "2015-05-01"
+  },
+  {
+    "url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-283-2026-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-lao-dong-bao-hiem-xa-hoi-nguoi-lao-dong-viet-nam-di-lam-viec-o-nuoc-ngoai-theo-hop-dong--787d3780-866f-11f1-8511-612429c9d15e",
+    "che_do": [
+      "xu_phat"
+    ],
+    "ngay_hieu_luc": "2026-09-10"
+  },
+  {
+    "url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-393-2026-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam--c65f2050-d8b1-11f1-b668-93562429f484",
+    "che_do": [
+      "lao_dong"
+    ],
+    "ngay_hieu_luc": "2026-12-05"
+  },
+  {
+    "url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-188-2025-nd-cp-huong-dan-luat-bao-hiem-y-te--179711",
+    "che_do": [
+      "y_te"
+    ],
+    "ngay_hieu_luc": "2025-08-15"
   }
 ]

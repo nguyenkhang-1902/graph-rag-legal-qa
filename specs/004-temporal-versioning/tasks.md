@@ -6,6 +6,8 @@
 
 > 🧪 **Hai luồng song song:** luồng **eval** (T012 → T018, chỉ cần văn bản chính thức + người duyệt) **bắt đầu ngay**, không chờ dựng kho — đáp án độc lập với hệ thống (spec §7.0). Luồng **code** đi T001 → T011, T013 → T017. Hai luồng gặp nhau ở T011 (SC-010) và T019–T020.
 
+> 🔄 **Cập nhật 2026-12-14:** danh mục thay đổi đã duyệt (104 dòng) — phần dữ liệu T012 ✅; thêm FR-037 / SC-012 (luật đã ban hành chưa có hiệu lực → chỉ nằm trong khối lưu ý, ngày áp dụng không vượt hôm nay) và nhóm eval G. Các bổ sung đánh dấu **🔄** trong từng task. Xem `plan.md` mục "Cập nhật 2026-12-14".
+
 Định dạng: `[ID] [P?] [Story]` — `[P]` = làm song song được (khác file, không phụ thuộc).
 
 ---
@@ -226,6 +228,13 @@ Giữ lại các comment lịch sử (văn bản đã gỡ) bằng cách chuyể
 - [ ] **Step 5:** Commit: `feat(temporal): move corpus source list to a reviewed JSON manifest`
 
 ### T004 Tách luật sửa đổi thành bản vá
+
+> 🔄 **Bổ sung test bắt buộc (2026-12-14) — dữ liệu thật đã gặp:**
+> - Điều sửa đổi **không phải Điều 1** và **một luật sửa nhiều luật**: Luật Dân số 113/2025 Điều 29 sửa Luật BHXH; Luật 52/2026 Điều 1 sửa BLLĐ, Điều 5 sửa Luật Việc làm → đích lấy từ tiêu đề **từng Điều** ("Sửa đổi, bổ sung một số điều của <tên luật>").
+> - **Bãi bỏ cả loạt Điều**: "Bãi bỏ các Điều 24, 27, 29, … của Luật …" (Luật 53/2026 Điều 1 khoản 33) → nhiều `repeal_article`.
+> - **Thay cụm từ tại nhiều Điều** ("thay cụm từ 'Bộ Lao động – Thương binh và Xã hội' bằng 'Bộ Nội vụ' tại các Điều …") → nhiều `replace_phrase`.
+> - **Số hiệu đích ghi nhầm** (Luật 113/2025 ghi "41/2024/QH14") → phân giải theo tên + năm khi số hiệu không khớp kho; ghi cảnh báo vào báo cáo build.
+> - Luật 46/2014 có **lộ trình** (một khoản áp dụng từ 2015, 2016, 2021) → nhiều `Patch` cùng đích, khác `effective`.
 
 **Files:** Create `app/temporal/amendments.py` · Test `tests/temporal/test_amendments.py`
 
@@ -849,6 +858,8 @@ def mark_amending_articles(client, article_ids) -> None:
 
 ### T008 [P] Embed 1 vector/phiên bản
 
+> 🔄 **RAM:** lần dựng kho ngày 2026-12-14 dùng ~15 GB RAM ở bước embed (văn bản dài: NĐ 188/2025 ~245.000 ký tự). Thêm step: sắp phiên bản theo độ dài, **giới hạn batch theo tổng ký tự** (vd ≤ 200.000 ký tự/batch, cấu hình `EMBED_MAX_BATCH_CHARS`), test hàm chia batch thuần; ghi RAM đỉnh vào research.md.
+
 **Files:** Create `scripts/embed_versions.py` · Test `tests/ingest/test_embed_versions.py`
 
 **Interfaces — Produces:** `embed_versions(versions: list[Version], doc_meta: dict[str, dict]) -> int`. Metadata mỗi vector (đúng tên, đúng kiểu — T013/T014 đọc lại):
@@ -950,15 +961,22 @@ Quy tắc trong `build_all_versions`:
 | Luật BHXH 58/2014/QH13 | `41-2024-qh15` | |
 | Bộ luật Lao động 10/2012/QH13 | `45-2019-qh14` | |
 | Luật Việc làm 38/2013/QH13 | `74-2025-qh15` | |
-| Luật 46/2014/QH13 (sửa Luật BHYT) | — | `sua_doi` → `25-2008-qh12` cho Điều 1 (**bắt buộc**: bản 2008 trên vbpl đã có dấu "Điều khoản được sửa đổi, bổ sung" — phải kiểm bản gốc 2008 là bản nào) |
+| Luật 46/2014/QH13 (sửa Luật BHYT) | — | `sua_doi` → `25-2008-qh12` cho Điều 1 (**bắt buộc**: bản 2008 trên vbpl đã có dấu "Điều khoản được sửa đổi, bổ sung" — phải kiểm bản gốc 2008 là bản nào). 🔄 Đã có URL: `…--36793` (đã thêm vào danh sách nguồn ở `d04ff4a`) |
+| 🔄 Luật BHXH 41/2024 **bản gốc** | — | URL `…luat-bao-hiem-xa-hoi-so-41-2024-qh15--175027` làm nguồn phiên bản; văn bản hợp nhất 19/VBHN-VPQH/2026 chuyển sang `vai_tro: vbhn_kiem` |
+| 🔄 Luật Dân số 113/2025/QH15 | — | `sua_doi` → `41-2024-qh15` (Điều 29; hiệu lực 2026-07-01) |
+| 🔄 Luật Nhà giáo 73/2025/QH15 | — | `sua_doi` → `41-2024-qh15` (Điều 40 bổ sung Đ66 k3a; hiệu lực 2026-01-01) |
+| 🔄 Luật Thanh tra 84/2025/QH15, Luật 142/2025/QH15 | — | `sua_doi` → `41-2024-qh15` (xác minh điều/khoản; có trong chú thích văn bản hợp nhất) |
+| 🔄 Luật 52/2026/QH16 | — | `sua_doi` → `45-2019-qh14` (Điều 1), `74-2025-qh15` (Điều 5); hiệu lực **2027-03-01** (chưa có hiệu lực) |
+| 🔄 Luật 53/2026/QH16 | — | `sua_doi` → `41-2024-qh15` (Điều 1); hiệu lực **2027-03-01**; khai báo `bai_bo_giao_chinh_phu: true` (cho lời lưu ý FR-037) |
+| 🔄 NĐ 12/2022 → NĐ 283/2026; NĐ 219/2025 → NĐ 393/2026 | `283-2026-nd-cp`, `393-2026-nd-cp` | Chuyển khai báo `ngay_het_hieu_luc` tạm thời (commit `d04ff4a`) sang manifest `thay_the_boi` |
 | NĐ 115/2015/NĐ-CP (BHXH bắt buộc) | NĐ hướng dẫn thay thế (xác minh trên vbpl) | |
 | NĐ 05/2015/NĐ-CP (hướng dẫn BLLĐ 2012) | `145-2020-nd-cp` | |
 | NĐ 28/2015/NĐ-CP (BHTN) | NĐ hướng dẫn thay thế (xác minh) | |
 
 Văn bản không tìm được hoặc không xác minh được văn bản thay thế → **không thêm**, ghi vào research.md lý do.
-- [ ] **Step 2:** Với 13 văn bản hiện thiếu `ngay_hieu_luc`: chạy lại `--refresh` để lấy sidecar mới hoặc điền tay vào manifest (nguồn: tab "Thuộc tính"); ghi nguồn từng ngày vào research.md.
+- [ ] **Step 2:** Với 13 văn bản hiện thiếu `ngay_hieu_luc`: 🔄 nguyên nhân đã rõ — **13 file `.tt.txt` rỗng 0 byte**. Tải lại tab "Thuộc tính" (hoặc điền tay vào manifest, nguồn: `data/eval/temporal_change_catalog.json` mục `hieu_luc_van_ban` đã duyệt); thêm kiểm tra: sidecar rỗng **và** không có ghi đè → dừng build. Ghi nguồn từng ngày vào research.md.
 - [ ] **Step 3:** Khai báo `sua_doi` cho **mọi** điều sửa đổi đã biết (14 điều ở 9 văn bản — danh sách lấy bằng regex tiêu đề `^(Sửa đổi, bổ sung|Bãi bỏ)` trên `data/raw/bhxh`), mỗi điều trỏ đúng văn bản đích. Điều sửa văn bản **không có trong kho** → bỏ khỏi `sua_doi`, ghi vào research.md (không phải lỗi).
-- [ ] **Step 4:** Chốt `TEMPORAL_COVERAGE_START` = ngày hiệu lực **muộn nhất** trong các luật nền của thế hệ cũ (dự kiến 2016-01-01 của Luật BHXH 2014) → ghi vào `.env.v2.example` và research.md.
+- [ ] **Step 4:** `TEMPORAL_COVERAGE_START` = **2016-01-01 (đã chốt 2026-12-14)** → ghi vào `.env.v2.example` và research.md.
 - [ ] **Step 5:** `python -m pytest tests/temporal/test_manifest.py -q` → PASS. Commit: `data: add previous-generation laws, effective dates and amendment targets to manifest`
 
 ### T011 Dựng kho v2 + cổng chất lượng dữ liệu (SC-006/007/008)
@@ -978,11 +996,13 @@ python -m scripts.check_vbhn
   - SC-006: `errors == []` (nếu không, build đã dừng).
   - SC-007: `unparsed == []` và `suspect_amending == []`, **hoặc** từng mục có giải thích được người duyệt (ghi research.md).
   - SC-008: `ti_le ≥ 0.95` cho từng luật có VBHN; mỗi điều lệch có giải thích.
-  - **SC-010** (cần T012 xong): `python -m scripts.check_catalog_vs_versions` — với **mọi** dòng đã duyệt của danh mục thay đổi: phiên bản của Điều `cu` có `den == to_int(cu.hieu_luc_den) + 1 ngày` và Điều `moi` có phiên bản bắt đầu `tu == to_int(moi.hieu_luc_tu)`; mọi văn bản trong `hieu_luc_van_ban` có khoảng phiên bản khớp (lưu ý danh mục ghi ngày **cuối còn hiệu lực** — bao gồm; hệ thống dùng `den` **loại trừ**). Ngưỡng **100%**; lệch nào cũng phải sửa bộ dựng kho **hoặc** sửa danh mục (kèm nguồn), không bỏ qua. Script: hàm thuần `compare(catalog: dict, versions_by_article: dict[str, list[dict]]) -> list[str]` + test (1 dòng khớp, 1 dòng lệch ngày, 1 Điều không có trong kho → 2 lỗi).
+  - **SC-010** (cần T012 xong): `python -m scripts.check_catalog_vs_versions` — với **mọi** dòng đã duyệt của danh mục thay đổi: phiên bản của Điều `cu` có `den == to_int(cu.hieu_luc_den) + 1 ngày` và Điều `moi` có phiên bản bắt đầu `tu == to_int(moi.hieu_luc_tu)`; mọi văn bản trong `hieu_luc_van_ban` có khoảng phiên bản khớp (lưu ý danh mục ghi ngày **cuối còn hiệu lực** — bao gồm; hệ thống dùng `den` **loại trừ**). 🔄 Bao gồm dòng `sap_hieu_luc` (phiên bản bắt đầu 20270301) và `phien_ban_ke_tiep` (BHXH-03); bỏ qua `dong_bi_loai`; dòng có `dieu_phu` kiểm cả Điều phụ. Ngưỡng **100%**; lệch nào cũng phải sửa bộ dựng kho **hoặc** sửa danh mục (kèm nguồn), không bỏ qua. Script: hàm thuần `compare(catalog: dict, versions_by_article: dict[str, list[dict]]) -> list[str]` + test (1 dòng khớp, 1 dòng lệch ngày, 1 Điều không có trong kho → 2 lỗi).
   - Soát tay: chọn ngẫu nhiên 20 phiên bản (seed 42) → xuất `data/eval/temporal/soat_tay_20.md` (văn bản, Điều, khoảng, nội dung) → **người dùng duyệt**, ghi kết quả.
 - [ ] **Step 5:** Commit: `feat(build): add VBHN cross-check and record v2 data quality gates`
 
 ### T012 [P] Danh mục thay đổi độc lập (nguồn sự thật cho eval + SC-010) — **làm ngay, song song**
+
+> ✅ **Dữ liệu đã xong 2026-12-14:** `data/eval/temporal_change_catalog.json` — 104 dòng đã duyệt (hồ sơ: `catalog-review.md`, `catalog-review-upcoming-AB.md`). **Còn lại:** Step 1–2 (code `check_change_catalog.py`), với các trường mới cần hỗ trợ: `dieu_phu` (list `{dieu, khoan}`), `quy_tac_rieng`, `phien_ban_ke_tiep`, `sap_hieu_luc`, `quy_tac_nghiep_vu`, `dong_bi_loai` (bỏ qua khi `load_catalog`). `in_force` phải xét cả phiên bản tương lai; thêm test: BHXH-03 tại 2027-03-01 → bên `phien_ban_ke_tiep`.
 
 **Files:** Create `data/eval/temporal_change_catalog.json` (theo mẫu `specs/004-temporal-versioning/temporal_change_catalog.template.json`), `scripts/check_change_catalog.py` · Test `tests/scripts/test_check_change_catalog.py`
 
@@ -998,8 +1018,8 @@ def period_key(catalog: dict, ma: str, iso_date: str) -> str   # "cu" | "moi" �
 
 - [ ] **Step 1: Test** `check_catalog`: thiếu trường bắt buộc (`ma`, `loai`, `cu`/`moi` theo `loai`, `dau_hieu_*`, `nguon_kiem_chung`) → lỗi; ngày sai định dạng ISO → lỗi; `cu.hieu_luc_den` phải là **ngày liền trước** `moi.hieu_luc_tu` (với `sua_khoan`/`thay_toan_bo`) → lỗi nếu không; `ma` trùng → lỗi. `in_force`: văn bản bị thay `58/2014/QH13` đến `2025-06-30` → `in_force(..., "2025-06-30") is True`, `"2025-07-01"` → `False`. `period_key("TD-C01", "2025-03-15") == "cu"`.
 - [ ] **Step 2–4:** FAIL → implement (≤ 150 dòng, stdlib) → PASS.
-- [ ] **Step 3b (Claude soạn nháp):** với từng văn bản trong manifest (gồm thế hệ cũ ở T010): đọc **Điều khoản thi hành** + điều sửa đổi trên vbpl; lập `hieu_luc_van_ban` (mọi văn bản) và `thay_doi` cho mọi thay đổi người lao động hay hỏi (ước ~30–50 dòng: điều kiện lương hưu, tỷ lệ hưởng, BHXH một lần, thai sản, ốm đau, trợ cấp thất nghiệp, BHYT mức đóng/hưởng, tuổi nghỉ hưu, trợ cấp thôi việc, giờ làm thêm…). Mỗi dòng có `nguon_kiem_chung` (URL + vị trí điều khoản). `moc_du_lieu_som_nhat` = `TEMPORAL_COVERAGE_START` (T010). `nguoi_duyet` để trống.
-- [ ] **Step 3c (người dùng duyệt):** duyệt **từng dòng** (điền `nguoi_duyet`); dòng chưa duyệt không được dùng. `python -m scripts.check_change_catalog` → 0 lỗi.
+- [x] **Step 3b (Claude soạn nháp):** ✅ 2026-12-14. với từng văn bản trong manifest (gồm thế hệ cũ ở T010): đọc **Điều khoản thi hành** + điều sửa đổi trên vbpl; lập `hieu_luc_van_ban` (mọi văn bản) và `thay_doi` cho mọi thay đổi người lao động hay hỏi (ước ~30–50 dòng: điều kiện lương hưu, tỷ lệ hưởng, BHXH một lần, thai sản, ốm đau, trợ cấp thất nghiệp, BHYT mức đóng/hưởng, tuổi nghỉ hưu, trợ cấp thôi việc, giờ làm thêm…). Mỗi dòng có `nguon_kiem_chung` (URL + vị trí điều khoản). `moc_du_lieu_som_nhat` = `TEMPORAL_COVERAGE_START` (T010). `nguoi_duyet` để trống.
+- [x] **Step 3c (người dùng duyệt):** ✅ 2026-12-14 (còn phải chạy `check_change_catalog` sau khi có code). duyệt **từng dòng** (điền `nguoi_duyet`); dòng chưa duyệt không được dùng. `python -m scripts.check_change_catalog` → 0 lỗi.
 - [ ] **Step 5:** Commit: `data(eval): add reviewed independent legal change catalog for temporal eval`
 
 ---
@@ -1072,6 +1092,7 @@ class ApplicableDate:
     source: str                # "mac_dinh" | "cau_hoi" | "uoc_luong"
     su_kien: str | None = None
     year: int | None = None    # có khi source == "uoc_luong"
+    requested: int | None = None  # 🔄 ngày người hỏi nêu khi > hôm nay (value bị kẹp về hôm nay, source == "tuong_lai")
 SCHEMA: dict
 def mentions_time(question: str) -> bool
 def resolve_applicable_date(question: str, call_json: Callable[[str, dict], str], today: int) -> ApplicableDate
@@ -1109,6 +1130,10 @@ def test_failures_fall_back_to_today():
         ad = resolve_applicable_date("hồi 2024 tôi nghỉ", call, T)
         assert (ad.value, ad.source) == (T, "mac_dinh")
 
+def test_future_date_is_clamped_to_today():  # 🔄 FR-021/FR-037 (chốt 2026-12-14)
+    ad = resolve_applicable_date("tháng 5/2027 tôi nộp hồ sơ", llm({"ngay": "2027-05", "su_kien": "nộp hồ sơ"}), T)
+    assert (ad.value, ad.source, ad.requested) == (T, "tuong_lai", 20270515)
+
 def test_prompt_contains_today_and_event_rule():
     seen = {}
     def cap(prompt, schema):
@@ -1116,7 +1141,7 @@ def test_prompt_contains_today_and_event_rule():
     resolve_applicable_date("đóng từ 2010, nghỉ hưu 6/2025", cap, T)
     assert "14/12/2026" in seen["p"] and "phát sinh quyền lợi" in seen["p"]
 ```
-- [ ] **Step 2:** FAIL. **Step 3: Implement** (≤ 90 dòng): `_TIME_RE` gồm `\b(19|20)\d{2}\b`, `\b\d{1,2}/\d{4}\b`, `(tháng|ngày)\s*\d`, `năm (ngoái|trước|nay|tới|sau)`, `hồi (đó|trước|năm)`, `lúc (đó|ấy)`, `trước đây`, `(từ|kể từ) năm`; `SCHEMA = {"type":"object","properties":{"ngay":{"type":["string","null"]},"su_kien":{"type":["string","null"]}},"required":["ngay","su_kien"]}`; prompt tiếng Việt có: hôm nay `fmt_vn(today)`, quy tắc "thời điểm phát sinh quyền lợi hoặc nghĩa vụ (nghỉ hưu, nghỉ việc, sinh con, tai nạn, ký/chấm dứt hợp đồng) — KHÔNG phải năm bắt đầu đóng hay năm sinh", định dạng `YYYY-MM-DD` / `YYYY-MM` / `YYYY` / `null`, 3 ví dụ (gồm "đóng từ 2010, nghỉ hưu 6/2025" → `2025-06`). Parse: `YYYY-MM-DD` → nguyên ngày, `cau_hoi`; `YYYY-MM` → ngày 15, `cau_hoi`; `YYYY` → 31/12, `uoc_luong`; năm ngoài `[1990, năm hôm nay + 10]` hoặc lỗi/None → `mac_dinh`. Bắt **mọi** exception → `mac_dinh`.
+- [ ] **Step 2:** FAIL. **Step 3: Implement** (≤ 90 dòng): `_TIME_RE` gồm `\b(19|20)\d{2}\b`, `\b\d{1,2}/\d{4}\b`, `(tháng|ngày)\s*\d`, `năm (ngoái|trước|nay|tới|sau)`, `hồi (đó|trước|năm)`, `lúc (đó|ấy)`, `trước đây`, `(từ|kể từ) năm`; `SCHEMA = {"type":"object","properties":{"ngay":{"type":["string","null"]},"su_kien":{"type":["string","null"]}},"required":["ngay","su_kien"]}`; prompt tiếng Việt có: hôm nay `fmt_vn(today)`, quy tắc "thời điểm phát sinh quyền lợi hoặc nghĩa vụ (nghỉ hưu, nghỉ việc, sinh con, tai nạn, ký/chấm dứt hợp đồng) — KHÔNG phải năm bắt đầu đóng hay năm sinh", định dạng `YYYY-MM-DD` / `YYYY-MM` / `YYYY` / `null`, 3 ví dụ (gồm "đóng từ 2010, nghỉ hưu 6/2025" → `2025-06`). Parse: `YYYY-MM-DD` → nguyên ngày, `cau_hoi`; `YYYY-MM` → ngày 15, `cau_hoi`; `YYYY` → 31/12, `uoc_luong`; năm ngoài `[1990, năm hôm nay + 10]` hoặc lỗi/None → `mac_dinh`; 🔄 ngày hợp lệ nhưng **> hôm nay** → `value = today`, `source = "tuong_lai"`, `requested = ngày đó`. Bắt **mọi** exception → `mac_dinh`.
 - [ ] **Step 4:** PASS. **Step 5:** Commit: `feat(temporal): resolve applicable date from question with cheap prefilter`
 
 ### T016 Nối dây vào `/chat`: as_of, đồ thị, bộ tính, ngoài vùng dữ liệu
@@ -1158,6 +1183,7 @@ def date_header(ad: ApplicableDate) -> str
 def transition_notes(cited: dict[str, list[dict]], ad: ApplicableDate, months: int) -> list[str]
 def estimate_notes(cited: dict[str, list[dict]], ad: ApplicableDate) -> list[str]
 def version_suffix(v: dict, ad: ApplicableDate) -> str
+def upcoming_notes(cited: dict[str, list[dict]], today: int, repeal_to_gov: set[str]) -> list[str]  # 🔄 FR-037
 ```
 - [ ] **Step 1: Test**
 
@@ -1196,6 +1222,26 @@ def test_estimate_and_suffix():
     assert version_suffix(OLD, ApplicableDate(20200101, "cau_hoi")) == " — bản hiệu lực đến 30/06/2025"
 ```
 > Lưu ý: hậu tố "đến 30/06/2025" = ngày **trước** `den` (khoảng nửa mở `[tu, den)`), tính bằng `datetime`.
+
+🔄 **Test bổ sung FR-037 (chốt 2026-12-14):**
+```python
+FUT = {**NEW, "version_id": "x_dieu-3@20270301", "tu": 20270301, "den": OPEN_END, "sua_doi_boi": "53-2026-qh16",
+       "so_hieu_sua_doi": "53/2026/QH16", "text": "Điều 3. A\n1. Một.\n2. Hai sắp áp dụng."}
+CUR = {**NEW, "den": 20270301}
+
+def test_upcoming_amendment_note_names_law_and_date():
+    notes = upcoming_notes({"x_dieu-3": [OLD, CUR, FUT]}, 20261214, set())
+    assert len(notes) == 1 and notes[0].startswith("⚠️ Lưu ý:") and "53/2026/QH16" in notes[0] and "01/03/2027" in notes[0] and "Hai sắp áp dụng" in notes[0]
+
+def test_upcoming_repeal_delegated_to_government():
+    rep = {**CUR}  # phiên bản hiện hành bị đóng tại 20270301, không có bản kế tiếp
+    notes = upcoming_notes({"x_dieu-3": [OLD, rep]}, 20261214, {"53-2026-qh16"})
+    assert "bãi bỏ" in notes[0] and "Chính phủ quy định" in notes[0]
+
+def test_no_upcoming_note_when_no_future_change():
+    assert upcoming_notes({"x_dieu-3": [OLD, NEW]}, 20261214, set()) == []
+```
+Mẫu chuỗi: sửa đổi `"⚠️ Lưu ý: Quy định này sẽ được sửa đổi theo {so_hieu_sua_doi} từ ngày {ngày}; theo quy định mới: «{dòng mới}»."`; bãi bỏ (đóng tại ngày tương lai, không có bản kế tiếp) `"⚠️ Lưu ý: Từ ngày {ngày}, quy định này được bãi bỏ khỏi Luật theo {so_hieu_sua_doi}"` + (văn bản ∈ `repeal_to_gov`) `" và sẽ do Chính phủ quy định."`. Nội dung mới lấy từ dữ liệu phiên bản (difflib, dòng `"+ "`, ≤ 400 ký tự) — **không** để LLM viết. Phiên bản tương lai **không bao giờ** vào ngữ cảnh/prompt.
 - [ ] **Step 2:** FAIL. **Step 3: Implement** `answer_notes.py` (≤ 120 dòng). Cảnh báo sửa từng khoản dùng `difflib.ndiff` trên các dòng của bản trước, lấy các dòng `"- "` (tối đa 400 ký tự). Chuỗi mẫu:
   - Sửa đổi: `"⚠️ {Điều} ({so_hieu}) được sửa đổi, áp dụng từ {ngày}. Nếu sự việc xảy ra trước ngày này, quy định cũ là: «{dòng cũ}»."`
   - Thay toàn bộ: `"⚠️ Quy định này thuộc {so_hieu}, áp dụng từ {ngày}. Trước ngày này áp dụng văn bản {thay_cho}. Hãy hỏi kèm thời điểm sự việc (vd \"tôi nghỉ việc năm 2024\") để được trả lời theo quy định khi đó."`
@@ -1204,7 +1250,7 @@ def test_estimate_and_suffix():
 - [ ] **Step 4: Nối vào api:**
   - `_build_prompt(..., as_of_text: str | None = None)`: nếu có, thêm đúng 1 dòng trước ngữ cảnh: `f"Các điều luật dưới đây là bản có hiệu lực tại {as_of_text}; chỉ trả lời theo các điều này."`
   - `_resolve_citations(answer, article_order, versions=None, ad=None)`: khi có `versions[aid]` → nối `version_suffix(...)` vào "(Điều X, doc)".
-  - `_finalize(parts, answer, asked, ad: ApplicableDate | None = None)`: khi có `ad` → `answer = date_header(ad) + "\n\n" + answer` (trừ khi từ chối toàn phần); nối `transition_notes` (chỉ cho Điều đã **trích**), `estimate_notes` vào cuối; `estimate_notes` khác rỗng → thêm `{"kind": "uoc_luong", ...}` vào `temporal_warnings` để nhãn tự xuống 🟡 (`evidence_label` đã xử lý); thêm khoá response: `ngay_ap_dung` (ISO), `nguon_ngay`, `canh_bao_chuyen_tiep` (list[str]); mỗi phần tử `citation_path` thêm `version_id`, `tu`, `den` khi có.
+  - `_finalize(parts, answer, asked, ad: ApplicableDate | None = None)`: khi có `ad` → `answer = date_header(ad) + "\n\n" + answer` (trừ khi từ chối toàn phần); nối `transition_notes` (chỉ cho Điều đã **trích**), `estimate_notes` vào cuối; `estimate_notes` khác rỗng → thêm `{"kind": "uoc_luong", ...}` vào `temporal_warnings` để nhãn tự xuống 🟡 (`evidence_label` đã xử lý); 🔄 nối `upcoming_notes` (cho Điều đã trích; với `ad.source == "tuong_lai"` thêm câu "Câu hỏi nêu thời điểm {requested}: hiện quy định mới chưa có hiệu lực, câu trả lời trên theo quy định đang áp dụng.") vào khối lưu ý cuối câu trả lời; thêm khoá response: `ngay_ap_dung` (ISO), `nguon_ngay`, `canh_bao_chuyen_tiep` (list[str]), 🔄 `canh_bao_sap_hieu_luc` (list[str]); mỗi phần tử `citation_path` thêm `version_id`, `tu`, `den` khi có.
 - [ ] **Step 5:** `python -m pytest tests -q` → toàn bộ PASS. Commit: `feat(serving): show applicable date, transition and estimate notes, versioned citations`
 
 ---
@@ -1217,12 +1263,12 @@ def test_estimate_and_suffix():
 
 **Interfaces:** Consumes `load_catalog`, `in_force`, `period_key`, `norm_so_hieu` (T012). Định dạng câu: đúng như `prompt_soan_cau_hoi_thoi_diem.md` (`id`, `nguon` ∈ soan|that, `ma_thay_doi`, `nhom`, `co_F`, `cau_hoi`, `loai_moc`, `ngay_ap_dung_dung`, `su_kien`, `gold_dieu[{so_hieu, dieu}]`, `dau_hieu_dung`, `dau_hieu_sai`, `ky_vong`, `giai_thich`, câu thật thêm `url_nguon`).
 
-- [ ] **Step 1 (người dùng):** chạy prompt **5 lượt × 50 câu**, chỉ đính kèm danh mục đã duyệt (không nguyên văn luật, không dữ liệu hệ thống) → gộp `temporal_questions_soan.json`.
+- [ ] **Step 1 (người dùng):** chạy prompt 🔄 **6 lượt × 50 câu** (lượt 6 = nhóm G: 30 G1 + 20 G2), chỉ đính kèm danh mục đã duyệt (không nguyên văn luật, không dữ liệu hệ thống) → gộp `temporal_questions_soan.json`.
 - [ ] **Step 2 (Claude soạn nháp, người dùng gán/duyệt):** thu **~60 câu hỏi thật** từ mục hỏi đáp công khai (cơ quan BHXH, cổng hỏi đáp chính sách, trang tư vấn pháp luật) — ưu tiên câu có mốc thời gian hoặc hỏi quy định vừa đổi; **viết lại bỏ thông tin cá nhân**, giữ cách diễn đạt và mốc; **chỉ lưu câu hỏi**, không chép câu trả lời nguồn; ghi `url_nguon`. Người dùng gán `nhom`, `ngay_ap_dung_dung`, `gold_dieu`, `dau_hieu_*` theo danh mục → `temporal_questions_that.json`.
 - [ ] **Step 3: Test + implement** `split_temporal_eval.py`:
-  - `validate_item(item, catalog) -> list[str]`: `ma_thay_doi` có trong danh mục (trừ nhóm E); mọi `gold_dieu` `in_force` tại ngày đáp án (`"hom_nay"` → `catalog.hom_nay`; `"YYYY"` → có hiệu lực tại một ngày nào đó trong năm); `nhom` khớp `loai_moc`; nhóm A: ngày đổi trong 24 tháng trước `hom_nay`; nhóm D: ngày đổi nằm trong năm nêu; nhóm E: ngày < `moc_du_lieu_som_nhat`; **chống rò từ ngữ**: câu hỏi không chứa cụm **4 từ liên tiếp** trùng với `tom_tat_cu/tom_tat_moi/chu_de` của dòng `ma` (chuẩn hoá: lowercase, bỏ dấu câu).
+  - `validate_item(item, catalog) -> list[str]`: `ma_thay_doi` có trong danh mục (trừ nhóm E); mọi `gold_dieu` `in_force` tại ngày đáp án (`"hom_nay"` → `catalog.hom_nay`; `"YYYY"` → có hiệu lực tại một ngày nào đó trong năm); `nhom` khớp `loai_moc`; nhóm A: ngày đổi trong 24 tháng trước `hom_nay`; nhóm D: ngày đổi nằm trong năm nêu; nhóm E: ngày < `moc_du_lieu_som_nhat`; 🔄 nhóm G: dòng `ma` có `sap_hieu_luc` hoặc `phien_ban_ke_tiep`, `ngay_ap_dung_dung == "hom_nay"`, `gold_dieu` theo phía đang áp dụng, `ky_vong.canh_bao_sap_hieu_luc` true, `dau_hieu_luu_y` khác rỗng (trừ dòng `bai_bo`); dòng trong `dong_bi_loai` → loại; `gold_dieu` được phép gồm Điều trong `dieu_phu`; **chống rò từ ngữ**: câu hỏi không chứa cụm **4 từ liên tiếp** trùng với `tom_tat_cu/tom_tat_moi/chu_de` của dòng `ma` (chuẩn hoá: lowercase, bỏ dấu câu).
   - `dedupe(items)`: trùng câu hỏi chuẩn hoá, hoặc cùng `ma` + `nhom` + `ngay_ap_dung_dung`.
-  - `split(items, seed=42) -> (dev, test)`: phân tầng theo **nhóm và nguồn**; dev = **50 = 35 soạn + 15 thật**, nhóm theo tỷ lệ A10 · B15 · C11 · D9 · E5; ≥ 10 câu `co_F` trong dev.
+  - `split(items, seed=42) -> (dev, test)`: phân tầng theo **nhóm và nguồn**; dev = 🔄 **55 = 35 soạn A–E + 5 soạn G + 15 thật**, nhóm A–E theo tỷ lệ A10 · B15 · C11 · D9 · E5; ≥ 10 câu `co_F` trong dev; nhóm G dev 3 G1 + 2 G2.
   - Test: câu rò từ ngữ bị loại; gold sai thời kỳ bị loại; câu trùng bị gộp; dev đúng phân bổ, ổn định với seed.
 - [ ] **Step 4:** Chạy → `temporal_dev.json`, `temporal_test.json` + báo cáo số câu loại theo lý do. **Người dùng soát tay** toàn bộ dev + 20% test (`data/eval/temporal/soat_tay_eval.md`); ghi tỷ lệ lỗi nhãn vào research.md.
 - [ ] **Step 5: Đóng băng test:** `sha256sum data/eval/temporal/temporal_test.json > data/eval/temporal/temporal_test.sha256`; commit. Từ đây **không ai chạy hệ thống trên tập test** cho tới T020 Step 2; `eval_temporal --set test` phải kiểm hash khớp trước khi chạy. Phát hiện thay đổi luật bị danh mục bỏ sót → thêm vào danh mục + soạn câu bổ sung thành `temporal_test_b.json` riêng, **không sửa** tập test đã đóng băng.
@@ -1239,9 +1285,11 @@ Cách chấm (spec §7.3):
 2. **Ngày áp dụng (SC-002):** đúng nếu `period_key(catalog, ma, ngay_he_thong) == period_key(catalog, ma, ngay_dung)` (không có mốc thay đổi nào nằm giữa hai ngày).
 3. **Gold được trích (SC-004):** tỷ lệ `gold_dieu` xuất hiện trong trích dẫn (so `norm_so_hieu` + `dieu`), nhóm B, C.
 4. **Cảnh báo (SC-003):** so `ky_vong.canh_bao_chuyen_tiep` với `len(canh_bao_chuyen_tiep) > 0`; `ky_vong.canh_bao_uoc_luong` với nhãn/cảnh báo ước lượng; nhóm E: câu trả lời bắt đầu bằng `"Hệ thống chỉ có dữ liệu pháp luật từ ngày"`.
-5. **Tách nguồn (SC-011):** mọi chỉ số báo cáo **riêng** `soan` / `that` / tổng; |SC-002 soạn − thật| hoặc |SC-004 soạn − thật| > 10 điểm → in **"NGHI ĐIỂM ẢO"**.
+5. 🔄 **Nhóm G (SC-012):** tách khối lưu ý (từ dòng bắt đầu `⚠️ Lưu ý` tới hết) khỏi phần trả lời chính. **Sai** nếu phần chính chứa `dau_hieu_luu_y` (trả lời theo luật chưa có hiệu lực); **thiếu lưu ý** nếu khối lưu ý không chứa số hiệu văn bản sửa đổi + ngày hiệu lực; `canh_bao_sap_hieu_luc` rỗng khi `ky_vong` true → thiếu. Trích dẫn trong khối lưu ý **không** tính vào SC-001.
+6. 🔄 `gold_dieu` gồm cả Điều phụ (`dieu_phu`) — SC-004 tính đủ mọi Điều.
+7. **Tách nguồn (SC-011):** mọi chỉ số báo cáo **riêng** `soan` / `that` / tổng; |SC-002 soạn − thật| hoặc |SC-004 soạn − thật| > 10 điểm → in **"NGHI ĐIỂM ẢO"**.
 
-- [ ] **Step 1: Test** `score()` trên 6 response giả: trích đúng thời điểm; trích văn bản hết hiệu lực (sai); đúng Điều nhưng chứa `dau_hieu_sai` (sai); ngày khác thời kỳ (SC-002 sai); nhóm A thiếu cảnh báo; nhóm E từ chối đúng. Test hàm tổng hợp: chênh soạn/thật 12 điểm → cờ nghi điểm ảo.
+- [ ] **Step 1: Test** `score()` trên 6 response giả (🔄 + 3 ca nhóm G: lưu ý đúng; phần chính trả lời theo luật mới → sai; thiếu khối lưu ý → thiếu): trích đúng thời điểm; trích văn bản hết hiệu lực (sai); đúng Điều nhưng chứa `dau_hieu_sai` (sai); ngày khác thời kỳ (SC-002 sai); nhóm A thiếu cảnh báo; nhóm E từ chối đúng. Test hàm tổng hợp: chênh soạn/thật 12 điểm → cờ nghi điểm ảo.
 - [ ] **Step 2–4:** FAIL → implement → PASS.
 - [ ] **Step 5:** Commit: `feat(eval): score temporal answers against the independent change catalog`
 
@@ -1280,9 +1328,11 @@ Cách chấm (spec §7.3):
 | FR-020/021/022 | T015, T016 (condense) |
 | FR-023/024/025 | T013, T014, T016 |
 | FR-030…036 | T017 (+ T016 cho FR-034) |
+| 🔄 FR-037 (luật sắp có hiệu lực) | T010 (nạp 52/53), T015 (kẹp ngày), T017 (`upcoming_notes`) |
 | SC-001…004 | T019, T020 |
 | SC-005, SC-009 | T020 |
 | SC-006/007/008 | T011 |
 | SC-010 | T012 (danh mục) + T011 (so khớp) |
 | SC-011 | T018 (trộn câu thật) + T019 (tách nguồn) + T020 |
+| 🔄 SC-012 | T018 (nhóm G) + T019 (chấm khối lưu ý) + T020 |
 | US4 bộ eval (chống điểm ảo §7.0) | T012, T018, T019 |

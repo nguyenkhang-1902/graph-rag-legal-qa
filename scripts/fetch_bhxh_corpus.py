@@ -95,7 +95,9 @@ _B = "https://vbpl.vn/van-ban/chi-tiet/"
 from app.temporal.manifest import load_manifest
 
 BHXH_CORPUS_URLS: list[dict] = [
-    {"url": e.url, "che_do": e.che_do, **({"ngay_hieu_luc": e.ngay_hieu_luc} if e.ngay_hieu_luc else {})}
+    {"url": e.url, "che_do": e.che_do,
+     **({"ngay_hieu_luc": e.ngay_hieu_luc} if e.ngay_hieu_luc else {}),
+     **({"ngay_het_hieu_luc": e.ngay_het_hieu_luc} if e.ngay_het_hieu_luc else {})}
     for e in load_manifest() if e.vai_tro == "goc"
 ]
 
@@ -278,6 +280,7 @@ def ingest_vbpl_doc(
     thuoc_tinh_text: str = "",
     ngay_hieu_luc_override: str | None = None,
     so_hieu_hint: tuple[str, str, str] | None = None,
+    ngay_het_hieu_luc_override: str | None = None,
 ) -> str:
     """Parse text da render cua trang chi tiet vbpl.vn (`noi_dung_text`,
     tuy chon `thuoc_tinh_text`) va ghi vao graph qua engine THAT (T2/T3):
@@ -314,7 +317,9 @@ def ingest_vbpl_doc(
     ident = dataclasses.replace(
         ident,
         ngay_hieu_luc=ngay_hl,
-        ngay_het_hieu_luc=doc.ngay_het_hieu_luc,
+        # Tab Thuoc tinh co the rong -> lay ngay het hieu luc tu danh muc nguon
+        # (trich dieu khoan thi hanh cua van ban thay the, khong doan).
+        ngay_het_hieu_luc=ngay_het_hieu_luc_override or doc.ngay_het_hieu_luc,
         che_do=che_do,
     )
     upsert_document(client, doc.parsed, batch_id="bhxh", identity=ident)

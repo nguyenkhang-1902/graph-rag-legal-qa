@@ -26,6 +26,7 @@ def main() -> None:
                 doc_id = ingest_vbpl_doc(
                     client, noi_dung, entry["che_do"], thuoc_tinh,
                     ngay_hieu_luc_override=entry.get("ngay_hieu_luc"),
+                    ngay_het_hieu_luc_override=entry.get("ngay_het_hieu_luc"),
                 )
                 print(f"ingested {doc_id}")
                 ok += 1

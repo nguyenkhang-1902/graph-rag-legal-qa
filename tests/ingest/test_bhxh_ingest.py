@@ -57,6 +57,17 @@ def test_ingest_vbpl_doc_sets_effective_date_and_che_do():
     assert kwargs["ngay_het_hieu_luc"] is None
 
 
+def test_ingest_vbpl_doc_applies_expiry_override():
+    # Tab Thuoc tinh rong (that: 13/24 file .tt.txt 0 byte) -> ngay het hieu
+    # luc lay tu danh muc nguon, trich tu dieu khoan thi hanh cua van ban thay the.
+    client = MagicMock()
+    ingest_vbpl_doc(
+        client, FIXTURE.read_text(encoding="utf-8"), che_do=["xu_phat"],
+        ngay_het_hieu_luc_override="2026-09-10",
+    )
+    assert client.run.call_args_list[0].kwargs["ngay_het_hieu_luc"] == "2026-09-10"
+
+
 def test_ingest_vbpl_doc_returns_the_actual_graph_merge_key():
     # `upsert_document` LUON dung `parsed.doc_id` (khong phai
     # `identity.doc_id` sinh boi build_doc_identity/slugify - xem ghi chu
