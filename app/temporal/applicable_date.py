@@ -32,6 +32,7 @@ class ApplicableDate:
     source: str
     su_kien: str | None = None
     year: int | None = None
+    requested: int | None = None  # ngay nguoi hoi neu > hom nay (value bi ke ve hom nay)
 
 
 def mentions_time(question: str) -> bool:
@@ -58,6 +59,8 @@ def resolve_applicable_date(question: str, call_json: Callable[[str, dict], str]
     try:
         data = json.loads(call_json(_PROMPT.format(today=fmt_vn(today), question=question), SCHEMA))
         value, source, year = _parse(data["ngay"], today)
+        if value > today:
+            return ApplicableDate(today, "tuong_lai", data.get("su_kien"), requested=value)
         return ApplicableDate(value, source, data.get("su_kien"), year)
     except Exception:
         return default

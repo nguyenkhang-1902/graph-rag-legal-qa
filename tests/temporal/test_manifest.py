@@ -25,3 +25,8 @@ def test_unknown_key_rejected(tmp_path):
 def test_repo_manifest_loads():
     entries = load_manifest()
     assert len(entries) >= 24 and all(e.url.startswith("https://vbpl.vn/") for e in entries)
+
+
+def test_repo_manifest_flags_law_53_as_delegating_repeal_to_government():
+    flagged = [e.url for e in load_manifest() if e.bai_bo_giao_chinh_phu]
+    assert len(flagged) == 1 and "so-53-2026-qh16" in flagged[0]

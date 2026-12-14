@@ -49,6 +49,7 @@ class Version:
     text: str
     sua_doi_boi: str = ""
     sua_doi_tu_dieu: str = ""
+    dong_boi: str = ""  # doc_id van ban bai bo Dieu (dong phien ban ma khong co ban ke tiep)
 
 
 def _clean(text: str) -> str:
@@ -147,9 +148,10 @@ def apply_patch(snap: ArticleSnapshot, p: Patch) -> ArticleSnapshot | None:
     return replace(snap, clauses=c)
 
 
-def _version(aid: str, doc_id: str, snap: ArticleSnapshot, tu: int, den: int, src: str | None) -> Version:
+def _version(aid: str, doc_id: str, snap: ArticleSnapshot, tu: int, den: int, src: str | None,
+             closer: str = "") -> Version:
     return Version(f"{aid}@{tu}", aid, doc_id, snap.so_dieu, tu, den, "sua_doi" if src else "goc",
-                   snap.render(), src.split("_dieu-")[0] if src else "", src or "")
+                   snap.render(), src.split("_dieu-")[0] if src else "", src or "", closer)
 
 
 def _target_missing(cur: ArticleSnapshot, p: Patch) -> str | None:
@@ -216,7 +218,8 @@ def build_versions(snapshots, spans, patches, article_start=None):
                     errors.append(f"ban va khong thay doi noi dung: {aid} ({group[0].source_article_id})")
                 continue
             if eff > tu:
-                versions.append(_version(aid, doc_id, cur, tu, eff, src))
+                closer = group[0].source_article_id.split("_dieu-")[0] if nxt is None else ""
+                versions.append(_version(aid, doc_id, cur, tu, eff, src, closer))
             cur, tu, src = nxt, eff, group[0].source_article_id
         if cur is not None and tu < span.den:
             versions.append(_version(aid, doc_id, cur, tu, span.den, src))

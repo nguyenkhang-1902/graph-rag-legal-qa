@@ -166,7 +166,7 @@ def get_versions(article_ids: list[str]) -> dict[str, list[dict]]:
         grouped.setdefault(meta["article_id"], []).append(
             {"version_id": vid, "text": text, **{
                 k: meta.get(k) for k in
-                ("tu", "den", "nguon", "so_hieu", "sua_doi_boi", "thay_cho", "doc_id")
+                ("tu", "den", "nguon", "so_hieu", "sua_doi_boi", "thay_cho", "doc_id", "dong_boi")
             }}
         )
     for versions in grouped.values():

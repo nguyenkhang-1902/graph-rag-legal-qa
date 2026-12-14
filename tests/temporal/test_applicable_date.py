@@ -34,3 +34,18 @@ def test_prompt_contains_today_and_event_rule():
         seen["p"] = prompt; return json.dumps({"ngay": None})
     resolve_applicable_date("đóng từ 2010, nghỉ hưu 6/2025", cap, T)
     assert "14/12/2026" in seen["p"] and "phát sinh quyền lợi" in seen["p"]
+
+
+def test_future_date_is_clamped_to_today():  # FR-021/FR-037
+    ad = resolve_applicable_date("tháng 5/2027 tôi nộp hồ sơ", llm({"ngay": "2027-05", "su_kien": "nộp hồ sơ"}), T)
+    assert (ad.value, ad.source, ad.requested) == (T, "tuong_lai", 20270515)
+
+
+def test_future_year_only_is_tuong_lai_not_estimate():
+    ad = resolve_applicable_date("năm 2027 tôi nghỉ hưu", llm({"ngay": "2027", "su_kien": None}), T)
+    assert (ad.value, ad.source, ad.requested) == (T, "tuong_lai", 20271231)
+
+
+def test_today_itself_is_not_clamped():
+    ad = resolve_applicable_date("ngày 14/12/2026 tôi nghỉ", llm({"ngay": "2026-12-14", "su_kien": None}), T)
+    assert (ad.value, ad.source, ad.requested) == (T, "cau_hoi", None)

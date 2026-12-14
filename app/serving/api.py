@@ -26,6 +26,7 @@ framework khong can thiet) - goi HTTP truc tiep qua `httpx`.
 from __future__ import annotations
 
 import logging
+from functools import lru_cache
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -58,9 +59,10 @@ from app.retrieval.lay_terms import expand_lay_terms, lay_legal_terms
 from app.retrieval.ranking import rank_article_ids
 from app.retrieval.reranker import rerank_ids
 from app.retrieval.traversal import traverse
-from app.temporal.answer_notes import date_header, estimate_notes, transition_notes, version_suffix
+from app.temporal.answer_notes import date_header, estimate_notes, transition_notes, upcoming_notes, version_suffix
 from app.temporal.applicable_date import ApplicableDate, resolve_applicable_date
 from app.temporal.dates import fmt_vn, to_int, to_iso, today_int
+from app.temporal.manifest import load_manifest
 from app.temporal.retrieval_filter import filter_valid_versions
 
 logger = logging.getLogger(__name__)
@@ -869,12 +871,16 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str, ad: ApplicableD
 
     cited_article_ids = _unique(a for p in parts for a in p.cited_article_ids)
     notes: list[str] = []
+    upcoming: list[str] = []
     if ad and not refused:
         cited_versions = embedder.get_versions(cited_article_ids) if cited_article_ids else {}
         if ad.source == "mac_dinh":
             notes = transition_notes(cited_versions, ad, config.TRANSITION_WARNING_MONTHS)
         estimates = estimate_notes(cited_versions, ad)
-        answer += "".join(f"\n\n{n}" for n in notes + estimates)
+        upcoming = upcoming_notes(cited_versions, today_int(config.TEMPORAL_TODAY), _repeal_to_gov())
+        if upcoming and ad.source == "tuong_lai":
+            upcoming.append(_FUTURE_ASKED.format(ngay=fmt_vn(ad.requested)))
+        answer += "".join(f"\n\n{n}" for n in notes + estimates + upcoming)
         temporal_warnings += [{"kind": "uoc_luong", "so_hieu": "", "message": n} for n in estimates]
         answer = f"{date_header(ad)}\n\n{answer}"
 
@@ -928,14 +934,25 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str, ad: ApplicableD
         "evidence_label_text": LABEL_TEXT[label],
         "calculation": "\n\n".join(calc_texts) or None,
         "standalone_question": asked,
-        **_date_fields(ad, notes),
+        **_date_fields(ad, notes, upcoming),
     }
 
 
-def _date_fields(ad: ApplicableDate | None, notes: list[str]) -> dict:
+def _date_fields(ad: ApplicableDate | None, notes: list[str], upcoming: list[str] = ()) -> dict:
     if ad is None:
         return {}
-    return {"ngay_ap_dung": to_iso(ad.value), "nguon_ngay": ad.source, "canh_bao_chuyen_tiep": notes}
+    return {"ngay_ap_dung": to_iso(ad.value), "nguon_ngay": ad.source, "canh_bao_chuyen_tiep": notes,
+            "canh_bao_sap_hieu_luc": list(upcoming)}
+
+
+_FUTURE_ASKED = ("Câu hỏi nêu thời điểm {ngay}: hiện quy định mới chưa có hiệu lực, "
+                 "câu trả lời trên theo quy định đang áp dụng.")
+
+
+@lru_cache(maxsize=1)
+def _repeal_to_gov() -> frozenset[str]:
+    slug = lambda url: re.search(r"-so-(\d+-\d{4}-[a-z0-9-]+?)--", url)  # doc_id nam trong slug URL vbpl
+    return frozenset(m[1] for e in load_manifest() if e.bai_bo_giao_chinh_phu and (m := slug(e.url)))
 
 
 _OUT_OF_COVERAGE = (

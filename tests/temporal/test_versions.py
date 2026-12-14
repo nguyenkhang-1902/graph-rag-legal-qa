@@ -194,3 +194,10 @@ def test_insert_point_over_existing_point_is_error_not_silent():
         patch("insert_point", so_khoan="1", diem="b", after="a", new_text="b) Ghi đè.")])
     assert errors == ["ban va bo sung diem da ton tai: 25-2008-qh12_dieu-3 khoan 1 diem b (51-2024-qh15_dieu-1)"]
     assert [(v.tu, v.den) for v in versions] == [(20090701, OPEN_END)]
+
+
+def test_repeal_article_records_closing_document():
+    versions, errors = build_versions({"a": snap()}, SPANS, [patch("repeal_article", eff=20270301)])
+    assert errors == [] and [(v.tu, v.den, v.dong_boi) for v in versions] == [(20090701, 20270301, "51-2024-qh15")]
+    versions, _ = build_versions({"a": snap()}, SPANS, [patch("replace_clause", so_khoan="2", new_text="2. M.")])
+    assert [v.dong_boi for v in versions] == ["", ""]

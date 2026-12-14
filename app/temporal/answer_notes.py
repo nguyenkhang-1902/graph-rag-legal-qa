@@ -1,5 +1,6 @@
 """Dong ngay ap dung, canh bao chuyen tiep / uoc luong, hau to trich dan theo phien ban."""
 import difflib
+import re
 from datetime import date, timedelta
 
 from app.temporal.applicable_date import ApplicableDate
@@ -13,6 +14,9 @@ def date_header(ad: ApplicableDate) -> str:
         return f"📅 Áp dụng quy định tại thời điểm {fmt_vn(ad.value)} (theo câu hỏi)."
     if ad.source == "uoc_luong":
         return f"📅 Áp dụng quy định năm {ad.year} (ước lượng theo mốc cuối năm vì câu hỏi chỉ nêu năm)."
+    if ad.source == "tuong_lai":
+        return (f"📅 Áp dụng quy định hiện hành (tại {fmt_vn(ad.value)}). Câu hỏi nêu thời điểm {fmt_vn(ad.requested)} — "
+                "quy định chưa có hiệu lực (nếu có) chỉ nêu trong phần lưu ý.")
     return f"📅 Áp dụng quy định hiện hành (tại {fmt_vn(ad.value)})."
 
 
@@ -74,3 +78,34 @@ def version_suffix(v: dict, ad: ApplicableDate | None = None) -> str:
     if v.get("sua_doi_boi"):
         return f" — sửa đổi bởi {v['sua_doi_boi']}"
     return ""
+
+
+def _so_hieu_of(doc_id: str) -> str:
+    m = re.fullmatch(r"(\d+)-(\d{4})-(.+)", doc_id)
+    return f"{m[1]}/{m[2]}/{re.sub('^ND-', 'NĐ-', m[3].upper())}" if m else doc_id
+
+
+def _added_lines(old_text: str, new_text: str) -> str:
+    diff = difflib.ndiff(old_text.splitlines(), new_text.splitlines())
+    return " ".join(line[2:].strip() for line in diff if line.startswith("+ "))[:_MAX_QUOTE]
+
+
+def upcoming_notes(cited: dict[str, list[dict]], today: int, repeal_to_gov: set[str]) -> list[str]:
+    """Luat da ban hanh nhung chua hieu luc: chi nam trong khoi luu y, KHONG vao prompt (FR-037)."""
+    notes = []
+    for versions in cited.values():
+        i = _used_index(versions, today)
+        if i is None or versions[i]["den"] == OPEN_END:
+            continue
+        cur = versions[i]
+        nxt = next((v for v in versions if v["tu"] == cur["den"]), None)
+        if nxt:
+            law = nxt.get("so_hieu_sua_doi") or _so_hieu_of(nxt["sua_doi_boi"])
+            notes.append(f"⚠️ Lưu ý: Quy định này sẽ được sửa đổi theo {law} từ ngày {fmt_vn(nxt['tu'])}; "
+                         f"theo quy định mới: «{_added_lines(cur['text'], nxt['text'])}».")
+            continue
+        closer = cur.get("dong_boi", "")
+        by = f" theo {_so_hieu_of(closer)}" if closer else ""
+        tail = " và sẽ do Chính phủ quy định." if closer in repeal_to_gov else "."
+        notes.append(f"⚠️ Lưu ý: Từ ngày {fmt_vn(cur['den'])}, quy định này được bãi bỏ khỏi Luật{by}{tail}")
+    return notes

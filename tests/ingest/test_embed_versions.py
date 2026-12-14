@@ -12,4 +12,4 @@ def test_embed_versions_ids_and_metadata(monkeypatch):
     ids, texts, metas = up.call_args.args
     assert n == 1 and ids == ["d_dieu-1@20250701"] and texts == ["txt"]
     assert metas[0] == {"article_id": "d_dieu-1", "doc_id": "d", "so_dieu": "1", "so_hieu": "1/2024/QH15",
-                        "tu": 20250701, "den": 99991231, "nguon": "sua_doi", "sua_doi_boi": "s", "thay_cho": "old"}
+                        "tu": 20250701, "den": 99991231, "nguon": "sua_doi", "sua_doi_boi": "s", "thay_cho": "old", "dong_boi": ""}

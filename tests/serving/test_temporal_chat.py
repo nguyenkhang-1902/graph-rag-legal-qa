@@ -201,3 +201,42 @@ def test_generated_suffix_not_flagged_but_prose_mention_is(client, wired, monkey
     wired["llm"].return_value = "ok [1] theo 51-2024-qh15"
     body = client.post("/chat", json={"question": "q"}).json()
     assert body["hallucinated_citations"] == ["51-2024-qh15"]
+
+
+_FUT_TEXT = "NOI DUNG SAP AP DUNG"
+
+
+def _future_versions(monkeypatch):
+    _versions(monkeypatch, _full("Điều 1.\n1. hiện hành.", 20250701, 20270301, sua_doi_boi="51-2024-qh15"),
+              _full(f"Điều 1.\n1. {_FUT_TEXT}.", 20270301, OPEN_END, sua_doi_boi="53-2026-qh16"))
+
+
+def test_upcoming_warning_listed_and_future_text_never_in_prompt(client, wired, monkeypatch):
+    monkeypatch.setattr(api.config, "TEMPORAL_TODAY", "2026-12-14")
+    monkeypatch.setattr(api, "resolve_applicable_date", lambda q, c, t: ApplicableDate(20261214, "mac_dinh"))
+    _future_versions(monkeypatch)
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert len(body["canh_bao_sap_hieu_luc"]) == 1
+    assert "53/2026/QH16" in body["canh_bao_sap_hieu_luc"][0] and "01/03/2027" in body["canh_bao_sap_hieu_luc"][0]
+    assert body["canh_bao_sap_hieu_luc"][0] in body["answer"]
+    assert _FUT_TEXT not in wired["llm"].call_args.args[0]
+
+
+def test_future_question_is_answered_by_today_with_notice(client, wired, monkeypatch):
+    monkeypatch.setattr(api.config, "TEMPORAL_TODAY", "2026-12-14")
+    monkeypatch.setattr(api, "resolve_applicable_date",
+                        lambda q, c, t: ApplicableDate(20261214, "tuong_lai", requested=20270515))
+    _future_versions(monkeypatch)
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert body["nguon_ngay"] == "tuong_lai" and body["ngay_ap_dung"] == "2026-12-14"
+    assert "Câu hỏi nêu thời điểm 15/05/2027: hiện quy định mới chưa có hiệu lực" in body["answer"]
+    assert _FUT_TEXT not in wired["llm"].call_args.args[0]
+
+
+def test_no_upcoming_warning_without_future_version(client, wired, monkeypatch):
+    monkeypatch.setattr(api.config, "TEMPORAL_TODAY", "2026-12-14")
+    monkeypatch.setattr(api, "resolve_applicable_date",
+                        lambda q, c, t: ApplicableDate(20261214, "tuong_lai", requested=20270515))
+    _versions(monkeypatch, _full("a", 20200101, OPEN_END))
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert body["canh_bao_sap_hieu_luc"] == [] and "Câu hỏi nêu thời điểm 15/05/2027:" not in body["answer"]

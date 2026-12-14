@@ -18,6 +18,7 @@ class ManifestEntry:
     # so Dieu sua doi -> doc_id dich, hoac {so muc cap 1: doc_id} khi Dieu sua nhieu van ban
     sua_doi: dict[str, str | dict[str, str]] = field(default_factory=dict)
     kiem_cho: str | None = None
+    bai_bo_giao_chinh_phu: bool = False  # van ban bai bo Dieu va giao Chinh phu quy dinh (FR-037)
 
 
 _KEYS = {f.name for f in fields(ManifestEntry)}

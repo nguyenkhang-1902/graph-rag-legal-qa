@@ -1,4 +1,4 @@
-from app.temporal.answer_notes import date_header, estimate_notes, transition_notes, version_suffix
+from app.temporal.answer_notes import date_header, estimate_notes, transition_notes, upcoming_notes, version_suffix
 from app.temporal.applicable_date import ApplicableDate
 from app.temporal.dates import OPEN_END
 
@@ -46,3 +46,38 @@ def test_window_edge_and_first_version_without_replacement():
 def test_estimate_counts_midyear_replacement():
     ad = ApplicableDate(20251231, "uoc_luong", year=2025)
     assert estimate_notes({"y_dieu-1": [{**NEW, "thay_cho": "58-2014-qh13"}]}, ad)
+
+
+FUT = {**NEW, "version_id": "x_dieu-3@20270301", "tu": 20270301, "den": OPEN_END, "sua_doi_boi": "53-2026-qh16",
+       "so_hieu_sua_doi": "53/2026/QH16", "text": "Điều 3. A\n1. Một.\n2. Hai sắp áp dụng."}
+CUR = {**NEW, "den": 20270301}
+
+
+def test_future_header():
+    ad = ApplicableDate(20261214, "tuong_lai", requested=20270515)
+    assert date_header(ad) == ("📅 Áp dụng quy định hiện hành (tại 14/12/2026). Câu hỏi nêu thời điểm 15/05/2027 — "
+                               "quy định chưa có hiệu lực (nếu có) chỉ nêu trong phần lưu ý.")
+
+
+def test_upcoming_amendment_note_names_law_and_date():
+    notes = upcoming_notes({"x_dieu-3": [OLD, CUR, FUT]}, 20261214, set())
+    assert len(notes) == 1 and notes[0].startswith("⚠️ Lưu ý:") and "53/2026/QH16" in notes[0]
+    assert "01/03/2027" in notes[0] and "Hai sắp áp dụng" in notes[0]
+
+
+def test_upcoming_so_hieu_derived_from_doc_id():
+    fut = {k: v for k, v in FUT.items() if k != "so_hieu_sua_doi"}
+    assert "53/2026/QH16" in upcoming_notes({"x_dieu-3": [CUR, fut]}, 20261214, set())[0]
+    fut["sua_doi_boi"] = "115-2015-nd-cp"
+    assert "115/2015/NĐ-CP" in upcoming_notes({"x_dieu-3": [CUR, fut]}, 20261214, set())[0]
+
+
+def test_upcoming_repeal_delegated_to_government():
+    rep = {**CUR, "dong_boi": "53-2026-qh16"}
+    note = upcoming_notes({"x_dieu-3": [OLD, rep]}, 20261214, {"53-2026-qh16"})[0]
+    assert "bãi bỏ" in note and "01/03/2027" in note and "53/2026/QH16" in note and note.endswith("Chính phủ quy định.")
+    assert upcoming_notes({"x_dieu-3": [OLD, rep]}, 20261214, set())[0].endswith("53/2026/QH16.")
+
+
+def test_no_upcoming_note_when_no_future_change():
+    assert upcoming_notes({"x_dieu-3": [OLD, NEW]}, 20261214, set()) == []
