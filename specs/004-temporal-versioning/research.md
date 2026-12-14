@@ -163,3 +163,71 @@ trong T010 theo phán quyết) — cần task sửa parser:
 
 = **2016-01-01** — ngày hiệu lực muộn nhất trong các luật nền thế hệ cũ đã thêm (58/2014: 2016-01-01;
 38/2013: 2015-01-01; 10/2012: 2013-05-01). Đã ghi vào `.env.v2.example` (khớp mặc định `app/config.py`).
+
+## 🛠️ T010b — Sửa parser sửa đổi + manifest nhiều đích (2026-12-14)
+
+Mỗi lỗi ở T010 → lưu nguyên văn nguồn làm fixture (`tests/fixtures/bhxh/`) → test đỏ → sửa
+(`tests/temporal/test_amendments_real.py`, `test_versions.py`, `tests/scripts/test_build_versions.py`).
+
+| Lỗi (T010) | Fixture | Cách sửa |
+|---|---|---|
+| Tiêu đề ghép ";" (46/2014 khoản 1, 3, 5, 14, 16, 20, 22, 26) unparsed / parse sai thành *replace* hoặc *bãi bỏ* nhầm | `luat-46-2014-dieu-1.txt` | Tách tiêu đề theo ";" thành từng vế có động từ riêng (Bãi bỏ/Sửa đổi/Bổ sung); vế không nêu Điều lấy Điều của vế sau |
+| "Bổ sung các điều 7a, 7b và 7c", "Bổ sung các khoản 7, 8 và 9 vào sau khoản 6" unparsed | 46/2014, `luat-53-2026-dieu-1.txt` | Bộ đọc danh sách đích mới `app/temporal/amendment_targets.py` (chấp nhận "các", "điều" thường, danh sách `,`/`và`) |
+| "Bãi bỏ các Điều 24, 27, …, 113" chỉ ra Điều 24; "các điểm d, đ và e" chỉ ra d; "điểm c khoản 1 và điểm b khoản 2 Điều 65" ra (c,2) | 53/2026 | Ngữ pháp nhóm: mỗi số/chữ được nêu phải thành **một đích** hoặc **cha** của đích; từ lạ/cha mơ hồ → `unparsed` (**rào đếm đích**) |
+| "tên Điều và khoản 5 Điều 40" bỏ sót tên Điều; "tên Điều 41" thay cụm từ **cả Điều** | `luat-51-2024-dieu-1.txt` | Đích `h` (tên Điều): action mới `replace_heading`, `replace_phrase_heading` |
+| Thân nhiều đích mỗi đoạn có cặp ngoặc riêng (“1. …” “7. …) không tách được | 46/2014 | So nhãn sau khi bỏ ngoặc mở; bỏ ngoặc đóng thừa ở cuối từng đoạn |
+| 46/2014 khoản 14: nguồn ghi "b) Vận chuyển…" cho **điểm c** (đánh lại chữ sau khi bãi bỏ điểm b) | 46/2014 | Chỉ khi cùng tiêu đề có bãi bỏ: cho phép nhãn điểm khác chữ (kết quả khớp: a), b) Vận chuyển…) |
+| Điều 29, 48 "khong thay doi noi dung" | gốc 25/2008 Điều 29 khoản 3 "Tổ chức bảo hiểm y tế…" (viết hoa đầu câu) | `replace_phrase` khớp thêm dạng viết hoa chữ đầu, thay bằng dạng viết hoa tương ứng (không mở rộng thành không phân biệt hoa/thường) |
+| Bản vá Điều 7a/7c (51/2024) báo "Dieu khong ton tai" dù 46/2014 đã chèn | — | `build_versions` coi Điều được chèn là tồn tại |
+| `sua_doi` chỉ 1 đích/Điều | `luat-41-2024-dieu-139.txt`, `blld-45-2019-dieu-219.txt`, `nd-158-2025-dieu-43.txt` | `sua_doi` nhận `{số mục: doc_id}`; mục không có đích trong kho → `BuildResult.skipped_targets` + build report (không lỗi, không im lặng) |
+
+Thêm kiểm toàn vẹn (lỗi to, không im lặng): bổ sung khoản **đã tồn tại** → lỗi (trước đây ghi đè);
+`replace_point`/`repeal_point` vào điểm **không tồn tại** → lỗi (trước đây không làm gì); động từ "Bỏ" được
+nhận là bãi bỏ (158/2025 Điều 43.2.b).
+
+Test cũ chỉnh: `test_real_51_2024_dieu_1_accounts_for_every_instruction` 75 → 76 bản vá (tên Điều 40 trước
+mất âm thầm); `test_real_data_luat_bhyt_regression` (áp 51/2024 thẳng lên 25/2008, **bỏ qua** 46/2014) nay báo
+"bo sung khoan da ton tai: Điều 15 khoản 7" — đúng, vì thiếu 46/2014 (viết lại Điều 15 còn 6 khoản).
+
+### Khai báo `sua_doi` nhiều đích
+
+| Văn bản | Điều | Mục → đích | Mục bỏ qua (`skipped_targets`) |
+|---|---|---|---|
+| 41-2024-qh15 | 139 | 1 → 84-2015-qh13, 2 → 38-2013-qh13 | 3 (Luật Người cao tuổi 39/2009, không có trong kho) |
+| 45-2019-qh14 | 219 | 1 → 58-2014-qh13 | 2 (BLTTDS 92/2015, không có) |
+| 158-2025-nd-cp | 43 | 1 → 88-2020-nd-cp | 2 (NĐ 58/2020, không có) |
+
+### Dry-run `build_all_versions`
+
+| | Sau T010 | Sau sửa parser | Sau khai báo dữ liệu |
+|---|---|---|---|
+| versions | 1791 | 1807 | 1815 |
+| errors | 12 | 0 | 0 |
+| unparsed | 12 | 0 | 0 |
+| suspect_amending | 9 | 9 | 6 |
+| skipped_targets | — | 0 | 6 |
+
+`suspect_amending` 6 còn lại đều có lý do ở bảng T010 (74/2025 Điều 53, 51/2024 Điều 2: đích ngoài kho;
+45/2019 Điều 33, 82 và 10/2012 Điều 35, 77: dương tính giả).
+
+### ⚠️ Còn lại — cần quyết định
+
+1. **53/2026 bãi bỏ điểm d, đ, e khoản 1 Điều 139 của 41/2024** (từ 2027-03-01). Đích là chính một *Điều sửa
+   đổi* (các điểm này sửa 84/2015 Điều 49 khoản 3, 5 và Điều 53 khoản 3) → không có phiên bản để vá. Hiện ghi
+   3 mục `skipped_targets` lý do "dich la Dieu sua doi"; 84/2015 giữ văn bản do 41/2024 sửa sau 2027-03-01.
+   **Cần quyết định:** bãi bỏ quy định sửa đổi có khôi phục văn bản 84/2015 trước 2025-07-01 không (hay đã có
+   văn bản khác sửa 84/2015, cần thêm vào kho)?
+2. **Ngày hết hiệu lực NĐ 12/2022, 219/2025, 293/2025 — KHÔNG đặt** vì không xác minh được trong `data/raw/bhxh`:
+   cả 3 file `.tt.txt` (tab Thuộc tính) rỗng 0 byte; văn bản không tự ghi ngày hết hiệu lực. Bằng chứng có:
+   trang 12/2022 ghi trạng thái "Hết hiệu lực toàn bộ" (Ngày cập nhật 10/09/2026 — là ngày cập nhật, không phải
+   trường "Ngày hết hiệu lực"); trang 219/2025 (cập nhật 05/11/2026) và 293/2025 (cập nhật 31/03/2026) còn ghi
+   "Còn hiệu lực". Ngày 2026-09-10 / 2026-12-05 / 2027-01-01 của T010 lấy từ lần fetch Thuộc tính vào thư mục tạm,
+   không còn trong kho. **Cần quyết định:** cho phép fetch lại tab Thuộc tính (vd `build_corpus --refresh`) hoặc
+   thêm văn bản thay thế vào kho rồi điền `ngay_het_hieu_luc`. Cho tới lúc đó NĐ 12/2022 vẫn được trả như luật hiện hành.
+
+### Giới hạn đã biết (không sửa trong T010b)
+
+- Ngày hiệu lực khác nhau theo khoản trong cùng một Điều sửa đổi (51/2024 Điều 3.2; 58/2014, 115/2015 Điều 2) —
+  ngoài phạm vi (phán quyết E); cả Điều lấy một ngày.
+- `replace_phrase` có điểm (vd "điểm b khoản 1 Điều 43") thay trong **cả khoản**, chưa giới hạn trong điểm.
+- 84/2015 Điều 92.2 dạng "… hết hiệu lực" (không phải lệnh "Bãi bỏ") vẫn chưa đọc được (xem T010).

@@ -6,7 +6,13 @@
       "mot_lan",
       "thai_san"
     ],
-    "ngay_hieu_luc": "2025-07-01"
+    "ngay_hieu_luc": "2025-07-01",
+    "sua_doi": {
+      "139": {
+        "1": "84-2015-qh13",
+        "2": "38-2013-qh13"
+      }
+    }
   },
   {
     "url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-158-2025-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-ve-bao-hiem-xa-hoi-bat-buoc--178757",
@@ -15,7 +21,12 @@
       "mot_lan",
       "thai_san"
     ],
-    "ngay_hieu_luc": "2025-07-01"
+    "ngay_hieu_luc": "2025-07-01",
+    "sua_doi": {
+      "43": {
+        "1": "88-2020-nd-cp"
+      }
+    }
   },
   {
     "url": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-159-2025-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-ve-bao-hiem-xa-hoi-tu-nguyen--179149",
@@ -46,7 +57,12 @@
     "che_do": [
       "thai_san"
     ],
-    "ngay_hieu_luc": "2021-01-01"
+    "ngay_hieu_luc": "2021-01-01",
+    "sua_doi": {
+      "219": {
+        "1": "58-2014-qh13"
+      }
+    }
   },
   {
     "url": "https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-74-2025-qh15--179273",
