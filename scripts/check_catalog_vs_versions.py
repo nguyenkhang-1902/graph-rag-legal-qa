@@ -3,6 +3,9 @@
 Danh muc ghi ngay CUOI con hieu luc (BAO GOM); kho dung `den` LOAI TRU (open-ended = 99991231):
   - Dieu `cu`  : co phien ban voi den == hieu_luc_den + 1 ngay
   - Dieu `moi` : co phien ban voi tu  == hieu_luc_tu
+  - Dieu `moi` cua dong bai_bo: khong kiem (Dieu chi bi dong); cu/moi cung Dieu: chi can mot moc dung
+  - phien_ban_ke_tiep: ban `moi` dong tai moi.hieu_luc_den + 1 ngay, ban ke tiep bat dau tai hieu_luc_tu
+  - dieu_phu: moi Dieu phu cua cu/moi duoc kiem cung moc voi ben cua no
   - van ban (hieu_luc_van_ban): min(tu) == ngay bat dau (hoac ngoai_le_dieu som hon),
     max(den) == hieu_luc_den + 1 ngay (con hieu luc -> 99991231)
 
@@ -39,6 +42,17 @@ def _whole_article(row: dict, side: str) -> bool:
     return row.get("loai") != "sua_khoan" and not (row.get(side) or {}).get("khoan")
 
 
+def _check_point(ma: str, label: str, aid: str, versions_by_article: dict[str, list[dict]],
+                 field: str, expected: int, strict: bool) -> list[str]:
+    """field 'den': ban cuoi (strict) hoac mot ban bat ky co den == expected; 'tu' tuong tu voi ban dau."""
+    if aid not in versions_by_article:
+        return [f"{ma}: Điều {label} {aid} không có trong kho (kỳ vọng phiên bản {field}={expected})"]
+    found = sorted(v[field] for v in versions_by_article[aid])
+    if (found[-1 if field == "den" else 0] != expected) if strict else (expected not in found):
+        return [f"{ma}: Điều {label} {aid} kỳ vọng {field}={expected}, kho có {field}={found}"]
+    return []
+
+
 def _check_row(row: dict, versions_by_article: dict[str, list[dict]]) -> list[str]:
     errors = []
     ma, loai = row.get("ma"), row.get("loai")
@@ -47,25 +61,25 @@ def _check_row(row: dict, versions_by_article: dict[str, list[dict]]) -> list[st
     for side, needed in (("cu", NEEDS_CU), ("moi", NEEDS_MOI)):
         if loai in needed and not row.get(side):
             errors.append(f"{ma}: loai {loai} bắt buộc có '{side}' nhưng danh mục thiếu")
-    strict_cu, strict_moi = _whole_article(row, "cu"), _whole_article(row, "moi")
-    if cu := row.get("cu"):
-        aid = _article_id(cu)
+    cu, moi, nxt = row.get("cu"), row.get("moi"), row.get("phien_ban_ke_tiep")
+    same_article = bool(cu and moi) and _article_id(cu) == _article_id(moi)  # Dieu van tiep tuc -> khong co moc dau/cuoi
+    strict_cu = _whole_article(row, "cu") and not same_article
+    strict_moi = _whole_article(row, "moi") and not same_article and not nxt
+    if cu:
         expected = _int(_iso(cu["hieu_luc_den"]) + timedelta(days=1))
-        found = sorted(v["den"] for v in versions_by_article.get(aid, []))
-        if aid not in versions_by_article:
-            errors.append(f"{ma}: Điều cũ {aid} không có trong kho (kỳ vọng phiên bản kết thúc den={expected})")
-        elif (found[-1] != expected) if strict_cu else (expected not in found):
-            errors.append(f"{ma}: Điều cũ {aid} kỳ vọng den={expected} "
-                          f"(hieu_luc_den {cu['hieu_luc_den']} + 1 ngày), kho có den={found}")
-    if moi := row.get("moi"):
-        aid = _article_id(moi)
-        expected = _int(_iso(moi["hieu_luc_tu"]))
-        found = sorted(v["tu"] for v in versions_by_article.get(aid, []))
-        if aid not in versions_by_article:
-            errors.append(f"{ma}: Điều mới {aid} không có trong kho (kỳ vọng phiên bản bắt đầu tu={expected})")
-        elif (found[0] != expected) if strict_moi else (expected not in found):
-            errors.append(f"{ma}: Điều mới {aid} kỳ vọng tu={expected} "
-                          f"(hieu_luc_tu {moi['hieu_luc_tu']}), kho có tu={found}")
+        errors += _check_point(ma, "cũ", _article_id(cu), versions_by_article, "den", expected, strict_cu)
+    if moi and loai != "bai_bo":  # bai bo: Dieu chi bi dong, khong co ban moi bat dau
+        errors += _check_point(ma, "mới", _article_id(moi), versions_by_article, "tu", _int(_iso(moi["hieu_luc_tu"])), strict_moi)
+    if moi and nxt:
+        expected = _int(_iso(moi["hieu_luc_den"]) + timedelta(days=1))
+        errors += _check_point(ma, "mới", _article_id(moi), versions_by_article, "den", expected, False)
+        errors += _check_point(ma, "kế tiếp", _article_id(nxt), versions_by_article, "tu", _int(_iso(nxt["hieu_luc_tu"])), False)
+    for side, field, part in (("cu", "den", cu), ("moi", "tu", moi if loai != "bai_bo" else None)):
+        for extra in (part or {}).get("dieu_phu") or []:
+            date_key = "hieu_luc_den" if side == "cu" else "hieu_luc_tu"
+            expected = _int(_iso(part[date_key]) + (timedelta(days=1) if side == "cu" else timedelta(0)))
+            aid = _article_id({"so_hieu": part["so_hieu"], "dieu": extra["dieu"]})
+            errors += _check_point(ma, f"phụ ({side})", aid, versions_by_article, field, expected, False)
     return errors
 
 
