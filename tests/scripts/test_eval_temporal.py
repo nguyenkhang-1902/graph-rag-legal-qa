@@ -31,17 +31,17 @@ def resp(cited, answer="Cần 15 năm.", ngay="2026-01-10", **kw):
 
 def test_correct_citation():
     r = score(item(), resp([NEW + "@20250701"]), CAT)
-    assert (r["n_trich_dan"], r["sai"], r["sc002"], r["gold_hit"], r["gold_total"]) == (1, 0, True, 1, 1)
+    assert (r["n_trich_dan"], r["sai_trich"], r["sai_dau_hieu"], r["sc002"], r["gold_hit"], r["gold_total"]) == (1, 0, 0, True, 1, 1)
 
 
 def test_expired_document_is_wrong():
     r = score(item(), resp([OLD]), CAT)
-    assert r["sai"] >= 1 and r["gold_hit"] == 0
+    assert (r["sai_trich"], r["sai_dau_hieu"], r["gold_hit"]) == (1, 0, 0)
 
 
 def test_right_article_but_wrong_marker():
     r = score(item(), resp([NEW], answer="Cần 20 năm."), CAT)
-    assert r["sai"] == 1
+    assert (r["sai_trich"], r["sai_dau_hieu"]) == (0, 1)
 
 
 def test_different_period_fails_sc002():
@@ -59,23 +59,24 @@ def test_group_a_missing_transition_warning():
 def test_group_e_refusal():
     msg = "Hệ thống chỉ có dữ liệu pháp luật từ ngày 01/01/2016."
     r = score(item(nhom="E", ngay_ap_dung_dung="2010-01-01", gold_dieu=[]), resp([], answer=msg), CAT)
-    assert r["canh_bao_ok"] is True and r["sai"] == 0
+    assert r["canh_bao_ok"] is True and r["sai_trich"] == 0
 
 
 def test_year_date_any_day_in_force():
     r = score(item(ngay_ap_dung_dung="2025", nhom="D"), resp([OLD, NEW]), CAT)
-    assert r["sai"] == 0 and r["sc002"] is None
+    assert r["sai_trich"] == 0 and r["sc002"] is None
 
 
 def test_aggregate_flags_inflated_score():
     def row(src, ok):
-        return {"nguon": src, "nhom": "B", "n_trich_dan": 1, "sai": 0, "sc002": ok,
+        return {"nguon": src, "nhom": "B", "n_trich_dan": 1, "sai_trich": 0, "sai_dau_hieu": 0, "sc002": ok,
                 "gold_hit": int(ok), "gold_total": 1, "canh_bao_ok": None}
     soan = [row("soan", True)] * 25
     that = [row("that", True)] * 22 + [row("that", False)] * 3  # 88% vs 100%
     out = aggregate(soan + that)
     assert out["nghi_diem_ao"] is True and out["that"]["sc002"] == pytest.approx(88.0)
     assert out["tong"]["sc001_cap_tren"] == pytest.approx(3 / 50)
+    assert out["tong"]["sc001_ti_le_dau_hieu"] == 0
     assert aggregate(soan)["nghi_diem_ao"] is False
 
 
@@ -97,3 +98,63 @@ def test_test_set_refuses_on_sha_mismatch(tmp_path):
     import hashlib
     (tmp_path / "temporal_test.sha256").write_text(hashlib.sha256(b"[]").hexdigest())
     assert load_items("test", tmp_path) == []
+
+
+def test_null_date_does_not_crash():
+    assert score(item(), resp([], ngay=None), CAT)["sc002"] is False
+    r = resp([]); del r["ngay_ap_dung"]
+    assert score(item(), r, CAT)["sc002"] is False
+
+
+@pytest.mark.parametrize("bad", ["abc", "58-2014-qh13_dieu-5a", "x_dieu-"])
+def test_malformed_citation_counts_wrong(bad):
+    r = score(item(), resp([bad]), CAT)
+    assert r["n_trich_dan"] == 1 and r["sai_trich"] == 1
+
+
+def test_group_d_citation_in_force_no_day():
+    # 58/2014 het hieu luc 2025-06-30 -> khong ngay nao cua 2026 con hieu luc
+    r = score(item(ngay_ap_dung_dung="2026", nhom="D"), resp([OLD]), CAT)
+    assert r["sai_trich"] == 1
+
+
+def test_hom_nay_resolves_to_catalog():
+    assert score(item(ngay_ap_dung_dung="hom_nay"), resp([NEW], ngay="2026-12-14"), CAT)["sc002"] is True
+    assert score(item(ngay_ap_dung_dung="hom_nay"), resp([OLD]), CAT)["sai_trich"] == 1
+
+
+def test_marker_error_without_citations_is_kept():
+    rows = [score(item(), resp([], answer="Cần 20 năm."), CAT)]
+    out = aggregate(rows)["tong"]
+    assert out["sc001_sai_dau_hieu"] == 1 and out["sc001_ti_le_dau_hieu"] == 1.0
+
+
+def test_rate_not_called_bound_when_errors(): 
+    rows = [score(item(), resp([OLD, NEW]), CAT)]
+    out = aggregate(rows)["tong"]
+    assert out["sc001_cap_tren"] is None and out["sc001_ti_le_sai"] == 0.5
+
+
+def test_resume_makes_no_second_call(tmp_path, monkeypatch):
+    import json
+    import scripts.eval_temporal as et
+    d = tmp_path / "t"; d.mkdir()
+    (d / "temporal_dev.json").write_text(json.dumps([{**item(), "cau_hoi": "q?"}]), encoding="utf-8")
+    cat = tmp_path / "cat.json"; cat.write_text(json.dumps(CAT), encoding="utf-8")
+    monkeypatch.setattr(et, "DATA_DIR", d)
+    monkeypatch.setattr(et, "CACHE_PATH", tmp_path / "c.jsonl")
+    monkeypatch.setattr(et, "DEFAULT_PATH", cat)
+    monkeypatch.setattr(et, "load_catalog", lambda p: json.loads(open(p, encoding="utf-8").read()))
+    monkeypatch.setattr(et, "load_items", lambda s, data_dir=None: et.json.loads((d / f"temporal_{s}.json").read_text(encoding="utf-8")))
+    calls = []
+    monkeypatch.setattr(et, "call_chat", lambda q, api: calls.append(q) or resp([NEW]))
+    assert et.main(["--set", "dev"]) == 0 and len(calls) == 1
+    assert et.main(["--set", "dev", "--resume"]) == 0 and len(calls) == 1
+
+
+def test_empty_sha_file_refuses(tmp_path):
+    from scripts.eval_temporal import load_items
+    (tmp_path / "temporal_test.json").write_text("[]", encoding="utf-8")
+    (tmp_path / "temporal_test.sha256").write_text("  \n")
+    with pytest.raises(SystemExit):
+        load_items("test", tmp_path)

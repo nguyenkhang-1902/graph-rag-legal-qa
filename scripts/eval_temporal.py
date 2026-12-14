@@ -31,9 +31,9 @@ def _target_dates(item: dict, catalog: dict) -> list[str]:
     return [d]
 
 
-def _parse_citation(article_id: str) -> tuple[str, int]:
-    doc_id, _, so_dieu = article_id.split("@")[0].rpartition("_dieu-")
-    return doc_id, int(so_dieu)
+def _parse_citation(article_id: str) -> tuple[str, int] | None:
+    doc_id, sep, so_dieu = str(article_id).split("@")[0].rpartition("_dieu-")
+    return (doc_id, int(so_dieu)) if sep and doc_id and so_dieu.isdigit() else None
 
 
 def _is_cited(gold: dict, cited: set[tuple[str, int]]) -> bool:
@@ -42,9 +42,11 @@ def _is_cited(gold: dict, cited: set[tuple[str, int]]) -> bool:
 
 def score(item: dict, response: dict, catalog: dict) -> dict:
     dates = _target_dates(item, catalog)
-    cited = {_parse_citation(a) for a in response.get("cited_article_ids") or []}
+    parsed = {a: _parse_citation(a) for a in response.get("cited_article_ids") or []}
+    malformed = sum(p is None for p in parsed.values())
+    cited = {p for p in parsed.values() if p}
     answer = response.get("answer") or ""
-    out_of_force = sum(
+    out_of_force = malformed + sum(
         not any(in_force(catalog, doc_id, dieu, d) for d in dates)  # norm_so_hieu(slug) == slug
         for doc_id, dieu in cited
     )
@@ -54,7 +56,7 @@ def score(item: dict, response: dict, catalog: dict) -> dict:
         try:
             sc002 = period_key(catalog, item["ma_thay_doi"], response["ngay_ap_dung"]) == \
                 period_key(catalog, item["ma_thay_doi"], dates[0])
-        except KeyError:
+        except (KeyError, TypeError, ValueError):
             sc002 = False
     ky_vong = item.get("ky_vong") or {}
     estimated = response.get("nguon_ngay") == "uoc_luong" or any(
@@ -69,9 +71,9 @@ def score(item: dict, response: dict, catalog: dict) -> dict:
     gold = item.get("gold_dieu") or []
     return {
         "id": item["id"], "nguon": item["nguon"], "nhom": item["nhom"],
-        "n_trich_dan": len(cited), "sai": out_of_force + int(bad_marker), "sc002": sc002,
-        "gold_hit": sum(_is_cited(g, cited) for g in gold) if item["nhom"] in "BC" else 0,
-        "gold_total": len(gold) if item["nhom"] in "BC" else 0,
+        "n_trich_dan": len(cited) + malformed, "sai_trich": out_of_force, "sai_dau_hieu": int(bad_marker), "sc002": sc002,
+        "gold_hit": sum(_is_cited(g, cited) for g in gold) if item["nhom"] in ("B", "C") else 0,
+        "gold_total": len(gold) if item["nhom"] in ("B", "C") else 0,
         "canh_bao_ok": all(checks) if checks else None,
     }
 
@@ -81,12 +83,16 @@ def _rate(vals: list[bool]) -> float | None:
 
 
 def _summary(rows: list[dict]) -> dict:
-    n_cit, n_err = sum(r["n_trich_dan"] for r in rows), sum(r["sai"] for r in rows)
+    n_cit, n_err = sum(r["n_trich_dan"] for r in rows), sum(r["sai_trich"] for r in rows)
+    n_marker = sum(r["sai_dau_hieu"] for r in rows)
     gold_total = sum(r["gold_total"] for r in rows)
     return {
-        "n": len(rows), "n_trich_dan": n_cit, "sc001_loi": n_err,
-        # quy tac "ba": 0 loi tren n -> can tren 95% = 3/n
-        "sc001_cap_tren": (3 / n_cit if n_err == 0 else n_err / n_cit) if n_cit else None,
+        "n": len(rows), "n_trich_dan": n_cit, "sc001_sai_trich": n_err,
+        "sc001_ti_le_sai": n_err / n_cit if n_cit else None,
+        # quy tac "ba": chi khi 0 trich dan sai -> can tren 95% = 3/n_trich_dan
+        "sc001_cap_tren": 3 / n_cit if n_cit and n_err == 0 else None,
+        "sc001_sai_dau_hieu": n_marker,
+        "sc001_ti_le_dau_hieu": n_marker / len(rows) if rows else None,
         "sc002": _rate([r["sc002"] for r in rows if r["sc002"] is not None]),
         "sc003": _rate([r["canh_bao_ok"] for r in rows if r["canh_bao_ok"] is not None]),
         "sc004": 100.0 * sum(r["gold_hit"] for r in rows) / gold_total if gold_total else None,
@@ -130,7 +136,8 @@ def load_items(set_name: str, data_dir: Path = DATA_DIR) -> list[dict]:
         sha_file = data_dir / "temporal_test.sha256"
         if not sha_file.exists():
             raise SystemExit(f"Thiếu {sha_file}: không chạy bộ test khi chưa khoá bằng sha256.")
-        if hashlib.sha256(path.read_bytes()).hexdigest() != sha_file.read_text().split()[0].strip().lower():
+        expected = sha_file.read_text().split()
+        if not expected or hashlib.sha256(path.read_bytes()).hexdigest() != expected[0].lower():
             raise SystemExit("Bộ test đã bị sửa (sha256 không khớp temporal_test.sha256): từ chối chạy.")
     return json.loads(path.read_text(encoding="utf-8"))
 
