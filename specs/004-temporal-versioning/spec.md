@@ -1,6 +1,6 @@
 # Feature Specification: Phiên bản điều luật theo thời gian & truy hồi theo ngày áp dụng
 
-**Feature Branch**: `004-temporal-versioning` | **Created**: 2026-12-14 | **Status**: 🚧 Draft — chờ duyệt
+**Feature Branch**: `004-temporal-versioning` | **Created**: 2026-12-14 | **Status**: ✅ Đã duyệt (2026-12-14)
 **Bối cảnh**: hệ thống hiện chỉ biết văn bản "còn/hết hiệu lực" ở cấp văn bản và chỉ cảnh báo, không lọc. Luật sửa đổi một phần (vd Luật 51/2024 sửa Luật BHYT 2008) nằm trong một khối "Điều 1" dài 45.328 ký tự → điều bị sửa vẫn được trích theo bản gốc (tỷ lệ trích đúng 4%). Kho chỉ có luật hiện hành nên không trả lời đúng được sự việc xảy ra trước khi luật đổi.
 
 > [!IMPORTANT]
@@ -47,7 +47,11 @@ Người vận hành chạy một lệnh dựng kho; luật sửa đổi đượ
 3. **Given** kho mới dựng xong, **When** chưa chuyển cấu hình, **Then** kho cũ và mọi tiến trình đang chạy không bị ảnh hưởng (blue/green).
 
 ### User Story 4 — Đo được "không đè tài liệu cũ" (Priority: P2)
-Có bộ eval câu hỏi theo thời điểm với đáp án sinh từ bảng phiên bản; chạy được trên tập phát triển và tập kiểm tra tách biệt.
+Có bộ eval câu hỏi theo thời điểm với **đáp án chuẩn độc lập với hệ thống** (lấy từ danh mục thay đổi do người duyệt theo văn bản chính thức, không từ đầu ra của bộ dựng kho), **câu hỏi soạn "mù"** (người soạn không đọc nguyên văn luật) **trộn câu hỏi thật**; chạy được trên tập phát triển và tập kiểm tra tách biệt (xem §7).
+
+**Acceptance Scenarios**:
+1. **Given** bộ dựng kho ghép sai ngày hoặc sai khoản, **When** chạy eval, **Then** eval phát hiện được (vì đáp án không sinh từ cùng dữ liệu).
+2. **Given** điểm nhóm câu soạn cao hơn nhóm câu thật quá 10 điểm, **When** báo cáo, **Then** đánh dấu nghi điểm ảo và phân tích trước khi kết luận.
 
 ### ⚠️ Edge Cases
 - Luật có hiệu lực **từng phần ở các ngày khác nhau** → ghi đè ngày cấp Điều trong danh mục nguồn.
@@ -109,7 +113,7 @@ Có bộ eval câu hỏi theo thời điểm với đáp án sinh từ bảng ph
 
 | ID | Tiêu chí | Ngưỡng |
 |---|---|---|
-| **SC-001** | ⭐ Tỷ lệ trích **phiên bản sai thời điểm** trên tập kiểm tra | **0 lỗi**; với 150 câu → cận trên 95% là 2% (quy tắc "ba", §7) |
+| **SC-001** | ⭐ Tỷ lệ trích **phiên bản sai thời điểm** trên tập kiểm tra — chấm theo **danh mục thay đổi độc lập** (§7.3), không theo bảng phiên bản của hệ thống | **0 lỗi**; với ~165 câu → cận trên 95% ≈ 1,8% (quy tắc "ba", §7) |
 | **SC-002** | Xác định đúng ngày áp dụng (đúng thời kỳ pháp lý) | ≥ 90% |
 | **SC-003** | Cảnh báo chuyển tiếp bật đúng (nhóm A), không bật thừa | ≥ 90% / ≤ 5% bật thừa |
 | **SC-004** | Gold được trích ở nhóm B, C | ≥ 80% |
@@ -118,40 +122,71 @@ Có bộ eval câu hỏi theo thời điểm với đáp án sinh từ bảng ph
 | **SC-007** | Độ phủ bản vá trên các Điều sửa đổi | 100% (hoặc trong danh sách xử lý tay đã duyệt) |
 | **SC-008** | Khớp văn bản hợp nhất (luật có VBHN) | ≥ 95% Điều khớp nguyên văn sau chuẩn hoá |
 | **SC-009** | Độ trễ câu không nhắc thời gian | Tăng ≤ 1% |
+| **SC-010** | Mốc phiên bản do bộ dựng kho tạo ra khớp **danh mục thay đổi** (ngày bắt đầu/kết thúc của từng Điều có trong danh mục) | 100% |
+| **SC-011** | Chênh lệch điểm giữa nhóm câu **soạn** và nhóm câu **thật** (SC-002, SC-004) | ≤ 10 điểm; vượt → đánh dấu nghi điểm ảo |
 
 ---
 
-## 🧪 7. Bộ eval "câu hỏi theo thời điểm" — quy mô và quy trình
+## 🧪 7. Bộ eval "câu hỏi theo thời điểm" — chống điểm ảo, quy mô, quy trình
 
-### 7.1. Quy mô đề xuất (có căn cứ)
+### 7.0. Nguyên tắc chống điểm ảo (overrating)
 
-| Tập | Số câu | Dùng để |
+| Nguồn điểm ảo | Cơ chế | Cách chặn |
 |---|---|---|
-| **Phát triển (dev)** | 50 | Chạy lặp trong lúc phát triển, tinh chỉnh |
-| **Kiểm tra (test, giữ kín)** | ~150 | Chạy **một lần** khi dev đạt ngưỡng — con số báo cáo chính thức |
-| **Tổng cần giữ lại** | ~200 | |
-| **Số câu cần soạn** | **~300** (= 6 × 50) | Dự phòng tỷ lệ loại ~1/3 qua lọc tự động + soát tay |
+| **① Đáp án tự chấm** | Đáp án sinh từ chính bảng phiên bản của hệ thống → bộ dựng kho ghép sai thì đáp án cũng sai theo, eval không phát hiện | Đáp án lấy từ **danh mục thay đổi độc lập** (§7.3) do người duyệt theo văn bản chính thức; ghi theo *số hiệu + Điều + khoảng ngày*, **không** dùng mã phiên bản nội bộ |
+| **② Câu hỏi "giống luật"** | Người soạn nhìn nguyên văn điều luật → câu hỏi trùng từ với văn bản → truy hồi dễ hơn thực tế (bài học SQuAD, xem Lee et al. 2019; Natural Questions chuyển sang câu hỏi thật, Kwiatkowski et al. 2019) | Soạn **"mù"**: người soạn chỉ nhận **thẻ tình huống bằng lời thường**, không nhận nguyên văn luật |
+| **③ Chỉ có câu soạn** | Không có mốc để biết câu soạn dễ hơn câu thật bao nhiêu | Trộn **~25% câu hỏi thật** (§7.4); báo cáo tách nhóm; chênh > 10 điểm → nghi điểm ảo (SC-011) |
+| **④ Chỉnh theo bộ test** | Tinh chỉnh trên tập nào thì số đo tập đó lạc quan | Tách dev/test; test chạy **một lần** |
+
+> Hệ quả có lợi: đáp án không phụ thuộc kho đã dựng → **bộ eval soạn được ngay, song song với lúc code**, và trở thành bài kiểm tra độc lập cho chính bộ dựng kho (SC-010).
+
+### 7.1. Quy mô (có căn cứ)
+
+| Phần | Soạn / thu | Giữ lại (ước) |
+|---|---|---|
+| Câu **soạn mù** (5 lượt × 50) | 250 | ~165 (giữ ~2/3 sau lọc + soát) |
+| Câu **thật** (thu từ trang hỏi đáp công khai, viết lại) | ~60 | ~50 (người gán đáp án) |
+| **Tổng** | ~310 | **~215** |
+| → **Dev** | | **50** (35 soạn + 15 thật) |
+| → **Test (giữ kín)** | | **~165** (~130 soạn + ~35 thật) |
 
 **Căn cứ:**
-1. **Chỉ số chính là "0 lỗi"** — theo quy tắc "ba" (Hanley & Lippman-Hand, *JAMA* 1983), quan sát 0 lỗi trên n câu cho cận trên khoảng tin cậy 95% ≈ 3/n. 50 câu → chỉ khẳng định được tỷ lệ lỗi ≤ 6%; **150 câu → ≤ 2%**. Vì vậy tập kiểm tra cần ~150 câu.
-2. **Chỉ số tỷ lệ (vd 90%)** — sai số 95% ≈ ±1,96·√(p(1−p)/n): n = 50 → ±14 điểm (p = 0,5); n = 150 → ±8; n = 200 → ±7. Khớp với mức nhiễu ~5 điểm đã đo ở dự án.
-3. **Tỷ lệ soạn dư** — các pipeline sinh dữ liệu tổng hợp đều soạn dư rồi lọc; InPars (Bonifacio et al., 2022) sinh 100.000 truy vấn và chỉ giữ 10.000 (10%) vì dùng tự động để huấn luyện. Bộ eval này có đáp án sinh từ bảng phiên bản và soát tay nên tỷ lệ giữ cao hơn nhiều; ước tính giữ ~2/3 (kinh nghiệm dự án: khoảng 1/5 lượt trong bộ hội thoại dài HT25–69 phải sửa nhãn). 200 ÷ 0,67 ≈ 300.
-4. **Tách dev/test** — tinh chỉnh trên tập nào thì số đo trên tập đó bị lạc quan; con số báo cáo phải lấy từ tập chưa dùng để chỉnh (thực hành chuẩn của học máy).
-
-> So với đề xuất 4× (200 câu soạn): sau lọc còn ~130 → tập test ~80 câu → chỉ khẳng định được tỷ lệ trích sai ≤ 3,75%, sai số tỷ lệ ±11 điểm. 6× đủ đạt SC-001 với chi phí soạn tăng 50%.
+1. **Chỉ số chính là "0 lỗi"** — quy tắc "ba" (Hanley & Lippman-Hand, *JAMA* 1983): 0 lỗi trên n câu cho cận trên khoảng tin cậy 95% ≈ 3/n. 50 câu → ≤ 6%; **~165 câu → ≤ 1,8%**.
+2. **Chỉ số tỷ lệ** — sai số 95% ≈ ±1,96·√(p(1−p)/n): n = 50 → ±14 điểm (p = 0,5); n = 165 → ±7,6. Khớp mức nhiễu ~5 điểm đã đo ở dự án. Nhóm câu thật trong test (~35) chỉ cho tín hiệu thô (±17), đủ để phát hiện chênh lệch lớn (SC-011), không đủ để báo cáo riêng một con số chính xác.
+3. **Soạn dư rồi lọc** — các pipeline dữ liệu tổng hợp đều soạn dư; InPars (Bonifacio et al., 2022) sinh 100.000 truy vấn, giữ 10.000. Bộ này có người soát nên giữ cao hơn nhiều; ước ~2/3 (kinh nghiệm dự án: ~1/5 lượt của bộ hội thoại dài HT25–69 phải sửa nhãn).
+4. **Tách dev/test** — số báo cáo lấy từ tập chưa dùng để chỉnh.
 
 ### 7.2. Quy trình
-1. **Soạn** ~300 câu bằng prompt `prompt_soan_cau_hoi_thoi_diem.md` (chạy **sau** khi đã có bảng phiên bản xuất từ kho mới).
-2. **Lọc tự động**: gold phải tồn tại trong bảng phiên bản và có hiệu lực tại ngày đáp án; nhóm/loại mốc khớp định nghĩa; loại câu trùng (độ tương đồng cao).
-3. **Soát tay**: toàn bộ tập dev (50) + mẫu ngẫu nhiên 20% tập test; tỷ lệ lỗi ở mẫu dùng để ước lượng nhiễu nhãn của tập test.
-4. **Chia** phân tầng theo nhóm, seed cố định: dev 50 (A 10 · B 15 · C 11 · D 9 · E 5 — cùng tỷ lệ với từng lượt soạn; ≥ 10 câu cờ F nằm trong các nhóm A–D), phần còn lại là test.
-5. **Chạy**: lặp trên dev đến khi đạt SC; sau đó chạy **toàn bộ test một lần**; báo cáo cả hai.
 
----
+1. **Lập danh mục thay đổi** `data/eval/temporal_change_catalog.json` (mẫu: `specs/004-temporal-versioning/temporal_change_catalog.template.json`): mỗi dòng là một thay đổi pháp lý (điều nào, khoản nào, ngày nào, tóm tắt cũ/mới bằng lời thường, dấu hiệu nội dung phân biệt cũ/mới, nguồn kiểm chứng). Claude soạn nháp **từ văn bản gốc trên vbpl** (Điều khoản thi hành, văn bản hợp nhất) — **không** từ đầu ra bộ tách bản vá; **người duyệt từng dòng**. Kèm danh mục hiệu lực cấp văn bản (từ–đến) cho mọi văn bản trong kho.
+2. **Soạn mù** 5 lượt × 50 câu bằng `prompt_soan_cau_hoi_thoi_diem.md`, chỉ đính kèm danh mục thay đổi (không có nguyên văn luật).
+3. **Thu câu hỏi thật** ~60 câu theo §7.4; người gán nhóm A–E, ngày áp dụng đúng, Điều đúng theo danh mục.
+4. **Lọc tự động**: Điều trong đáp án phải có trong danh mục và có hiệu lực tại ngày đáp án theo danh mục; nhóm khớp `loai_moc`; loại câu trùng.
+5. **Soát tay**: toàn bộ dev + mẫu 20% test.
+6. **Chia** phân tầng theo nhóm và theo nguồn (soạn/thật), seed cố định → `temporal_dev.json` / `temporal_test.json`.
+7. **Chạy**: lặp trên dev đến khi đạt SC; chạy **toàn bộ test một lần**; báo cáo tách nhóm soạn/thật.
+
+### 7.3. Đáp án độc lập và cách chấm
+
+Mỗi câu có: `ngay_ap_dung_dung`, `gold_dieu` = danh sách `{so_hieu, dieu}`, `dau_hieu_dung` / `dau_hieu_sai` (cụm nội dung phân biệt bản đúng thời điểm với bản kia, lấy từ danh mục — vd "15 năm" / "20 năm").
+
+| Chỉ số | Cách chấm (không dùng bảng phiên bản của hệ thống) |
+|---|---|
+| Trích **sai thời điểm** (SC-001) | Một trích dẫn `(số hiệu, Điều)` là sai nếu theo **danh mục hiệu lực** văn bản/Điều đó **không có hiệu lực** tại `ngay_ap_dung_dung`; **hoặc** câu trả lời chứa `dau_hieu_sai` mà không chứa `dau_hieu_dung` (bắt trường hợp đúng Điều nhưng sai bản sửa đổi) |
+| Ngày áp dụng (SC-002) | `ngay_ap_dung` của hệ thống nằm cùng **thời kỳ pháp lý** với `ngay_ap_dung_dung` (không có mốc thay đổi nào trong danh mục nằm giữa hai ngày) |
+| Gold được trích (SC-004) | Tỷ lệ `gold_dieu` xuất hiện trong trích dẫn (so theo số hiệu + Điều) |
+| Cảnh báo (SC-003) | So `ky_vong` với trường `canh_bao_chuyen_tiep` / cảnh báo ước lượng / từ chối ngoài vùng trong phản hồi |
+
+### 7.4. Câu hỏi thật
+
+- **Nguồn**: mục hỏi đáp công khai của cơ quan BHXH, cổng hỏi đáp chính sách của Chính phủ và trang tư vấn pháp luật — ưu tiên câu có nêu thời điểm hoặc hỏi về quy định vừa đổi.
+- **Xử lý**: viết lại để bỏ thông tin cá nhân, giữ nguyên cách diễn đạt đời thường và các mốc thời gian; chỉ lưu câu hỏi (không chép câu trả lời của trang nguồn); ghi URL nguồn trong trường `nguon` để truy vết.
+- **Gán đáp án**: người gán theo danh mục thay đổi, như câu soạn.
 
 ## 💡 8. Assumptions & phương án bị loại
 
 - vbpl có văn bản hợp nhất cho một phần các luật vừa sửa — **cần kiểm ở plan**; nếu không có, SC-008 đánh giá trên phần có, phần còn lại dựa vào soát tay.
+- Người duyệt dành ~3–4 giờ: duyệt danh mục thay đổi (~30–50 dòng), soát tập dev, gán đáp án ~60 câu thật.
 - Văn bản sửa đổi theo mẫu câu chuẩn của kỹ thuật lập pháp Việt Nam (đã xác minh trên 51/2024).
 - Dựng kho trên máy cá nhân hoặc trên máy hiện tại sau khi eval đang chạy kết thúc; không đụng kho đang phục vụ.
 - **Loại — chia kho theo năm**: luật đổi giữa năm (01/7/2025, 01/7/2026) nên vẫn phải lọc theo ngày; nhân bản ~10× vector (đa số trùng); cập nhật nhiều nơi; lọc khoảng trên ~2.000 vector tốn mili giây trong khi một câu trả lời mất 30–60 giây.
@@ -165,3 +200,5 @@ Có bộ eval câu hỏi theo thời điểm với đáp án sinh từ bảng ph
 ## 📚 Tài liệu tham khảo
 - J. A. Hanley, A. Lippman-Hand, "If Nothing Goes Wrong, Is Everything All Right?", *JAMA* 249(13):1743–1745, 1983.
 - L. Bonifacio et al., "InPars: Data Augmentation for Information Retrieval using Large Language Models", arXiv:2202.05144, 2022.
+- K. Lee, M.-W. Chang, K. Toutanova, "Latent Retrieval for Weakly Supervised Open Domain Question Answering", *ACL* 2019.
+- T. Kwiatkowski et al., "Natural Questions: A Benchmark for Question Answering Research", *TACL* 7, 2019.
