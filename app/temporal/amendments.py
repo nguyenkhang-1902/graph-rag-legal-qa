@@ -4,21 +4,23 @@ Moi dong huong dan trong nguon deu phai co patch hoac nam trong unparsed (khong 
 import re
 from dataclasses import dataclass, field
 
-_VERB = r"(?:Sửa đổi|Bổ sung|Bãi bỏ|Thay)"
+from app.temporal.amendment_targets import Target, parse_targets
+
+_VERB = r"(?:Sửa đổi|Bổ sung|Bãi bỏ|Thay|Bỏ)"
 _MARK = r"^(?:\d+\.|[a-zđ]\))\s+"
 _INSTR_RE = re.compile(rf"{_MARK}{_VERB}")
 _TOP_RE = re.compile(r"^(\d+)\.\s+(.*)")
 _SUB_RE = re.compile(rf"^[a-zđ]\)\s+(?={_VERB})")
 _CONTAINER_RE = re.compile(r"một số|sau đây:?\s*$")
-_DIEU_RE = re.compile(r"Điều (\d+[a-z]?)")
+_DIEU_RE = re.compile(r"[Đđ]iều (\d+[a-z]?)")
 _PHRASE_RE = re.compile(r'^(?:Thay thế|Thay) cụm từ ["“](.+?)["”] bằng cụm từ ["“](.+?)["”] (?:tại|ở) (.+)')
-_INSERT_RE = re.compile(r"^Bổ sung (khoản|điểm|Điều) (.+?) vào sau (?:khoản|điểm|Điều) (\S+?)(?:\s+(.*))?$")
-_REPLACE_RE = re.compile(r"^Sửa đổi(?:, bổ sung)? ((?:các )?(?:Điều|khoản|điểm) .+)$")
+_SEG_RE = re.compile(r"^(Bãi bỏ|Bỏ|Sửa đổi, bổ sung|Sửa đổi|Bổ sung) (.+)$")
 _QUOTED_RE = re.compile(r'["“](.*)', re.S)
 _CLOSE_RE = re.compile(r'["”]\s*[.;,]*\s*$')
-_STOP = {"và", "khoản", "điểm", "Điều", "các", ""}
-_KIND = {"khoản": "k", "điểm": "d", "Điều": "a"}
-_LABEL = {"k": r"{v}\.\s", "d": r"{v}\)\s", "a": r"Điều {v}\."}
+_LABEL = {"k": r"{v}\.\s", "d": r"{v}\)\s", "a": r"Điều {v}\.", "h": r"Điều {v}\."}
+_REPEAL = {"d": "repeal_point", "k": "repeal_clause", "a": "repeal_article"}
+_REPLACE = {"d": "replace_point", "k": "replace_clause", "a": "replace_article", "h": "replace_heading"}
+_INSERT = {"d": "insert_point", "k": "insert_clause", "a": "insert_article"}
 
 
 @dataclass(frozen=True)
@@ -39,28 +41,11 @@ class Patch:
 class ParseResult:
     patches: list[Patch] = field(default_factory=list)
     unparsed: list[str] = field(default_factory=list)
+    skipped: list[tuple[str, str]] = field(default_factory=list)  # (so muc, tieu de) khong co dich trong ban do
 
 
 def _norm(line: str) -> str:
     return re.sub(_MARK, "", line).strip()
-
-
-def _expand(prefix: str, dieu: str) -> list[tuple]:
-    diem = re.search(r"điểm ([a-zđ])\b", prefix)
-    m = re.search(r"khoản", prefix)
-    khoans = re.findall(r"\b\d+[a-z]?\b", prefix[m.start():]) if m else []
-    return [(diem and diem.group(1), k, dieu) for k in khoans or [None]]
-
-
-def _locs(text: str, ctx: str | None) -> list[tuple]:
-    """(diem, khoan, dieu) cho moi dich danh ten trong cau, ke ca 'khoan 3 va khoan 4 Dieu 8'."""
-    out, pos = [], 0
-    for m in _DIEU_RE.finditer(text):
-        out += _expand(text[pos:m.start()], m.group(1))
-        pos = m.end()
-    if ctx and re.search(r"khoản|điểm", text[pos:]):
-        out += _expand(text[pos:], ctx)
-    return out
 
 
 def _quoted(body: str) -> str | None:
@@ -69,67 +54,111 @@ def _quoted(body: str) -> str | None:
     return _CLOSE_RE.sub("", m.group(1).strip()).strip() if m else None
 
 
-def _split_body(quoted: str | None, labels: list[tuple]) -> list[str] | None:
-    """Chia noi dung trong ngoac kep theo tung dich; khong chia khop dung dich -> None."""
+def _unquote(chunk: str) -> str:
+    """Moi doan co the co cap ngoac rieng (46/2014: “1. ...” “7. ...)."""
+    c = chunk.strip().lstrip('“"').strip()
+    if c.count("”") > c.count("“") or c.count('"') % 2:
+        c = _CLOSE_RE.sub("", c).strip()
+    return c
+
+
+def _split_body(quoted: str | None, labels: list[tuple], renumbered: bool = False) -> list[str] | None:
+    """Chia noi dung trong ngoac kep theo tung dich; khong chia khop dung N dich -> None.
+    renumbered: lenh co bai bo cung tieu de -> nguon co the danh lai chu cai diem (46/2014 Dieu 21)."""
     if quoted is None:
         return None
     if len(labels) == 1:
         return [quoted]
-    chunks: list[list[str]] = []
-    for line in quoted.split("\n"):
-        if len(chunks) < len(labels):
-            kind, val = labels[len(chunks)]
-            if re.match("^" + _LABEL[kind].format(v=re.escape(val)), line):
-                chunks.append([])
-        if chunks:
-            chunks[-1].append(line)
-    return ["\n".join(c).strip() for c in chunks] if len(chunks) == len(labels) else None
+    for strict in (True, False) if renumbered else (True,):
+        chunks: list[list[str]] = []
+        for line in quoted.split("\n"):
+            if len(chunks) < len(labels):
+                kind, val = labels[len(chunks)]
+                v = re.escape(val) if strict or kind != "d" else "[a-zđ]"
+                if re.match("^" + _LABEL[kind].format(v=v), line.lstrip('“"')):
+                    chunks.append([])
+            if chunks:
+                chunks[-1].append(line)
+            elif line.strip():
+                break  # noi dung truoc dich dau tien -> khong chia duoc
+        if len(chunks) == len(labels):
+            return [_unquote("\n".join(c)) for c in chunks]
+    return None
+
+
+def _phrase(m: re.Match, ctx: str | None) -> list[dict] | None:
+    targets = parse_targets(m.group(3), ctx)
+    return targets and [dict(action="replace_phrase_heading" if t.kind == "h" else "replace_phrase",
+                             so_dieu=t.dieu, so_khoan=t.khoan, diem=t.diem,
+                             old_phrase=m.group(1), new_text=m.group(2)) for t in targets]
+
+
+def _segment(verb: str, text: str, dieu: str | None) -> list[tuple] | None:
+    """Mot ve cua tieu de ghep bang ';' -> [(action, dich, after)]."""
+    if verb != "Bổ sung":
+        targets = parse_targets(text, dieu)
+        table = _REPEAL if verb in ("Bãi bỏ", "Bỏ") else _REPLACE
+        return targets and [(table.get(t.kind), t, None) for t in targets]
+    tgt, _, after = text.partition(" vào sau ")
+    if after:
+        anchor = parse_targets(after, dieu)
+        if not anchor or len(anchor) != 1:
+            return None
+        a = anchor[0]
+        targets = parse_targets(tgt, a.dieu, a.khoan)
+        if not targets or any(t.kind != a.kind for t in targets):
+            return None
+        first = a.leaf
+    else:
+        targets, first = parse_targets(tgt, dieu), None
+        if not targets:
+            return None
+    afters = [first] + [t.leaf for t in targets[:-1]]
+    return [(_INSERT.get(t.kind), t, af) for t, af in zip(targets, afters)]
+
+
+def _patches_for(h: str, body: str, ctx: str | None) -> list[dict] | None:
+    if m := _PHRASE_RE.match(h):
+        return _phrase(m, ctx)
+    segs = []
+    for seg in (s.strip() for s in h.split(";")):
+        m = _SEG_RE.match(seg[:1].upper() + seg[1:])
+        if not m:
+            return None
+        segs.append((m.group(1), m.group(2)))
+    ctxs, nxt = [], ctx  # ve khong neu Dieu lay Dieu cua ve sau ("khoan 1; bo sung khoan 7 Dieu 2")
+    for _, text in reversed(segs):
+        nxt = (_DIEU_RE.findall(text) or [nxt])[-1]
+        ctxs.insert(0, nxt)
+    ops: list[tuple[str, Target, str | None]] = []
+    for (verb, text), d in zip(segs, ctxs):
+        got = _segment(verb, text, d)
+        if not got or any(action is None for action, _, _ in got):
+            return None
+        ops += got
+    repeals = [action.startswith("repeal") for action, _, _ in ops]
+    labels = [(t.kind, t.leaf) for (_, t, _), rep in zip(ops, repeals) if not rep]
+    texts = iter((_split_body(_quoted(body), labels, any(repeals)) or []) if labels else [])
+    out = []
+    for (action, t, after), rep in zip(ops, repeals):
+        txt = "" if rep else next(texts, None)
+        if txt is None:
+            return None  # rao dem dich: thieu noi dung cho mot dich -> ca tieu de vao unparsed
+        if action == "replace_heading":
+            txt = re.sub(r"^Điều\s+\S+?\.\s*", "", txt)
+        out.append(dict(action=action, so_dieu=t.dieu, so_khoan=t.khoan, diem=t.diem, after=after, new_text=txt))
+    return out
 
 
 def _parse_one(header: str, body: str, ctx: str | None, base: dict, out: ParseResult) -> None:
-    def add(**kw):
+    h = header.strip().removesuffix(":").removesuffix(" như sau").strip(" .;")
+    found = _patches_for(h, body, ctx)
+    if not found:
+        out.unparsed.append(header)
+        return
+    for kw in found:
         out.patches.append(Patch(**{**base, "so_khoan": None, "diem": None, "new_text": "",
                                     "after": None, "old_phrase": None, **kw}))
-
-    h = header.strip().removesuffix(":").removesuffix(" như sau").strip(" .")
-    if m := _PHRASE_RE.match(h):
-        locs = _locs(m.group(3), ctx)
-        for diem, khoan, dieu in locs:
-            add(action="replace_phrase", so_dieu=dieu, so_khoan=khoan, diem=diem,
-                old_phrase=m.group(1), new_text=m.group(2))
-        if locs:
-            return
-    elif m := re.match(r"^Bãi bỏ (.+)", h):
-        locs = _locs(m.group(1), ctx)
-        for diem, khoan, dieu in locs:
-            add(action="repeal_point" if diem else "repeal_clause" if khoan else "repeal_article",
-                so_dieu=dieu, so_khoan=khoan, diem=diem)
-        if locs:
-            return
-    elif m := _INSERT_RE.match(h):
-        kind = _KIND[m.group(1)]
-        targets = [t for t in re.split(r"[,\s]+", m.group(2)) if t not in _STOP]
-        rest = m.group(4) or ""
-        dieu = targets[0] if kind == "a" else (_DIEU_RE.search(rest) and _DIEU_RE.search(rest).group(1)) or ctx
-        khoan = (re.search(r"khoản (\S+)", rest) or [None, None])[1]
-        texts = _split_body(_quoted(body), [(kind, t) for t in targets])
-        if texts and dieu and (kind != "d" or khoan):
-            afters = [m.group(3)] + targets[:-1]
-            for t, a, txt in zip(targets, afters, texts):
-                add(action={"k": "insert_clause", "d": "insert_point", "a": "insert_article"}[kind],
-                    so_dieu=t if kind == "a" else dieu, so_khoan=t if kind == "k" else khoan,
-                    diem=t if kind == "d" else None, after=a, new_text=txt)
-            return
-    elif m := _REPLACE_RE.match(h):
-        locs = _locs(m.group(1), ctx)
-        labels = [("d", d) if d else ("k", k) if k else ("a", a) for d, k, a in locs]
-        texts = _split_body(_quoted(body), labels) if locs else None
-        if texts:
-            for (diem, khoan, dieu), txt in zip(locs, texts):
-                add(action="replace_point" if diem else "replace_clause" if khoan else "replace_article",
-                    so_dieu=dieu, so_khoan=khoan, diem=diem, new_text=txt)
-            return
-    out.unparsed.append(header)
 
 
 def _starts_top(lines: list[str]) -> list[int]:
@@ -146,7 +175,9 @@ def _starts_top(lines: list[str]) -> list[int]:
     return out
 
 
-def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id: str, effective: int) -> ParseResult:
+def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id: str, effective: int,
+                            target_by_item: dict[str, str] | None = None) -> ParseResult:
+    """target_by_item: Dieu sua nhieu van ban - so muc cap 1 -> doc_id dich; muc khong co -> skipped."""
     base = {"target_doc_id": target_doc_id, "source_article_id": source_article_id, "effective": effective}
     out = ParseResult()
     lines = text.split("\n")
@@ -154,14 +185,22 @@ def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id:
     tops = _starts_top(lines)
     for a, b in zip(tops, tops[1:] + [len(lines)]):
         handled.add(a)
+        item_base = base
+        if target_by_item is not None:
+            n = _TOP_RE.match(lines[a]).group(1)
+            if n not in target_by_item:
+                out.skipped.append((n, _norm(lines[a])))
+                handled.update(range(a, b))
+                continue
+            item_base = {**base, "target_doc_id": target_by_item[n]}
         subs = [i for i in range(a + 1, b) if _SUB_RE.match(lines[i])]
         if subs and _CONTAINER_RE.search(lines[a]):
             ctx = (_DIEU_RE.search(lines[a]) or [None, None])[1]
             for s, e in zip(subs, subs[1:] + [b]):
                 handled.add(s)
-                _parse_one(_norm(lines[s]), "\n".join(lines[s + 1:e]), ctx, base, out)
+                _parse_one(_norm(lines[s]), "\n".join(lines[s + 1:e]), ctx, item_base, out)
         else:
-            _parse_one(_norm(lines[a]), "\n".join(lines[a + 1:b]), None, base, out)
+            _parse_one(_norm(lines[a]), "\n".join(lines[a + 1:b]), None, item_base, out)
     for i, line in enumerate(lines):
         if i not in handled and _INSTR_RE.match(line):
             out.unparsed.append(_norm(line))

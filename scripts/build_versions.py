@@ -26,6 +26,7 @@ class BuildResult:
     unparsed: list = field(default_factory=list)
     errors: list = field(default_factory=list)
     suspect_amending: list = field(default_factory=list)
+    skipped_targets: list = field(default_factory=list)  # muc cua Dieu sua nhieu van ban ma dich ngoai kho
 
 
 def _to_int(value, doc_id, errors):
@@ -89,10 +90,17 @@ def build_all_versions(raw_dir: Path, manifest: list[ManifestEntry]) -> BuildRes
             so_dieu = str(article.so_dieu)
             if so_dieu in entry.sua_doi:
                 eff = _to_int(entry.ngay_hieu_luc_dieu.get(so_dieu), doc_id, []) or tu
+                target = entry.sua_doi[so_dieu]
+                by_item = {n: t for n, t in target.items() if t in res.spans} if isinstance(target, dict) else None
                 parsed = parse_amendment_article(
                     article.full_text, source_article_id=article.article_id,
-                    target_doc_id=entry.sua_doi[so_dieu], effective=eff)
+                    target_doc_id="" if by_item is not None else target, effective=eff, target_by_item=by_item)
                 patches += parsed.patches
+                for item, header in parsed.skipped:
+                    t = target.get(item)
+                    res.skipped_targets.append({
+                        "source_article_id": article.article_id, "item": item, "target": t, "header": header,
+                        "reason": "dich khong co trong kho" if t else "muc khong khai bao dich"})
                 res.unparsed += [{"source_article_id": article.article_id, "text": t} for t in parsed.unparsed]
                 res.amending_article_ids.append(article.article_id)
                 continue

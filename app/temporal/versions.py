@@ -95,6 +95,13 @@ def _insert_after(d: dict[str, str], after: str | None, key: str, value: str) ->
     return dict(items[:idx] + [(key, value)] + items[idx:])
 
 
+def _sub_phrase(text: str, p: Patch) -> str:
+    """Cum tu trong lenh viet thuong; nguon viet hoa khi dung dau cau (25/2008 Dieu 29 khoan 3)."""
+    cap = lambda x: x[:1].upper() + x[1:]
+    pattern = "|".join(map(re.escape, {p.old_phrase, cap(p.old_phrase)}))
+    return re.sub(pattern, lambda m: p.new_text if m.group() == p.old_phrase else cap(p.new_text), text)
+
+
 def apply_patch(snap: ArticleSnapshot, p: Patch) -> ArticleSnapshot | None:
     c = dict(snap.clauses)
     if p.action == "repeal_article":
@@ -130,10 +137,13 @@ def apply_patch(snap: ArticleSnapshot, p: Patch) -> ArticleSnapshot | None:
         keys = [p.so_khoan] if p.so_khoan else list(c)
         for k in keys:
             if k in c:
-                c[k] = c[k].replace(p.old_phrase, p.new_text)
+                c[k] = _sub_phrase(c[k], p)
         if not p.so_khoan:
-            snap = replace(snap, heading=snap.heading.replace(p.old_phrase, p.new_text),
-                           intro=snap.intro.replace(p.old_phrase, p.new_text))
+            snap = replace(snap, heading=_sub_phrase(snap.heading, p), intro=_sub_phrase(snap.intro, p))
+    elif p.action == "replace_phrase_heading":
+        snap = replace(snap, heading=_sub_phrase(snap.heading, p))
+    elif p.action == "replace_heading":
+        snap = replace(snap, heading=p.new_text)
     return replace(snap, clauses=c)
 
 
@@ -155,12 +165,12 @@ def build_versions(snapshots, spans, patches, article_start=None):
     article_start = article_start or {}
     by_id = {s.article_id: s for s in snapshots.values()}
     key = lambda p: f"{p.target_doc_id}_dieu-{p.so_dieu}"
-    errors = [f"ban va tro toi Dieu khong ton tai: {key(p)} ({p.source_article_id})"
-              for p in patches if p.action != "insert_article" and key(p) not in by_id]
     plist: dict[str, list[Patch]] = {}
     for p in sorted(patches, key=lambda p: (key(p), p.effective)):
         plist.setdefault(key(p), []).append(p)
     inserted = {aid for aid, ps in plist.items() if aid not in by_id and ps[0].action == "insert_article"}
+    errors = [f"ban va tro toi Dieu khong ton tai: {key(p)} ({p.source_article_id})"
+              for p in patches if p.action != "insert_article" and key(p) not in by_id.keys() | inserted]
 
     versions: list[Version] = []
     for aid in sorted(set(by_id) | inserted):
@@ -187,6 +197,9 @@ def build_versions(snapshots, spans, patches, article_start=None):
                     break
                 if (k := _target_missing(nxt, p)) is not None:
                     errors.append(f"ban va tro toi khoan khong ton tai: {aid} khoan {k} ({p.source_article_id})")
+                    continue
+                if p.action == "insert_clause" and p.so_khoan in nxt.clauses:
+                    errors.append(f"ban va bo sung khoan da ton tai: {aid} khoan {p.so_khoan} ({p.source_article_id})")
                     continue
                 nxt, applied = apply_patch(nxt, p), True
             if nxt is not None and nxt.render() == before:

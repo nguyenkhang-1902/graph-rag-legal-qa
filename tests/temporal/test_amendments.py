@@ -87,7 +87,8 @@ def test_real_51_2024_dieu_1_accounts_for_every_instruction():
         m = re.search(r"Điều (\d+[a-z]?)", h)
         if m and "cụm từ" not in h and "vào sau" not in h:
             assert m.group(1) in dieus, l
-    assert r.unparsed == [] and len(r.patches) == 75 and max(len(p.new_text) for p in r.patches) < 9000
+    # 75 -> 76 (T010b): 'ten Dieu va khoan 5 Dieu 40' used to drop the heading of Dieu 40 silently
+    assert r.unparsed == [] and len(r.patches) == 76 and max(len(p.new_text) for p in r.patches) < 9000
 
 
 def test_multi_target_clause_header_splits_body():

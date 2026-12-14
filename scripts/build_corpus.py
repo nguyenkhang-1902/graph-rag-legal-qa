@@ -87,7 +87,8 @@ def _build_versions_step(client: Neo4jClient):
     result = build_all_versions(RAW_DIR, load_manifest())
     BUILD_REPORT.write_text(json.dumps({
         "versions": len(result.versions), "errors": result.errors, "unparsed": result.unparsed,
-        "suspect_amending": result.suspect_amending}, ensure_ascii=False, indent=2), encoding="utf-8")
+        "suspect_amending": result.suspect_amending, "skipped_targets": result.skipped_targets},
+        ensure_ascii=False, indent=2), encoding="utf-8")
     if result.errors:
         raise SystemExit(f"TOAN VEN LOI ({len(result.errors)}) - xem {BUILD_REPORT}")
     upsert_versions(client, result.versions)
@@ -159,6 +160,7 @@ def main() -> None:
     print(f"  Phien ban sua_doi: {sum(1 for v in result.versions if v.sua_doi_boi)}")
     print(f"  unparsed:          {len(result.unparsed)}")
     print(f"  suspect_amending:  {len(result.suspect_amending)}")
+    print(f"  skipped_targets:   {len(result.skipped_targets)} (dich ngoai kho, xem {BUILD_REPORT})")
     print(f"  REFERENCES:        {n_ref}")
     if chroma != len(result.versions):
         raise SystemExit(

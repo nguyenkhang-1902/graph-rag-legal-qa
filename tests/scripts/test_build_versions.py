@@ -118,7 +118,7 @@ def test_thay_the_boi_closes_span_and_sets_thay_cho(raw_dir, tmp_path):
 
 def test_build_corpus_version_step_raises_on_errors(monkeypatch, tmp_path):
     import scripts.build_corpus as bc
-    bad = SimpleNamespace(versions=[], errors=["x: thieu ngay hieu luc"], unparsed=[], suspect_amending=[],
+    bad = SimpleNamespace(versions=[], errors=["x: thieu ngay hieu luc"], unparsed=[], suspect_amending=[], skipped_targets=[],
                           amending_article_ids=[], doc_meta={})
     monkeypatch.setattr(bc, "build_all_versions", lambda *a, **k: bad)
     monkeypatch.setattr(bc, "load_manifest", lambda: [])
@@ -126,3 +126,38 @@ def test_build_corpus_version_step_raises_on_errors(monkeypatch, tmp_path):
     with pytest.raises(SystemExit):
         bc._build_versions_step(object())
     assert json.loads((tmp_path / "report.json").read_text(encoding="utf-8"))["errors"] == bad.errors
+
+
+MULTI_TXT = """Luật sửa đổi Luật Bảo hiểm y tế số 51/2024/QH15
+Nội dung
+QUỐC HỘI
+Luật số: 51/2024/QH15
+
+Điều 1. Sửa đổi, bổ sung một số luật có liên quan
+
+1. Sửa đổi, bổ sung khoản 2 Điều 2 của Luật Bảo hiểm y tế số 25/2008/QH12 như sau:
+
+"2. Mức đóng theo mức tham chiếu.".
+
+2. Bãi bỏ khoản 2 Điều 17 của Luật Người cao tuổi số 39/2009/QH12.
+
+3. Bãi bỏ Điều 5 của Luật Phí và lệ phí số 97/2015/QH13.
+"""
+
+
+def test_multi_law_article_routes_items_and_records_skipped_targets(raw_dir, tmp_path):
+    (raw_dir / f"{AMEND_SLUG}.txt").write_text(MULTI_TXT, encoding="utf-8")
+    rs = rows()
+    rs[1]["sua_doi"] = {"1": {"1": BASE_ID, "2": "39-2009-qh12"}}
+    r = build_all_versions(raw_dir, manifest(tmp_path, rs))
+    assert r.errors == [] and r.unparsed == [] and r.suspect_amending == []
+    assert [(v.tu, v.den) for v in r.versions if v.article_id == f"{BASE_ID}_dieu-2"] == [
+        (20090701, 20250101), (20250101, OPEN_END)]
+    assert [(s["item"], s["target"], s["reason"]) for s in r.skipped_targets] == [
+        ("2", "39-2009-qh12", "dich khong co trong kho"), ("3", None, "muc khong khai bao dich")]
+    assert all(s["source_article_id"] == f"{AMEND_ID}_dieu-1" and s["header"] for s in r.skipped_targets)
+
+
+def test_manifest_rejects_malformed_sua_doi(tmp_path):
+    with pytest.raises(ValueError, match="sua_doi"):
+        manifest(tmp_path, [{"url": url(AMEND_SLUG), "che_do": ["y_te"], "sua_doi": {"1": ["x"]}}])

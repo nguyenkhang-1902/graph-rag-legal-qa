@@ -136,6 +136,45 @@ def test_real_data_luat_bhyt_regression():
     old6 = next(v for v in versions if v.version_id == "25-2008-qh12_dieu-6@20090701")
     old1 = next(l for l in old6.text.split("\n") if l.startswith("1. ")).split(". ", 1)[1]
     assert new6.text.count(new1) == 1 and old1 not in new6.text
-    assert all("khong ton tai" in e or "khong thay doi" in e for e in errors)
+    # T010b: case-aware phrase replace removed the "khong thay doi" errors (Dieu 29, 48). This test skips
+    # 46/2014 (which rewrites Dieu 15 to 6 khoan), so inserting khoan 7 now fails loudly instead of overwriting.
+    assert all("khong ton tai" in e for e in errors if "da ton tai" not in e)
+    assert [e for e in errors if "da ton tai" in e] == [
+        "ban va bo sung khoan da ton tai: 25-2008-qh12_dieu-15 khoan 7 (51-2024-qh15_dieu-1)"]
     assert {e.split(": ")[1].split(" ")[0] for e in errors if "Dieu khong ton tai" in e} == {
         "25-2008-qh12_dieu-7a", "25-2008-qh12_dieu-7c"}
+
+
+def test_replace_phrase_matches_capitalised_sentence_start_from_real_text():
+    # 51/2024 Dieu 1 khoan 35.a replaces "tổ chức bảo hiểm y tế" at khoan 3 Dieu 29 of 25/2008,
+    # whose real text starts the sentence with a capital letter.
+    s = snap(so="29", clauses={"3": "Tổ chức bảo hiểm y tế thực hiện việc giám định bảo hiểm y tế; "
+                                    "tổ chức bảo hiểm y tế chịu trách nhiệm."})
+    s = apply_patch(s, patch("replace_phrase", so_dieu="29", so_khoan="3", old="tổ chức bảo hiểm y tế",
+                             new_text="cơ quan bảo hiểm xã hội"))
+    assert s.clauses["3"] == ("Cơ quan bảo hiểm xã hội thực hiện việc giám định bảo hiểm y tế; "
+                              "cơ quan bảo hiểm xã hội chịu trách nhiệm.")
+
+
+def test_heading_patches_touch_only_the_heading():
+    s = snap(clauses={"1": "Tổ chức bảo hiểm y tế làm."})
+    s = apply_patch(s, patch("replace_heading", new_text="Trách nhiệm của Bộ Nội vụ"))
+    assert s.heading == "Trách nhiệm của Bộ Nội vụ" and s.clauses["1"] == "Tổ chức bảo hiểm y tế làm."
+    s = apply_patch(s, patch("replace_phrase_heading", old="Bộ Nội vụ", new_text="Bộ Y tế"))
+    assert s.heading == "Trách nhiệm của Bộ Y tế" and s.clauses["1"] == "Tổ chức bảo hiểm y tế làm."
+
+
+def test_later_patch_on_inserted_article_is_not_an_error():
+    versions, errors = build_versions({"a": snap()}, SPANS, [
+        patch("insert_article", so_dieu="3a", after="3", new_text="Điều 3a. Mới\n1. Một.", eff=20150101),
+        patch("replace_clause", so_dieu="3a", so_khoan="1", new_text="1. Một mới.", eff=20250701),
+    ])
+    assert errors == []
+    assert [(v.tu, v.den) for v in versions if v.so_dieu == "3a"] == [(20150101, 20250701), (20250701, OPEN_END)]
+
+
+def test_insert_clause_over_existing_clause_is_error_not_silent_overwrite():
+    versions, errors = build_versions({"a": snap()}, SPANS,
+                                      [patch("insert_clause", so_khoan="2", new_text="2. Ghi đè.")])
+    assert errors == ["ban va bo sung khoan da ton tai: 25-2008-qh12_dieu-3 khoan 2 (51-2024-qh15_dieu-1)"]
+    assert [(v.tu, v.den) for v in versions] == [(20090701, OPEN_END)]
