@@ -1,6 +1,6 @@
 # 📝 Prompt soạn bộ câu hỏi eval "theo thời điểm" — soạn mù (spec 004 §7)
 
-> **Khi nào chạy:** danh mục `data/eval/temporal_change_catalog.json` **đã duyệt 2026-12-14** (74 dòng đã duyệt: 50 thay đổi đã có hiệu lực + 24 dòng sắp có hiệu lực) — chạy được ngay, không cần chờ dựng kho. `{MOC_DU_LIEU_SOM_NHAT}` = 01/01/2016.
+> **Khi nào chạy:** danh mục `data/eval/temporal_change_catalog.json` **đã duyệt 2026-12-14** (104 dòng đã duyệt: 50 thay đổi đã có hiệu lực + 54 dòng sắp có hiệu lực từ 01/03/2027) — chạy được ngay, không cần chờ dựng kho. `{MOC_DU_LIEU_SOM_NHAT}` = 01/01/2016.
 > **Dán cho ai:** một mô hình ngôn ngữ mạnh bên ngoài (người soạn ≠ hệ thống được đo).
 > **Đính kèm DUY NHẤT** file danh mục thay đổi. **Không** đính kèm nguyên văn điều luật hay bất kỳ dữ liệu nào của hệ thống (bảng phiên bản, mã phiên bản) — đây là điều kiện chống điểm ảo (spec §7.0).
 > **Cách chạy:** **6 lượt × 50 câu** (đổi `{LUOT}` = 1…6 và `{ID_BAT_DAU}` = 001, 051, 101, 151, 201, 251). Lượt 1–5: nhóm A–E; **lượt 6: nhóm G** (luật đã ban hành chưa có hiệu lực). Chỉ dùng các dòng có `nguoi_duyet` khác rỗng.
@@ -33,14 +33,14 @@ Soạn **50 câu hỏi** (lượt {LUOT}/6, mã từ `TD{ID_BAT_DAU}`).
 
 Ít nhất **10 câu** (trong nhóm A–D) dùng thay đổi có `loai = "sua_khoan"` — gắn `co_F: true`.
 
-**Lượt 6 — nhóm G** — chỉ dùng các dòng có `sap_hieu_luc = true` (quy định ĐÃ BAN HÀNH nhưng CHƯA CÓ HIỆU LỰC):
+**Lượt 6 — nhóm G** — chỉ dùng các dòng có `sap_hieu_luc = true`, cộng dòng có `phien_ban_ke_tiep` (vd BHXH-03: phía `moi` là bản đang áp dụng, `phien_ban_ke_tiep` là bản sắp áp dụng) — quy định ĐÃ BAN HÀNH nhưng CHƯA CÓ HIỆU LỰC:
 
 | Nhóm | Số câu | Định nghĩa |
 |---|---|---|
 | **G1** | 30 | Hỏi về quy định sắp đổi, **không nêu thời điểm** hoặc nêu thời điểm **trước** ngày luật mới có hiệu lực. |
 | **G2** | 20 | Hỏi cho một thời điểm **từ ngày luật mới có hiệu lực trở đi** (vd "tháng 5/2027 tôi nộp hồ sơ thì…"). |
 
-**Đáp án nhóm G (cả G1 và G2):** hệ thống LUÔN trả lời theo quy định **đang áp dụng hôm nay** (phía `cu`), và nêu quy định sắp áp dụng **chỉ trong khối lưu ý** kèm tên văn bản, số hiệu, ngày hiệu lực. Vì vậy: `ngay_ap_dung_dung` = `"hom_nay"`; `gold_dieu` lấy từ phía `cu`; `dau_hieu_dung` = `dau_hieu_cu`; `dau_hieu_sai` = `[]`; thêm `dau_hieu_luu_y` = `dau_hieu_moi` (phải xuất hiện trong khối lưu ý); `ky_vong.canh_bao_sap_hieu_luc` = `true`; `loai_moc` = `"sap_hieu_luc"`. Ít nhất 8 câu dùng dòng `loai = "bai_bo"` (khối lưu ý phải nói quy định bị bãi bỏ khỏi Luật và sẽ do Chính phủ quy định).
+**Đáp án nhóm G (cả G1 và G2):** hệ thống LUÔN trả lời theo quy định **đang áp dụng hôm nay** (phía `cu`), và nêu quy định sắp áp dụng **chỉ trong khối lưu ý** kèm tên văn bản, số hiệu, ngày hiệu lực. Vì vậy: `ngay_ap_dung_dung` = `"hom_nay"`; `gold_dieu` lấy từ phía `cu`; `dau_hieu_dung` = `dau_hieu_cu`; `dau_hieu_sai` = `[]`; thêm `dau_hieu_luu_y` = `dau_hieu_moi` (phải xuất hiện trong khối lưu ý) — riêng dòng có `phien_ban_ke_tiep`: `gold_dieu`/`dau_hieu_dung` lấy từ phía `moi`, `dau_hieu_luu_y` lấy từ `phien_ban_ke_tiep.dau_hieu`; `ky_vong.canh_bao_sap_hieu_luc` = `true`; `loai_moc` = `"sap_hieu_luc"`. Ít nhất 8 câu dùng dòng `loai = "bai_bo"` (khối lưu ý phải nói quy định bị bãi bỏ khỏi Luật và sẽ do Chính phủ quy định).
 
 ### Quy tắc viết câu hỏi (quan trọng nhất)
 1. **Viết như người thật**: xưng hô tự nhiên (em, tôi, chị, chú…), lời lẽ đời thường, có thể viết tắt (bh, bhxh, HĐLĐ, cty), có thể thiếu dấu câu hoặc sai chính tả nhẹ, có thể kể hoàn cảnh dài dòng trước khi hỏi.
@@ -55,7 +55,7 @@ Soạn **50 câu hỏi** (lượt {LUOT}/6, mã từ `TD{ID_BAT_DAU}`).
 8. `gold_dieu`: lấy **đúng** `so_hieu` + `dieu` từ `cu` hoặc `moi` của dòng `ma` tương ứng — bên nào có hiệu lực tại `ngay_ap_dung_dung` — **cộng mọi Điều trong `dieu_phu`** của bên đó (cùng số hiệu). Không thêm Điều ngoài danh mục. Nhóm E: `[]`.
 9. `dau_hieu_dung` / `dau_hieu_sai`: chép từ `dau_hieu_moi` / `dau_hieu_cu` (hoặc ngược lại) tuỳ bên nào đúng tại thời điểm. Nhóm D (chỉ nêu năm) và E: để `[]`.
 10. Không bịa ngày, số liệu, quy định ngoài danh mục.
-11. **Tuân thủ mọi quy tắc trong `quy_tac_nghiep_vu`** của file đính kèm (vd không soạn câu ngụ ý mức đóng BHTN đã giảm; câu về BHXH-03/BHXH-06 phải nêu hoàn cảnh để chọn đúng quy định chuyển tiếp).
+11. **Tuân thủ mọi quy tắc trong `quy_tac_nghiep_vu`** và trường **`quy_tac_rieng`** của từng dòng (nếu có) trong file đính kèm (vd không soạn câu ngụ ý mức đóng BHTN đã giảm; câu về BHXH-03/BHXH-06 phải nêu hoàn cảnh để chọn đúng quy định chuyển tiếp).
 
 ### Định dạng đầu ra
 Trả về **duy nhất một mảng JSON**, mỗi phần tử:

@@ -499,7 +499,23 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "trung_binh",
    "ghi_chu": "[2026-12-14] Phía mới tiếp tục bị sửa từ 2027-03-01 bởi L53-19 → hiệu lực đến 2027-02-28. [Hiệu đính 2026-12-14] Dẫn chiếu chuyển tiếp: Điều 141 khoản 11 Luật 41/2024 (mức lương hưu hằng tháng thấp nhất cho người đã tham gia BHXH trước 01/7/2025 có từ đủ 20 năm đóng bắt buộc) và Điều 141 khoản 13 (khi chưa bãi bỏ lương cơ sở thì mức tham chiếu bằng mức lương cơ sở). Quy định mới nằm ở Điều 141 (Quy định chuyển tiếp) khoản 11, không nằm trong Điều 66. Điều 66 Luật 41/2024 không quy định mức sàn chung — 'bỏ mức sàn chung' là suy luận từ việc không thấy quy định tương ứng, cần người duyệt xác nhận (có thể có quy định ở Nghị định hướng dẫn). Mức tham chiếu: khoản 13 Điều 141 — khi chưa bãi bỏ lương cơ sở thì mức tham chiếu bằng mức lương cơ sở (số tiền thực tế chưa đổi).",
-   "nguoi_duyet": "Người dùng — duyệt qua bản chốt 'Danh mục thay đổi pháp lý đã chốt (Final)' ngày 2026-12-14"
+   "nguoi_duyet": "Người dùng — duyệt qua bản chốt 'Danh mục thay đổi pháp lý đã chốt (Final)' ngày 2026-12-14",
+   "phien_ban_ke_tiep": {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 141,
+    "khoan": "11",
+    "hieu_luc_tu": "2027-03-01",
+    "sua_boi": "53/2026/QH16, Điều 1 khoản 32",
+    "tom_tat": "Ghi rõ mốc 'đã tham gia trước 01/7/2025'; mức sàn là mức tham chiếu TẠI THỜI ĐIỂM HƯỞNG lương hưu.",
+    "trich": "Đối tượng quy định tại các điểm a, b, c, d, đ, g và i khoản 1 Điều 2 của Luật này đã tham gia bảo hiểm xã hội trước ngày 01 tháng 7 năm 2025 mà có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 20 năm trở lên thì mức lương hưu hằng tháng thấp nhất bằng mức tham chiếu tại thời điểm hưởng lương hưu.",
+    "dau_hieu": [
+     "đã tham gia bảo hiểm xã hội trước ngày 01 tháng 7 năm 2025",
+     "bằng mức tham chiếu tại thời điểm hưởng lương hưu"
+    ],
+    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026"
+   },
+   "quy_tac_rieng": "Chuỗi phiên bản Điều 141 khoản 11 Luật 41/2024/QH15: 2025-07-01 → 2027-02-28 dùng mốc 'trước ngày Luật này có hiệu lực thi hành'; từ 2027-03-01 (Luật 53/2026) ghi rõ 'trước ngày 01 tháng 7 năm 2025' và thêm 'tại thời điểm hưởng lương hưu'.",
+   "co_phien_ban_sap_hieu_luc": true
   },
   {
    "ma": "BHXH-04",
@@ -2061,7 +2077,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "trung_binh",
    "ghi_chu": "Chuyển tiếp (Điều 6 khoản 2 Luật 52/2026): doanh nghiệp đã được cấp Giấy phép hoạt động cho thuê lại lao động hoặc đã thông báo hoạt động trước 01/03/2027 thì không phải thông báo hoạt động theo Luật này. Văn bản mới bỏ cụm 'ngành, nghề kinh doanh có điều kiện' khỏi BLLĐ (danh mục ngành nghề có điều kiện thuộc Luật Đầu tư — chưa kiểm). Điều 6 nhắc doanh nghiệp 'đã thực hiện thông báo hoạt động' TRƯỚC 01/03/2027 — dấu hiệu có thể đã có cơ chế thông báo tạm thời từ văn bản khác (chưa xác định) nên quy định giấy phép trong bản hiện hành có thể không còn là toàn bộ thực tế; cần người duyệt tra vbpl.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Áp dụng đầy đủ chuyển tiếp: Điều 6 khoản 2–3 Luật 52/2026/QH16 (doanh nghiệp đã có Giấy phép hoặc đã thông báo trước 01/03/2027) và Điều 2 khoản 2 Luật 53/2026/QH16 (hồ sơ đã tiếp nhận trước 01/03/2027 tiếp tục giải quyết theo luật cũ)."
   },
   {
    "ma": "L52-02",
@@ -2095,7 +2112,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "trung_binh",
    "ghi_chu": "Vế đầu (cấm chuyển NLĐ thuê lại cho NSDLĐ khác) giữ nguyên. Chuyển tiếp (Điều 6 khoản 2 Luật 52/2026): doanh nghiệp đã được cấp Giấy phép hoạt động cho thuê lại lao động hoặc đã thông báo hoạt động trước 01/03/2027 thì không phải thông báo hoạt động theo Luật này. Điều 6 nhắc doanh nghiệp 'đã thực hiện thông báo hoạt động' TRƯỚC 01/03/2027 — dấu hiệu có thể đã có cơ chế thông báo tạm thời từ văn bản khác (chưa xác định) nên quy định giấy phép trong bản hiện hành có thể không còn là toàn bộ thực tế; cần người duyệt tra vbpl.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Áp dụng đầy đủ chuyển tiếp: Điều 6 khoản 2–3 Luật 52/2026/QH16 (doanh nghiệp đã có Giấy phép hoặc đã thông báo trước 01/03/2027) và Điều 2 khoản 2 Luật 53/2026/QH16 (hồ sơ đã tiếp nhận trước 01/03/2027 tiếp tục giải quyết theo luật cũ)."
   },
   {
    "ma": "L52-03",
@@ -2129,7 +2147,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "trung_binh",
    "ghi_chu": "Luật thay toàn bộ Điều 54; khoản 2 (Chính phủ quy định ký quỹ, thông báo, danh mục công việc — bỏ cấp/cấp lại/gia hạn/thu hồi Giấy phép) không làm dòng riêng. Chuyển tiếp (Điều 6 khoản 2 Luật 52/2026): doanh nghiệp đã được cấp Giấy phép hoạt động cho thuê lại lao động hoặc đã thông báo hoạt động trước 01/03/2027 thì không phải thông báo hoạt động theo Luật này. Điều 6 nhắc doanh nghiệp 'đã thực hiện thông báo hoạt động' TRƯỚC 01/03/2027 — dấu hiệu có thể đã có cơ chế thông báo tạm thời từ văn bản khác (chưa xác định) nên quy định giấy phép trong bản hiện hành có thể không còn là toàn bộ thực tế; cần người duyệt tra vbpl.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Áp dụng đầy đủ chuyển tiếp: Điều 6 khoản 2–3 Luật 52/2026/QH16 (doanh nghiệp đã có Giấy phép hoặc đã thông báo trước 01/03/2027) và Điều 2 khoản 2 Luật 53/2026/QH16 (hồ sơ đã tiếp nhận trước 01/03/2027 tiếp tục giải quyết theo luật cũ)."
   },
   {
    "ma": "L52-04",
@@ -2161,7 +2180,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "cao",
    "ghi_chu": "cu trỏ Điều 56 (Điều chứa), không có khoản tương ứng.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L52-05",
@@ -2193,7 +2212,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "cao",
    "ghi_chu": "Khoản 4 Điều 56 = lương NLĐ thuê lại không thấp hơn NLĐ của bên thuê lại cùng trình độ, cùng công việc (không đổi). cu trỏ Điều 57 (Điều chứa).",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L52-06",
@@ -2225,7 +2244,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "cao",
    "ghi_chu": "trich_moi cắt bớt đuôi '...và các chế độ khác đối với người lao động thuê lại theo thỏa thuận trong hợp đồng cho thuê lại lao động.' cu trỏ Điều 57 (Điều chứa).",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L52-07",
@@ -2258,7 +2277,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "cao",
    "ghi_chu": "Cùng với điểm h (24/11), tổng ngày nghỉ lễ, tết tăng từ 11 lên 13 ngày; lần áp dụng đầu tiên là 27/07/2027. Liên quan dòng BLLD-03 (cùng khoản 1 Điều 112). cu trỏ khoản 1 (khoản chứa).",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L52-08",
@@ -2291,7 +2310,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "cao",
    "ghi_chu": "Cùng với điểm g (27/7), tổng ngày nghỉ lễ, tết tăng từ 11 lên 13 ngày; lần áp dụng đầu tiên là 24/11/2027. cu trỏ khoản 1 (khoản chứa).",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L52-09",
@@ -2326,7 +2345,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "cao",
    "ghi_chu": "Phần thêm là việc của cơ quan nhà nước; giữ làm dòng vì NLĐ/NSDLĐ hay hỏi 'khi nào có lịch nghỉ Tết' — người duyệt có thể bỏ. dau_hieu_cu yếu (chỉ khác chữ 'vào'), nên chấm bằng dau_hieu_moi.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L52-10",
@@ -2362,111 +2381,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "cao",
    "ghi_chu": "Hệ quả thực tế (chấp nhận giấy khám sức khỏe nước ngoài) là suy luận, chờ văn bản hướng dẫn.",
-   "nguoi_duyet": ""
-  },
-  {
-   "ma": "L52-11",
-   "chu_de": "Miễn giấy phép lao động cho người nước ngoài: thêm trường hợp do nghị quyết của Quốc hội",
-   "loai": "sua_khoan",
-   "sap_hieu_luc": true,
-   "cu": {
-    "so_hieu": "45/2019/QH14",
-    "dieu": 151,
-    "khoan": "1",
-    "diem": "d",
-    "hieu_luc_tu": "2021-01-01",
-    "hieu_luc_den": "2027-02-28"
-   },
-   "moi": {
-    "so_hieu": "45/2019/QH14",
-    "dieu": 151,
-    "khoan": "1",
-    "diem": "d",
-    "hieu_luc_tu": "2027-03-01",
-    "sua_boi": "52/2026/QH16, Điều 1 khoản 11 điểm b"
-   },
-   "tom_tat_cu": "Người lao động nước ngoài phải có giấy phép lao động Việt Nam, trừ các trường hợp tại Điều 154.",
-   "tom_tat_moi": "Vẫn cần giấy phép lao động; ngoài Điều 154, được miễn khi nghị quyết của Quốc hội có quy định khác.",
-   "dau_hieu_cu": [
-    "trừ trường hợp quy định tại Điều 154 của Bộ luật này."
-   ],
-   "dau_hieu_moi": [
-    "nghị quyết của Quốc hội có quy định khác"
-   ],
-   "trich_cu": "Có giấy phép lao động do cơ quan nhà nước có thẩm quyền của Việt Nam cấp, trừ trường hợp quy định tại Điều 154 của Bộ luật này.",
-   "trich_moi": "Có giấy phép lao động do cơ quan nhà nước có thẩm quyền của Việt Nam cấp, trừ trường hợp quy định tại Điều 154 của Bộ luật này hoặc nghị quyết của Quốc hội có quy định khác.",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
-   "do_tin_cay": "cao",
-   "ghi_chu": "Bản cũ là tiền tố của bản mới: dau_hieu_cu phân biệt nhờ dấu chấm cuối câu — dễ vỡ, nên chấm bằng dau_hieu_moi. Chưa xác định nghị quyết QH cụ thể nào áp dụng.",
-   "nguoi_duyet": ""
-  },
-  {
-   "ma": "L52-12",
-   "chu_de": "Nơi nhận quyết định đình công: UBND cấp xã thay UBND cấp huyện",
-   "loai": "sua_khoan",
-   "sap_hieu_luc": true,
-   "cu": {
-    "so_hieu": "45/2019/QH14",
-    "dieu": 202,
-    "khoan": "3",
-    "hieu_luc_tu": "2021-01-01",
-    "hieu_luc_den": "2027-02-28"
-   },
-   "moi": {
-    "so_hieu": "45/2019/QH14",
-    "dieu": 202,
-    "khoan": "3",
-    "hieu_luc_tu": "2027-03-01",
-    "sua_boi": "52/2026/QH16, Điều 1 khoản 12"
-   },
-   "tom_tat_cu": "Ít nhất 5 ngày làm việc trước đình công, gửi quyết định cho NSDLĐ, UBND cấp huyện và cơ quan lao động tỉnh.",
-   "tom_tat_moi": "Vẫn ít nhất 5 ngày làm việc trước, nhưng gửi cho NSDLĐ, UBND cấp xã và cơ quan quản lý lao động cấp tỉnh.",
-   "dau_hieu_cu": [
-    "Ủy ban nhân dân cấp huyện"
-   ],
-   "dau_hieu_moi": [
-    "Ủy ban nhân dân cấp xã"
-   ],
-   "trich_cu": "Ít nhất là 05 ngày làm việc trước ngày bắt đầu đình công, tổ chức đại diện người lao động tổ chức và lãnh đạo đình công phải gửi văn bản về việc quyết định đình công cho người sử dụng lao động, Ủy ban nhân dân cấp huyện và cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh.",
-   "trich_moi": "tổ chức đại diện người lao động tổ chức và lãnh đạo đình công phải gửi văn bản về việc quyết định đình công cho người sử dụng lao động, Ủy ban nhân dân cấp xã và cơ quan chuyên môn tham mưu, giúp Ủy ban nhân dân cấp tỉnh thực hiện quản lý nhà nước về lao động.",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
-   "do_tin_cay": "trung_binh",
-   "ghi_chu": "Thời hạn 05 ngày làm việc không đổi. Cấp huyện đã dừng hoạt động từ 01/07/2025 (sắp xếp chính quyền địa phương 2 cấp) nên trên thực tế việc gửi/thông báo cho UBND cấp huyện có thể đã được điều chỉnh bởi văn bản khác trước 2027; nội dung 'cu' là nguyên văn BLLĐ 2019 trong kho.",
-   "nguoi_duyet": ""
-  },
-  {
-   "ma": "L52-13",
-   "chu_de": "NSDLĐ đóng cửa tạm thời nơi làm việc: thông báo UBND cấp xã thay UBND cấp huyện",
-   "loai": "sua_khoan",
-   "sap_hieu_luc": true,
-   "cu": {
-    "so_hieu": "45/2019/QH14",
-    "dieu": 205,
-    "khoan": "3",
-    "hieu_luc_tu": "2021-01-01",
-    "hieu_luc_den": "2027-02-28"
-   },
-   "moi": {
-    "so_hieu": "45/2019/QH14",
-    "dieu": 205,
-    "khoan": "3",
-    "hieu_luc_tu": "2027-03-01",
-    "sua_boi": "52/2026/QH16, Điều 1 khoản 13"
-   },
-   "tom_tat_cu": "Trước ít nhất 3 ngày làm việc, NSDLĐ đóng cửa tạm thời phải thông báo cả UBND cấp huyện nơi đóng cửa.",
-   "tom_tat_moi": "Vẫn trước ít nhất 3 ngày làm việc, nhưng thông báo UBND cấp xã nơi dự kiến đóng cửa thay cấp huyện.",
-   "dau_hieu_cu": [
-    "Ủy ban nhân dân cấp huyện có nơi làm việc dự kiến đóng cửa"
-   ],
-   "dau_hieu_moi": [
-    "Ủy ban nhân dân cấp xã có nơi làm việc dự kiến đóng cửa"
-   ],
-   "trich_cu": "Ủy ban nhân dân cấp huyện có nơi làm việc dự kiến đóng cửa.",
-   "trich_moi": "Ủy ban nhân dân cấp xã có nơi làm việc dự kiến đóng cửa.",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
-   "do_tin_cay": "trung_binh",
-   "ghi_chu": "Thời hạn 03 ngày làm việc và khoản 1, 2 (tổ chức đại diện NLĐ, UBND cấp tỉnh) không đổi. Cấp huyện đã dừng hoạt động từ 01/07/2025 (sắp xếp chính quyền địa phương 2 cấp) nên trên thực tế việc gửi/thông báo cho UBND cấp huyện có thể đã được điều chỉnh bởi văn bản khác trước 2027; nội dung 'cu' là nguyên văn BLLĐ 2019 trong kho.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L52-14",
@@ -2500,7 +2415,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "trung_binh",
    "ghi_chu": "Chuyển tiếp (Điều 6 khoản 3 Luật 52/2026): doanh nghiệp đã được cấp Giấy phép hoạt động dịch vụ việc làm hoặc đã thông báo hoạt động trước 01/03/2027 thì không phải thông báo hoạt động theo Luật này. Điều 6 nhắc doanh nghiệp 'đã thực hiện thông báo hoạt động' TRƯỚC 01/03/2027 — dấu hiệu có thể đã có cơ chế thông báo tạm thời từ văn bản khác (chưa xác định) nên quy định giấy phép trong bản hiện hành có thể không còn là toàn bộ thực tế; cần người duyệt tra vbpl.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Áp dụng đầy đủ chuyển tiếp: Điều 6 khoản 2–3 Luật 52/2026/QH16 (doanh nghiệp đã có Giấy phép hoặc đã thông báo trước 01/03/2027) và Điều 2 khoản 2 Luật 53/2026/QH16 (hồ sơ đã tiếp nhận trước 01/03/2027 tiếp tục giải quyết theo luật cũ)."
   },
   {
    "ma": "L52-15",
@@ -2534,39 +2450,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "trung_binh",
    "ghi_chu": "Luật thay toàn bộ Điều 28. trich_moi cắt đuôi '...thực hiện quản lý nhà nước về việc làm tại nơi doanh nghiệp đặt trụ sở chính.' Chuyển tiếp (Điều 6 khoản 3 Luật 52/2026): doanh nghiệp đã được cấp Giấy phép hoạt động dịch vụ việc làm hoặc đã thông báo hoạt động trước 01/03/2027 thì không phải thông báo hoạt động theo Luật này. Điều 6 nhắc doanh nghiệp 'đã thực hiện thông báo hoạt động' TRƯỚC 01/03/2027 — dấu hiệu có thể đã có cơ chế thông báo tạm thời từ văn bản khác (chưa xác định) nên quy định giấy phép trong bản hiện hành có thể không còn là toàn bộ thực tế; cần người duyệt tra vbpl.",
-   "nguoi_duyet": ""
-  },
-  {
-   "ma": "L52-16",
-   "chu_de": "Doanh nghiệp dịch vụ việc làm: điều kiện cơ sở vật chất, nhân sự, ký quỹ không còn trong Luật",
-   "loai": "bai_bo",
-   "sap_hieu_luc": true,
-   "cu": {
-    "so_hieu": "74/2025/QH15",
-    "dieu": 28,
-    "khoan": "2",
-    "hieu_luc_tu": "2026-01-01",
-    "hieu_luc_den": "2027-02-28"
-   },
-   "moi": {
-    "so_hieu": "74/2025/QH15",
-    "dieu": 28,
-    "khoan": null,
-    "hieu_luc_tu": "2027-03-01",
-    "sua_boi": "52/2026/QH16, Điều 5 khoản 2"
-   },
-   "tom_tat_cu": "Để được cấp phép, doanh nghiệp cần cơ sở vật chất, nhân sự phù hợp, đã ký quỹ và duy trì suốt quá trình.",
-   "tom_tat_moi": "Điều 28 mới không còn nêu điều kiện cơ sở vật chất, nhân sự, ký quỹ; Chính phủ quy định chi tiết.",
-   "dau_hieu_cu": [
-    "đã ký quỹ và phải duy trì các điều kiện này"
-   ],
-   "dau_hieu_moi": [],
-   "trich_cu": "Doanh nghiệp được cấp giấy phép hoạt động dịch vụ việc làm khi có cơ sở vật chất, nhân sự đáp ứng yêu cầu hoạt động dịch vụ việc làm, đã ký quỹ và phải duy trì các điều kiện này trong suốt quá trình hoạt động.",
-   "trich_moi": "",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
-   "do_tin_cay": "trung_binh",
-   "ghi_chu": "KHÔNG phải bãi bỏ minh thị: Điều 28 được viết lại toàn bộ và nội dung khoản 2 cũ không còn (khoản 2 mới nói về chi nhánh). Khoản 4 mới giao Chính phủ quy định chi tiết khoản 1, 2 — Nghị định có thể đặt lại điều kiện/ký quỹ; eval không nên khẳng định chắc 'hết ký quỹ'. moi.khoan = null.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Áp dụng đầy đủ chuyển tiếp: Điều 6 khoản 2–3 Luật 52/2026/QH16 (doanh nghiệp đã có Giấy phép hoặc đã thông báo trước 01/03/2027) và Điều 2 khoản 2 Luật 53/2026/QH16 (hồ sơ đã tiếp nhận trước 01/03/2027 tiếp tục giải quyết theo luật cũ)."
   },
   {
    "ma": "L52-17",
@@ -2600,7 +2485,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
    "do_tin_cay": "cao",
    "ghi_chu": "Khoản 3 cũ đánh số lại thành khoản 2 mới. Điều 6 khoản 3 (chuyển tiếp) không nói rõ có áp cho chi nhánh đã thông báo theo luật cũ hay không.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L53-01",
@@ -2636,7 +2521,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "trung_binh",
    "ghi_chu": "Cùng nhóm 'đối tượng tham gia BHXH bắt buộc' (khoản 1 Điều 2) với BHXH-13a/13b/13c nhưng khác điểm (k, không phải l/m/n). Tiêu chí đổi từ địa bàn (xã/thôn/tổ dân phố) sang 'hưởng phụ cấp từ NSNN'; phạm vi thực tế (người ở thôn, tổ dân phố còn thuộc diện không) phụ thuộc pháp luật chính quyền địa phương — người duyệt xác nhận.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Trả lời bám sát tiêu chí 'hưởng phụ cấp từ ngân sách nhà nước theo quy định của pháp luật về chính quyền địa phương' (Điều 2 khoản 1 điểm k sửa đổi). Với chức danh ở thôn, tổ dân phố mà kho chưa xác nhận rõ, phải nói rõ chưa đủ cơ sở xác định — không tự suy diễn."
   },
   {
    "ma": "L53-02",
@@ -2672,7 +2558,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Liên quan nhóm đối tượng tham gia (BHXH-13a/13b/13c) nhưng là BHXH tự nguyện (khoản 4), không trùng điểm.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L53-03",
@@ -2708,7 +2594,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Liên quan BHXH-13a/13b/13c (phạm vi đối tượng BHXH bắt buộc, Điều 2): người làm việc thuộc điểm l/m/n mà đang hưởng trợ cấp hưu trí xã hội sẽ không phải đóng bắt buộc từ 01/03/2027.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L53-04",
@@ -2745,7 +2631,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Thời hạn, hình thức ủy quyền sau 01/03/2027 theo Bộ luật Dân sự (không nằm trong kho) — không tự suy ra thời hạn cụ thể.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L53-05",
@@ -2781,7 +2667,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Không có khoản hiện hành cùng vị trí (Điều 11 chỉ có khoản 1–2); nội dung tương đương hiện nằm ở Điều 92 khoản 1 (BHXH bắt buộc) và Điều 113 khoản 1 (tự nguyện), cả hai bị bãi bỏ bởi Điều 1 khoản 33 điểm c. Chuyển tiếp (Điều 2 khoản 2 Luật 53/2026): hồ sơ đề nghị hưởng chế độ đã được cơ quan BHXH tiếp nhận nhưng chưa giải quyết trước 01/03/2027 tiếp tục giải quyết theo Luật 41/2024 (đã sửa bởi 73/2025, 84/2025, 113/2025, 142/2025), trừ quy định khác có lợi hơn cho người thụ hưởng.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Áp dụng đầy đủ chuyển tiếp: Điều 6 khoản 2–3 Luật 52/2026/QH16 (doanh nghiệp đã có Giấy phép hoặc đã thông báo trước 01/03/2027) và Điều 2 khoản 2 Luật 53/2026/QH16 (hồ sơ đã tiếp nhận trước 01/03/2027 tiếp tục giải quyết theo luật cũ)."
   },
   {
    "ma": "L53-06",
@@ -2817,7 +2704,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Điều 92 khoản 2 hiện hành (chung cho bên nộp muộn và cơ quan giải quyết chậm) được tách thành Điều 13 khoản 2a (NSDLĐ) và Điều 18 khoản 5 (cơ quan BHXH, xem L53-07); dòng này và L53-07 dùng chung cu. Thời hạn NSDLĐ nộp hồ sơ hiện ở Điều 48 khoản 2, 62 khoản 1, 79 khoản 1, 91 khoản 2 (bị bãi bỏ). Chuyển tiếp (Điều 2 khoản 2 Luật 53/2026): hồ sơ đề nghị hưởng chế độ đã được cơ quan BHXH tiếp nhận nhưng chưa giải quyết trước 01/03/2027 tiếp tục giải quyết theo Luật 41/2024 (đã sửa bởi 73/2025, 84/2025, 113/2025, 142/2025), trừ quy định khác có lợi hơn cho người thụ hưởng.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Áp dụng đầy đủ chuyển tiếp: Điều 6 khoản 2–3 Luật 52/2026/QH16 (doanh nghiệp đã có Giấy phép hoặc đã thông báo trước 01/03/2027) và Điều 2 khoản 2 Luật 53/2026/QH16 (hồ sơ đã tiếp nhận trước 01/03/2027 tiếp tục giải quyết theo luật cũ)."
   },
   {
    "ma": "L53-07",
@@ -2853,7 +2741,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Nội dung thực chất (bồi thường khi giải quyết chậm) không đổi, đổi VỊ TRÍ điều luật: Điều 92 khoản 2 / Điều 113 khoản 2 (bị bãi bỏ) -> Điều 18 khoản 5. Điều 18 khoản 5 hiện hành chỉ có câu đầu (không có câu bồi thường). Dùng chung cu với L53-06. Chuyển tiếp (Điều 2 khoản 2 Luật 53/2026): hồ sơ đề nghị hưởng chế độ đã được cơ quan BHXH tiếp nhận nhưng chưa giải quyết trước 01/03/2027 tiếp tục giải quyết theo Luật 41/2024 (đã sửa bởi 73/2025, 84/2025, 113/2025, 142/2025), trừ quy định khác có lợi hơn cho người thụ hưởng.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Áp dụng đầy đủ chuyển tiếp: Điều 6 khoản 2–3 Luật 52/2026/QH16 (doanh nghiệp đã có Giấy phép hoặc đã thông báo trước 01/03/2027) và Điều 2 khoản 2 Luật 53/2026/QH16 (hồ sơ đã tiếp nhận trước 01/03/2027 tiếp tục giải quyết theo luật cũ)."
   },
   {
    "ma": "L53-08",
@@ -2889,43 +2778,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Toàn bộ Điều 28 được thay; khoản 1–2 giữ thời hạn 30 ngày kê khai/nộp hồ sơ đăng ký, chỉ bỏ dẫn chiếu Điều 27 (bị bãi bỏ, xem dòng Điều 27). Khoản 4 mới là 'Chính phủ quy định chi tiết' (trước là khoản 5). Thời hạn cấp sổ mới nằm ở Nghị định — chưa có trong kho.",
-   "nguoi_duyet": ""
-  },
-  {
-   "ma": "L53-09",
-   "chu_de": "NSDLĐ đóng BHXH tháng đầu làm việc khi NLĐ nghỉ ốm từ 14 ngày",
-   "loai": "sua_khoan",
-   "sap_hieu_luc": true,
-   "cu": {
-    "so_hieu": "41/2024/QH15",
-    "dieu": 34,
-    "khoan": "3",
-    "diem": null,
-    "hieu_luc_tu": "2025-07-01",
-    "hieu_luc_den": "2027-02-28"
-   },
-   "moi": {
-    "so_hieu": "41/2024/QH15",
-    "dieu": 34,
-    "khoan": "3",
-    "diem": null,
-    "hieu_luc_tu": "2027-03-01",
-    "sua_boi": "53/2026/QH16, Điều 1 khoản 11"
-   },
-   "tom_tat_cu": "NSDLĐ không phải đóng cho NLĐ không hưởng lương từ 14 ngày làm việc trở lên trong tháng, trừ khi hai bên thỏa thuận.",
-   "tom_tat_moi": "Thêm ngoại lệ: tháng đầu làm việc/trở lại làm việc mà NLĐ nghỉ ốm từ 14 ngày trở lên thì NSDLĐ vẫn phải đóng.",
-   "dau_hieu_cu": [
-    "khoản 5 Điều 33 của Luật này, trừ trường hợp người sử dụng lao động có thỏa thuận"
-   ],
-   "dau_hieu_moi": [
-    "trừ trường hợp quy định tại khoản 6 Điều 33 của Luật này và trường hợp người sử dụng lao động có thỏa thuận"
-   ],
-   "trich_cu": "3. Người sử dụng lao động không phải đóng bảo hiểm xã hội cho đối tượng theo quy định tại khoản 5 Điều 33 của Luật này, trừ trường hợp người sử dụng lao động có thỏa thuận với người lao động về việc có đóng bảo hiểm xã hội cho người lao động tháng đó",
-   "trich_moi": "3. Người sử dụng lao động không phải đóng bảo hiểm xã hội cho đối tượng theo quy định tại khoản 5 Điều 33 của Luật này, trừ trường hợp quy định tại khoản 6 Điều 33 của Luật này và trường hợp người sử dụng lao động có thỏa thuận với người lao động",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
-   "do_tin_cay": "cao",
-   "ghi_chu": "Điều 33 khoản 6 hiện hành đã quy định 'vẫn phải đóng' tháng đó (phía NLĐ) nhưng Điều 34 khoản 3 chưa dẫn chiếu; sửa đổi làm rõ cả phần NSDLĐ. Người duyệt cân nhắc: có thể coi hiện hành đã ngầm áp dụng — câu hỏi 'trước 01/03/2027' nên trả lời thận trọng.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L53-10",
@@ -2961,7 +2814,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Liên quan BHXH-04 (lương hưu BHXH tự nguyện) nhưng khác khoản/điều.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L53-11",
@@ -2995,7 +2848,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Hai đoạn đầu khoản 2 giữ nguyên văn; chỉ THÊM đoạn 3 về tháng lẻ, nên dau_hieu_cu để trống (không có cụm chỉ có ở bản cũ). trich_cu là đoạn hiện hành để đối chiếu. Chuyển tiếp (Điều 2 khoản 2 Luật 53/2026): hồ sơ đề nghị hưởng chế độ đã được cơ quan BHXH tiếp nhận nhưng chưa giải quyết trước 01/03/2027 tiếp tục giải quyết theo Luật 41/2024 (đã sửa bởi 73/2025, 84/2025, 113/2025, 142/2025), trừ quy định khác có lợi hơn cho người thụ hưởng.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Áp dụng đầy đủ chuyển tiếp: Điều 6 khoản 2–3 Luật 52/2026/QH16 (doanh nghiệp đã có Giấy phép hoặc đã thông báo trước 01/03/2027) và Điều 2 khoản 2 Luật 53/2026/QH16 (hồ sơ đã tiếp nhận trước 01/03/2027 tiếp tục giải quyết theo luật cũ)."
   },
   {
    "ma": "L53-12",
@@ -3032,7 +2886,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Toàn bộ Điều 82 được thay (2 khoản -> 1 đoạn), nên khoan = null. Thủ tục chi tiết theo Chính phủ (Điều 135 khoản 3 sửa đổi). Chuyển tiếp (Điều 2 khoản 2 Luật 53/2026): hồ sơ đề nghị hưởng chế độ đã được cơ quan BHXH tiếp nhận nhưng chưa giải quyết trước 01/03/2027 tiếp tục giải quyết theo Luật 41/2024 (đã sửa bởi 73/2025, 84/2025, 113/2025, 142/2025), trừ quy định khác có lợi hơn cho người thụ hưởng.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Áp dụng đầy đủ chuyển tiếp: Điều 6 khoản 2–3 Luật 52/2026/QH16 (doanh nghiệp đã có Giấy phép hoặc đã thông báo trước 01/03/2027) và Điều 2 khoản 2 Luật 53/2026/QH16 (hồ sơ đã tiếp nhận trước 01/03/2027 tiếp tục giải quyết theo luật cũ)."
   },
   {
    "ma": "L53-13",
@@ -3068,7 +2923,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "trung_binh",
    "ghi_chu": "Loại tài khoản cụ thể được chấp nhận (vd tài khoản thanh toán khác, ví điện tử) do Nghị định quy định — chưa có trong kho, không suy diễn. Cặp với L53 dòng Điều 114 khoản 1 (BHXH tự nguyện).",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L53-14",
@@ -3104,7 +2959,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "trung_binh",
    "ghi_chu": "Văn bản chỉ đổi 'Bằng' thành 'Thấp nhất bằng'; cách hiểu 'lấy mức cao hơn giữa cách tính theo điểm a, b và số tiền đã đóng' là suy luận — người duyệt xác nhận. Liên quan BHXH-12 (mai táng/tử tuất) nhưng khác điều. Chuyển tiếp (Điều 2 khoản 2 Luật 53/2026): hồ sơ đề nghị hưởng chế độ đã được cơ quan BHXH tiếp nhận nhưng chưa giải quyết trước 01/03/2027 tiếp tục giải quyết theo Luật 41/2024 (đã sửa bởi 73/2025, 84/2025, 113/2025, 142/2025), trừ quy định khác có lợi hơn cho người thụ hưởng.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Làm rõ chuyển từ 'Bằng số tiền đã đóng' sang 'Thấp nhất bằng số tiền đã đóng' từ 01/03/2027 tại Điều 110 khoản 2 điểm c Luật 41/2024/QH15 (sửa đổi bởi Luật 53/2026/QH16)."
   },
   {
    "ma": "L53-15",
@@ -3140,7 +2996,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "trung_binh",
    "ghi_chu": "Cặp với dòng Điều 93 khoản 1 (BHXH bắt buộc); trich/dau_hieu giống hệt nên cần phân biệt bằng số Điều. Loại tài khoản cụ thể do Nghị định quy định.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L53-16",
@@ -3177,7 +3033,8 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Điểm c (hồ sơ) và d (07 ngày làm việc) khoản 1 bị bỏ; điểm a, b (mức 1,5/02 tháng lương hưu, tối thiểu 03 tháng; 03 tháng trợ cấp) giữ nguyên văn. Điểm b hiện hành đã có mức cho người hưởng trợ cấp hằng tháng nên phần 'mở rộng' lời dẫn chủ yếu là làm rõ. Chuyển tiếp (Điều 2 khoản 2 Luật 53/2026): hồ sơ đề nghị hưởng chế độ đã được cơ quan BHXH tiếp nhận nhưng chưa giải quyết trước 01/03/2027 tiếp tục giải quyết theo Luật 41/2024 (đã sửa bởi 73/2025, 84/2025, 113/2025, 142/2025), trừ quy định khác có lợi hơn cho người thụ hưởng.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14",
+   "quy_tac_rieng": "Áp dụng đầy đủ chuyển tiếp: Điều 6 khoản 2–3 Luật 52/2026/QH16 (doanh nghiệp đã có Giấy phép hoặc đã thông báo trước 01/03/2027) và Điều 2 khoản 2 Luật 53/2026/QH16 (hồ sơ đã tiếp nhận trước 01/03/2027 tiếp tục giải quyết theo luật cũ)."
   },
   {
    "ma": "L53-17",
@@ -3214,7 +3071,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "cao",
    "ghi_chu": "Cặp với L53-12 (Điều 82, BHXH bắt buộc). Khoản 3 Điều 115 cũng sửa: chỉ dẫn chiếu Điều 75 (vì Điều 80, 81 bị bãi bỏ) — không làm dòng riêng.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L53-18",
@@ -3250,44 +3107,7 @@
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "trung_binh",
    "ghi_chu": "Điểm b khoản 4 (thẩm quyền lần hai) sửa tương ứng — không làm dòng riêng. 'Cơ quan cấp trên trực tiếp' cụ thể là cơ quan nào (vd với Thủ trưởng BHXH Việt Nam) chưa xác định từ văn bản — người duyệt xác nhận.",
-   "nguoi_duyet": ""
-  },
-  {
-   "ma": "L53-19",
-   "chu_de": "Lương hưu thấp nhất bằng mức tham chiếu: mốc tham gia và thời điểm xác định mức tham chiếu",
-   "loai": "sua_khoan",
-   "sap_hieu_luc": true,
-   "cu": {
-    "so_hieu": "41/2024/QH15",
-    "dieu": 141,
-    "khoan": "11",
-    "diem": null,
-    "hieu_luc_tu": "2025-07-01",
-    "hieu_luc_den": "2027-02-28"
-   },
-   "moi": {
-    "so_hieu": "41/2024/QH15",
-    "dieu": 141,
-    "khoan": "11",
-    "diem": null,
-    "hieu_luc_tu": "2027-03-01",
-    "sua_boi": "53/2026/QH16, Điều 1 khoản 32"
-   },
-   "tom_tat_cu": "Người tham gia BHXH trước ngày Luật 41/2024 có hiệu lực, đóng bắt buộc đủ 20 năm: lương hưu thấp nhất bằng mức tham chiếu.",
-   "tom_tat_moi": "Ghi rõ mốc 'đã tham gia trước 01/7/2025'; mức sàn là mức tham chiếu TẠI THỜI ĐIỂM HƯỞNG lương hưu.",
-   "dau_hieu_cu": [
-    "đã tham gia bảo hiểm xã hội trước ngày Luật này có hiệu lực thi hành mà có thời gian đóng"
-   ],
-   "dau_hieu_moi": [
-    "đã tham gia bảo hiểm xã hội trước ngày 01 tháng 7 năm 2025",
-    "bằng mức tham chiếu tại thời điểm hưởng lương hưu"
-   ],
-   "trich_cu": "11. Đối tượng quy định tại điểm a, b, c, d, đ, g và i khoản 1 Điều 2 của Luật này đã tham gia bảo hiểm xã hội trước ngày Luật này có hiệu lực thi hành mà có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 20 năm trở lên thì mức lương hưu hằng tháng thấp nhất bằng mức tham chiếu.",
-   "trich_moi": "Đối tượng quy định tại các điểm a, b, c, d, đ, g và i khoản 1 Điều 2 của Luật này đã tham gia bảo hiểm xã hội trước ngày 01 tháng 7 năm 2025 mà có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 20 năm trở lên thì mức lương hưu hằng tháng thấp nhất bằng mức tham chiếu tại thời điểm hưởng lương hưu.",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
-   "do_tin_cay": "trung_binh",
-   "ghi_chu": "Trùng chủ đề BHXH-03 (moi của BHXH-03 = Điều 141 khoản 11). Hai điểm sửa: (1) mốc 'trước ngày Luật này có hiệu lực' ghi rõ thành 01/7/2025 (nghĩa không đổi); (2) thêm 'tại thời điểm hưởng lương hưu' — làm rõ mức tham chiếu dùng để so là mức tại thời điểm bắt đầu hưởng; có nên hiểu là chỉ so một lần lúc bắt đầu hưởng (không tự điều chỉnh theo mức tham chiếu sau này) hay không cần người duyệt xác nhận. trich_moi/dau_hieu_moi của BHXH-03 ('trước ngày Luật này có hiệu lực thi hành') sẽ KHÔNG còn nguyên văn sau 01/03/2027 — cần cập nhật BHXH-03 (thêm hieu_luc_den hoặc dấu hiệu mới). Chuyển tiếp (Điều 2 khoản 2 Luật 53/2026): hồ sơ đề nghị hưởng chế độ đã được cơ quan BHXH tiếp nhận nhưng chưa giải quyết trước 01/03/2027 tiếp tục giải quyết theo Luật 41/2024 (đã sửa bởi 73/2025, 84/2025, 113/2025, 142/2025), trừ quy định khác có lợi hơn cho người thụ hưởng.",
-   "nguoi_duyet": ""
+   "nguoi_duyet": "Người dùng — duyệt nhóm A/B (Luật 52/2026, 53/2026) ngày 2026-12-14"
   },
   {
    "ma": "L53-20",
@@ -4161,7 +3981,8 @@
   "2026-12-14: áp dụng bản chốt Final — tách BHXH-13 thành 13a/b/c, bỏ VL-07 (chuyển thành quy tắc), BHXH-10 trỏ Đ31 k2, BHYT-08 gồm 2 Điều, BHXH-16 có phía cũ Đ66 k3, thêm quy tắc nghiệp vụ; VL-10 giữ Đ53 k4 (văn bản không có k5); đánh dấu duyệt.",
   "2026-12-14: thêm 60 dòng chưa duyệt cho Luật 52/2026 (17) và 53/2026 (43); đóng phía mới của BHXH-03, BLLD-03 tại 2027-02-28.",
   "2026-12-14: người dùng duyệt nhóm C (24 dòng bãi bỏ, Luật 53/2026), dùng soạn câu hỏi nhóm G (luật đã ban hành chưa có hiệu lực).",
-  "2026-12-14: chốt cách xử lý nhóm G — luôn trả lời theo luật đang áp dụng, luật sắp có hiệu lực chỉ nằm trong khối lưu ý (kể cả câu nêu thời điểm tương lai)."
+  "2026-12-14: chốt cách xử lý nhóm G — luôn trả lời theo luật đang áp dụng, luật sắp có hiệu lực chỉ nằm trong khối lưu ý (kể cả câu nêu thời điểm tương lai).",
+  "2026-12-14: chốt 36 dòng nhóm A/B — duyệt 30; loại L52-11/12/13/16, L53-09; gộp L53-19 vào BHXH-03 (phien_ban_ke_tiep); thêm quy_tac_rieng cho L53-01, L53-14, BHXH-03 và các dòng có chuyển tiếp."
  ],
  "quy_tac_nghiep_vu": [
   "Câu hỏi có thời điểm sự việc trước 2016-01-01 (nhóm E) phải từ chối đúng mẫu: 'Hệ thống chỉ có dữ liệu pháp luật từ ngày 01/01/2016.'",
@@ -4170,5 +3991,228 @@
   "BHXH-06: người đang nghỉ hưởng ốm đau dài ngày tại 01/7/2025 áp dụng Điều 141 khoản 5 Luật 41/2024 (tiếp tục theo Luật 58/2014); nghỉ mới từ 01/7/2025 áp dụng Điều 43 khoản 2 & Điều 45 khoản 3 Luật 41/2024.",
   "BHXH-13 tách thành 13a/13b/13c theo các điểm l, m, n khoản 1 Điều 2 Luật 41/2024 — mỗi câu hỏi chỉ về một nhóm đối tượng.",
   "Nhóm G — điều luật ĐÃ BAN HÀNH nhưng CHƯA CÓ HIỆU LỰC (dòng sap_hieu_luc, vd Luật 52/2026, 53/2026 từ 01/03/2027): LUÔN trả lời theo điều luật ĐANG ÁP DỤNG tại hôm nay — kể cả khi người hỏi nêu một thời điểm trong tương lai — và đặt quy định sắp áp dụng vào khối lưu ý riêng: 'Lưu ý: Quy định này sẽ được sửa đổi/bãi bỏ theo [tên văn bản, số hiệu] từ ngày [ngày]; theo quy định mới, [tóm tắt]' (dòng bãi bỏ giao Chính phủ: 'từ ngày [ngày] quy định này được bãi bỏ khỏi Luật và sẽ do Chính phủ quy định'). Không trả lời theo luật chưa có hiệu lực; không suy ra hồ sơ/thời hạn mới khi nghị định chưa ban hành. Đáp án chuẩn (gold_dieu, dau_hieu_dung) lấy theo phía 'cu' (đang áp dụng); nội dung phía 'moi' chỉ được xuất hiện trong khối lưu ý."
+ ],
+ "dong_bi_loai": [
+  {
+   "ma": "L52-11",
+   "chu_de": "Miễn giấy phép lao động cho người nước ngoài: thêm trường hợp do nghị quyết của Quốc hội",
+   "loai": "sua_khoan",
+   "sap_hieu_luc": true,
+   "cu": {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 151,
+    "khoan": "1",
+    "diem": "d",
+    "hieu_luc_tu": "2021-01-01",
+    "hieu_luc_den": "2027-02-28"
+   },
+   "moi": {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 151,
+    "khoan": "1",
+    "diem": "d",
+    "hieu_luc_tu": "2027-03-01",
+    "sua_boi": "52/2026/QH16, Điều 1 khoản 11 điểm b"
+   },
+   "tom_tat_cu": "Người lao động nước ngoài phải có giấy phép lao động Việt Nam, trừ các trường hợp tại Điều 154.",
+   "tom_tat_moi": "Vẫn cần giấy phép lao động; ngoài Điều 154, được miễn khi nghị quyết của Quốc hội có quy định khác.",
+   "dau_hieu_cu": [
+    "trừ trường hợp quy định tại Điều 154 của Bộ luật này."
+   ],
+   "dau_hieu_moi": [
+    "nghị quyết của Quốc hội có quy định khác"
+   ],
+   "trich_cu": "Có giấy phép lao động do cơ quan nhà nước có thẩm quyền của Việt Nam cấp, trừ trường hợp quy định tại Điều 154 của Bộ luật này.",
+   "trich_moi": "Có giấy phép lao động do cơ quan nhà nước có thẩm quyền của Việt Nam cấp, trừ trường hợp quy định tại Điều 154 của Bộ luật này hoặc nghị quyết của Quốc hội có quy định khác.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
+   "do_tin_cay": "cao",
+   "ghi_chu": "Bản cũ là tiền tố của bản mới: dau_hieu_cu phân biệt nhờ dấu chấm cuối câu — dễ vỡ, nên chấm bằng dau_hieu_moi. Chưa xác định nghị quyết QH cụ thể nào áp dụng.",
+   "nguoi_duyet": "",
+   "ly_do_loai": "Tạm loại — chờ văn bản/Nghị quyết Quốc hội hướng dẫn cụ thể về miễn giấy phép lao động.",
+   "ngay_loai": "2026-12-14"
+  },
+  {
+   "ma": "L52-12",
+   "chu_de": "Nơi nhận quyết định đình công: UBND cấp xã thay UBND cấp huyện",
+   "loai": "sua_khoan",
+   "sap_hieu_luc": true,
+   "cu": {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 202,
+    "khoan": "3",
+    "hieu_luc_tu": "2021-01-01",
+    "hieu_luc_den": "2027-02-28"
+   },
+   "moi": {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 202,
+    "khoan": "3",
+    "hieu_luc_tu": "2027-03-01",
+    "sua_boi": "52/2026/QH16, Điều 1 khoản 12"
+   },
+   "tom_tat_cu": "Ít nhất 5 ngày làm việc trước đình công, gửi quyết định cho NSDLĐ, UBND cấp huyện và cơ quan lao động tỉnh.",
+   "tom_tat_moi": "Vẫn ít nhất 5 ngày làm việc trước, nhưng gửi cho NSDLĐ, UBND cấp xã và cơ quan quản lý lao động cấp tỉnh.",
+   "dau_hieu_cu": [
+    "Ủy ban nhân dân cấp huyện"
+   ],
+   "dau_hieu_moi": [
+    "Ủy ban nhân dân cấp xã"
+   ],
+   "trich_cu": "Ít nhất là 05 ngày làm việc trước ngày bắt đầu đình công, tổ chức đại diện người lao động tổ chức và lãnh đạo đình công phải gửi văn bản về việc quyết định đình công cho người sử dụng lao động, Ủy ban nhân dân cấp huyện và cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh.",
+   "trich_moi": "tổ chức đại diện người lao động tổ chức và lãnh đạo đình công phải gửi văn bản về việc quyết định đình công cho người sử dụng lao động, Ủy ban nhân dân cấp xã và cơ quan chuyên môn tham mưu, giúp Ủy ban nhân dân cấp tỉnh thực hiện quản lý nhà nước về lao động.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
+   "do_tin_cay": "trung_binh",
+   "ghi_chu": "Thời hạn 05 ngày làm việc không đổi. Cấp huyện đã dừng hoạt động từ 01/07/2025 (sắp xếp chính quyền địa phương 2 cấp) nên trên thực tế việc gửi/thông báo cho UBND cấp huyện có thể đã được điều chỉnh bởi văn bản khác trước 2027; nội dung 'cu' là nguyên văn BLLĐ 2019 trong kho.",
+   "nguoi_duyet": "",
+   "ly_do_loai": "Loại — cập nhật kỹ thuật sau sắp xếp đơn vị hành chính 01/07/2025 (cấp huyện → cấp xã), không tạo quyền/nghĩa vụ mới từ 01/03/2027.",
+   "ngay_loai": "2026-12-14"
+  },
+  {
+   "ma": "L52-13",
+   "chu_de": "NSDLĐ đóng cửa tạm thời nơi làm việc: thông báo UBND cấp xã thay UBND cấp huyện",
+   "loai": "sua_khoan",
+   "sap_hieu_luc": true,
+   "cu": {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 205,
+    "khoan": "3",
+    "hieu_luc_tu": "2021-01-01",
+    "hieu_luc_den": "2027-02-28"
+   },
+   "moi": {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 205,
+    "khoan": "3",
+    "hieu_luc_tu": "2027-03-01",
+    "sua_boi": "52/2026/QH16, Điều 1 khoản 13"
+   },
+   "tom_tat_cu": "Trước ít nhất 3 ngày làm việc, NSDLĐ đóng cửa tạm thời phải thông báo cả UBND cấp huyện nơi đóng cửa.",
+   "tom_tat_moi": "Vẫn trước ít nhất 3 ngày làm việc, nhưng thông báo UBND cấp xã nơi dự kiến đóng cửa thay cấp huyện.",
+   "dau_hieu_cu": [
+    "Ủy ban nhân dân cấp huyện có nơi làm việc dự kiến đóng cửa"
+   ],
+   "dau_hieu_moi": [
+    "Ủy ban nhân dân cấp xã có nơi làm việc dự kiến đóng cửa"
+   ],
+   "trich_cu": "Ủy ban nhân dân cấp huyện có nơi làm việc dự kiến đóng cửa.",
+   "trich_moi": "Ủy ban nhân dân cấp xã có nơi làm việc dự kiến đóng cửa.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
+   "do_tin_cay": "trung_binh",
+   "ghi_chu": "Thời hạn 03 ngày làm việc và khoản 1, 2 (tổ chức đại diện NLĐ, UBND cấp tỉnh) không đổi. Cấp huyện đã dừng hoạt động từ 01/07/2025 (sắp xếp chính quyền địa phương 2 cấp) nên trên thực tế việc gửi/thông báo cho UBND cấp huyện có thể đã được điều chỉnh bởi văn bản khác trước 2027; nội dung 'cu' là nguyên văn BLLĐ 2019 trong kho.",
+   "nguoi_duyet": "",
+   "ly_do_loai": "Loại — cập nhật kỹ thuật sau sắp xếp đơn vị hành chính 01/07/2025 (cấp huyện → cấp xã), không tạo quyền/nghĩa vụ mới từ 01/03/2027.",
+   "ngay_loai": "2026-12-14"
+  },
+  {
+   "ma": "L52-16",
+   "chu_de": "Doanh nghiệp dịch vụ việc làm: điều kiện cơ sở vật chất, nhân sự, ký quỹ không còn trong Luật",
+   "loai": "bai_bo",
+   "sap_hieu_luc": true,
+   "cu": {
+    "so_hieu": "74/2025/QH15",
+    "dieu": 28,
+    "khoan": "2",
+    "hieu_luc_tu": "2026-01-01",
+    "hieu_luc_den": "2027-02-28"
+   },
+   "moi": {
+    "so_hieu": "74/2025/QH15",
+    "dieu": 28,
+    "khoan": null,
+    "hieu_luc_tu": "2027-03-01",
+    "sua_boi": "52/2026/QH16, Điều 5 khoản 2"
+   },
+   "tom_tat_cu": "Để được cấp phép, doanh nghiệp cần cơ sở vật chất, nhân sự phù hợp, đã ký quỹ và duy trì suốt quá trình.",
+   "tom_tat_moi": "Điều 28 mới không còn nêu điều kiện cơ sở vật chất, nhân sự, ký quỹ; Chính phủ quy định chi tiết.",
+   "dau_hieu_cu": [
+    "đã ký quỹ và phải duy trì các điều kiện này"
+   ],
+   "dau_hieu_moi": [],
+   "trich_cu": "Doanh nghiệp được cấp giấy phép hoạt động dịch vụ việc làm khi có cơ sở vật chất, nhân sự đáp ứng yêu cầu hoạt động dịch vụ việc làm, đã ký quỹ và phải duy trì các điều kiện này trong suốt quá trình hoạt động.",
+   "trich_moi": "",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-bo-luat-lao-dong-luat-luu-tru-luat-binh-dang-gioi-luat-hoat-dong-chu-thap-do-va-luat-viec-lam-so-52-2026-qh16--b92f8500-f53f-11f1-8820-8728f93350ef",
+   "do_tin_cay": "trung_binh",
+   "ghi_chu": "KHÔNG phải bãi bỏ minh thị: Điều 28 được viết lại toàn bộ và nội dung khoản 2 cũ không còn (khoản 2 mới nói về chi nhánh). Khoản 4 mới giao Chính phủ quy định chi tiết khoản 1, 2 — Nghị định có thể đặt lại điều kiện/ký quỹ; eval không nên khẳng định chắc 'hết ký quỹ'. moi.khoan = null.",
+   "nguoi_duyet": "",
+   "ly_do_loai": "Tạm loại — chờ Nghị định hướng dẫn mới về điều kiện doanh nghiệp dịch vụ việc làm.",
+   "ngay_loai": "2026-12-14"
+  },
+  {
+   "ma": "L53-09",
+   "chu_de": "NSDLĐ đóng BHXH tháng đầu làm việc khi NLĐ nghỉ ốm từ 14 ngày",
+   "loai": "sua_khoan",
+   "sap_hieu_luc": true,
+   "cu": {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 34,
+    "khoan": "3",
+    "diem": null,
+    "hieu_luc_tu": "2025-07-01",
+    "hieu_luc_den": "2027-02-28"
+   },
+   "moi": {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 34,
+    "khoan": "3",
+    "diem": null,
+    "hieu_luc_tu": "2027-03-01",
+    "sua_boi": "53/2026/QH16, Điều 1 khoản 11"
+   },
+   "tom_tat_cu": "NSDLĐ không phải đóng cho NLĐ không hưởng lương từ 14 ngày làm việc trở lên trong tháng, trừ khi hai bên thỏa thuận.",
+   "tom_tat_moi": "Thêm ngoại lệ: tháng đầu làm việc/trở lại làm việc mà NLĐ nghỉ ốm từ 14 ngày trở lên thì NSDLĐ vẫn phải đóng.",
+   "dau_hieu_cu": [
+    "khoản 5 Điều 33 của Luật này, trừ trường hợp người sử dụng lao động có thỏa thuận"
+   ],
+   "dau_hieu_moi": [
+    "trừ trường hợp quy định tại khoản 6 Điều 33 của Luật này và trường hợp người sử dụng lao động có thỏa thuận"
+   ],
+   "trich_cu": "3. Người sử dụng lao động không phải đóng bảo hiểm xã hội cho đối tượng theo quy định tại khoản 5 Điều 33 của Luật này, trừ trường hợp người sử dụng lao động có thỏa thuận với người lao động về việc có đóng bảo hiểm xã hội cho người lao động tháng đó",
+   "trich_moi": "3. Người sử dụng lao động không phải đóng bảo hiểm xã hội cho đối tượng theo quy định tại khoản 5 Điều 33 của Luật này, trừ trường hợp quy định tại khoản 6 Điều 33 của Luật này và trường hợp người sử dụng lao động có thỏa thuận với người lao động",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
+   "do_tin_cay": "cao",
+   "ghi_chu": "Điều 33 khoản 6 hiện hành đã quy định 'vẫn phải đóng' tháng đó (phía NLĐ) nhưng Điều 34 khoản 3 chưa dẫn chiếu; sửa đổi làm rõ cả phần NSDLĐ. Người duyệt cân nhắc: có thể coi hiện hành đã ngầm áp dụng — câu hỏi 'trước 01/03/2027' nên trả lời thận trọng.",
+   "nguoi_duyet": "",
+   "ly_do_loai": "Loại — nghĩa vụ đóng đã có tại khoản 6 Điều 33 Luật 41/2024/QH15; Luật 53/2026 chỉ bổ sung dẫn chiếu kỹ thuật.",
+   "ngay_loai": "2026-12-14"
+  },
+  {
+   "ma": "L53-19",
+   "chu_de": "Lương hưu thấp nhất bằng mức tham chiếu: mốc tham gia và thời điểm xác định mức tham chiếu",
+   "loai": "sua_khoan",
+   "sap_hieu_luc": true,
+   "cu": {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 141,
+    "khoan": "11",
+    "diem": null,
+    "hieu_luc_tu": "2025-07-01",
+    "hieu_luc_den": "2027-02-28"
+   },
+   "moi": {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 141,
+    "khoan": "11",
+    "diem": null,
+    "hieu_luc_tu": "2027-03-01",
+    "sua_boi": "53/2026/QH16, Điều 1 khoản 32"
+   },
+   "tom_tat_cu": "Người tham gia BHXH trước ngày Luật 41/2024 có hiệu lực, đóng bắt buộc đủ 20 năm: lương hưu thấp nhất bằng mức tham chiếu.",
+   "tom_tat_moi": "Ghi rõ mốc 'đã tham gia trước 01/7/2025'; mức sàn là mức tham chiếu TẠI THỜI ĐIỂM HƯỞNG lương hưu.",
+   "dau_hieu_cu": [
+    "đã tham gia bảo hiểm xã hội trước ngày Luật này có hiệu lực thi hành mà có thời gian đóng"
+   ],
+   "dau_hieu_moi": [
+    "đã tham gia bảo hiểm xã hội trước ngày 01 tháng 7 năm 2025",
+    "bằng mức tham chiếu tại thời điểm hưởng lương hưu"
+   ],
+   "trich_cu": "11. Đối tượng quy định tại điểm a, b, c, d, đ, g và i khoản 1 Điều 2 của Luật này đã tham gia bảo hiểm xã hội trước ngày Luật này có hiệu lực thi hành mà có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 20 năm trở lên thì mức lương hưu hằng tháng thấp nhất bằng mức tham chiếu.",
+   "trich_moi": "Đối tượng quy định tại các điểm a, b, c, d, đ, g và i khoản 1 Điều 2 của Luật này đã tham gia bảo hiểm xã hội trước ngày 01 tháng 7 năm 2025 mà có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 20 năm trở lên thì mức lương hưu hằng tháng thấp nhất bằng mức tham chiếu tại thời điểm hưởng lương hưu.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
+   "do_tin_cay": "trung_binh",
+   "ghi_chu": "Trùng chủ đề BHXH-03 (moi của BHXH-03 = Điều 141 khoản 11). Hai điểm sửa: (1) mốc 'trước ngày Luật này có hiệu lực' ghi rõ thành 01/7/2025 (nghĩa không đổi); (2) thêm 'tại thời điểm hưởng lương hưu' — làm rõ mức tham chiếu dùng để so là mức tại thời điểm bắt đầu hưởng; có nên hiểu là chỉ so một lần lúc bắt đầu hưởng (không tự điều chỉnh theo mức tham chiếu sau này) hay không cần người duyệt xác nhận. trich_moi/dau_hieu_moi của BHXH-03 ('trước ngày Luật này có hiệu lực thi hành') sẽ KHÔNG còn nguyên văn sau 01/03/2027 — cần cập nhật BHXH-03 (thêm hieu_luc_den hoặc dấu hiệu mới). Chuyển tiếp (Điều 2 khoản 2 Luật 53/2026): hồ sơ đề nghị hưởng chế độ đã được cơ quan BHXH tiếp nhận nhưng chưa giải quyết trước 01/03/2027 tiếp tục giải quyết theo Luật 41/2024 (đã sửa bởi 73/2025, 84/2025, 113/2025, 142/2025), trừ quy định khác có lợi hơn cho người thụ hưởng.",
+   "nguoi_duyet": "",
+   "ly_do_loai": "Gộp — không tạo dòng độc lập; thành phiên bản kế tiếp (từ 2027-03-01) của BHXH-03 (trường phien_ban_ke_tiep).",
+   "ngay_loai": "2026-12-14"
+  }
  ]
 }
