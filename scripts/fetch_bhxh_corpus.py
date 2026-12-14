@@ -103,7 +103,7 @@ BHXH_CORPUS_URLS: list[dict] = [
 # tranh dong dap request len vbpl.vn. Hang so cuc bo (khong qua app/config.py)
 # vi day la script mot-lan (crawler), khong phai hang so runtime cua app/
 # (cung triet ly voi cac script khac trong scripts/, vd fetch_zalo_legal_corpus.py).
-CRAWL_DELAY_SECONDS = 2.0
+CRAWL_DELAY_SECONDS = 3.0
 
 # Marker LAP LAI 2 LAN trong `page.inner_text("body")` cua trang chi tiet
 # vbpl.vn: dong nhan tab ("Noi dung", "Thuoc tinh", "Luoc do", "Van ban

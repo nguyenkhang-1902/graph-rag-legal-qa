@@ -251,3 +251,39 @@ Kết quả: 11 điểm sửa đổi thật trong 10 văn bản (ước lượng
 Dương tính giả (điều nội dung, không sửa văn bản khác): 45-2019 Đ33, 82; 10-2012 Đ35, 77; 05-2015 Đ5, 13;
 74-2025 Đ42; 374-2025 Đ22; 219-2025 Đ11 (dòng "a) Thay đổi …", "2. Thay đổi …").
 Các điều "Hiệu lực thi hành" chỉ tuyên bố văn bản khác hết hiệu lực đã được phản ánh bằng `thay_the_boi` (T010).
+
+## T011 — dựng kho v2
+
+Kho tách biệt: Neo4j `bolt://localhost:7688`, Chroma `./chroma_db_v2` (kiểm lại từ `app.config` trước khi dựng). Kho cũ không đụng.
+Lệnh: `python -m scripts.build_corpus --refresh` (crawl lại 32 văn bản, delay 3 s) ≈ 3566 s; sau khi bổ sung ngày hết hiệu lực
+dựng lại offline `python -m scripts.build_corpus` ≈ 3359 s (chậm do embed: GPU 6 GB bị tranh chấp, cảnh báo CUDA OOM rồi vẫn chạy xong).
+
+| Chỉ số | Giá trị |
+|---|---|
+| Document / Article thật | 32 / 1698 |
+| Phiên bản (build_report) = Chroma vector | 1815 = 1815 (RECONCILE OK) |
+| Phiên bản có `sua_doi_boi` | 129 |
+| REFERENCES; DEFINES; USES_TERM | 3239; 69; 919 |
+
+Khớp đúng chạy khô offline (1815 / 0 lỗi / 0 unparsed / 6 suspect / 6 skipped).
+
+| Cổng | Kết quả |
+|---|---|
+| SC-006 `errors == []` | ĐẠT (0 lỗi) |
+| SC-007 `unparsed == []` | ĐẠT (0) |
+| SC-007 `suspect_amending == []` | 6 mục, KHÔNG rỗng — đã giải thích ở bảng T010 phía trên, **chờ người duyệt xác nhận**: dương tính giả 45-2019 Đ33, Đ82; 10-2012 Đ35, Đ77; không khai vì đích ngoài kho: 74-2025 Đ53, 51-2024 Đ2 |
+| `skipped_targets` | 6 (3 mục đích ngoài kho; 3 bản vá của 53-2026 nhắm Điều sửa đổi 41/2024 Đ139) — đúng quyết định đã ghi |
+| SC-008 VBHN | **không đo được** (xem dưới) |
+| SC-010 | **HOÃN**: danh mục thay đổi độc lập chưa được người duyệt; chưa tạo `check_catalog_vs_versions` |
+| Soát tay 20 phiên bản | đã xuất `data/eval/temporal/soat_tay_20.md` (seed 42), **CHƯA DUYỆT** — chờ người dùng |
+
+**SC-008.** Văn bản hợp nhất 19/VBHN-VPQH/2026 (Luật BHXH 41/2024) đã là văn bản gốc của kho nên không thể tự đối chiếu.
+Luật BHYT 25/2008 (đã sửa bởi 46/2014, 51/2024): trên vbpl.vn không tìm được bản VBHN còn hiệu lực dựng lại được
+(53/VBHN-VPQH id 179993 không render nội dung Điều; bản 2026 chỉ thấy dạng .docx ngoài vbpl). Không thêm mục `vbhn_kiem`
+nào vào manifest. `scripts/check_vbhn.py` (`compare` + `main`) đã có test và chạy được; khi có URL VBHN hợp lệ chỉ cần thêm
+mục `vai_tro: "vbhn_kiem"`, `kiem_cho: <doc_id>`.
+
+**Ngày hết hiệu lực (tab Thuộc tính sau `--refresh`).** NĐ 12/2022: 10/09/2026 → đã ghi `ngay_het_hieu_luc: 2026-09-10`.
+NĐ 219/2025: 05/12/2026 → đã ghi `2026-12-05`. NĐ 293/2025: "Còn hiệu lực", không có ngày → để trống.
+Lưu ý: ngày này (đã qua so với 14/12/2026) làm bản của NĐ 219/2025 đóng khoảng; hệ thống dùng `den` loại trừ = đúng ngày vbpl ghi.
+Không xác minh được văn bản thay thế (chưa có trong kho).
