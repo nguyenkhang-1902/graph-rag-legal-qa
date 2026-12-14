@@ -138,7 +138,7 @@ Chấm **từng tiêu chí riêng biệt**, không gộp thành 1 điểm tổng
 | Máy | Jury (panel 2–3 judge) |
 |---|---|
 | **Laptop 16GB** | ❌ Đừng chạy panel cùng lúc — từng judge một, hoặc 1 local + 1 API |
-| **PC công ty 32GB + RTX 3050** | ✅ Panel tuần tự được; embed GPU được (coi chừng VRAM 6GB tranh với Ollama) |
+| **Thiết bị 32GB RAM + RTX 3050** | ✅ Panel tuần tự được; embed GPU được (coi chừng VRAM 6GB tranh với Ollama) |
 
 ---
 

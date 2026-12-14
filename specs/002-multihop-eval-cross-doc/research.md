@@ -20,7 +20,7 @@
 - **Bẫy — số build in ra ≠ số thật trong DB**: khi đếm cạnh/đánh giá, đếm trực tiếp trong Neo4j (`count(r)`), đừng tin số script in (bài học REFERENCES 1756-in-ra vs 1184-thật).
 - **Bẫy — graph vá chắp vs rebuild sạch**: số đo phụ thuộc trạng thái graph; ghi dấu cấu hình + nêu rõ graph ở trạng thái nào khi đo.
 - **Bẫy — Windows/PowerShell**: luôn `PYTHONUTF8=1`; corpus tiếng Việt dễ lỗi encoding.
-- **Bẫy — RAM/VRAM**: bge-m3 + qwen-7b tranh VRAM 6GB → Ollama reload giữa batch, vượt timeout; chạy nặng ở máy công ty 32GB, tăng `OLLAMA_TIMEOUT_SECONDS` khi chạy batch.
+- **Bẫy — RAM/VRAM**: bge-m3 + qwen-7b tranh VRAM 6GB → Ollama reload giữa batch, vượt timeout; chạy nặng ở thiết bị 32GB RAM, tăng `OLLAMA_TIMEOUT_SECONDS` khi chạy batch.
 
 ## 📊 Phương pháp đo
 - Thước đo: Recall@5/@10, MRR trên `bhxh_multihop_set.json`, tách theo loại.
@@ -156,7 +156,7 @@ Giao thức trung lập: AI ngoài soạn câu từ `_corpus_index.json` (không
 ### 🎯 KHUYẾN NGHỊ CHỐT
 1. ❌ **KHÔNG** đưa graph làm tầng retrieval chính — +1/20 không đáng độ phức tạp.
 2. 🟢 **Dense là xương sống** (80% câu đa-điều chéo tài liệu). PPR+blend chỉ là boost nhỏ có điều kiện cho câu nghi đa-điều, **bắt buộc giữ dense floor** (không blend thì hại).
-3. 🔜 Dư địa thật: **clause-vectors** (11/55 điều cả dense+PPR đều trượt, nhiều câu cần 3 gold/điều mịn cấp khoản) — thí nghiệm riêng, chạy máy công ty. KHÔNG phải graph traversal.
+3. 🔜 Dư địa thật: **clause-vectors** (11/55 điều cả dense+PPR đều trượt, nhiều câu cần 3 gold/điều mịn cấp khoản) — thí nghiệm riêng, chạy trên thiết bị có GPU. KHÔNG phải graph traversal.
 
 Script POC (không commit): `scripts/poc_rrf_recall.py`, `poc_ppr_recall.py`, `poc_decomp_recall.py`.
 Bộ eval: `data/eval/_multi_expanded.json` (20 câu), `_multi7.json` (7 câu), `_corpus_index.json` (nguyên liệu).
@@ -164,7 +164,7 @@ Bộ eval: `data/eval/_multi_expanded.json` (20 câu), `_multi7.json` (7 câu), 
 
 ---
 
-## 🧪 Thí nghiệm clause-vectors (2026-12-08, máy công ty RTX 3050) — ÂM TÍNH, đã rollback
+## 🧪 Thí nghiệm clause-vectors (2026-12-08, thiết bị RTX 3050) — ÂM TÍNH, đã rollback
 
 Viết `scripts/backfill_clause_embeddings.py` (chưa có từ trước dù entry_point T028 thiết kế sẵn), embed 3194 Khoản id `{article_id}#khoan-N` vào collection `legal_articles` (984→4178 vector), đo lại, rồi ROLLBACK.
 
@@ -235,7 +235,7 @@ Eval harness nâng cấp: đo precision trích dẫn + chịu lỗi per-câu (Ol
 
 ---
 
-## Thử model mạnh hơn: qwen2.5:14b (2026-12-09, máy cty)
+## Thử model mạnh hơn: qwen2.5:14b (2026-12-09)
 
 Kiểm chứng giả thuyết "nút thắt là khả năng phân biệt của model" bằng cách **chỉ đổi model** (7b→14b), giữ nguyên pipeline (reranker ON, ctx10). 14b (9GB) > VRAM RTX 3050 6GB → offload CPU.
 
@@ -266,7 +266,7 @@ Số liệu kiểm chứng lại từ `scripts/.eval_answer_quality.json` (27 c�
 
 ---
 
-## Dư địa mới — 3 hướng tối ưu (2026-12-09, máy cty)
+## Dư địa mới — 3 hướng tối ưu (2026-12-09)
 
 Công thức chốt: `gold-cited = retrieval × utilization`. Baseline 7b+reranker = `0.84 × 0.63 ≈ 53%`. Thử 3 đòn bẩy nhắm 2 trần, đo precision kèm (chống nhồi):
 
@@ -299,7 +299,7 @@ Sau khi soạn trả lời, hỏi lại model "khối nào thực sự được 
 
 Test mới: 4 test `_hyde_query` trong `tests/serving/test_citation.py` (403 pass toàn repo).
 
-## 🐛 Vá câu hỏi đời thường + mở rộng kho (2026-12-10, máy cty)
+## 🐛 Vá câu hỏi đời thường + mở rộng kho (2026-12-10)
 
 Nguồn: 4 câu demo của người dùng. Câu 3 in rác `[1]..[100]`, câu 2 ("nghỉ không phép") bị từ chối dù luật có.
 
@@ -334,7 +334,7 @@ Luật Công đoàn 50/2024, NĐ 135/2020 (tuổi nghỉ hưu), TT 10/2020/TT-BL
 - ⚠️ Câu nhiều ý (ốm đau + tiền thuốc) vẫn dồn trích dẫn và trả lời lệch ý.
 - 🔜 Hướng: bộ tính toán tất định (thuế TNCN, tuổi hưu) gọi như tool, LLM chỉ diễn giải; chunk theo Khoản thay vì cắt cứng 3000 ký tự.
 
-## 🧮 Bộ tính tất định qua tool calling (2026-12-11, máy cty)
+## 🧮 Bộ tính tất định qua tool calling (2026-12-11)
 
 LLM 7b **đọc đúng Điều nhưng tính nhiều bước sai** (thuế lương 20tr lẫn "trúng thưởng >20tr"; tuổi hưu nữ 1975 ra 55t4th). Chuẩn ngành: **code tính, LLM diễn giải**. `app/serving/calculators.py`:
 - `personal_income_tax`: lương − BH 10,5% (8% BHXH Đ33 Luật BHXH 2024 + 1,5% BHYT + 1% BHTN) − giảm trừ 15,5tr/6,2tr (Đ10) → biểu 5 bậc (Đ9 Luật 109/2025). Kiểm web: Luật 09/2026/QH16 **không** sửa giảm trừ/biểu thuế; Luật 33/2026/QH16 (thông qua 20/11/2026, hiệu lực 01/01/2027) cũng **không** — chỉ sửa cho cá nhân kinh doanh (miễn thuế suất ăn trường/bệnh viện; ngưỡng chọn phương pháp tính 3→10 tỷ từ kỳ 2027). Kiểm qua bài tóm tắt LuatVietnam + MISA, chưa đọc nguyên văn Điều 3.
@@ -352,7 +352,7 @@ Bẫy rút ra (review): (a) kết quả tính phải ghi **KẾT LUẬN + mọi 
 
 Còn lại: 7b vẫn dồn trích dẫn (cả 10 khối một dòng) và đôi khi thêm câu từ chối thừa; câu chung "tuổi hưu nữ quy định thế nào" (không năm sinh) vẫn đi luồng thường và còn đọc sai lộ trình.
 
-## ✂️ Thu gọn trích dẫn dồn (2026-12-11, máy cty)
+## ✂️ Thu gọn trích dẫn dồn (2026-12-11)
 
 7b hay mở đầu bằng 1 dòng `[1][2]…[10]` (liệt kê mọi khối "cho chắc") → mọi khối bị tính là "đã trích", precision tụt. Sửa 2 lớp: (A) hậu xử lý `_collapse_citation_dumps` — chuỗi > 3 `[N]` liền nhau cắt còn 3 cái đầu; dòng chỉ còn trích dẫn thì bỏ nếu phần còn lại vẫn có `[N]`; chỉ bắt số 1–2 chữ số (không ăn `[2026]`); (B) luật 3 prompt: mỗi ý 1–3 khối, không mở đầu bằng dãy `[số]`.
 
@@ -365,7 +365,7 @@ Còn lại: 7b vẫn dồn trích dẫn (cả 10 khối một dòng) và đôi k
 
 Gold-cited **không giảm** → điều luật đúng thường nằm trong 3 khối đầu của chuỗi dồn. Gold-cited/retrieval vẫn trong dải dao động HyDE (bộ 20: 1 câu = 5 điểm) — precision tăng 11 điểm là vượt dao động.
 
-## 📊 Eval lớn + câu nhiều ý + hỏi nối tiếp (2026-12-11, máy cty, HyDE + reranker bật)
+## 📊 Eval lớn + câu nhiều ý + hỏi nối tiếp (2026-12-11, HyDE + reranker bật)
 
 ### Eval lớn (`--sets big`, 145 câu có gold + 15 ngoài phạm vi)
 | Bộ | Retrieval | Gold được trích | Câu trích ĐỦ | Bịa trích | Số liệu không căn cứ | Precision |
@@ -378,7 +378,7 @@ Gold-cited **không giảm** → điều luật đúng thường nằm trong 3 k
 - Câu 1 ý đã tốt (~90% trích đủ); câu cần ghép nhiều Điều còn yếu ở **generation** (retrieval 84% → trích 69%).
 - Precision thấp là **cận dưới**: gold thường 1 Điều/câu, model trích 2–3 Điều liên quan thật.
 - ⚠️ Bộ 20: 9/20 câu có số liệu không căn cứ — câu đa-điều hay phải suy luận số → 🔜 soát từng câu.
-- 🐛 Lần chạy đầu bộ 20 có 11/20 câu `timed out` do máy cạn RAM (game chạy song song, Ollama bị nạp lại) → luôn kiểm dòng "câu lỗi" trước khi đọc số.
+- 🐛 Lần chạy đầu bộ 20 có 11/20 câu `timed out` do thiết bị cạn RAM (ứng dụng khác chạy song song, Ollama bị nạp lại) → luôn kiểm dòng "câu lỗi" trước khi đọc số.
 
 ### Câu nhiều ý (`--sets multipart`, 15 câu / 32 ý)
 Ý được trả lời **27/32 (84%)**; câu trích đủ mọi ý 8/15; 0 bịa, 0 số liệu không căn cứ.

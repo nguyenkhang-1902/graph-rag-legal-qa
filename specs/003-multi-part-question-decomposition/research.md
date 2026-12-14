@@ -1,6 +1,6 @@
 # 🔬 Research — 003 Tách câu hỏi nhiều ý
 
-> 📅 2026-12-13 · Máy công ty (RTX 3050) · qwen2.5:7b-instruct · gold history (MTRAG-style) · nhiễu run-to-run ~5 điểm
+> 📅 2026-12-13 · Thiết bị RTX 3050 · qwen2.5:7b-instruct · gold history (MTRAG-style) · nhiễu run-to-run ~5 điểm
 
 ## 1. 🧭 Bộ phân luồng (router) — T006
 

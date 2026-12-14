@@ -7,7 +7,7 @@
 ## Phase 0 — Xác nhận môi trường (Setup)
 | ID | Trạng thái | Việc |
 |---|---|---|
-| T001 | 🔜 | Kiểm máy này (`server-lỏ`): Neo4j chạy? Chroma populated? embedder nạp được? → quyết soạn+lọc tại chỗ hay chuyển máy công ty |
+| T001 | 🔜 | Kiểm máy này (`server-lỏ`): Neo4j chạy? Chroma populated? embedder nạp được? → quyết soạn+lọc tại chỗ hay chuyển sang thiết bị có GPU |
 | T002 | 🔜 | Đọc hiện trạng: `data/eval/*.json` (schema 3 bộ), `scripts/eval_bhxh_ablation.py`, `scripts/validate_graph_eval.py` |
 
 🎯 **Checkpoint 0**: biết rõ chạy được bước nặng ở đâu + cách đo hiện tại.

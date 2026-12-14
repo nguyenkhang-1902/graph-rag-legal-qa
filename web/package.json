@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Frontend hỏi-đáp pháp luật lao động & BHXH — gọi RAG API (nk4) qua proxy giữ token server-side.",
+  "description": "Frontend hỏi-đáp pháp luật lao động & BHXH — gọi RAG API (máy chủ) qua proxy giữ token server-side.",
   "scripts": {
     "dev": "next dev -p 3100",
     "build": "next build",

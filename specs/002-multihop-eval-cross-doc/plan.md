@@ -9,7 +9,7 @@ Dựng bộ eval multi-hop mà **dense-only thất bại** (keystone), đo lại
 - **Primary Dependencies**: Neo4j driver, Chroma + bge-m3 (entry point), reranker bge-reranker-v2-m3, Ollama qwen2.5 (chỉ cho QA)
 - **Storage**: Neo4j (quan hệ) + Chroma (vector) — **giữ nguyên**
 - **Testing**: pytest (`nk-test`), script ablation Recall@k/MRR
-- **Target Platform**: chạy nặng ở máy công ty 32GB; laptop code + test nhẹ
+- **Target Platform**: chạy nặng ở thiết bị 32GB RAM; laptop code + test nhẹ
 - **Performance Goals**: SC-001 (dense trượt nhiều), SC-002 (graph nâng recall@10)
 - **Constraints**: cần stack chạy được để lọc dense + đo
 - **Scale/Scope**: corpus 18 văn bản · 984 Điều; eval hướng ~200 câu
@@ -53,4 +53,4 @@ tests/eval/ , tests/extraction/    ✎ test cho script mới + resolver
 
 ## ⚠️ Rủi ro
 - Nếu trên bộ làm-khó-dense graph VẪN không nâng → kết luận trung thực (có thể cross-doc resolver còn yếu → sang Phase 2.2), không ép số.
-- Môi trường máy này (`server-lỏ`) có thể chưa chạy sẵn Neo4j/Chroma populated → phải xác nhận trước khi chạy bước nặng; nếu không, soạn câu offline rồi lọc/đo ở máy công ty.
+- Môi trường máy này (`server-lỏ`) có thể chưa chạy sẵn Neo4j/Chroma populated → phải xác nhận trước khi chạy bước nặng; nếu không, soạn câu offline rồi lọc/đo ở trên thiết bị có GPU.

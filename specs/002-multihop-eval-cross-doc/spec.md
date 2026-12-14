@@ -59,6 +59,6 @@ Trích "Điều X của Luật BHXH" (không kèm năm) nối đúng node văn b
 - **SC-004**: Mỗi lần đo tái lập được nhờ dấu cấu hình.
 
 ## 💡 Assumptions
-- Chạy nặng (dense/graph/rerank) ở máy công ty 32GB; laptop chỉ soạn câu + code + test nhẹ.
+- Chạy nặng (dense/graph/rerank) ở thiết bị 32GB RAM; laptop chỉ soạn câu + code + test nhẹ.
 - Stack (Neo4j + Chroma + embedder) phải chạy được để lọc dense + đo — xác nhận môi trường trước khi chạy bước nặng.
 - Cross-doc alias (doc_aliases) đã làm phần lớn ở Giai đoạn 0.5; Phase 2 chỉ bù phần sót.

@@ -118,7 +118,7 @@ Nguyên tắc xuyên suốt:
 - "Embed bug" (114 điều) là báo động nhầm — đó là external stub, dense đã phủ 100% corpus thật.
 
 **Hướng tiếp theo (ưu tiên):**
-1. 🔜 Clause-vectors (`#khoan-N`) — 11/55 điều bị trượt do câu cần điều mịn cấp khoản; job embed lớn → chạy máy công ty.
+1. 🔜 Clause-vectors (`#khoan-N`) — 11/55 điều bị trượt do câu cần điều mịn cấp khoản; job embed lớn → chạy trên thiết bị có GPU.
 2. 🔜 Xử câu cần 3 gold (nhiều câu bộ 20 thiếu 1 điều).
 3. ⏸️ Graph traversal cho retrieval: dừng, đã chứng minh marginal.
 
