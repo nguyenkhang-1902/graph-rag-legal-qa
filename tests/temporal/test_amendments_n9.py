@@ -65,3 +65,10 @@ def test_article_with_content_but_no_recognised_instruction_goes_to_unparsed():
 def test_effective_by_item_overrides_article_date():
     r = parse_amendment_article(LAW_113, **KW, effective_by_item={"2": 20250101})
     assert [(p.so_dieu, p.effective) for p in r.patches] == [("139", 20260101), ("53", 20250101)]
+
+
+def test_two_unnumbered_instructions_are_both_handled():
+    text = LAW_73 + "\nBãi bỏ khoản 5 Điều 66.\nSửa đổi tùy ý điều khoản không rõ."
+    r = parse_amendment_article(text, **KW)
+    assert [(p.action, p.so_khoan) for p in r.patches] == [("insert_clause", "3a"), ("repeal_clause", "5")]
+    assert r.unparsed == ["Sửa đổi tùy ý điều khoản không rõ."]

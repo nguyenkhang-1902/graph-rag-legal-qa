@@ -164,7 +164,7 @@ def _parse_one(header: str, body: str, ctx: str | None, base: dict, out: ParseRe
                khoan: str | None = None) -> None:
     head = header.strip()
     if m := _INLINE_RE.search(head):
-        head, body = head[:m.end()], head[m.end():] + "\n" + body
+        head, body = head[:m.end()].rstrip(), head[m.end():] + "\n" + body
     h = head.removesuffix(":").removesuffix(" như sau").strip(" .;")
     found = _patches_for(h, body, ctx, khoan)
     if not found:
@@ -199,8 +199,8 @@ def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id:
     lines = text.split("\n")
     handled: set[int] = set()
     tops = _starts_top(lines)
-    if not tops and target_by_item is None:  # Dieu chi co mot lenh khong danh so (73/2025 Dieu 40)
-        tops = [i for i, l in enumerate(lines) if i and re.match(_VERB, l)][:1]
+    if not tops and target_by_item is None:  # Dieu co lenh khong danh so, moi dong dong dau la mot muc (73/2025 Dieu 40)
+        tops = [i for i, l in enumerate(lines) if i and re.match(_VERB, l)]
     for a, b in zip(tops, tops[1:] + [len(lines)]):
         handled.add(a)
         m_top = _TOP_RE.match(lines[a])
