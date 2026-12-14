@@ -69,6 +69,7 @@ def check_catalog(catalog: dict) -> list[str]:
             if not isinstance(ex.get("dieu"), int):
                 errors.append(f"{where}.ngoai_le_dieu[{j}]: dieu phải là số nguyên")
             need_date(f"{where}.ngoai_le_dieu[{j}].hieu_luc_tu", ex.get("hieu_luc_tu"))
+            need_date(f"{where}.ngoai_le_dieu[{j}].hieu_luc_den", ex.get("hieu_luc_den"), True)
 
     seen = set()
     for i, row in enumerate(catalog.get("thay_doi", [])):
@@ -103,7 +104,11 @@ def check_catalog(catalog: dict) -> list[str]:
 
 
 def in_force(catalog: dict, so_hieu: str, dieu: int, iso_date: str) -> bool:
-    """Dieu `dieu` cua van ban `so_hieu` co hieu luc tai `iso_date` theo danh muc."""
+    """Dieu `dieu` cua van ban `so_hieu` co hieu luc tai `iso_date` theo danh muc.
+
+    thay_toan_bo / bo_sung (khong khoan): Dieu ben `moi` chi co hieu luc tu moi.hieu_luc_tu.
+    sua_khoan / bo_sung co khoan: Dieu VAN TON TAI truoc ngay doi (True) - phan biet ban cu/moi
+    cua khoan cham qua dau_hieu (spec §7.3), khong qua in_force."""
     d, key = date.fromisoformat(iso_date), norm_so_hieu(so_hieu)
     doc = next((x for x in catalog.get("hieu_luc_van_ban", []) if norm_so_hieu(x["so_hieu"]) == key), None)
     if doc is None:
@@ -120,15 +125,18 @@ def in_force(catalog: dict, so_hieu: str, dieu: int, iso_date: str) -> bool:
         if whole_cu and norm_so_hieu(cu.get("so_hieu", "")) == key and cu.get("dieu") == dieu:
             if d > date.fromisoformat(cu["hieu_luc_den"]):
                 return False
-        if loai == "bo_sung" and not moi.get("khoan") and norm_so_hieu(moi.get("so_hieu", "")) == key \
-                and moi.get("dieu") == dieu and d < date.fromisoformat(moi["hieu_luc_tu"]):
+        starts_moi = loai == "thay_toan_bo" or (loai == "bo_sung" and not moi.get("khoan"))
+        if starts_moi and norm_so_hieu(moi.get("so_hieu", "")) == key and moi.get("dieu") == dieu \
+                and d < date.fromisoformat(moi["hieu_luc_tu"]):
             return False
     return True
 
 
 def period_key(catalog: dict, ma: str, iso_date: str) -> str:
     """'cu' | 'moi' - ben co hieu luc tai `iso_date` cua thay doi `ma`."""
-    row = next(r for r in catalog["thay_doi"] if r["ma"] == ma)
+    row = next((r for r in catalog["thay_doi"] if r["ma"] == ma), None)
+    if row is None:
+        raise ValueError(f"ma khong ton tai: {ma}")
     boundary = (date.fromisoformat(row["moi"]["hieu_luc_tu"]) if row.get("moi")
                 else date.fromisoformat(row["cu"]["hieu_luc_den"]) + timedelta(days=1))
     return "moi" if date.fromisoformat(iso_date) >= boundary else "cu"

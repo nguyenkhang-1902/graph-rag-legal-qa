@@ -143,3 +143,41 @@ def test_load_catalog_keeps_only_reviewed_rows(cat, tmp_path):
     assert [r["ma"] for r in loaded["thay_doi"]] == ["TD-C01"]
     assert [d["so_hieu"] for d in loaded["hieu_luc_van_ban"]] == ["58/2014/QH13", "41/2024/QH15"]
     assert loaded["hom_nay"] == "2026-12-14"
+
+
+def _add_row(cat, **row):
+    base = {"chu_de": "x", "nguon_kiem_chung": "u", "nguoi_duyet": "K"}
+    base.update(row)
+    cat["thay_doi"].append(base)
+
+
+def test_in_force_thay_toan_bo_new_article_waits_for_moi_start(cat):
+    cat["hieu_luc_van_ban"].append({"so_hieu": "10/2020/QH14", "hieu_luc_tu": "2020-01-01",
+                                    "hieu_luc_den": None, "nguon_kiem_chung": "u", "nguoi_duyet": "K"})
+    _add_row(cat, ma="TD-C04", loai="thay_toan_bo",
+             cu={"so_hieu": "58/2014/QH13", "dieu": 1, "khoan": "", "hieu_luc_den": "2022-12-31"},
+             moi={"so_hieu": "10/2020/QH14", "dieu": 5, "khoan": "", "hieu_luc_tu": "2023-01-01"},
+             dau_hieu_cu=["a"], dau_hieu_moi=["b"])
+    assert check_catalog(cat) == []
+    assert in_force(cat, "10/2020/QH14", 5, "2022-12-31") is False
+    assert in_force(cat, "10/2020/QH14", 5, "2023-01-01") is True
+
+
+def test_in_force_sua_khoan_article_exists_before_change(cat):
+    _add_row(cat, ma="TD-C05", loai="sua_khoan",
+             cu={"so_hieu": "25/2008/QH12", "dieu": 22, "khoan": "4", "hieu_luc_den": "2025-06-30"},
+             moi={"so_hieu": "25/2008/QH12", "dieu": 22, "khoan": "4", "hieu_luc_tu": "2025-07-01"},
+             dau_hieu_cu=["a"], dau_hieu_moi=["b"])
+    assert check_catalog(cat) == []
+    assert in_force(cat, "25/2008/QH12", 22, "2025-06-30") is True
+    assert in_force(cat, "25/2008/QH12", 22, "2025-07-01") is True
+
+
+def test_malformed_ngoai_le_hieu_luc_den_is_error(cat):
+    cat["hieu_luc_van_ban"][1]["ngoai_le_dieu"][0]["hieu_luc_den"] = "31/12/2025"
+    assert check_catalog(cat)
+
+
+def test_period_key_unknown_ma_raises_value_error(cat):
+    with pytest.raises(ValueError):
+        period_key(cat, "TD-KHONG", "2025-01-01")
