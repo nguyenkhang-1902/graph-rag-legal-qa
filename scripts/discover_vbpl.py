@@ -35,6 +35,15 @@ _UA = (
 _HOME = "https://vbpl.vn/"
 _SEARCH_BOX_PLACEHOLDER = "Nhập từ khóa tìm kiếm"
 
+# vbpl.vn (12/2026) them popup banner `.ida_modal` che toan trang -> moi click
+# bi "intercepts pointer events". An no bang CSS tren MOI document cua context.
+HIDE_POPUP_SCRIPT = (
+    "document.addEventListener('DOMContentLoaded', () => {"
+    " const s = document.createElement('style');"
+    " s.textContent = '.ida_modal{display:none!important;pointer-events:none!important}';"
+    " document.head.appendChild(s); });"
+)
+
 # Selector ON DINH (tranh hau to hash cua CSS module - dung *= chua-chuoi):
 _RESULT_ITEM = "li.ant-list-item"
 _RESULT_TITLE = "[class*='documentTitle']"
@@ -141,6 +150,7 @@ def search_vbpl(
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=headless)
         ctx = browser.new_context(user_agent=_UA, locale="vi-VN")
+        ctx.add_init_script(HIDE_POPUP_SCRIPT)
         page = ctx.new_page()
         # Load trang chu + DOI search box thuc su render (SPA vbpl fetch data
         # cham/thi thoang treo o man "Dang tai du lieu"). Retry co backoff

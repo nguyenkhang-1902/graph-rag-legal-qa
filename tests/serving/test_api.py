@@ -516,11 +516,12 @@ def test_chat_flags_invented_number(monkeypatch, test_client):
 
 def test_chat_grounded_number_no_flag(monkeypatch, test_client):
     _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
-                answer="Lao động nữ được nghỉ thai sản 6 tháng.")
+                answer="Lao động nữ được nghỉ thai sản 6 tháng [1].")
     body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
     assert body["ungrounded_numbers"] == []
     assert "Số liệu cần kiểm chứng" not in body["answer"]
-    assert body["evidence_label"] == "co_can_cu"  # full-text, khong co -> xanh
+    assert body["evidence_label"] == "co_can_cu"  # full-text + co trich [1] -> xanh
+    assert "art_1" in body["cited_article_ids"]
 
 
 def test_chat_red_label_when_hallucinated(monkeypatch, test_client):
@@ -531,3 +532,339 @@ def test_chat_red_label_when_hallucinated(monkeypatch, test_client):
     assert body["hallucinated_citations"] == ["999-2099-nd-cp"]
     assert body["evidence_label"] == "chua_du_can_cu"
     assert body["evidence_label_text"]  # co text di kem
+
+
+def test_chat_trich_khoi_khong_ton_tai_ha_do(monkeypatch, test_client):
+    """Loi that cau 3: LLM lap [1]..[100] khi chi co 1 khoi -> khong duoc xanh."""
+    _setup_chat(monkeypatch, source_text="Nội dung điều.",
+                answer="[1] Điều khoản sửa đổi\n[2] Điều khoản sửa đổi\n[57] Điều khoản sửa đổi")
+    body = test_client.post("/chat", json={"question": "hoi?"}).json()
+    assert body["cited_article_ids"] == ["art_1"]
+    assert body["evidence_label"] == "chua_du_can_cu"
+    assert "[2], [57]" in body["answer"]
+
+
+def test_chat_khong_trich_khoi_nao_ha_xuong_vang(monkeypatch, test_client):
+    """(4) Cau tra loi khong co [N] nao -> khong dung ngu canh -> ha 🟢 xuong 🟡."""
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
+                answer="Lao động nữ được nghỉ thai sản.")  # khong co [N]
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert body["cited_article_ids"] == []
+    assert body["evidence_label"] == "can_kiem_chung"
+
+
+def test_chat_resolve_trich_dan_so_khoi(monkeypatch, test_client):
+    """(1) [1] trong cau tra loi -> map ra article_id + viet lai thanh (Dieu...)."""
+    _setup_chat(monkeypatch, source_text="Nội dung điều.",
+                answer="Theo quy định [1], bạn đủ điều kiện.")
+    body = test_client.post("/chat", json={"question": "hoi?"}).json()
+    assert body["cited_article_ids"] == ["art_1"]
+    assert "[1]" not in body["answer"]  # da viet lai
+
+
+def test_chat_tu_choi_cat_bo_phan_bia(monkeypatch, test_client):
+    """(2) LLM tu choi roi bia tiep -> chi giu dong tu choi."""
+    _setup_chat(monkeypatch, source_text="Nội dung.",
+                answer="Chưa tìm thấy quy định cụ thể trong dữ liệu\n\nNhưng theo Điều 999...")
+    body = test_client.post("/chat", json={"question": "hoi?"}).json()
+    assert body["answer"].strip() == "Chưa tìm thấy quy định cụ thể trong dữ liệu"
+
+
+def test_chat_lay_term_goi_them_query_thuat_ngu_va_gop_entry_point(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung Dieu 1.", answer="ok [1]")
+    fep = MagicMock(side_effect=[
+        [EntryPointResult(article_id="art_1", similarity=0.9)],
+        [EntryPointResult(article_id="art_2", similarity=0.8)],
+    ])
+    monkeypatch.setattr(api, "find_entry_points", fep)
+    test_client.post("/chat", json={"question": "nghỉ không phép thì sao?"})
+    assert fep.call_count == 2
+    assert "tự ý bỏ việc" in fep.call_args_list[1].args[0]
+    ids = set(api.traverse.call_args.args[1])
+    assert ids == {"art_1", "art_2"}
+
+
+def test_chat_co_ket_qua_tinh_dua_dieu_can_cu_len_dau_va_vao_prompt(monkeypatch, test_client):
+    from app.serving.calculators import CalcResult
+    _setup_chat(monkeypatch, source_text="Noi dung.", answer="Thuế 120.000 đồng/tháng [1].")
+    monkeypatch.setattr(api.embedder, "get_texts",
+                        MagicMock(side_effect=lambda ids: {i: "Noi dung." for i in ids}))
+    monkeypatch.setattr(api, "route_calculation",
+                        lambda q: CalcResult("THUẾ PHẢI NỘP: 120.000 đồng/tháng", ["tax_dieu_9"]))
+    body = test_client.post("/chat", json={"question": "lương 20 triệu đóng thuế không"}).json()
+    assert body["citation_path"][0]["article_id"] == "tax_dieu_9"
+    assert "120.000 đồng/tháng" in api._call_ollama.call_args.args[0]
+    assert body["ungrounded_numbers"] == []  # so lieu tu bo tinh = co can cu
+    assert body["calculation"]
+
+
+def test_chat_khong_lay_term_chi_goi_mot_query(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung Dieu 1.", answer="ok [1]")
+    test_client.post("/chat", json={"question": "hop dong thu viec toi da bao lau"})
+    assert api.find_entry_points.call_count == 1
+
+
+def test_chat_dong_dump_trich_dan_khong_keo_dieu_thua_vao_cited(monkeypatch, test_client):
+    """7b mo dau bang dong [1][2]..[5], than bai chi dan [1] -> chi art_entry duoc cited."""
+    monkeypatch.setattr(api, "find_entry_points",
+        MagicMock(return_value=[EntryPointResult(article_id="art_entry", similarity=0.9)]))
+    many = [f"art_t{i}" for i in range(4)]
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_entry", *many},
+        edges=[TraversalEdge("art_entry", t, "REFERENCES") for t in many],
+        external_article_ids=set(), visited_term_ids=set())))
+    monkeypatch.setattr(api.embedder, "get_texts",
+        MagicMock(return_value={a: f"noi dung {a}" for a in ["art_entry", *many]}))
+    monkeypatch.setattr(api, "Neo4jClient", lambda *a, **kw: _FakeNeo4jClient())
+    monkeypatch.setattr(api, "_call_ollama",
+        MagicMock(return_value="[1][2][3][4][5]\nBạn đủ điều kiện [1]."))
+    monkeypatch.setattr(api.config, "RERANK_ENABLED", False)
+    body = test_client.post("/chat", json={"question": "hoi?"}).json()
+    assert body["cited_article_ids"] == ["art_entry"]
+
+
+# --- Multi-turn: condense cau hoi noi tiep ----------------------------------
+
+_HIST = [
+    {"role": "user", "content": "nghi khong phep bi xu ly the nao"},
+    {"role": "assistant", "content": "Co the bi ky luat."},
+]
+
+
+def test_chat_khong_history_khong_goi_ollama_them(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung.", answer="ok [1]")
+    body = test_client.post("/chat", json={"question": "cau hoi moi"}).json()
+    assert api._call_ollama.call_count == 1  # chi cau tra loi, khong condense
+    assert body["standalone_question"] == "cau hoi moi"
+
+
+def test_chat_condense_viet_lai_dua_vao_retrieval_va_standalone(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung.", answer="ok [1]")
+    monkeypatch.setattr(api, "_call_ollama",
+                        MagicMock(side_effect=['"Nghi 2 ngay lien khong phep bi ky luat gi?"\nghi chu', "ok [1]"]))
+    body = test_client.post("/chat", json={"question": "the neu 2 ngay lien thi sao?", "history": _HIST}).json()
+    assert body["standalone_question"] == "Nghi 2 ngay lien khong phep bi ky luat gi?"
+    assert api.find_entry_points.call_args_list[0].args[0].startswith("Nghi 2 ngay lien")
+    assert api._call_ollama.call_count == 2
+    assert "CHƯA HIỂU" not in api._call_ollama.call_args.args[0]
+
+
+def test_chat_giai_thich_lai_dung_cau_hoi_cu_va_them_rule_8(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung.", answer="ok [1]")
+    monkeypatch.setattr(api, "_call_ollama",
+                        MagicMock(side_effect=["giai_thich_lai", "ok [1]"]))
+    body = test_client.post("/chat", json={"question": "noi de hieu hon di", "history": _HIST}).json()
+    assert body["standalone_question"] == _HIST[0]["content"]
+    assert api.find_entry_points.call_args_list[0].args[0].startswith(_HIST[0]["content"])
+    assert "8. Người hỏi CHƯA HIỂU" in api._call_ollama.call_args.args[0]
+
+
+def test_chat_condense_ollama_loi_dung_cau_hoi_goc(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Noi dung.", answer="ok [1]")
+    monkeypatch.setattr(api, "_call_ollama",
+                        MagicMock(side_effect=[RuntimeError("down"), "ok [1]"]))
+    body = test_client.post("/chat", json={"question": "cau goc", "history": _HIST}).json()
+    assert body["standalone_question"] == "cau goc"
+    assert "CHƯA HIỂU" not in api._call_ollama.call_args.args[0]
+
+
+def test_condense_chi_giu_max_history_messages_va_cat_noi_dung(monkeypatch):
+    mock = MagicMock(return_value="cau doc lap")
+    monkeypatch.setattr(api, "_call_ollama", mock)
+    hist = [api.ChatTurn(role="user", content=f"msg{i:02d}" + "x" * 3000) for i in range(10)]
+    asked, explain = api._condense_question("q", hist)
+    prompt = mock.call_args.args[0]
+    assert (asked, explain) == ("cau doc lap", False)
+    assert "msg03" not in prompt and "msg04" in prompt and "msg09" in prompt
+    assert "x" * (api.MAX_HISTORY_CHARS + 1) not in prompt
+
+
+def test_condense_output_rong_dung_cau_hoi_goc(monkeypatch):
+    monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value="  \n"))
+    hist = [api.ChatTurn(role="user", content="a")]
+    assert api._condense_question("q", hist) == ("q", False)
+
+
+def test_condense_khong_history_khong_goi_ollama(monkeypatch):
+    mock = MagicMock()
+    monkeypatch.setattr(api, "_call_ollama", mock)
+    assert api._condense_question("q", []) == ("q", False)
+    mock.assert_not_called()
+
+
+def test_condense_marker_co_dau_van_la_giai_thich_lai(monkeypatch):
+    monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value="GIẢI_THÍCH_LẠI"))
+    history = [api.ChatTurn(role="user", content="BHXH một lần là gì?"),
+               api.ChatTurn(role="assistant", content="...")]
+    assert api._condense_question("ý là sao?", history) == ("BHXH một lần là gì?", True)
+
+
+def test_condense_giai_thich_lai_luot_truoc_la_cau_noi_tiep_thi_viet_lai_tiep(monkeypatch):
+    llm = MagicMock(side_effect=["GIAI_THICH_LAI", "Nghỉ 2 ngày liền không phép có bị sa thải không?"])
+    monkeypatch.setattr(api, "_call_ollama", llm)
+    history = [api.ChatTurn(role="user", content="Tự ý nghỉ 5 ngày có bị đuổi không?"),
+               api.ChatTurn(role="assistant", content="Có thể bị sa thải."),
+               api.ChatTurn(role="user", content="thế nghỉ 2 ngày thì sao?"),
+               api.ChatTurn(role="assistant", content="Chưa đủ để sa thải.")]
+    asked, explain = api._condense_question("ý là sao?", history)
+    assert (asked, explain) == ("Nghỉ 2 ngày liền không phép có bị sa thải không?", True)
+    assert "Tự ý nghỉ 5 ngày" in llm.call_args_list[1].args[0]
+
+
+def test_condense_bo_nhan_cau_hoi_day_du_va_ngoac_kep(monkeypatch):
+    monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value="CÂU HỎI ĐẦY ĐỦ: “Lương thử việc bao nhiêu?”"))
+    history = [api.ChatTurn(role="user", content="Thử việc bao lâu?")]
+    assert api._condense_question("lương thì sao?", history) == ("Lương thử việc bao nhiêu?", False)
+
+
+@pytest.mark.parametrize("raw, expected", [
+    ("Câu hỏi đã viết lại: Làm thêm ngày lễ được trả lương thế nào?", "Làm thêm ngày lễ được trả lương thế nào?"),
+    ("Viết lại: Làm thêm ngày lễ được trả lương thế nào?", "Làm thêm ngày lễ được trả lương thế nào?"),
+    ("Câu hỏi về lương: bao nhiêu?", "Câu hỏi về lương: bao nhiêu?"),  # khong phai nhan -> giu
+])
+def test_condense_label_re_cac_bien_the(raw, expected):
+    assert api._CONDENSE_LABEL_RE.sub("", raw) == expected
+
+
+def test_condense_prompt_co_vi_du_va_giu_y_dang_hoi():
+    p = api._CONDENSE_PROMPT.format(history="h", question="q")
+    assert "VÍ DỤ" in p and "GIỮ NGUYÊN" in p and api._EXPLAIN_AGAIN in p
+
+
+def test_condense_marker_o_dong_sau_khong_tinh_la_giai_thich_lai(monkeypatch):
+    out = "Lương thử việc được trả bao nhiêu?\n- Tin nhắn mới: \"em vẫn chưa hiểu\" -> GIAI_THICH_LAI"
+    monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value=out))
+    history = [api.ChatTurn(role="user", content="Thử việc bao lâu?")]
+    assert api._condense_question("lương thì sao?", history) == ("Lương thử việc được trả bao nhiêu?", False)
+
+
+# --- specs/003: tach cau hoi nhieu y ----------------------------------------
+
+from app.serving.decompose import Analysis  # noqa: E402
+
+
+def _part(answer, refused=False, aid="45-2019-qh14_dieu-1"):
+    ctx = api._ArticleContext(article_id=aid, is_external=False, content="x", is_preview=False)
+    return api._PartAnswer(
+        answer=answer, refused=refused, cited_article_ids=[] if refused else [aid],
+        ranked_ids=[aid], contexts={aid: ctx}, entry_point_ids={aid}, edges=[],
+        context_doc_ids={aid.split("_dieu-")[0]}, temporal_warnings=[], ungrounded=[],
+        bogus_refs=[], calc_text=None,
+    )
+
+
+def _fake_parts(monkeypatch, results):
+    calls = []
+
+    def fake(asked, explain_simply=False, sub_queries=()):
+        calls.append({"asked": asked, "sub_queries": list(sub_queries)})
+        return results[len(calls) - 1]
+
+    monkeypatch.setattr(api, "_answer_part", fake)
+    return calls
+
+
+@pytest.mark.parametrize("analysis", [None, Analysis("don", ["q"], "", False)])
+def test_chat_falls_back_to_single_flow(monkeypatch, analysis):
+    monkeypatch.setattr(api.config, "DECOMPOSE_ENABLED", True)
+    monkeypatch.setattr(api, "_condense_question", lambda q, h: (q, False))
+    monkeypatch.setattr(api, "analyze", lambda q, call, max_parts: analysis)
+    calls = _fake_parts(monkeypatch, [_part("Một ý")])
+    out = api.chat(api.ChatRequest(question="A và B?"))
+    assert out["answer"] == "Một ý"
+    assert calls == [{"asked": "A và B?", "sub_queries": []}]
+
+
+def test_chat_passes_parts_as_sub_queries(monkeypatch):
+    monkeypatch.setattr(api.config, "DECOMPOSE_ENABLED", True)
+    monkeypatch.setattr(api, "_condense_question", lambda q, h: (q, False))
+    analysis = Analysis("doc_lap", ["Ý một?", "Ý hai?"], "nữ, 30 tuổi", False)
+    monkeypatch.setattr(api, "analyze", lambda q, call, max_parts: analysis)
+    calls = _fake_parts(monkeypatch, [_part("Đáp gộp")])
+    out = api.chat(api.ChatRequest(question="Ý một và ý hai?"))
+    assert out["answer"] == "Đáp gộp" and "parts" not in out
+    assert calls == [{"asked": "Ý một và ý hai?", "sub_queries": ["Ý một?", "Ý hai?"]}]
+
+
+def test_chat_skips_analysis_when_disabled_or_prefilter_misses(monkeypatch):
+    monkeypatch.setattr(api, "_condense_question", lambda q, h: (q, False))
+    analyze_calls = []
+    monkeypatch.setattr(api, "analyze", lambda *a: analyze_calls.append(a))
+    _fake_parts(monkeypatch, [_part("x"), _part("y")])
+    monkeypatch.setattr(api.config, "DECOMPOSE_ENABLED", False)
+    api.chat(api.ChatRequest(question="A và B?"))
+    monkeypatch.setattr(api.config, "DECOMPOSE_ENABLED", True)
+    api.chat(api.ChatRequest(question="Nghỉ phép mấy ngày?"))
+    assert analyze_calls == []
+
+
+def test_interleave_round_robin_dedup_and_cut():
+    assert api._interleave([["a", "b", "c"], ["b", "d"], ["e"]], 4) == ["a", "b", "e", "d"]
+
+
+def test_sub_queries_widen_retrieval_rerank_each_and_list_parts_in_prompt(monkeypatch):
+    """Spec 003 v2: moi y tim entry point rieng, rerank rieng roi XEN KE ->
+    dieu tot nhat cua y 2 vao ngu canh du cau goc xep no cuoi; sinh 1 lan."""
+    monkeypatch.setattr(api.config, "RERANK_ENABLED", True)
+    monkeypatch.setattr(api.config, "MAX_CONTEXT_ARTICLES", 2)
+    eps = {"Q goc": ["art_1", "art_2"], "Y mot": ["art_1"], "Y hai": ["art_3"]}
+    fep = MagicMock(side_effect=lambda q, top_k: [EntryPointResult(article_id=a, similarity=0.9) for a in eps[q]])
+    monkeypatch.setattr(api, "find_entry_points", fep)
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1", "art_2", "art_3"}, edges=[], external_article_ids=set(), visited_term_ids=set())))
+    monkeypatch.setattr(api.embedder, "get_texts", MagicMock(side_effect=lambda ids: {i: "noi dung " + i for i in ids}))
+    ranks = {"Q goc": ["art_1", "art_2", "art_3"], "Y mot": ["art_1", "art_2", "art_3"], "Y hai": ["art_3", "art_1", "art_2"]}
+    rerank = MagicMock(side_effect=lambda q, pool, texts, k: ranks[q][:k])
+    monkeypatch.setattr(api, "rerank_ids", rerank)
+    monkeypatch.setattr(api, "Neo4jClient", lambda *a, **kw: _FakeNeo4jClient())
+    llm = MagicMock(return_value="tra loi [1] [2]")
+    monkeypatch.setattr(api, "_call_ollama", llm)
+
+    part = api._answer_part("Q goc", sub_queries=["Y mot", "Y hai"])
+
+    assert [c.args[0] for c in fep.call_args_list] == ["Q goc", "Y mot", "Y hai"]
+    assert fep.call_args_list[1].kwargs["top_k"] == api.config.RERANK_FETCH_K + 2 * api._SUB_QUERY_POOL
+    assert [c.args[0] for c in rerank.call_args_list] == ["Q goc", "Y mot", "Y hai"]
+    assert part.ranked_ids == ["art_1", "art_3"]
+    assert llm.call_count == 1
+    assert "- Y mot\n- Y hai" in llm.call_args.args[0]
+
+
+def test_sub_queries_without_rerank_keep_pool_at_max_and_interleave_entry_points(monkeypatch):
+    monkeypatch.setattr(api.config, "RERANK_ENABLED", False)
+    monkeypatch.setattr(api.config, "MAX_CONTEXT_ARTICLES", 2)
+    eps = {"Q goc": ["art_1", "art_2"], "Y mot": ["art_1"], "Y hai": ["art_3"]}
+    monkeypatch.setattr(api, "find_entry_points", MagicMock(
+        side_effect=lambda q, top_k: [EntryPointResult(article_id=a, similarity=0.9) for a in eps[q]]))
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1", "art_2", "art_3"}, edges=[], external_article_ids=set(), visited_term_ids=set())))
+    monkeypatch.setattr(api.embedder, "get_texts", MagicMock(side_effect=lambda ids: {i: "noi dung " + i for i in ids}))
+    rerank = MagicMock()
+    monkeypatch.setattr(api, "rerank_ids", rerank)
+    monkeypatch.setattr(api, "Neo4jClient", lambda *a, **kw: _FakeNeo4jClient())
+    monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value="tra loi [1] [2]"))
+
+    part = api._answer_part("Q goc", sub_queries=["Y mot", "Y hai"])
+
+    rerank.assert_not_called()
+    assert part.ranked_ids == ["art_1", "art_3"]
+
+
+def test_finalize_merges_warnings_once_and_dedups_across_parts():
+    w1 = {"so_hieu": "B", "message": "VB B het hieu luc"}
+    w2 = {"so_hieu": "A", "message": "VB A het hieu luc"}
+    p1, p2 = _part("a"), _part("b", aid="45-2019-qh14_dieu-2")
+    p1.temporal_warnings, p1.ungrounded = [w1], ["30"]
+    p2.temporal_warnings, p2.ungrounded = [w2, w1], ["30", "40"]
+    out = api._finalize([p1, p2], "Tra loi", "Q")
+    assert out["temporal_warnings"] == [w2, w1]  # dedup + sort theo so_hieu
+    assert out["ungrounded_numbers"] == ["30", "40"]
+    assert out["answer"].count("VB A het hieu luc") == 1 and out["answer"].count("VB B het hieu luc") == 1
+    assert out["answer"].count(api._UNGROUNDED_WARNING.format(nums="30, 40")) == 1
+
+
+def test_finalize_refused_all_suppresses_warnings():
+    p = _part(api._REFUSAL, refused=True)
+    p.temporal_warnings, p.ungrounded = [{"so_hieu": "A", "message": "VB A het hieu luc"}], ["30"]
+    out = api._finalize([p], api._REFUSAL, "Q")
+    assert out["answer"] == api._REFUSAL

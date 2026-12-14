@@ -1,0 +1,58 @@
+[
+  {
+    "q": "Vợ tôi sinh con, tôi đang đóng bảo hiểm xã hội. Vợ nghỉ được bao lâu và có trợ cấp một lần không?",
+    "gold": [
+      "45-2019-qh14_dieu-139",
+      "41-2024-qh15_dieu-58"
+    ],
+    "src": "bhxh_qa_set.json"
+  },
+  {
+    "q": "Bố tôi mất, ông đóng bảo hiểm xã hội bắt buộc 20 năm. Gia đình được hưởng những chế độ tử tuất gì?",
+    "gold": [
+      "41-2024-qh15_dieu-85",
+      "41-2024-qh15_dieu-86"
+    ],
+    "src": "bhxh_qa_set.json"
+  },
+  {
+    "q": "Công ty tôi cố tình không đóng bảo hiểm xã hội. Bị xử lý thế nào?",
+    "gold": [
+      "41-2024-qh15_dieu-40",
+      "41-2024-qh15_dieu-41"
+    ],
+    "src": "bhxh_qa_set.json"
+  },
+  {
+    "q": "Tôi 76 tuổi, không có lương hưu, không tham gia bảo hiểm xã hội bao giờ. Có được trợ cấp gì không?",
+    "gold": [
+      "176-2025-nd-cp_dieu-2",
+      "176-2025-nd-cp_dieu-3"
+    ],
+    "src": "bhxh_qa_set.json"
+  },
+  {
+    "q": "Tôi có 8 năm đóng bảo hiểm xã hội bắt buộc và 5 năm đóng tự nguyện. Có được cộng dồn để hưởng lương hưu không?",
+    "gold": [
+      "158-2025-nd-cp_dieu-17",
+      "159-2025-nd-cp_dieu-11"
+    ],
+    "src": "bhxh_qa_set.json"
+  },
+  {
+    "q": "Tôi làm thêm giờ vào ngày nghỉ hằng tuần (Chủ nhật) thì tiền lương làm thêm được tính ra sao?",
+    "gold": [
+      "45-2019-qh14_dieu-98",
+      "145-2020-nd-cp_dieu-55"
+    ],
+    "src": "bhxh_qa_set.json"
+  },
+  {
+    "q": "Lao động nữ được nghỉ việc hưởng chế độ thai sản khi sinh con bao lâu?",
+    "gold": [
+      "41-2024-qh15_dieu-53",
+      "45-2019-qh14_dieu-139"
+    ],
+    "src": "bhxh_eval_set.json"
+  }
+]

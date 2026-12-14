@@ -46,6 +46,7 @@ from app.extraction.doc_identity import build_doc_identity
 from app.extraction.vbpl_parser import _strip_page_chrome, parse_vbpl_content
 from app.graph_store.neo4j_client import Neo4jClient
 from app.graph_store.upsert import upsert_document
+from scripts.discover_vbpl import HIDE_POPUP_SCRIPT
 
 _UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -151,6 +152,18 @@ BHXH_CORPUS_URLS: list[dict] = [
         "url": _B + "luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
         "che_do": ["y_te"],  # Luat BHYT sua doi 2024
     },
+    # Sua doi Luat BHYT truoc 2024 (kho dang co ban goc 2008, chua co van ban hop
+    # nhat tren vbpl) - nguon dau vao cho ghep phien ban spec 004.
+    {
+        "url": _B + "luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793",
+        "che_do": ["y_te"],  # Luat 46/2014 sua doi Luat BHYT
+        "ngay_hieu_luc": "2015-01-01",
+    },
+    {
+        "url": _B + "nghi-dinh-so-188-2025-nd-cp-huong-dan-luat-bao-hiem-y-te--179711",
+        "che_do": ["y_te"],  # ND 188/2025 huong dan Luat BHYT
+        "ngay_hieu_luc": "2025-08-15",
+    },
     {
         "url": _B + "nghi-dinh-so-88-2020-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-luat-an-toan-ve-sinh-lao-dong-ve-bao-hiem-tai-nan-lao-dong-benh-nghe-nghiep-bat-buoc--143470",
         "che_do": ["tai_nan_lao_dong"],  # ND 88/2020 BH TNLD-BNN
@@ -169,6 +182,14 @@ BHXH_CORPUS_URLS: list[dict] = [
     {
         "url": _B + "nghi-dinh-so-12-2022-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-lao-dong-bao-hiem-xa-hoi-nguoi-lao-dong-viet-nam-di-lam-viec-o-nuoc-ngoai-theo-hop-dong--153913",
         "che_do": ["xu_phat"],  # ND 12/2022 xu phat VPHC lao dong BHXH
+        # Het hieu luc tu 10/9/2026 (khoan 4 dieu khoan thi hanh ND 283/2026). Giu lai
+        # de tra loi su viec truoc ngay do; temporal_warnings bao het hieu luc.
+        "ngay_het_hieu_luc": "2026-09-10",
+    },
+    {
+        "url": _B + "nghi-dinh-so-283-2026-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-lao-dong-bao-hiem-xa-hoi-nguoi-lao-dong-viet-nam-di-lam-viec-o-nuoc-ngoai-theo-hop-dong--787d3780-866f-11f1-8511-612429c9d15e",
+        "che_do": ["xu_phat"],  # ND 283/2026 thay ND 12/2022
+        "ngay_hieu_luc": "2026-09-10",
     },
     # --- Mo rong dot 3 (2026-08-23): lao dong - tien luong ---
     {
@@ -182,6 +203,39 @@ BHXH_CORPUS_URLS: list[dict] = [
     {
         "url": _B + "nghi-dinh-so-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam--180273",
         "che_do": ["lao_dong"],  # ND 219/2025 NLD nuoc ngoai
+        # Het hieu luc tu 05/12/2026 (Dieu 36 khoan 2 ND 393/2026).
+        "ngay_het_hieu_luc": "2026-12-05",
+    },
+    {
+        "url": _B + "nghi-dinh-so-393-2026-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam--c65f2050-d8b1-11f1-b668-93562429f484",
+        "che_do": ["lao_dong"],  # ND 393/2026 thay ND 219/2025
+        "ngay_hieu_luc": "2026-12-05",
+    },
+    # --- Mo rong dot 4 (2026-12-10): cau hoi pho thong ngoai BHXH ---
+    # URL lay qua discover_vbpl (xac minh that, trang thai ghi ben canh).
+    {
+        "url": _B + "luat-cong-doan-so-50-2024-qh15--172553",
+        "che_do": ["cong_doan"],  # Luat Cong doan 2024 (het HL mot phan)
+    },
+    {
+        "url": _B + "nghi-dinh-so-135-2020-nd-cp-quy-dinh-ve-tuoi-nghi-huu--152734",
+        "che_do": ["huu_tri"],  # ND 135/2020 tuoi nghi huu (het HL mot phan)
+    },
+    {
+        "url": _B + "thong-tu-so-10-2020-tt-bldtbxh-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-khoan-sau-day-cua-bo-luat-lao-dong-ve-noi-dung-cua-hop-dong-lao-dong-hoi-dong-thuong-luong-tap-the-va-nghe-cong-viec-co-anh-huong-xau-toi-chuc-nang-sinh-san-nuoi-con--146696",
+        "che_do": ["lao_dong"],  # TT 10/2020 noi dung HDLD (con HL)
+    },
+    {
+        "url": _B + "luat-thue-thu-nhap-ca-nhan-so-109-2025-qh15--187045",
+        "che_do": ["thue_tncn"],  # Luat Thue TNCN 2025, HL 01/7/2026 (het HL mot phan)
+    },
+    {
+        "url": _B + "nghi-dinh-so-253-2026-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-de-to-chuc-huong-dan-thi-hanh-luat-thue-thu-nhap-ca-nhan--56844f80-7e93-11f1-92c2-fd52353fce98",
+        "che_do": ["thue_tncn"],  # ND 253/2026 huong dan Luat Thue TNCN (con HL)
+    },
+    {
+        "url": _B + "thong-tu-so-87-2026-tt-btc-quy-dinh-chi-tiet-mot-so-dieu-cua-luat-thue-thu-nhap-ca-nhan-va-nghi-dinh-so-253-2026-nd-cp-cua-chinh-phu-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-de-to-chuc-huong-dan-thi-hanh-luat-thue-thu-nhap-ca-nhan--34c6a180-7e67-11f1-ae2e-f33fa8a54625",
+        "che_do": ["thue_tncn"],  # TT 87/2026-BTC huong dan Thue TNCN (con HL)
     },
 ]
 
@@ -220,7 +274,9 @@ def _fetch_once(url: str) -> tuple[str, str]:
     de PWTimeout thoat ra neu render cham (tam thoi - caller se retry)."""
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        page = browser.new_context(user_agent=_UA, locale="vi-VN").new_page()
+        ctx = browser.new_context(user_agent=_UA, locale="vi-VN")
+        ctx.add_init_script(HIDE_POPUP_SCRIPT)  # popup che tab "Thuoc tinh"
+        page = ctx.new_page()
         try:
             page.goto(url, wait_until="load", timeout=60000)
             # Kiem NHANH truoc: trang "khong ton tai" (~200-600 ky tu) -> fail
@@ -362,6 +418,7 @@ def ingest_vbpl_doc(
     thuoc_tinh_text: str = "",
     ngay_hieu_luc_override: str | None = None,
     so_hieu_hint: tuple[str, str, str] | None = None,
+    ngay_het_hieu_luc_override: str | None = None,
 ) -> str:
     """Parse text da render cua trang chi tiet vbpl.vn (`noi_dung_text`,
     tuy chon `thuoc_tinh_text`) va ghi vao graph qua engine THAT (T2/T3):
@@ -398,7 +455,9 @@ def ingest_vbpl_doc(
     ident = dataclasses.replace(
         ident,
         ngay_hieu_luc=ngay_hl,
-        ngay_het_hieu_luc=doc.ngay_het_hieu_luc,
+        # Tab Thuoc tinh co the rong -> lay ngay het hieu luc tu danh muc nguon
+        # (trich dieu khoan thi hanh cua van ban thay the, khong doan).
+        ngay_het_hieu_luc=ngay_het_hieu_luc_override or doc.ngay_het_hieu_luc,
         che_do=che_do,
     )
     upsert_document(client, doc.parsed, batch_id="bhxh", identity=ident)

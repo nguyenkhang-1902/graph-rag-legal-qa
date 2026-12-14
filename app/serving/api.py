@@ -27,21 +27,34 @@ from __future__ import annotations
 
 import logging
 import re
+import unicodedata
 from dataclasses import dataclass
+from typing import Literal
 from datetime import date
+from itertools import zip_longest
 
 import secrets
 
 import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app import config
 from app.graph_store.neo4j_client import Neo4jClient
-from app.serving.evidence import CHUA_DU_CAN_CU, LABEL_TEXT, evidence_label
+from app.serving.evidence import (
+    CAN_KIEM_CHUNG,
+    CHUA_DU_CAN_CU,
+    CO_CAN_CU,
+    LABEL_TEXT,
+    evidence_label,
+)
+from app.serving.calculators import route_calculation
+from app.serving.decompose import Analysis, analyze, call_ollama_json, looks_multi_part
 from app.serving.grounding import ungrounded_numbers
+from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
+from app.retrieval.lay_terms import expand_lay_terms, lay_legal_terms
 from app.retrieval.ranking import rank_article_ids
 from app.retrieval.reranker import rerank_ids
 from app.retrieval.traversal import traverse
@@ -69,6 +82,14 @@ _EXTERNAL_MARKER = (
     "không được suy đoán hay bịa nội dung của Điều này]"
 )
 _PREVIEW_MARKER = "[preview rút gọn, chưa có embedding đầy đủ]"
+# Vet chu thich cua vbpl.vn con sot trong text (82 lan o Luat BHYT 2008) -
+# khong phai noi dung luat, LLM hay chep lai thanh rac.
+_VBPL_NOISE = "Điều khoản được sửa đổi, bổ sung"
+_BOGUS_REF_WARNING = (
+    "\n\n⚠️ **Cảnh báo**: Câu trả lời trích khối ngữ cảnh KHÔNG tồn tại "
+    "({refs}) — đầu ra có thể bị lỗi. Vui lòng kiểm chứng lại với nguồn chính "
+    "thức tại vbpl.vn trước khi áp dụng."
+)
 
 # Query batched (mot lan goi Neo4j cho TOAN BO id can bo sung, khong phai
 # mot lan cho moi id) de lay is_external/noi_dung_preview cho cac
@@ -82,8 +103,16 @@ _MISSING_ARTICLE_INFO_QUERY = (
 )
 
 
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=20_000)
+
+
 class ChatRequest(BaseModel):
     question: str
+    # Hoi thoai nhieu luot: client GUI LAI vai luot gan nhat (server stateless,
+    # khong luu PII). Rong = cau hoi doc lap nhu truoc.
+    history: list[ChatTurn] = Field(default=[], max_length=50)
 
 
 @dataclass
@@ -172,10 +201,153 @@ def _classify_articles(
     return contexts
 
 
+_REFUSAL = "Chưa tìm thấy quy định cụ thể trong dữ liệu"
+
+_CITE_NUM_RE = re.compile(r"\[(\d+)\]")
+
+
+def _split_article_id(article_id: str):
+    """(so_dieu, doc) tu article_id dang '{doc}_dieu-{n}'. Mot cho duy nhat
+    de tach -> khong troi lech giua _build_prompt va _resolve_citations."""
+    doc, _, so_dieu = article_id.partition("_dieu-")
+    return (so_dieu or article_id), (doc or article_id)
+
+
+def _truncate_at_refusal(answer: str) -> str:
+    """(2) Neu cau tra loi MO DAU bang dong tu choi -> chi giu dong do (chong
+    'tu choi roi van bia'). Dung startswith, khong phai 'in', de khong xoa
+    nham cau tra loi hop le co nhac lai cum tu choi giua chung."""
+    return _REFUSAL if answer.lstrip().startswith(_REFUSAL) else answer
+
+
+def _strip_refusal_citations(answer: str) -> str:
+    """Dong co cum tu choi ma van gan [1]..[10] = 7b 'nhoi' trich dan khi tu choi
+    mot phan -> go [N] o dong do (tu choi khong dua tren khoi nao)."""
+    refusal = _REFUSAL.lower()
+    out = []
+    for line in answer.split("\n"):
+        i = line.lower().find(refusal)
+        # Chi go [N] TU cum tu choi tro di - [N] cua y tra loi truoc do giu nguyen.
+        out.append(line if i < 0 else line[:i] + _CITE_NUM_RE.sub("", line[i:]))
+    return "\n".join(out)
+
+
+_BARE_REFUSAL_RE = re.compile(
+    r"[\[(\"'*]*" + re.escape(_REFUSAL) + r"[\s\])\"'*]*(?:\[ngoài phần[^\]]*\][\s\])]*)?[.!]?[\s\])\"'*]*$",
+    re.IGNORECASE,
+)
+
+
+def _drop_bare_refusal(answer: str) -> str:
+    """7b hay tra loi xong (co [N]) roi chem 1 dong tu choi TRON (khong noi thieu y
+    nao) -> nguoi doc mat tin. Bo dong tron do khi phan con lai van co trich dan.
+    GIU: tu choi toan phan (== _REFUSAL), tu choi co neu y thieu ('... ve <y>') - la
+    cach bao 1 y trong cau hoi nhieu y khong co can cu."""
+    if answer == _REFUSAL:
+        return answer
+    out = []
+    for line in answer.split("\n"):
+        kept = _BARE_REFUSAL_RE.sub("", line)
+        prev = next((x for x in reversed(out) if x.strip()), "")
+        if kept != line and (kept.rstrip().endswith(":") or (not kept.strip() and prev.rstrip().endswith(":"))):
+            out.append(line)  # tu choi la cau tra loi cua 1 y co tieu de "2. Ve ...:" -> giu
+            continue
+        if kept != line and _REFS_ONLY_LINE_RE.match(kept):
+            continue  # dong chi con tu choi tron (+ [N] dinh kem no)
+        out.append(kept)
+    result = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+    return result if result != answer.strip() and _CITE_NUM_RE.search(result) else answer
+
+
+MAX_REFS_PER_RUN = 3
+_CITE_RUN_RE = re.compile(r"\[\d{1,2}\](?:[\s,;]*(?:và\s+)?\[\d{1,2}\])+")  # khong an [2026]
+_REFS_ONLY_LINE_RE = re.compile(r"^[\s\[\]\d,;.:-]*$")
+
+
+def _collapse_citation_dumps(answer: str) -> str:
+    """7b hay 'cho chac' liet ke ca [1]..[10] -> chuoi > MAX_REFS_PER_RUN [N] lien
+    nhau cat con MAX_REFS_PER_RUN cai DAU theo vi tri (7b thuong liet ke tang dan
+    = khoi xep hang cao nhat truoc). Dong CHI con
+    trich dan sau khi cat thi bo, mien phan con lai van con it nhat 1 [N]."""
+
+    def _cut(m):
+        refs = list(_CITE_NUM_RE.finditer(m.group(0)))
+        if len(refs) <= MAX_REFS_PER_RUN:
+            return m.group(0)
+        return m.group(0)[: refs[MAX_REFS_PER_RUN - 1].end()]
+
+    lines = answer.split("\n")
+    out = []
+    for i, line in enumerate(lines):
+        collapsed = _CITE_RUN_RE.sub(_cut, line)
+        was_dump = collapsed != line
+        rest = "\n".join(out + lines[i + 1:])
+        if was_dump and _REFS_ONLY_LINE_RE.match(collapsed) and _CITE_NUM_RE.search(rest):
+            continue
+        out.append(collapsed)
+    return "\n".join(out)
+
+
+def _resolve_citations(answer, article_order):
+    """(1) Map [N] -> article_id theo thu tu khoi, viet lai [N] thanh
+    '(Dieu X, doc)' do HE THONG sinh (slug luon dung). Tra ve (cited, answer_moi)."""
+    cited = []
+
+    def _repl(m):
+        n = int(m.group(1))
+        if 1 <= n <= len(article_order):
+            aid = article_order[n - 1]
+            if aid not in cited:
+                cited.append(aid)
+            so_dieu, doc = _split_article_id(aid)
+            return f"(Điều {so_dieu}, {doc})"
+        return ""
+
+    return cited, _CITE_NUM_RE.sub(_repl, answer)
+
+
+def _block_body(ctx: _ArticleContext) -> str:
+    """Noi dung LLM thuc su thay: bo nhieu vbpl, cat o MAX_BLOCK_CHARS.
+    Dung chung cho prompt VA hau kiem so lieu (kiem dung cai model da doc)."""
+    # ponytail: cat cung mat duoi Dieu dai; nang cap = chunk theo Khoan.
+    return (ctx.content or "").replace(_VBPL_NOISE, "")[: config.MAX_BLOCK_CHARS]
+
+
+def _numbered_blocks(
+    contexts: dict[str, _ArticleContext], article_order: list[str]
+) -> str:
+    """Danh sach khoi ngu canh danh so [1..N] theo `article_order` cho prompt
+    tra loi. [N] map 1-1 voi article_order. Noi dung bo nhieu vbpl va cat o
+    config.MAX_BLOCK_CHARS (chong tran num_ctx)."""
+    blocks: list[str] = []
+    for idx, article_id in enumerate(article_order, 1):
+        ctx = contexts[article_id]
+        so_dieu, doc = _split_article_id(article_id)
+        head = f"[{idx}] (Điều {so_dieu} — {doc})"
+        body = _block_body(ctx)
+        if ctx.is_external:
+            blocks.append(f"{head} {_EXTERNAL_MARKER}")
+        elif ctx.is_preview:
+            blocks.append(f"{head} {_PREVIEW_MARKER}\n{body}")
+        else:
+            blocks.append(f"{head}\n{body}")
+    return "\n\n".join(blocks) if blocks else "(không có ngữ cảnh)"
+
+
+def _bogus_block_refs(answer: str, n_blocks: int) -> list[int]:
+    """So khoi [N] ngoai 1..n_blocks - dau hieu dau ra hong (vd LLM lap [11]..[100]
+    khi chi co 10 khoi). _resolve_citations am tham bo chung nen phai dem truoc."""
+    # < 1000: bo qua nam trong ngoac ("[2026]") - khong phai so khoi.
+    return sorted({int(n) for n in _CITE_NUM_RE.findall(answer)
+                   if not 1 <= int(n) <= n_blocks and int(n) < 1000})
+
+
 def _build_prompt(
     question: str,
     contexts: dict[str, _ArticleContext],
     article_order: list[str],
+    calc_text: str | None = None,
+    explain_simply: bool = False,
 ) -> str:
     """Dung prompt tieng Viet: chi tra loi tu NGU CANH duoc cung cap, trich
     dan ro Dieu/article_id cho tung phan, va noi ro khi mot Dieu duoc nhac
@@ -189,39 +361,51 @@ def _build_prompt(
     do lien quan. Chua lo ra vi luc do khong ai cat bot ngu canh; nhung khi da
     cat o `config.MAX_CONTEXT_ARTICLES` thi thu tu chu cai se giu 10 Dieu TUY Y,
     va LLM cung doc ngu canh quan trong nhat o cuoi thay vi dau."""
-    blocks: list[str] = []
-    for article_id in article_order:
-        ctx = contexts[article_id]
-        if ctx.is_external:
-            blocks.append(f"[Điều: {article_id}] {_EXTERNAL_MARKER}")
-        elif ctx.is_preview:
-            blocks.append(
-                f"[Điều: {article_id}] {_PREVIEW_MARKER}\n{ctx.content or ''}"
-            )
-        else:
-            blocks.append(f"[Điều: {article_id}]\n{ctx.content}")
-
-    context_text = "\n\n".join(blocks) if blocks else "(không có ngữ cảnh)"
+    context_text = _numbered_blocks(contexts, article_order)
 
     return (
-        "Bạn là trợ lý pháp luật về bảo hiểm xã hội, trả lời cho NGƯỜI LAO "
-        "ĐỘNG phổ thông. Quy tắc BẮT BUỘC (vi phạm bất kỳ = câu trả lời SAI):\n"
-        "1. Trả lời TRỰC TIẾP và ĐÚNG TRỌNG TÂM câu hỏi, ngắn gọn, dễ hiểu. "
-        "KHÔNG liệt kê thông tin ngoài phạm vi câu hỏi dù NGỮ CẢNH có chứa.\n"
-        "2. CHỈ dùng nội dung có trong NGỮ CẢNH dưới đây. TUYỆT ĐỐI KHÔNG "
-        "dùng kiến thức bên ngoài, KHÔNG viện dẫn văn bản nào không xuất "
-        "hiện trong NGỮ CẢNH (vd đừng nói \"Nghị định 115/2015\", \"Luật "
-        "Việc làm 2019\" nếu chúng KHÔNG có ở dưới). Nếu NGỮ CẢNH không đủ "
-        "để trả lời, nói CHÍNH XÁC câu này: \"Chưa tìm thấy quy định cụ thể "
-        "trong dữ liệu\" và dừng lại - KHÔNG suy đoán, KHÔNG bịa.\n"
-        "3. Mỗi ý PHẢI kèm trích dẫn Điều/article_id LẤY TỪ NGỮ CẢNH (ví dụ "
-        "\"(Điều 70, 41-2024-qh15)\"). Chỉ dẫn Điều/article_id nào THỰC SỰ "
-        "xuất hiện ở NGỮ CẢNH.\n"
-        "4. Điều nào NGỮ CẢNH ghi là ngoài dữ liệu / chỉ có preview thì nói "
-        "rõ, không bịa nội dung của nó.\n\n"
-        f"CÂU HỎI: {question}\n\n"
+        "Bạn là trợ lý pháp luật về bảo hiểm xã hội và lao động, trả lời cho "
+        "NGƯỜI LAO ĐỘNG phổ thông. Quy tắc BẮT BUỘC (vi phạm = câu trả lời SAI):\n"
+        "1. Trả lời đúng trọng tâm, dễ hiểu. Nếu câu hỏi gồm NHIỀU phần (điều "
+        "kiện, mức hưởng, thủ tục, hồ sơ...), trả lời TỪNG phần và dùng MỌI "
+        "khối ngữ cảnh liên quan — KHÔNG bỏ sót phần đã hỏi, KHÔNG dừng ở một "
+        "khối khi câu hỏi cần nhiều khối.\n"
+        "2. CHỈ dùng nội dung trong NGỮ CẢNH. TUYỆT ĐỐI KHÔNG dùng kiến thức "
+        "ngoài, KHÔNG viện dẫn văn bản không có trong NGỮ CẢNH.\n"
+        "3. Mỗi ý PHẢI kèm SỐ KHỐI ngữ cảnh đã dùng trong ngoặc vuông, ví dụ "
+        "[1] hoặc [2][3]. CHỈ dùng số khối CÓ THẬT ở dưới. KHÔNG tự viết số "
+        "hiệu văn bản hay \"Điều X\" trong câu trả lời — chỉ cần [số]. Mỗi ý "
+        "chỉ dẫn 1–3 khối liên quan NHẤT; KHÔNG liệt kê dồn hàng loạt số khối, "
+        "KHÔNG mở đầu câu trả lời bằng một dãy [số].\n"
+        "4. Nếu NGỮ CẢNH không đủ để trả lời: in ĐÚNG MỘT dòng:\n"
+        f"\"{_REFUSAL}\"\n"
+        "rồi DỪNG LẠI — KHÔNG viết thêm bất cứ điều gì, KHÔNG đoán, KHÔNG bịa "
+        "số hiệu văn bản.\n"
+        "   Nếu chỉ MỘT PHẦN câu hỏi thiếu căn cứ: trả lời các phần có căn cứ, "
+        f"còn phần thiếu thì viết ngay tại phần đó \"{_REFUSAL} về <phần đó>.\" "
+        "— KHÔNG thêm dòng từ chối trơn ở cuối khi đã trả lời.\n"
+        "5. Khối ghi [ngoài dữ liệu] hoặc [preview] thì nói rõ, không bịa nội "
+        "dung của nó.\n"
+        "6. Nếu CÂU HỎI có phần \"(thuật ngữ luật: ...)\": người hỏi dùng cách "
+        "nói đời thường, còn văn bản luật gọi điều đó bằng các thuật ngữ trong "
+        "ngoặc. Hãy tìm các thuật ngữ đó trong NGỮ CẢNH và giải thích theo "
+        "chúng — KHÔNG từ chối chỉ vì luật không dùng đúng chữ của người hỏi.\n"
+        + (
+            "7. Có KẾT QUẢ TÍNH TOÁN bên dưới (hệ thống đã tính sẵn): mở đầu "
+            "bằng đúng câu KẾT LUẬN; chép NGUYÊN các bước và con số, KHÔNG tự tính "
+            "lại, KHÔNG tự suy ra mốc tuổi/ngày tháng khác; kèm [số] khối điều luật "
+            "làm căn cứ; nêu cả phần giả định và CẢNH BÁO nếu có.\n\n"
+            f"KẾT QUẢ TÍNH TOÁN:\n{calc_text}\n\n"
+            if calc_text else "\n"
+        )
+        + (
+            "8. Người hỏi CHƯA HIỂU câu trả lời trước: giải thích lại THẬT đơn "
+            "giản — câu ngắn, từ ngữ đời thường, thêm 1 ví dụ cụ thể; vẫn kèm [số] "
+            "khối cho từng ý.\n\n" if explain_simply else ""
+        )
+        + f"CÂU HỎI: {question}\n\n"
         f"NGỮ CẢNH:\n{context_text}\n\n"
-        "TRẢ LỜI (ngắn gọn, đúng trọng tâm, chỉ dùng ngữ cảnh, có trích dẫn):"
+        "TRẢ LỜI (mỗi ý kèm [số] khối):"
     )
 
 
@@ -246,6 +430,8 @@ _SO_HIEU_CITE_RE = re.compile(
     r"\b(\d{1,4})/(\d{4})/([A-Za-zĐđ][A-Za-zĐđ0-9\-]*)\b"
 )
 _ARTICLE_ID_RE = re.compile(r"\b(\d{1,4}-\d{4}-[a-zđ0-9\-]+_dieu-\d+)\b")
+# doc_id tran (khong _dieu-), vd 7b tu go "[65-2020-nd-cp]".
+_DOC_SLUG_RE = re.compile(r"\b(\d{1,4}-\d{4}-[a-zđ][a-zđ0-9\-]*[a-zđ0-9])(?![\w-])", re.IGNORECASE)
 
 
 def _normalize_so_hieu(so: str, nam: str, ma: str) -> str:
@@ -265,6 +451,7 @@ def _cited_doc_ids(answer: str) -> set[str]:
     for aid in _ARTICLE_ID_RE.findall(answer):
         # article_id -> doc_id (bo "_dieu-N")
         cited.add(aid.split("_dieu-")[0])
+    cited.update(m.lower().replace("đ", "d") for m in _DOC_SLUG_RE.findall(answer))
     return cited
 
 
@@ -366,6 +553,121 @@ def _call_ollama(prompt: str) -> str:
     return response.json()["response"]
 
 
+_HYDE_PROMPT = (
+    "Viết một đoạn trả lời giả định ngắn (2-4 câu) cho câu hỏi pháp luật lao "
+    "động/BHXH Việt Nam dưới đây, dùng văn phong và thuật ngữ pháp lý trang "
+    "trọng như trong văn bản luật. Không cần chính xác tuyệt đối, KHÔNG ghi "
+    "số điều hay số văn bản. Chỉ viết đoạn trả lời giả định, không giải thích.\n\n"
+    "Câu hỏi: {question}\n\nĐoạn trả lời giả định:"
+)
+
+
+def _hyde_query(question: str) -> str:
+    """HyDE: sinh câu trả lời giả định (văn phong luật) rồi ghép vào câu hỏi
+    để vector search bắt trúng Điều luật hơn — từ vựng câu hỏi đời thường
+    thường lệch với văn bản luật. Ghép (không thay) để giữ tín hiệu câu hỏi
+    gốc khi câu giả lạc đề.
+
+    Tắt bằng env HYDE_ENABLED=false -> trả nguyên câu hỏi. Ollama lỗi ->
+    fallback câu hỏi gốc (retrieval KHÔNG được vỡ vì bước phụ này)."""
+    if not config.HYDE_ENABLED:
+        return question
+    try:
+        hypo = _call_ollama(_HYDE_PROMPT.format(question=question)).strip()
+    except Exception:
+        return question
+    return f"{question}\n{hypo}" if hypo else question
+
+
+MAX_HISTORY_MESSAGES = 6  # ~3 luot hoi-dap
+MAX_HISTORY_CHARS = 1500  # moi tin nhan; cau tra loi dai chi can phan dau de hieu ngu canh
+_EXPLAIN_AGAIN = "GIAI_THICH_LAI"
+_CONDENSE_PROMPT = (
+    "Dưới đây là HỘI THOẠI giữa người lao động và trợ lý pháp luật, rồi tới TIN "
+    "NHẮN MỚI của người lao động.\n"
+    "Viết lại TIN NHẮN MỚI thành MỘT câu hỏi đầy đủ, đọc riêng vẫn hiểu (thay "
+    "\"thế\", \"vậy\", \"trường hợp đó\"... bằng nội dung cụ thể đang bàn).\n"
+    "GIỮ NGUYÊN điều TIN NHẮN MỚI đang hỏi (tiền, thời hạn, điều kiện...); hội "
+    "thoại chỉ dùng để bổ sung chủ đề. KHÔNG lặp lại câu hỏi cũ.\n"
+    "Nếu TIN NHẮN MỚI chỉ nhờ giải thích lại / nói dễ hiểu hơn câu trả lời trước "
+    f"mà KHÔNG hỏi thêm điều gì mới: in ĐÚNG chữ {_EXPLAIN_AGAIN}.\n"
+    "Chỉ in câu hỏi đã viết lại bằng tiếng Việt, không giải thích.\n\n"
+    # Vi du co y KHAC chu de bo eval followup (tranh ro ri dap an vao prompt).
+    "VÍ DỤ:\n"
+    "- Hội thoại: hỏi làm 1 năm được nghỉ phép năm mấy ngày (đáp 12 ngày). "
+    "Tin nhắn mới: \"thế không nghỉ hết thì sao?\" -> Không nghỉ hết ngày nghỉ "
+    "phép năm thì người lao động có được trả tiền cho những ngày chưa nghỉ không?\n"
+    "- Hội thoại: hỏi mỗi tháng được làm thêm tối đa bao nhiêu giờ. Tin nhắn "
+    "mới: \"còn cả năm?\" -> Người lao động được làm thêm tối đa bao nhiêu giờ "
+    "trong một năm?\n"
+    "- Hội thoại: hỏi hợp đồng lao động phải có nội dung gì. Tin nhắn mới: "
+    f"\"em vẫn chưa hiểu\" -> {_EXPLAIN_AGAIN}\n\n"
+    "HỘI THOẠI:\n{history}\n\nTIN NHẮN MỚI: {question}\n\nCÂU HỎI ĐẦY ĐỦ:"
+)
+
+
+# 7b hay tu them nhan: "Câu hỏi đầy đủ:", "Câu hỏi đã viết lại:", "Viết lại:"...
+_CONDENSE_LABEL_RE = re.compile(
+    r"^\s*(?:câu hỏi(?: đầy đủ| đã viết lại| viết lại| mới)?|viết lại)\s*:\s*", re.IGNORECASE
+)
+
+
+def _fold_accents(text: str) -> str:
+    """'GIẢI_THÍCH_LẠI' -> 'GIAI_THICH_LAI' (7b hay tu them dau)."""
+    nfd = unicodedata.normalize("NFD", text.replace("Đ", "D").replace("đ", "d"))
+    return "".join(c for c in nfd if not unicodedata.combining(c))
+
+
+def _condense_question(question: str, history: list[ChatTurn]) -> tuple[str, bool]:
+    """Hoi noi tiep -> (cau hoi doc lap de retrieval, co_phai_nho_giai_thich_lai).
+
+    Retrieval chi thay TIN NHAN MOI nen "the neu nghi 2 ngay lien thi sao?"
+    bi keo sang Dieu nghi ngoi thay vi ky luat dang ban. Nho giai thich lai ->
+    chay lai CAU HOI GOC (giu nguyen grounding/trich dan) voi van phong don gian.
+    Ollama loi/rong -> dung nguyen cau hoi (nhu truoc khi co history)."""
+    recent = history[-MAX_HISTORY_MESSAGES:]
+    if not recent:
+        return question, False
+    convo = "\n".join(
+        f"{'Người lao động' if t.role == 'user' else 'Trợ lý'}: {t.content[:MAX_HISTORY_CHARS]}"
+        for t in recent
+    )
+    try:
+        out = _call_ollama(_CONDENSE_PROMPT.format(history=convo, question=question)).strip()
+    except Exception:
+        return question, False
+    first_line = next((ln for ln in out.splitlines() if ln.strip()), "")
+    # Chi xet dong dau: 7b doi khi chep lai vi du (co marker) o cac dong sau.
+    if _EXPLAIN_AGAIN in _fold_accents(first_line).upper():
+        idx = next((i for i in range(len(recent) - 1, -1, -1) if recent[i].role == "user"), None)
+        if idx is None:
+            return question, True
+        # Luot truoc co the CHINH NO la cau noi tiep -> viet lai theo lich su truoc no.
+        return _condense_question(recent[idx].content, recent[:idx])[0], True
+    standalone = _CONDENSE_LABEL_RE.sub("", first_line).strip().strip('"“”')
+    return (standalone or question), False
+
+
+def _interleave(lists: list[list], top_k: int, key=lambda x: x) -> list:
+    """Gop nhieu bang xep hang XEN KE theo hang (a1, b1, a2, b2...), bo trung,
+    cat top_k. Khong so diem tho giua cac truy van: query ngan/thuat ngu cho
+    diem cao hon he thong -> se day het ket qua cua cau hoi goc ra khoi pool."""
+    out, seen = [], set()
+    for row in zip_longest(*lists):
+        for item in row:
+            if item is not None and key(item) not in seen:
+                seen.add(key(item))
+                out.append(item)
+    return out[:top_k]
+
+
+def _merge_entry_points(a: list, b: list, top_k: int) -> list:
+    return _interleave([a, b], top_k, key=lambda ep: ep.article_id)
+
+
+_SUB_QUERY_POOL = 5  # them ung vien/y de y phu khong bi day khoi pool (spec 003 v2 FR-002)
+
+
 def _require_token(authorization: str | None = Header(default=None)) -> None:
     """Guard Bearer token cho endpoint HTTP (KT-TOKEN-001, luat #3 fail-closed).
 
@@ -383,30 +685,58 @@ def _require_token(authorization: str | None = Header(default=None)) -> None:
         raise HTTPException(status_code=401, detail="Token không hợp lệ.")
 
 
-@app.post("/chat", dependencies=[Depends(_require_token)])
-def chat(request: ChatRequest) -> dict:
-    """POST /chat (spec.md FR-006, User Story 1): tra loi cau hoi phap luat
-    tieng Viet, kem citation path (danh sach Article da dung + relationship
-    da traverse) de con nguoi kiem chung duoc.
+@dataclass
+class _PartAnswer:
+    """Ket qua pipeline cho MOT cau hoi (hoac mot y), chua gan canh bao."""
 
-    Khong co entry point nao tim duoc -> tra ve som (HTTP 200, answer giai
-    thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
-    gi de traverse/tra loi tu)."""
+    answer: str
+    refused: bool
+    cited_article_ids: list[str]
+    ranked_ids: list[str]
+    contexts: dict[str, _ArticleContext]
+    entry_point_ids: set[str]
+    edges: list
+    context_doc_ids: set[str]
+    temporal_warnings: list[dict]
+    ungrounded: list[str]
+    bogus_refs: list[int]
+    calc_text: str | None
+
+
+def _answer_part(
+    asked: str, explain_simply: bool = False, sub_queries: list[str] | tuple = ()
+) -> _PartAnswer | None:
+    """Retrieval -> sinh -> hau xu ly tu choi -> resolve citation cho MOT cau
+    hoi. None = khong tim duoc entry point nao. `sub_queries`: cac y cua cau
+    nhieu y (spec 003 v2) - chi de TRUY HOI them, van sinh 1 lan cho ca cau."""
+    max_articles = config.MAX_CONTEXT_ARTICLES
     # Khi rerank: fetch RONG hon (RERANK_FETCH_K) de cross-encoder co du ung
-    # vien cham diem lai truoc khi cat MAX_CONTEXT_ARTICLES.
-    _entry_top_k = config.RERANK_FETCH_K if config.RERANK_ENABLED else 5
-    entry_points = find_entry_points(request.question, top_k=_entry_top_k)
+    # vien cham diem lai truoc khi cat max_articles.
+    # Khong rerank: van fetch RONG bang so dieu se giu (max_articles),
+    # khong phai 5 - de du gold dense lot vao ngu canh (loi that: 5 qua it).
+    _entry_top_k = config.RERANK_FETCH_K if config.RERANK_ENABLED else max_articles
+    # Bac cau tu vung loi thuong -> thuat ngu luat cho CA retrieval, rerank, prompt.
+    question = expand_lay_terms(asked)
+    sub_questions = [expand_lay_terms(q) for q in sub_queries]
+    entry_points = find_entry_points(_hyde_query(question), top_k=_entry_top_k)
+    legal_terms = lay_legal_terms(asked)
+    if legal_terms:
+        # Multi-query: chuoi thuat ngu THUAN khong bi tu doi thuong keo lech
+        # (vd "nghi" keo ve Dieu nghi ngoi, che mat Dieu 125 "tu y bo viec").
+        entry_points = _merge_entry_points(
+            entry_points, find_entry_points("; ".join(legal_terms), top_k=_entry_top_k), _entry_top_k
+        )
+    if sub_questions:
+        _entry_top_k += _SUB_QUERY_POOL * len(sub_questions)
+        entry_points = _interleave(
+            [entry_points] + [find_entry_points(q, top_k=_entry_top_k) for q in sub_questions],
+            _entry_top_k, key=lambda ep: ep.article_id,
+        )
     if not entry_points:
-        return {
-            "answer": _NOT_FOUND_ANSWER,
-            "citation_path": [],
-            "edges_used": [],
-            "hallucinated_citations": [],
-            "temporal_warnings": [],
-            "ungrounded_numbers": [],
-            "evidence_label": CHUA_DU_CAN_CU,
-            "evidence_label_text": LABEL_TEXT[CHUA_DU_CAN_CU],
-        }
+        return None
+
+    # Cau can TINH (thue, tuoi huu): code tinh, LLM chi dien giai (7b tinh sai).
+    calc = route_calculation(asked)
 
     # Thu tu theo similarity giam dan (find_entry_points da sap) - GIU thu tu
     # nay, khong dung set, vi `rank_article_ids` phu thuoc vao no.
@@ -415,84 +745,136 @@ def chat(request: ChatRequest) -> dict:
 
     with Neo4jClient() as client:
         traversal_result = traverse(client, sorted(entry_point_ids))
-        # T028: xep hang roi CAT o config.MAX_CONTEXT_ARTICLES.
-        # Sau khi them vector cap Khoan, so ung vien trung binh tang 6.0 ->
-        # 17.1 Article/cau hoi; do that tren 793 cau Zalo gold cho thay recall
-        # BAO HOA o muc cat 10 (75.4% tu k=10 tro len), nen cat o day khong mat
-        # gi ve recall ma giam 41% ngu canh dua cho LLM.
-        # Cat theo THU TU XEP HANG, khong theo chu cai: entry point (co diem
-        # similarity that) truoc, roi Article traversal theo thu tu xuat hien.
-        # Khi rerank: lay pool rong (RERANK_FETCH_K) roi cross-encoder cham
-        # diem lai -> cat MAX_CONTEXT_ARTICLES; nguoc lai cat thang nhu cu.
-        _pool_limit = (
-            config.RERANK_FETCH_K
-            if config.RERANK_ENABLED
-            else config.MAX_CONTEXT_ARTICLES
-        )
-        ranked_pool = rank_article_ids(
-            ranked_entry_ids, traversal_result, limit=_pool_limit
-        )
+        # T028: xep hang roi CAT o max_articles (recall bao hoa o muc cat 10,
+        # do tren 793 cau Zalo gold). Cat theo THU TU XEP HANG: entry point
+        # truoc, roi Article traversal. Khi rerank: lay pool rong (RERANK_FETCH_K,
+        # +_SUB_QUERY_POOL/y khi nhieu y) roi cross-encoder cham diem lai -> cat max_articles.
+        _pool_limit = _entry_top_k if config.RERANK_ENABLED else max_articles
+        ranked_pool = rank_article_ids(ranked_entry_ids, traversal_result, limit=_pool_limit)
         texts = embedder.get_texts(ranked_pool)
         if config.RERANK_ENABLED:
-            ranked_ids = rerank_ids(
-                request.question, ranked_pool, texts, config.MAX_CONTEXT_ARTICLES
+            # Nhieu y: xep hang rieng theo cau goc + tung y roi XEN KE -> moi y
+            # chac chan co dieu tot nhat cua no trong ngu canh (FR-003).
+            ranked_ids = _interleave(
+                [rerank_ids(q, ranked_pool, texts, max_articles) for q in [question, *sub_questions]],
+                max_articles,
             )
         else:
             ranked_ids = ranked_pool
+        if calc:
+            # Dieu luat lam can cu cho phep tinh PHAI co trong ngu canh de LLM trich.
+            sources = calc.source_article_ids
+            ranked_ids = (sources + [i for i in ranked_ids if i not in sources])[:max_articles]
+            texts = {**texts, **embedder.get_texts([i for i in sources if i not in texts])}
         contexts = _classify_articles(client, set(ranked_ids), texts)
         # Temporal Resolver (GD2): soat hieu luc cac van ban trong ngu canh -
         # PHAI goi trong block `with` vi client dong sau day.
         context_doc_ids = {aid.split("_dieu-")[0] for aid in ranked_ids}
         temporal_warnings = _temporal_warnings(client, context_doc_ids, _today())
 
-    prompt = _build_prompt(request.question, contexts, ranked_ids)
+    calc_text = calc.text if calc else None
+    prompt_question = question
+    if sub_queries:
+        prompt_question += "\nCâu hỏi gồm các ý (trả lời lần lượt từng ý; ý nào ngữ cảnh không có căn cứ thì nói rõ chưa tìm thấy, không suy đoán):\n" + "\n".join(f"- {q}" for q in sub_queries)
+    prompt = _build_prompt(prompt_question, contexts, ranked_ids, calc_text, explain_simply)
     answer = _call_ollama(prompt)
 
-    # Hau kiem so lieu: TINH tren cau tra loi THO (truoc khi noi bat ky canh
-    # bao nao) - so trong cau tra loi phai co trong doan nguon da truy xuat
-    # (muon tu NK support) de chan LLM bia muc %/so thang/so tien.
-    source_text = "\n".join(c.content for c in contexts.values() if c.content)
+    # (2) Tu choi SACH: cat bo phan bia sau dong tu choi.
+    answer = _drop_bare_refusal(_strip_refusal_citations(_truncate_at_refusal(answer)))
+    if config.REFUSAL_NLI_ENABLED and answer != _REFUSAL:
+        answer = drop_answered_refusals(answer)
+    refused = answer == _REFUSAL
+
+    # Hau kiem so lieu tren answer THO (con [N], truoc khi viet lai citation).
+    source_text = "\n".join([_block_body(c) for c in contexts.values() if c.content] + [calc_text or ""])
+    bogus_refs = _bogus_block_refs(answer, len(ranked_ids))
+    answer = _collapse_citation_dumps(answer)
     ungrounded = ungrounded_numbers(answer, source_text)
 
-    # Guardrail hau xu ly: chan LLM trich dan van ban KHONG co trong ngu canh.
+    # (1) Map [N] -> article_id + viet lai [N] thanh "(Dieu X, doc)".
+    cited_article_ids, answer = _resolve_citations(answer, ranked_ids)
+    return _PartAnswer(
+        answer=answer, refused=refused, cited_article_ids=cited_article_ids,
+        ranked_ids=ranked_ids, contexts=contexts, entry_point_ids=entry_point_ids,
+        edges=traversal_result.edges, context_doc_ids=context_doc_ids,
+        temporal_warnings=temporal_warnings, ungrounded=ungrounded,
+        bogus_refs=bogus_refs, calc_text=calc_text,
+    )
+
+
+def _unique(items) -> list:
+    out = []
+    for item in items:
+        if item not in out:
+            out.append(item)
+    return out
+
+
+def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
+    """Gan canh bao (1 lan cho ca cau tra loi) + nhan can cu + dung response.
+    Nhieu phan -> trich dan/ngu canh/canh bao la HOP cac phan."""
+    refused = all(p.refused for p in parts)
+    entry_point_ids = set().union(*(p.entry_point_ids for p in parts))
+    context_doc_ids = set().union(*(p.context_doc_ids for p in parts))
+    ungrounded = _unique(n for p in parts for n in p.ungrounded)
+    bogus_refs = _unique(n for p in parts for n in p.bogus_refs)
+    temporal_warnings = sorted(
+        _unique(w for p in parts for w in p.temporal_warnings), key=lambda w: w["so_hieu"]
+    )
+
+    # Guardrail: bat slug LLM lo go (ngoai [N]) ma khong co trong ngu canh.
     answer, hallucinated = _guard_hallucinated_citations(answer, context_doc_ids)
-    if ungrounded:
+    if ungrounded and not refused:
         answer += _UNGROUNDED_WARNING.format(nums=", ".join(ungrounded))
+    if bogus_refs:
+        answer += _BOGUS_REF_WARNING.format(refs=", ".join(f"[{n}]" for n in bogus_refs))
     # Gan canh bao phap ly neu van ban trong ngu canh co van de hieu luc.
-    if temporal_warnings:
+    if temporal_warnings and not refused:
         answer += _TEMPORAL_WARNING.format(
             lines="\n".join(f"- {w['message']}" for w in temporal_warnings)
         )
 
-    citation_path = [
+    # Theo THU TU XEP HANG (khong phai sorted() theo chu cai): entry point
+    # truoc roi Article traversal - de nguoi doc thay dung thu tu uu tien
+    # ma he thong da dung, va de khop voi thu tu trong prompt.
+    citation_path = _unique(
         {
             "article_id": article_id,
             "is_entry_point": article_id in entry_point_ids,
-            "is_external": contexts[article_id].is_external,
-            "is_preview": contexts[article_id].is_preview,
+            "is_external": p.contexts[article_id].is_external,
+            "is_preview": p.contexts[article_id].is_preview,
         }
-        # Theo THU TU XEP HANG (khong phai sorted() theo chu cai): entry point
-        # truoc roi Article traversal - de nguoi doc thay dung thu tu uu tien
-        # ma he thong da dung, va de khop voi thu tu trong prompt.
-        for article_id in ranked_ids
-    ]
+        for p in parts
+        for article_id in p.ranked_ids
+    )
     edges_used = [
         {
             "from_article_id": edge.from_article_id,
             "to_id": edge.to_id,
             "relationship_type": edge.relationship_type,
         }
-        for edge in traversal_result.edges
+        for p in parts
+        for edge in p.edges
     ]
+    if len(parts) > 1:
+        edges_used = _unique(edges_used)
+    cited_article_ids = _unique(a for p in parts for a in p.cited_article_ids)
 
     # Nhan can cu (muon tu NK support): muc yeu nhat trong cac tin hieu tren.
     label = evidence_label(
         hallucinated=hallucinated, ungrounded=ungrounded,
         temporal_warnings=temporal_warnings, citation_path=citation_path,
     )
+    # (4) Live label khong biet gold -> chi ha xanh khi answer khong trich khoi nao.
+    if not cited_article_ids and label == CO_CAN_CU:
+        label = CAN_KIEM_CHUNG
+    if bogus_refs:  # dau ra hong -> khong bao gio xanh/vang
+        label = CHUA_DU_CAN_CU
 
+    calc_texts = [p.calc_text for p in parts if p.calc_text]
     return {
         "answer": answer,
+        "cited_article_ids": cited_article_ids,
         "citation_path": citation_path,
         "edges_used": edges_used,
         "hallucinated_citations": hallucinated,
@@ -500,4 +882,52 @@ def chat(request: ChatRequest) -> dict:
         "ungrounded_numbers": ungrounded,
         "evidence_label": label,
         "evidence_label_text": LABEL_TEXT[label],
+        "calculation": "\n\n".join(calc_texts) or None,
+        "standalone_question": asked,
     }
+
+
+def _not_found_response(asked: str) -> dict:
+    return {
+        "answer": _NOT_FOUND_ANSWER,
+        "cited_article_ids": [],
+        "citation_path": [],
+        "edges_used": [],
+        "hallucinated_citations": [],
+        "temporal_warnings": [],
+        "ungrounded_numbers": [],
+        "evidence_label": CHUA_DU_CAN_CU,
+        "evidence_label_text": LABEL_TEXT[CHUA_DU_CAN_CU],
+        "standalone_question": asked,
+    }
+
+
+def _analyze_question(asked: str) -> Analysis | None:
+    if not config.DECOMPOSE_ENABLED or not looks_multi_part(asked):
+        return None
+    analysis = analyze(
+        asked,
+        lambda prompt, schema: call_ollama_json(prompt, schema, _OLLAMA_TIMEOUT_SECONDS),
+        config.DECOMPOSE_MAX_PARTS,
+    )
+    return analysis if analysis and analysis.kind != "don" else None
+
+
+@app.post("/chat", dependencies=[Depends(_require_token)])
+def chat(request: ChatRequest) -> dict:
+    """POST /chat (spec.md FR-006, User Story 1): tra loi cau hoi phap luat
+    tieng Viet, kem citation path (danh sach Article da dung + relationship
+    da traverse) de con nguoi kiem chung duoc.
+
+    Cau nhieu y (specs/003 v2, co DECOMPOSE_ENABLED) -> tach y de TRUY HOI
+    them cho tung y, van sinh 1 lan; moi loi o buoc tach -> luong 1 y.
+
+    Khong co entry point nao tim duoc -> tra ve som (HTTP 200, answer giai
+    thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
+    gi de traverse/tra loi tu)."""
+    asked, explain_simply = _condense_question(request.question, request.history)
+    analysis = _analyze_question(asked)
+    part = _answer_part(asked, explain_simply, analysis.parts if analysis else ())
+    if part is None:
+        return _not_found_response(asked)
+    return _finalize([part], part.answer, asked)

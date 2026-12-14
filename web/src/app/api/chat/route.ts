@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 // Proxy server-side: browser goi /api/chat (cung origin, KHONG kem token) ->
-// server them Bearer token (secret o ENV, luat #1/#2) roi goi RAG API tren nk4.
+// server them Bearer token (secret o ENV, luat #1/#2) roi goi RAG API tren may chu.
 // Token KHONG BAO GIO ra browser.
 export async function POST(req: NextRequest) {
   const base = process.env.RAG_API_URL;
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
   } catch (e) {
     const msg = e instanceof Error && e.name === "TimeoutError"
       ? "RAG API quá thời gian chờ (model đang tải?)."
-      : "Không gọi được RAG API (kiểm tra RAG_API_URL / nk4 đang chạy?).";
+      : "Không gọi được RAG API (kiểm tra RAG_API_URL / máy chủ API đang chạy?).";
     return NextResponse.json({ error: msg }, { status: 502 });
   }
 }

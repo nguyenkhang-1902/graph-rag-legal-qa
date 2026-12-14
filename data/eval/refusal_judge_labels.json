@@ -1,0 +1,160 @@
+{
+ "_note": "Nhãn tham chiếu cho câu từ chối 'Chưa tìm thấy ... về <ý>': answered = phần trả lời phía trên ĐÃ trả lời ý đó (từ chối tự mâu thuẫn). Bản nháp do Claude gán 2026-12-13, CHƯA người duyệt. unclear = topic bị cắt/trả lời một phần.",
+ "labels": [
+  {
+   "key": "HT20#6|việc công",
+   "topic": "việc công",
+   "label": "unclear"
+  },
+  {
+   "key": "HT37#5|việc rút lại tiền ký quỹ khi doanh nghiệp đã giải thể",
+   "topic": "việc rút lại tiền ký quỹ khi doanh nghiệp đã giải thể",
+   "label": "not_answered"
+  },
+  {
+   "key": "HT30#4|ai phải chịu phí mở tài khoản và phí chuyển tiền lương trong trường hợp trả lương qua tài khoản ngân hàng do công ty quản lý",
+   "topic": "ai phải chịu phí mở tài khoản và phí chuyển tiền lương trong trường hợp trả lương qua tài khoản ngân hàng do công ty quản lý",
+   "label": "answered"
+  },
+  {
+   "key": "HT57#4|thời gian nghỉ mỗi lần khám thai",
+   "topic": "thời gian nghỉ mỗi lần khám thai",
+   "label": "answered"
+  },
+  {
+   "key": "HT69#4|việc trợ cấp thôi việc và trợ cấp mất việc làm c",
+   "topic": "việc trợ cấp thôi việc và trợ cấp mất việc làm c",
+   "label": "unclear"
+  },
+  {
+   "key": "HT20#2|việc cấp thẻ BHYT miễn phí",
+   "topic": "việc cấp thẻ BHYT miễn phí",
+   "label": "unclear"
+  },
+  {
+   "key": "HT21#3|việc em phải bồi thường gì khác ngoài khoản tiền trên",
+   "topic": "việc em phải bồi thường gì khác ngoài khoản tiền trên",
+   "label": "answered"
+  },
+  {
+   "key": "HT51#2|việc trừ tiền công tác phí, lưu trú kh",
+   "topic": "việc trừ tiền công tác phí, lưu trú kh",
+   "label": "unclear"
+  },
+  {
+   "key": "HT68#1|mức phạt cụ thể cho hành vi mượn thẻ BHYT của người khác",
+   "topic": "mức phạt cụ thể cho hành vi mượn thẻ BHYT của người khác",
+   "label": "not_answered"
+  },
+  {
+   "key": "HT24#8|việc tịch thu hết tiền lời thu được từ việc cho thuê lại lao động chui",
+   "topic": "việc tịch thu hết tiền lời thu được từ việc cho thuê lại lao động chui",
+   "label": "not_answered"
+  },
+  {
+   "key": "HT43#5|quyền ứng cử làm chủ tịch công đoàn cơ sở của người lao động nước ngoài",
+   "topic": "quyền ứng cử làm chủ tịch công đoàn cơ sở của người lao động nước ngoài",
+   "label": "not_answered"
+  },
+  {
+   "key": "HT11#1|việc không ký hợp đồng có ảnh hưởng như thế nào đối với bạn, người lao động",
+   "topic": "việc không ký hợp đồng có ảnh hưởng như thế nào đối với bạn, người lao động",
+   "label": "not_answered"
+  },
+  {
+   "key": "HT17#6|việc phạt tiền khi công ty không trả tiền làm thêm",
+   "topic": "việc phạt tiền khi công ty không trả tiền làm thêm",
+   "label": "not_answered"
+  },
+  {
+   "key": "HT19#2|phí cấp lại thẻ",
+   "topic": "phí cấp lại thẻ",
+   "label": "answered"
+  },
+  {
+   "key": "HT31#5|việc công ty bắt buộc phải tổ chức điều dưỡng phục hồi sức khỏe hằng năm cho công nhân làm việc độc hại mà sức khỏe giảm sút",
+   "topic": "việc công ty bắt buộc phải tổ chức điều dưỡng phục hồi sức khỏe hằng năm cho công nhân làm việc độc hại mà sức khỏe giảm sút",
+   "label": "answered"
+  },
+  {
+   "key": "HT37#5|việc rút lại tiền ký quỹ khi doanh nghiệp giải thể",
+   "topic": "việc rút lại tiền ký quỹ khi doanh nghiệp giải thể",
+   "label": "answered"
+  },
+  {
+   "key": "HT42#2|việc t",
+   "topic": "việc t",
+   "label": "unclear"
+  },
+  {
+   "key": "HT54#3|mức phạt tiền cụ thể nếu vi phạm cả hai điều kiện trên",
+   "topic": "mức phạt tiền cụ thể nếu vi phạm cả hai điều kiện trên",
+   "label": "unclear"
+  },
+  {
+   "key": "HT61#2|mức hưởng 100% trong trường hợp này",
+   "topic": "mức hưởng 100% trong trường hợp này",
+   "label": "unclear"
+  },
+  {
+   "key": "HT31#4|số lần khám sức khỏe cụ thể cho lao động làm nghề nặng nhọc, độc hại như tụi cô",
+   "topic": "số lần khám sức khỏe cụ thể cho lao động làm nghề nặng nhọc, độc hại như tụi cô",
+   "label": "answered"
+  },
+  {
+   "key": "HT48#4|việc phải trả thêm khoản phụ cấp độc hại cho nhân viên y tế làm v",
+   "topic": "việc phải trả thêm khoản phụ cấp độc hại cho nhân viên y tế làm v",
+   "label": "not_answered"
+  },
+  {
+   "key": "HT16#5|số ngày nghỉ phép hằng năm cụ thể cho người lao động làm việc trong hầm lò độc hại",
+   "topic": "số ngày nghỉ phép hằng năm cụ thể cho người lao động làm việc trong hầm lò độc hại",
+   "label": "answered"
+  },
+  {
+   "key": "HT50#4|việc tiền lương của cán bộ công đoàn chuyên trách do quỹ công đoàn hay doanh nghiệp trả",
+   "topic": "việc tiền lương của cán bộ công đoàn chuyên trách do quỹ công đoàn hay doanh nghiệp trả",
+   "label": "answered"
+  },
+  {
+   "key": "HT53#4|việc có hưởng lương khi nghỉ việc riêng để chuẩn bị cho đám cưới không",
+   "topic": "việc có hưởng lương khi nghỉ việc riêng để chuẩn bị cho đám cưới không",
+   "label": "answered"
+  },
+  {
+   "key": "HT62#4|thời gian làm thêm giờ tối đa trong 1 tuần",
+   "topic": "thời gian làm thêm giờ tối đa trong 1 tuần",
+   "label": "unclear"
+  },
+  {
+   "key": "HT65#2|mức trợ cấp mai táng cho người lo mai táng",
+   "topic": "mức trợ cấp mai táng cho người lo mai táng",
+   "label": "answered"
+  },
+  {
+   "key": "HT67#1|mức giảm trừ BHYT cho người thứ hai, thứ ba, thứ tư và từ người thứ năm trở đi trong trường hợp tham gia bảo hiểm y tế theo hình thức hộ gia đình",
+   "topic": "mức giảm trừ BHYT cho người thứ hai, thứ ba, thứ tư và từ người thứ năm trở đi trong trường hợp tham gia bảo hiểm y tế theo hình thức hộ gia đình",
+   "label": "not_answered"
+  },
+  {
+   "key": "HT68#1|việc xử phạt người mượn thẻ của người khác đi khám bệnh",
+   "topic": "việc xử phạt người mượn thẻ của người khác đi khám bệnh",
+   "label": "not_answered"
+  },
+  {
+   "key": "HT45#6|mức thuế suất tính trên tiền lương phát sinh tại Việt Nam của cá nhân không cư trú trong thời gian có tổng cộng 120 ngày và không có nhà thuê hay đăng ký thường trú ở Việt Nam",
+   "topic": "mức thuế suất tính trên tiền lương phát sinh tại Việt Nam của cá nhân không cư trú trong thời gian có tổng cộng 120 ngày và không có nhà thuê hay đăng ký thường trú ở Việt Nam",
+   "label": "answered"
+  },
+  {
+   "key": "HT54#6|việc phải nộp báo cáo riêng cho từng chi nhánh",
+   "topic": "việc phải nộp báo cáo riêng cho từng chi nhánh",
+   "label": "answered"
+  },
+  {
+   "key": "HT67#5|việc làm răng sứ thẩm mỹ",
+   "topic": "việc làm răng sứ thẩm mỹ",
+   "label": "not_answered"
+  }
+ ]
+}

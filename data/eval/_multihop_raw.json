@@ -1,0 +1,345 @@
+{
+  "questions": [
+    {
+      "question": "Chế độ bảo hiểm tai nạn lao động, bệnh nghề nghiệp chỉ áp dụng cho người tham gia bảo hiểm xã hội bắt buộc. Vậy những ai thuộc diện phải tham gia bảo hiểm xã hội bắt buộc?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-2"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: Điều 43 Luật ATVSLĐ giới hạn đối tượng hưởng TNLĐ-BNN là người tham gia BHXH bắt buộc, phải tra Điều 2 Luật BHXH để biết nhóm đó gồm ai.",
+      "label": "dense_hit",
+      "rank_dense": 4,
+      "rank_graph": 4
+    },
+    {
+      "question": "Nghị định 157/2025 về BHXH trong Bộ Quốc phòng, Bộ Công an có nhắc tới 'đối tượng quy định tại điểm đ, điểm e khoản 1 Điều 2 Luật BHXH'. Những điểm đó chỉ nhóm người lao động nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-2"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 157/2025 Điều 2 dẫn chiếu các điểm d, đ, e khoản 1 Điều 2 Luật BHXH mà không ghi lại nội dung, phải mở Điều 2 để biết.",
+      "label": "dense_hit",
+      "rank_dense": 10,
+      "rank_graph": 10
+    },
+    {
+      "question": "Người vừa có thời gian đóng BHXH bắt buộc vừa có thời gian đóng tự nguyện, khi tính lương hưu thì mức bình quân tiền lương/thu nhập làm căn cứ đóng được xác định ra sao?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-72"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 159/2025 Điều 11 quy định chế độ hưu trí cho người vừa BB vừa TN nhưng cách tính mức bình quân nằm ở Điều 72 Luật BHXH.",
+      "label": "dense_hit",
+      "rank_dense": 8,
+      "rank_graph": 8
+    },
+    {
+      "question": "Người có toàn bộ thời gian đóng BHXH theo chế độ tiền lương do Nhà nước quy định thì khi tính lương hưu lấy bình quân tiền lương của giai đoạn nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-72"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 23 tính trợ cấp hằng tháng căn cứ vào mức bình quân, dẫn về công thức gốc tại Điều 72.",
+      "label": "dense_hit",
+      "rank_dense": 2,
+      "rank_graph": 2
+    },
+    {
+      "question": "Người tham gia BHXH tự nguyện được hưởng lương hưu khi đủ tuổi nghỉ hưu. Tuổi nghỉ hưu đó hiện nay được xác định là bao nhiêu?",
+      "gold_article_ids": [
+        "45-2019-qh14_dieu-169"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: Điều 98 Luật BHXH cho hưu tự nguyện khi đủ tuổi 'theo khoản 2 Điều 169 Bộ luật Lao động', phải tra Điều 169 BLLĐ.",
+      "label": "dense_hit",
+      "rank_dense": 5,
+      "rank_graph": 5
+    },
+    {
+      "question": "Tuổi nghỉ hưu của người lao động trong điều kiện lao động bình thường tăng theo lộ trình như thế nào và được quy định ở văn bản nào?",
+      "gold_article_ids": [
+        "45-2019-qh14_dieu-169"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: Điều 64 Luật BHXH đặt điều kiện 'đủ tuổi nghỉ hưu' cho lương hưu, mốc tuổi gốc nằm ở Điều 169 BLLĐ.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Hằng tháng người lao động phải trích đóng BHXH bắt buộc bằng bao nhiêu phần trăm tiền lương làm căn cứ đóng?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-33"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 9 chi tiết hóa mức, phương thức, thời hạn đóng của NLĐ dựa trên khung gốc ở Điều 33 Luật BHXH.",
+      "label": "dense_hit",
+      "rank_dense": 2,
+      "rank_graph": 2
+    },
+    {
+      "question": "Trong trường hợp bình thường, người lao động đóng BHXH bắt buộc theo phương thức và thời hạn nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-33"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 11 về tạm dừng đóng khi bị tạm giam chỉ có nghĩa khi đã biết phương thức/thời hạn đóng thường kỳ ở Điều 33.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Người lao động đóng BHXH bắt buộc khi nghỉ việc cần có tối thiểu bao nhiêu năm đóng và đủ tuổi nghỉ hưu thì được hưởng lương hưu?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-64"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 13 tính mức lương hưu hằng tháng, nhưng điều kiện được hưởng (số năm đóng, tuổi) nằm ở Điều 64 Luật BHXH.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Người vừa có thời gian đóng BHXH tự nguyện vừa có thời gian đóng bắt buộc thì xét điều kiện hưởng lương hưu theo điều nào của Luật BHXH?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-64"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 17 về chế độ hưu trí người vừa TN vừa BB dẫn chiếu điều kiện hưởng lương hưu ở Điều 64.",
+      "label": "dense_hit",
+      "rank_dense": 10,
+      "rank_graph": 10
+    },
+    {
+      "question": "Người sử dụng lao động hằng tháng phải đóng BHXH bắt buộc cho người lao động với tỷ lệ bao nhiêu trên quỹ tiền lương làm căn cứ đóng?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-34"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 88/2020 Điều 11 tính thời gian, tiền lương hưởng TNLĐ-BNN dựa trên tiền lương đóng, mức NSDLĐ phải đóng quy định tại Điều 34.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Khi người đang đóng BHXH qua đời, người lo mai táng được nhận trợ cấp mai táng với điều kiện gì và người mất cần đã đóng BHXH bao lâu?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-85"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 25 giải quyết chế độ tử tuất khi người hưởng trợ cấp chết, điều kiện trợ cấp mai táng gốc ở Điều 85 Luật BHXH.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Thân nhân của người vừa có thời gian đóng BHXH bắt buộc vừa tự nguyện, khi người đó mất có được hưởng trợ cấp mai táng không và điều kiện ra sao?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-85"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 159/2025 Điều 12 quy định chế độ tử tuất người vừa BB vừa TN, trợ cấp mai táng áp theo Điều 85 Luật BHXH.",
+      "label": "dense_hit",
+      "rank_dense": 6,
+      "rank_graph": 6
+    },
+    {
+      "question": "Tiền lương dùng làm căn cứ đóng BHXH bắt buộc với người hưởng lương do Nhà nước quy định được tính dựa trên cơ sở nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-31"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 7 nói tiền lương làm căn cứ đóng 'thực hiện theo khoản 1 Điều 31 Luật BHXH', phải mở Điều 31.",
+      "label": "dense_hit",
+      "rank_dense": 2,
+      "rank_graph": 2
+    },
+    {
+      "question": "Người tham gia BHXH tự nguyện được chọn mức thu nhập làm căn cứ đóng trong giới hạn thấp nhất và cao nhất là bao nhiêu?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-31"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 159/2025 Điều 4 cho thay đổi mức thu nhập làm căn cứ đóng tự nguyện, khung mức thu nhập gốc nằm ở Điều 31.",
+      "label": "dense_hit",
+      "rank_dense": 5,
+      "rank_graph": 5
+    },
+    {
+      "question": "Mỗi năm Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp được trích tối đa bao nhiêu phần trăm nguồn thu để hỗ trợ các hoạt động phòng ngừa, chia sẻ rủi ro?",
+      "gold_article_ids": [
+        "84-2015-qh13_dieu-56"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 88/2020 Điều 32, 33 đặt điều kiện hỗ trợ huấn luyện 'theo khoản/điểm Điều 56 Luật ATVSLĐ', trần 10% nằm ở Điều 56.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Người đã chấm dứt tham gia BHXH bắt buộc muốn rút BHXH một lần thì phải thuộc những trường hợp nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-70"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 14 ghi 'hưởng BHXH một lần thực hiện theo Điều 70 Luật BHXH', các trường hợp được rút nằm ở Điều 70.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Nghị định 158/2025 nói việc hưởng BHXH một lần thực hiện theo Điều 70 Luật BHXH. Điều 70 quy định các trường hợp nào thì người đóng bắt buộc được rút một lần?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-70"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 14 dẫn chiếu trực tiếp Điều 70 nhưng không liệt kê, phải mở Điều 70.",
+      "label": "dense_hit",
+      "rank_dense": 2,
+      "rank_graph": 2
+    },
+    {
+      "question": "Người lao động bị suy giảm khả năng lao động muốn nghỉ hưu sớm thì cần mức suy giảm tối thiểu bao nhiêu và tuổi tối thiểu là bao nhiêu?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-65"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 12 ghi điều kiện hưởng lương hưu 'thực hiện theo Điều 64 và Điều 65', trường hợp suy giảm KNLĐ nằm ở Điều 65.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Khi người đang đóng BHXH bắt buộc chết, thân nhân được hưởng trợ cấp tuất hằng tháng trong những trường hợp nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-86"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 159/2025 Điều 12 về tử tuất người vừa BB vừa TN dẫn tới các trường hợp hưởng trợ cấp tuất hằng tháng ở Điều 86.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Mức trợ cấp tuất hằng tháng cho mỗi thân nhân bằng bao nhiêu phần trăm mức tham chiếu, và nếu thân nhân không có người trực tiếp nuôi dưỡng thì là bao nhiêu?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-87"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 33 giải quyết chế độ tử tuất cho thân nhân, mức trợ cấp tuất hằng tháng cụ thể nằm ở Điều 87.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Doanh nghiệp bị xác định là trốn đóng BHXH bắt buộc thì ngoài việc đóng đủ số tiền trốn đóng còn phải nộp thêm khoản tiền tính theo tỷ lệ bao nhiêu mỗi ngày?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-41"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 31 xác định nguồn kinh phí từ 'số tiền trốn đóng', biện pháp xử lý và mức nộp thêm quy định tại Điều 41.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Khi doanh nghiệp chậm đóng BHXH bắt buộc, ngoài đóng đủ số tiền chậm đóng thì phải nộp thêm bao nhiêu phần trăm mỗi ngày trên số tiền chậm?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-40"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 31 nhắc 'số tiền chậm đóng', biện pháp xử lý hành vi chậm đóng nằm ở Điều 40 (phân biệt với trốn đóng ở Điều 41).",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Đối thoại tại nơi làm việc giữa người sử dụng lao động và người lao động được hiểu là gì và nhằm trao đổi những nội dung nào?",
+      "gold_article_ids": [
+        "45-2019-qh14_dieu-63"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 145/2020 Điều 38 quy định số lượng, thành phần đối thoại 'tại khoản 2 Điều 63 Bộ luật Lao động', khái niệm đối thoại gốc ở Điều 63.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Công dân Việt Nam từ bao nhiêu tuổi và với điều kiện gì thì được hưởng trợ cấp hưu trí xã hội?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-21"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 176/2025 Điều 2 quy định chi tiết đối tượng 'theo Điều 21 Luật BHXH', điều kiện gốc về tuổi và không hưởng lương hưu nằm ở Điều 21.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Người tham gia BHXH tự nguyện không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội thì mốc tuổi hưởng trợ cấp hưu trí xã hội là bao nhiêu?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-21"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 159/2025 Điều 14 nhắc 'chưa đủ tuổi hưởng trợ cấp hưu trí xã hội', mốc tuổi đó xác định tại Điều 21.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Hồ sơ đề nghị hưởng chế độ tử tuất cho thân nhân của người đang tham gia hoặc đang bảo lưu thời gian đóng BHXH gồm những giấy tờ gì?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-90"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 158/2025 Điều 20 giải quyết tử tuất cho người nước ngoài theo thủ tục chung, thành phần hồ sơ gốc nằm ở Điều 90.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Người tham gia BHXH tự nguyện hằng tháng phải đóng bằng bao nhiêu phần trăm mức thu nhập làm căn cứ đóng?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-36"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 159/2025 Điều 5 quy định Nhà nước hỗ trợ một phần tiền đóng, mức đóng gốc hằng tháng (22%) nằm ở Điều 36.",
+      "label": "dense_hit",
+      "rank_dense": 1,
+      "rank_graph": 1
+    },
+    {
+      "question": "Người tham gia BHXH tự nguyện đã đóng trước theo phương thức nhiều tháng hoặc nhiều năm một lần thì các phương thức đóng này được quy định ở đâu?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-36"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 159/2025 Điều 8 hoàn trả một phần tiền đã đóng cho người đóng theo 3/6/12 tháng hoặc nhiều năm, các phương thức này quy định tại Điều 36.",
+      "label": "dense_hit",
+      "rank_dense": 2,
+      "rank_graph": 2
+    },
+    {
+      "question": "Người tham gia BHXH tự nguyện (đối tượng khoản 4 Điều 2) được rút BHXH một lần khi thuộc các trường hợp nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-102"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 159/2025 Điều 9 tính mức hưởng BHXH một lần nhưng liệt kê trường hợp 'tại điểm a, b, đ khoản 1 Điều 102', phải mở Điều 102.",
+      "label": "miss",
+      "rank_dense": null,
+      "rank_graph": null
+    },
+    {
+      "question": "Nghị định 159/2025 tính mức hưởng BHXH một lần cho các trường hợp tại điểm a, b và đ khoản 1 Điều 102. Các điểm đó mô tả những trường hợp nào?",
+      "gold_article_ids": [
+        "41-2024-qh15_dieu-102"
+      ],
+      "loai": "multi_hop",
+      "ghi_chu": "A→B: NĐ 159/2025 Điều 9 dẫn chiếu các điểm cụ thể của Điều 102 mà không ghi lại nội dung, phải tra Điều 102.",
+      "label": "dense_hit",
+      "rank_dense": 3,
+      "rank_graph": 3
+    }
+  ]
+}

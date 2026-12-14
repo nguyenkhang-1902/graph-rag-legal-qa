@@ -1,4 +1,4 @@
-# Next.js standalone -> image nho. Chay trong VM Multipass tren nk4.
+# Next.js standalone -> image nho. Chay trong VM Multipass tren may chu.
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json* ./

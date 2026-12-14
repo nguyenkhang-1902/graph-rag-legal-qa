@@ -1,0 +1,63 @@
+{
+  "_huong_dan": [
+    "Danh mục thay đổi pháp lý — NGUỒN SỰ THẬT ĐỘC LẬP cho eval spec 004 (§7.3) và cho kiểm tra bộ dựng kho (SC-010).",
+    "Lập từ VĂN BẢN CHÍNH THỨC trên vbpl.vn (Điều khoản thi hành, văn bản hợp nhất) — KHÔNG lấy từ đầu ra của bộ tách bản vá/bảng phiên bản của hệ thống.",
+    "Mỗi dòng phải có nguồn kiểm chứng và người duyệt. Dòng chưa duyệt (nguoi_duyet rỗng) không được dùng để soạn hay chấm.",
+    "Ngày theo ISO YYYY-MM-DD. hieu_luc_den = ngày CUỐI CÙNG còn hiệu lực (bao gồm). null = còn hiệu lực.",
+    "Các dòng dưới đây là VÍ DỤ MINH HOẠ định dạng — nội dung phải kiểm lại theo văn bản gốc trước khi dùng."
+  ],
+  "hom_nay": "2026-12-14",
+  "moc_du_lieu_som_nhat": "YYYY-MM-DD",
+  "hieu_luc_van_ban": [
+    {
+      "so_hieu": "58/2014/QH13",
+      "ten": "Luật Bảo hiểm xã hội 2014",
+      "hieu_luc_tu": "2016-01-01",
+      "hieu_luc_den": "2025-06-30",
+      "bi_thay_boi": "41/2024/QH15",
+      "nguon_kiem_chung": "URL vbpl — tab Thuộc tính + Điều khoản thi hành của 41/2024/QH15",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "41/2024/QH15",
+      "ten": "Luật Bảo hiểm xã hội 2024",
+      "hieu_luc_tu": "2025-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ngoai_le_dieu": [
+        {"dieu": 0, "hieu_luc_tu": "YYYY-MM-DD", "ghi_chu": "Điều có hiệu lực sớm/muộn hơn cả văn bản (nếu có) — điền số Điều thật"}
+      ],
+      "nguon_kiem_chung": "URL vbpl — Điều khoản thi hành",
+      "nguoi_duyet": ""
+    }
+  ],
+  "thay_doi": [
+    {
+      "ma": "TD-C01",
+      "chu_de": "Điều kiện về số năm đóng BHXH để hưởng lương hưu",
+      "loai": "thay_toan_bo",
+      "cu": {"so_hieu": "58/2014/QH13", "dieu": 54, "khoan": "1", "hieu_luc_den": "2025-06-30"},
+      "moi": {"so_hieu": "41/2024/QH15", "dieu": 64, "khoan": "1", "hieu_luc_tu": "2025-07-01"},
+      "tom_tat_cu": "phải đóng BHXH đủ 20 năm trở lên",
+      "tom_tat_moi": "chỉ cần đóng BHXH đủ 15 năm trở lên",
+      "dau_hieu_cu": ["20 năm"],
+      "dau_hieu_moi": ["15 năm"],
+      "nguon_kiem_chung": "URL vbpl của cả hai luật",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-C02",
+      "chu_de": "(ví dụ sửa từng khoản) Mức đóng bảo hiểm y tế",
+      "loai": "sua_khoan",
+      "cu": {"so_hieu": "25/2008/QH12", "dieu": 13, "khoan": "1", "hieu_luc_den": "2025-06-30"},
+      "moi": {"so_hieu": "25/2008/QH12", "dieu": 13, "khoan": "1", "hieu_luc_tu": "2025-07-01", "sua_boi": "51/2024/QH15, Điều 1 khoản …"},
+      "tom_tat_cu": "…",
+      "tom_tat_moi": "…",
+      "dau_hieu_cu": ["…"],
+      "dau_hieu_moi": ["…"],
+      "nguon_kiem_chung": "URL vbpl 51/2024/QH15 + văn bản hợp nhất Luật BHYT (nếu có)",
+      "nguoi_duyet": ""
+    }
+  ],
+  "_gia_tri_loai": "thay_toan_bo (cả luật bị thay, số Điều có thể khác) | sua_khoan | bo_sung (khoản/Điều mới) | bai_bo (khoản/Điều hết hiệu lực, không có bản mới)"
+}

@@ -1,0 +1,67 @@
+{
+ "_note": "Câu hỏi NHIỀU Ý kiểu người lao động hỏi thật. Mỗi ý (part) có gold riêng: ý được coi là ĐÃ TRẢ LỜI khi câu trả lời trích ít nhất 1 gold của ý đó. `check` = regex phải xuất hiện trong nội dung ít nhất 1 gold (đã đối chiếu 2026-12-11 qua embedder.get_texts). `uncertain` = gold cần người duyệt.",
+ "questions": [
+  {"q": "Công ty cho em nghỉ việc ngang không báo trước thì công ty có phải bồi thường gì cho em không, và em có được nhận trợ cấp thất nghiệp không?",
+   "parts": [
+    {"y": "bồi thường khi công ty chấm dứt trái luật", "gold": ["45-2019-qh14_dieu-41"], "check": "trái pháp luật"},
+    {"y": "điều kiện hưởng trợ cấp thất nghiệp", "gold": ["74-2025-qh15_dieu-38"], "check": "12 tháng"}]},
+  {"q": "Vợ em sắp sinh, em là chồng thì được nghỉ mấy ngày có hưởng bảo hiểm, còn vợ em được nghỉ thai sản bao lâu?",
+   "parts": [
+    {"y": "chồng nghỉ khi vợ sinh", "gold": ["41-2024-qh15_dieu-53"], "check": "vợ sinh con"},
+    {"y": "vợ nghỉ thai sản bao lâu", "gold": ["41-2024-qh15_dieu-53", "45-2019-qh14_dieu-139"], "check": "06 tháng"}]},
+  {"q": "Làm thêm giờ ngày thường với ngày lễ thì được trả lương thế nào, và một tháng được làm thêm tối đa bao nhiêu giờ?",
+   "parts": [
+    {"y": "tiền lương làm thêm giờ", "gold": ["45-2019-qh14_dieu-98"], "check": "150%"},
+    {"y": "giới hạn giờ làm thêm", "gold": ["45-2019-qh14_dieu-107"], "check": "40 giờ"}]},
+  {"q": "Thử việc tối đa được mấy tháng, lương thử việc ít nhất bao nhiêu, và trong thời gian thử việc có phải đóng bảo hiểm xã hội không?",
+   "parts": [
+    {"y": "thời gian thử việc", "gold": ["45-2019-qh14_dieu-25"], "check": "180 ngày"},
+    {"y": "lương thử việc", "gold": ["45-2019-qh14_dieu-26"], "check": "85%"},
+    {"y": "đóng BHXH khi thử việc", "gold": ["41-2024-qh15_dieu-2"], "check": "hợp đồng lao động", "uncertain": "Điều 2 chỉ nói HĐLĐ từ 01 tháng; hợp đồng thử việc riêng không thuộc diện — không có điều nào nói thẳng về thử việc"}]},
+  {"q": "Nghỉ việc rồi em rút bảo hiểm xã hội một lần được không, còn nếu để lại thì bao nhiêu tuổi mới được lương hưu?",
+   "parts": [
+    {"y": "BHXH một lần", "gold": ["41-2024-qh15_dieu-70"], "check": "một lần"},
+    {"y": "tuổi hưởng lương hưu", "gold": ["41-2024-qh15_dieu-64", "45-2019-qh14_dieu-169"], "check": "tuổi"}]},
+  {"q": "Bị tai nạn trên đường đi làm có được tính là tai nạn lao động không, và công ty phải chi trả những khoản gì cho em?",
+   "parts": [
+    {"y": "tai nạn trên đường đi làm", "gold": ["84-2015-qh13_dieu-45"], "check": "nơi ở đến nơi làm việc"},
+    {"y": "trách nhiệm công ty", "gold": ["84-2015-qh13_dieu-38"], "check": "[Tt]hanh toán"}]},
+  {"q": "Công ty nợ lương em 2 tháng thì em có được nghỉ ngay không cần báo trước không, và sau khi nghỉ thì công ty phải trả hết tiền cho em trong bao lâu?",
+   "parts": [
+    {"y": "nghỉ không cần báo trước khi bị nợ lương", "gold": ["45-2019-qh14_dieu-35"], "check": "không cần báo trước"},
+    {"y": "thời hạn thanh toán khi nghỉ", "gold": ["45-2019-qh14_dieu-48"], "check": "14 ngày"}]},
+  {"q": "Một năm em được nghỉ phép bao nhiêu ngày, nghỉ Tết được mấy ngày, và phép không dùng hết thì có được trả tiền không?",
+   "parts": [
+    {"y": "số ngày phép năm", "gold": ["45-2019-qh14_dieu-113"], "check": "12 ngày"},
+    {"y": "nghỉ Tết", "gold": ["45-2019-qh14_dieu-112"], "check": "Tết Âm lịch"},
+    {"y": "tiền phép chưa nghỉ", "gold": ["45-2019-qh14_dieu-113"], "check": "chưa nghỉ"}]},
+  {"q": "Con em 3 tuổi bị ốm, em nghỉ chăm con có được bảo hiểm trả tiền không, mỗi năm được nghỉ tối đa bao nhiêu ngày và được bao nhiêu tiền?",
+   "parts": [
+    {"y": "số ngày nghỉ chăm con ốm", "gold": ["41-2024-qh15_dieu-44"], "check": "20 ngày"},
+    {"y": "mức trợ cấp", "gold": ["41-2024-qh15_dieu-45"], "check": "75%"}]},
+  {"q": "Công ty không đóng bảo hiểm xã hội cho em thì công ty bị phạt thế nào, và em khiếu nại ở đâu?",
+   "parts": [
+    {"y": "chế tài khi không đóng BHXH", "gold": ["12-2022-nd-cp_dieu-39", "41-2024-qh15_dieu-41", "41-2024-qh15_dieu-39"], "check": "[Pp]hạt tiền|trốn đóng"},
+    {"y": "khiếu nại về BHXH", "gold": ["41-2024-qh15_dieu-128", "41-2024-qh15_dieu-130"], "check": "khiếu nại"}]},
+  {"q": "Lương tối thiểu vùng hiện nay là bao nhiêu, và nếu công ty trả thấp hơn thì bị xử lý thế nào?",
+   "parts": [
+    {"y": "mức lương tối thiểu vùng", "gold": ["293-2025-nd-cp_dieu-3"], "check": "đồng/tháng"},
+    {"y": "phạt trả thấp hơn lương tối thiểu", "gold": ["12-2022-nd-cp_dieu-17"], "check": "thấp hơn mức lương tối thiểu"}]},
+  {"q": "Em đang mang thai thì công ty có được cho em thôi việc không, và em có phải làm ca đêm hay đi công tác xa không?",
+   "parts": [
+    {"y": "cấm sa thải khi mang thai", "gold": ["45-2019-qh14_dieu-137"], "check": "mang thai"},
+    {"y": "làm đêm, công tác xa khi mang thai", "gold": ["45-2019-qh14_dieu-137"], "check": "ban đêm"}]},
+  {"q": "Em đang hưởng trợ cấp thất nghiệp mà tìm được việc mới thì có bị dừng trợ cấp không, và em có được hỗ trợ học nghề không?",
+   "parts": [
+    {"y": "chấm dứt hưởng khi có việc làm", "gold": ["74-2025-qh15_dieu-41"], "check": "việc làm"},
+    {"y": "hỗ trợ đào tạo nghề", "gold": ["74-2025-qh15_dieu-37"], "check": "đào tạo"}]},
+  {"q": "Đi khám bệnh có thẻ bảo hiểm y tế thì được chi trả bao nhiêu phần trăm, và mỗi tháng em phải đóng bảo hiểm y tế bao nhiêu?",
+   "parts": [
+    {"y": "mức hưởng BHYT", "gold": ["25-2008-qh12_dieu-22"], "check": "80%"},
+    {"y": "mức đóng BHYT", "gold": ["51-2024-qh15_dieu-1", "25-2008-qh12_dieu-13"], "check": "Mức đóng và trách nhiệm đóng"}]},
+  {"q": "Em ký hợp đồng 2 tháng thì có phải đóng bảo hiểm xã hội không, và hợp đồng có thời hạn thì được ký tối đa bao lâu, ký được mấy lần?",
+   "parts": [
+    {"y": "HĐ 2 tháng có đóng BHXH", "gold": ["41-2024-qh15_dieu-2"], "check": "01 tháng"},
+    {"y": "thời hạn và số lần ký HĐ xác định thời hạn", "gold": ["45-2019-qh14_dieu-20"], "check": "36 tháng"}]}
+ ]
+}
