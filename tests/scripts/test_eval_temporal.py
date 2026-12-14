@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.eval_temporal import aggregate, score
+from scripts.eval_temporal import aggregate, score, split_warning
 
 CAT = {
     "hom_nay": "2026-12-14",
@@ -12,6 +12,16 @@ CAT = {
         "ma": "TD-01", "loai": "thay_toan_bo",
         "cu": {"so_hieu": "58/2014/QH13", "dieu": 54, "hieu_luc_den": "2025-06-30"},
         "moi": {"so_hieu": "41/2024/QH15", "dieu": 64, "hieu_luc_tu": "2025-07-01"},
+    }, {
+        "ma": "G-01", "loai": "thay_toan_bo", "sap_hieu_luc": True,
+        "cu": {"so_hieu": "41/2024/QH15", "dieu": 10, "hieu_luc_den": "2027-02-28", "dieu_phu": [{"dieu": 11, "khoan": None}]},
+        "moi": {"so_hieu": "41/2024/QH15", "dieu": 12, "hieu_luc_tu": "2027-03-01", "sua_boi": "53/2026/QH16, Điều 1 khoản 3"},
+    }, {
+        "ma": "G-03", "loai": "thay_toan_bo",
+        "cu": {"so_hieu": "58/2014/QH13", "dieu": 56, "hieu_luc_den": "2025-06-30"},
+        "moi": {"so_hieu": "41/2024/QH15", "dieu": 141, "hieu_luc_tu": "2025-07-01", "hieu_luc_den": "2027-02-28"},
+        "phien_ban_ke_tiep": {"so_hieu": "41/2024/QH15", "dieu": 141, "hieu_luc_tu": "2027-03-01",
+                              "sua_boi": "54/2027/QH16, Điều 2", "dau_hieu": ["mốc kế tiếp"]},
     }],
 }
 NEW, OLD = "41-2024-qh15_dieu-64", "58-2014-qh13_dieu-54"
@@ -158,3 +168,81 @@ def test_empty_sha_file_refuses(tmp_path):
     (tmp_path / "temporal_test.sha256").write_text("  \n")
     with pytest.raises(SystemExit):
         load_items("test", tmp_path)
+
+
+WARN = "⚠️ Lưu ý: Quy định này sẽ được sửa đổi theo 53/2026/QH16 từ ngày 01/03/2027; theo quy định mới: «gamma»."
+
+
+def gitem(**kw):
+    base = item(id="G1", nhom="G1", ma_thay_doi="G-01", ngay_ap_dung_dung="hom_nay", dau_hieu_sai=[],
+                dau_hieu_dung=["cũ"], dau_hieu_luu_y=["gamma"], ky_vong={"canh_bao_sap_hieu_luc": True},
+                gold_dieu=[{"so_hieu": "41/2024/QH15", "dieu": 10}])
+    return {**base, **kw}
+
+
+def gresp(answer, notes=("n",), cited=("41-2024-qh15_dieu-10",), **kw):
+    return resp(list(cited), answer=answer, ngay="2026-12-14", canh_bao_sap_hieu_luc=list(notes), **kw)
+
+
+def test_split_warning():
+    assert split_warning(f"Phần chính cũ.\n\n{WARN}\nDòng 2") == ("Phần chính cũ.", f"{WARN}\nDòng 2")
+    assert split_warning("Không có khối.") == ("Không có khối.", "")
+    assert split_warning("Nói về ⚠️ Lưu ý giữa dòng") == ("Nói về ⚠️ Lưu ý giữa dòng", "")
+
+
+def test_group_g_ok():
+    r = score(gitem(), gresp(f"Nội dung cũ.\n\n{WARN}"), CAT)
+    assert (r["g_sai_ngoai_luu_y"], r["g_luu_y_du"], r["sai_trich"]) == (0, True, 0)
+
+
+def test_group_g_marker_in_main_is_wrong_time_but_in_block_is_fine():
+    assert score(gitem(), gresp(f"Giờ là gamma.\n\n{WARN}"), CAT)["g_sai_ngoai_luu_y"] == 1
+    assert score(gitem(), gresp(f"Nội dung cũ.\n\n{WARN}"), CAT)["g_sai_ngoai_luu_y"] == 0
+
+
+def test_group_g_missing_note():
+    assert score(gitem(), gresp(f"Cũ.\n\n{WARN}", notes=()), CAT)["g_luu_y_du"] is False  # list rỗng
+    assert score(gitem(), gresp("Cũ."), CAT)["g_luu_y_du"] is False  # không có khối
+    no_law = "⚠️ Lưu ý: sẽ đổi từ ngày 01/03/2027."
+    assert score(gitem(), gresp(f"Cũ.\n\n{no_law}"), CAT)["g_luu_y_du"] is False
+    no_date = "⚠️ Lưu ý: sẽ đổi theo 53/2026/QH16."
+    assert score(gitem(), gresp(f"Cũ.\n\n{no_date}"), CAT)["g_luu_y_du"] is False
+
+
+def test_group_g_next_version_row_uses_phien_ban_ke_tiep():
+    it = gitem(ma_thay_doi="G-03", dau_hieu_luu_y=["mốc kế tiếp"], gold_dieu=[{"so_hieu": "41/2024/QH15", "dieu": 141}])
+    cited = ("41-2024-qh15_dieu-141",)
+    good = "⚠️ Lưu ý: sửa theo 54/2027/QH16 từ ngày 01/03/2027."
+    assert score(it, gresp(f"Cũ.\n\n{good}", cited=cited), CAT)["g_luu_y_du"] is True
+    assert score(it, gresp(f"Cũ.\n\n{WARN}", cited=cited), CAT)["g_luu_y_du"] is False
+
+
+def test_non_g_rows_have_no_g_metrics():
+    r = score(item(), resp([NEW]), CAT)
+    assert (r["g_sai_ngoai_luu_y"], r["g_luu_y_du"]) == (0, None)
+
+
+def test_citation_inside_warning_block_not_counted_in_sc001():
+    block = "⚠️ Lưu ý: theo 53/2026/QH16 từ ngày 01/03/2027, Điều 12 Luật 41/2024/QH15 thay đổi."
+    cited = ("41-2024-qh15_dieu-10", "41-2024-qh15_dieu-12")
+    r = score(gitem(), gresp(f"Cũ.\n\n{block}", cited=cited), CAT)
+    assert (r["n_trich_dan"], r["sai_trich"]) == (1, 0)
+    r = score(gitem(), gresp(f"Cũ, xem Điều 12 Luật 41/2024/QH15.\n\n{WARN}", cited=cited), CAT)
+    assert (r["n_trich_dan"], r["sai_trich"]) == (2, 1)  # nằm ở phần chính thì vẫn tính
+
+
+def test_aggregate_sc012():
+    rows = [score(gitem(), gresp(f"Cũ.\n\n{WARN}"), CAT),
+            score(gitem(id="G2"), gresp(f"Giờ gamma.\n\n{WARN}", notes=()), CAT),
+            score(item(), resp([NEW]), CAT)]
+    t = aggregate(rows)["tong"]
+    assert (t["g_sai_ngoai_luu_y"], t["g_luu_y_du"]) == (1, 50.0)
+    assert aggregate([rows[2]])["tong"]["g_luu_y_du"] is None
+
+
+def test_sc004_counts_dieu_phu_of_applicable_side():
+    it = item(ma_thay_doi="G-01", nhom="B", gold_dieu=[{"so_hieu": "41/2024/QH15", "dieu": 10}])
+    both = score(it, resp(["41-2024-qh15_dieu-10", "41-2024-qh15_dieu-11"], ngay="2026-01-10"), CAT)
+    only_main = score(it, resp(["41-2024-qh15_dieu-10"], ngay="2026-01-10"), CAT)
+    assert (both["gold_hit"], both["gold_total"]) == (2, 2)
+    assert (only_main["gold_hit"], only_main["gold_total"]) == (1, 2)

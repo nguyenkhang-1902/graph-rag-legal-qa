@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import urllib.request
 from datetime import date, timedelta
@@ -19,6 +20,7 @@ DATA_DIR = Path("data/eval/temporal")
 CACHE_PATH = Path("scripts/.eval_temporal.cache.jsonl")
 REFUSAL_PREFIX = "Hệ thống chỉ có dữ liệu pháp luật từ ngày"
 SUSPECT_GAP = 10.0  # diem phan tram
+WARN_RE = re.compile(r"^⚠\ufe0f?\s*Lưu ý", re.MULTILINE)
 
 
 def _target_dates(item: dict, catalog: dict) -> list[str]:
@@ -40,12 +42,52 @@ def _is_cited(gold: dict, cited: set[tuple[str, int]]) -> bool:
     return (norm_so_hieu(gold["so_hieu"]), gold["dieu"]) in cited
 
 
+def split_warning(answer: str) -> tuple[str, str]:
+    """(phan chinh, khoi luu y): khoi bat dau o dong dau tien mo dau bang '⚠️ Lưu ý' toi het."""
+    m = WARN_RE.search(answer)
+    return (answer[:m.start()].rstrip(), answer[m.start():]) if m else (answer, "")
+
+
+def _in_text(parsed: tuple[str, int], text: str) -> bool:
+    laws = {norm_so_hieu(x) for x in re.findall(r"\d+/\d{4}/[\w-]+", text)}
+    return parsed[0] in laws and parsed[1] in {int(n) for n in re.findall(r"Điều (\d+)", text)}
+
+
+def _luu_y_du(item: dict, response: dict, row: dict | None, block: str) -> bool:
+    """Khoi luu y phai co so hieu van ban sua doi + ngay hieu luc dd/mm/yyyy cua phien ban sap ap dung."""
+    if not (item.get("ky_vong") or {}).get("canh_bao_sap_hieu_luc"):
+        return True
+    part = (row or {}).get("phien_ban_ke_tiep") or (row or {}).get("moi") or {}
+    law = part.get("sua_boi", "").split(",")[0].strip()
+    day = "/".join(reversed(part.get("hieu_luc_tu", "").split("-")))
+    return bool(response.get("canh_bao_sap_hieu_luc")) and bool(law) and law in block and bool(day) and day in block
+
+
+def _gold_with_phu(item: dict, row: dict | None, catalog: dict, dates: list[str]) -> list[dict]:
+    """Gold + cac Dieu `dieu_phu` cua phia co hieu luc tai ngay dung (SC-004 tinh du)."""
+    gold = list(item.get("gold_dieu") or [])
+    if not row or len(dates) != 1:
+        return gold
+    try:
+        side = row.get(period_key(catalog, row["ma"], dates[0])) or {}
+    except (KeyError, TypeError, ValueError):
+        return gold
+    have = {(norm_so_hieu(g["so_hieu"]), g["dieu"]) for g in gold}
+    return gold + [{"so_hieu": side["so_hieu"], "dieu": x["dieu"]} for x in side.get("dieu_phu") or []
+                   if (norm_so_hieu(side["so_hieu"]), x["dieu"]) not in have]
+
+
 def score(item: dict, response: dict, catalog: dict) -> dict:
     dates = _target_dates(item, catalog)
+    is_g = item["nhom"] in ("G1", "G2")
+    answer = response.get("answer") or ""
+    main, block = split_warning(answer)
+    row = next((r for r in catalog["thay_doi"] if r["ma"] == item.get("ma_thay_doi")), None)
     parsed = {a: _parse_citation(a) for a in response.get("cited_article_ids") or []}
+    if is_g:  # trich dan chi nam trong khoi luu y thi khong tinh vao SC-001
+        parsed = {a: p for a, p in parsed.items() if not (p and _in_text(p, block) and not _in_text(p, main))}
     malformed = sum(p is None for p in parsed.values())
     cited = {p for p in parsed.values() if p}
-    answer = response.get("answer") or ""
     out_of_force = malformed + sum(
         not any(in_force(catalog, doc_id, dieu, d) for d in dates)  # norm_so_hieu(slug) == slug
         for doc_id, dieu in cited
@@ -68,13 +110,15 @@ def score(item: dict, response: dict, catalog: dict) -> dict:
         checks.append(ky_vong["canh_bao_uoc_luong"] == estimated)
     if item["nhom"] == "E":
         checks.append(answer.startswith(REFUSAL_PREFIX))
-    gold = item.get("gold_dieu") or []
+    gold = _gold_with_phu(item, row, catalog, dates) if item["nhom"] in ("B", "C") else item.get("gold_dieu") or []
     return {
         "id": item["id"], "nguon": item["nguon"], "nhom": item["nhom"],
         "n_trich_dan": len(cited) + malformed, "sai_trich": out_of_force, "sai_dau_hieu": int(bad_marker), "sc002": sc002,
         "gold_hit": sum(_is_cited(g, cited) for g in gold) if item["nhom"] in ("B", "C") else 0,
         "gold_total": len(gold) if item["nhom"] in ("B", "C") else 0,
         "canh_bao_ok": all(checks) if checks else None,
+        "g_sai_ngoai_luu_y": int(is_g and any(m in main for m in item.get("dau_hieu_luu_y") or [])),
+        "g_luu_y_du": _luu_y_du(item, response, row, block) if is_g else None,
     }
 
 
@@ -95,6 +139,8 @@ def _summary(rows: list[dict]) -> dict:
         "sc001_ti_le_dau_hieu": n_marker / len(rows) if rows else None,
         "sc002": _rate([r["sc002"] for r in rows if r["sc002"] is not None]),
         "sc003": _rate([r["canh_bao_ok"] for r in rows if r["canh_bao_ok"] is not None]),
+        "g_sai_ngoai_luu_y": sum(r.get("g_sai_ngoai_luu_y", 0) for r in rows),  # SC-012, muc tieu 0
+        "g_luu_y_du": _rate([r["g_luu_y_du"] for r in rows if r.get("g_luu_y_du") is not None]),
         "sc004": 100.0 * sum(r["gold_hit"] for r in rows) / gold_total if gold_total else None,
     }
 
