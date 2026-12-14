@@ -1,6 +1,6 @@
 # Feature Specification v2: Tách ý để TRUY HỒI, sinh 1 lần (multi-query retrieval)
 
-**Branch**: `feat/generation-answer-quality` | **Created**: 2026-12-14 | **Status**: 🚧 Draft (đã duyệt hướng)
+**Branch**: `feat/generation-answer-quality` | **Created**: 2026-12-14 | **Status**: ❌ Đã đo — không đạt, giữ cờ tắt (xem research.md §6)
 **Thay thế**: cách "trả lời riêng từng ý" của spec 003 v1 — A/B cho thấy kém hơn luồng thường (xem `research.md` §2).
 
 ## 💡 Ý tưởng
