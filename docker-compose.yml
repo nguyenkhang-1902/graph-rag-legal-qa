@@ -36,6 +36,21 @@ services:
       # thất bại trên một số môi trường Docker.
       - "host.docker.internal:host-gateway"
 
+  # Kho v2 cô lập cho build temporal (spec 004). Chỉ chạy khi bật profile v2:
+  # docker compose --profile v2 up -d neo4j-v2
+  neo4j-v2:
+    image: neo4j:5
+    container_name: graph-rag-legal-qa-neo4j-v2
+    profiles: ["v2"]
+    ports: ["7475:7474", "7688:7687"]
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-changeme}
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512m
+    volumes:
+      - neo4j_v2_data:/data
+
 volumes:
   neo4j_data:
   neo4j_logs:
+  neo4j_v2_data:
