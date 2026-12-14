@@ -61,3 +61,64 @@ def test_insert_article_repeal_and_phrase():
 def test_unknown_instruction_is_reported_not_dropped():
     r = parse_amendment_article('1. Điều chỉnh tên Chương III như sau:\n"Chương III. Tên mới"\n', **KW)
     assert r.patches == [] and r.unparsed == ["Điều chỉnh tên Chương III như sau:"]
+
+
+import re
+from pathlib import Path
+
+FIXTURE = Path(__file__).parent.parent / "fixtures" / "bhxh" / "luat-51-2024-dieu-1.txt"
+INSTR = re.compile(r"^(?:\d+\.|[a-zđ]\))\s+(?:Sửa đổi|Bổ sung|Bãi bỏ|Thay)")
+
+
+def test_real_51_2024_dieu_1_accounts_for_every_instruction():
+    text = FIXTURE.read_text(encoding="utf-8")
+    lines = [l for l in text.split("\n") if INSTR.match(l)]
+    assert len(lines) == 48
+    r = parse_amendment_article(text, **KW)
+    assert all(INSTR.match(u) or INSTR.match("1. " + u) for u in r.unparsed)
+    assert all(p.so_dieu is not None for p in r.patches)
+    dieus = {p.so_dieu for p in r.patches}
+    assert {"12", "13", "14", "22", "48a", "48b"} <= dieus
+    # every top-level header naming an Điều is either unparsed or yields a patch for that Điều
+    for l in lines:
+        h = re.sub(r"^(?:\d+\.|[a-zđ]\))\s+", "", l).strip()
+        if h in r.unparsed:
+            continue
+        m = re.search(r"Điều (\d+[a-z]?)", h)
+        if m and "cụm từ" not in h and "vào sau" not in h:
+            assert m.group(1) in dieus, l
+    assert r.unparsed == [] and len(r.patches) == 75 and max(len(p.new_text) for p in r.patches) < 9000
+
+
+def test_multi_target_clause_header_splits_body():
+    text = '1. Sửa đổi, bổ sung khoản 3 và khoản 4 Điều 6 như sau:\n"3. A.\n4. B."\n'
+    r = parse_amendment_article(text, **KW)
+    assert [(p.action, p.so_dieu, p.so_khoan, p.new_text) for p in r.patches] == [
+        ("replace_clause", "6", "3", "3. A."), ("replace_clause", "6", "4", "4. B.")]
+
+
+def test_multi_target_unsplittable_goes_to_unparsed():
+    text = '1. Sửa đổi, bổ sung khoản 3 và khoản 4 Điều 6 như sau:\n"3. Chỉ một khoản."\n'
+    r = parse_amendment_article(text, **KW)
+    assert r.patches == [] and len(r.unparsed) == 1
+
+
+def test_phrase_container_parses_sub_items():
+    text = ('1. Thay thế cụm từ tại một số điểm, khoản sau đây:\n'
+            'a) Thay thế cụm từ "X" bằng cụm từ "Y" tại khoản 1 Điều 5;\n'
+            'b) Thay thế cụm từ "P" bằng cụm từ "Q" tại Điều 7.')
+    r = parse_amendment_article(text, **KW)
+    assert r.unparsed == []
+    assert [(p.action, p.so_dieu, p.so_khoan, p.old_phrase, p.new_text) for p in r.patches] == [
+        ("replace_phrase", "5", "1", "X", "Y"), ("replace_phrase", "7", None, "P", "Q")]
+
+
+def test_header_without_article_goes_to_unparsed():
+    r = parse_amendment_article('1. Sửa đổi, bổ sung khoản 2 như sau:\n"2. A."\n', **KW)
+    assert r.patches == [] and r.unparsed == ["Sửa đổi, bổ sung khoản 2 như sau:"]
+
+
+def test_stray_instruction_line_is_never_silently_dropped():
+    text = '1. Sửa đổi, bổ sung Điều 5 như sau:\n"Điều 5. A\na) Bổ sung gì đó\nHết."\n'
+    r = parse_amendment_article(text, **KW)
+    assert [p.so_dieu for p in r.patches] == ["5"] and r.unparsed == ["Bổ sung gì đó"]
