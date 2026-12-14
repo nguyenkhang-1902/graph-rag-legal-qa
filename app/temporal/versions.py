@@ -203,6 +203,10 @@ def build_versions(snapshots, spans, patches, article_start=None):
                     errors.append(f"ban va tro toi diem khong ton tai: {aid} khoan {p.so_khoan} diem {p.diem}"
                                   f" ({p.source_article_id})")
                     continue
+                if p.action == "insert_point" and re.search(rf"^{p.diem}\)\s", nxt.clauses[p.so_khoan], re.M):
+                    errors.append(f"ban va bo sung diem da ton tai: {aid} khoan {p.so_khoan} diem {p.diem}"
+                                  f" ({p.source_article_id})")
+                    continue
                 if p.action == "insert_clause" and p.so_khoan in nxt.clauses:
                     errors.append(f"ban va bo sung khoan da ton tai: {aid} khoan {p.so_khoan} ({p.source_article_id})")
                     continue

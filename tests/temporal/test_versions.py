@@ -186,3 +186,11 @@ def test_point_patch_on_missing_point_is_error_not_silent():
         patch("replace_clause", so_khoan="1", new_text="1. Gồm:\na) Một mới;\nb) Hai."),
         patch("repeal_point", so_khoan="1", diem="c")])
     assert errors == ["ban va tro toi diem khong ton tai: 25-2008-qh12_dieu-3 khoan 1 diem c (51-2024-qh15_dieu-1)"]
+
+
+def test_insert_point_over_existing_point_is_error_not_silent():
+    s = snap(clauses={"1": "Gồm:\na) Một;\nb) Hai."})
+    versions, errors = build_versions({"a": s}, SPANS, [
+        patch("insert_point", so_khoan="1", diem="b", after="a", new_text="b) Ghi đè.")])
+    assert errors == ["ban va bo sung diem da ton tai: 25-2008-qh12_dieu-3 khoan 1 diem b (51-2024-qh15_dieu-1)"]
+    assert [(v.tu, v.den) for v in versions] == [(20090701, OPEN_END)]

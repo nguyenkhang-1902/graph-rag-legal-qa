@@ -18,6 +18,7 @@ _SEG_RE = re.compile(r"^(Bãi bỏ|Bỏ|Sửa đổi, bổ sung|Sửa đổi|B�
 _QUOTED_RE = re.compile(r'["“](.*)', re.S)
 _CLOSE_RE = re.compile(r'["”]\s*[.;,]*\s*$')
 _LABEL = {"k": r"{v}\.\s", "d": r"{v}\)\s", "a": r"Điều {v}\.", "h": r"Điều {v}\."}
+_SIBLING = {"k": r"\d+[a-z]?\.\s", "d": r"[a-zđ]\)\s", "a": r"Điều \S+\.", "h": r"Điều \S+\."}
 _REPEAL = {"d": "repeal_point", "k": "repeal_clause", "a": "repeal_article"}
 _REPLACE = {"d": "replace_point", "k": "replace_clause", "a": "replace_article", "h": "replace_heading"}
 _INSERT = {"d": "insert_point", "k": "insert_clause", "a": "insert_article"}
@@ -68,22 +69,29 @@ def _split_body(quoted: str | None, labels: list[tuple], renumbered: bool = Fals
     if quoted is None:
         return None
     if len(labels) == 1:
-        return [quoted]
+        return None if _has_extra(quoted.split("\n"), labels[0][0]) else [quoted]
     for strict in (True, False) if renumbered else (True,):
         chunks: list[list[str]] = []
         for line in quoted.split("\n"):
             if len(chunks) < len(labels):
                 kind, val = labels[len(chunks)]
-                v = re.escape(val) if strict or kind != "d" else "[a-zđ]"
+                # chu diem chi duoc noi long khi khong the nam trong than mot khoan/Dieu dung truoc
+                loose = not strict and kind == "d" and (not chunks or labels[len(chunks) - 1][0] == "d")
+                v = "[a-zđ]" if loose else re.escape(val)
                 if re.match("^" + _LABEL[kind].format(v=v), line.lstrip('“"')):
                     chunks.append([])
             if chunks:
                 chunks[-1].append(line)
             elif line.strip():
                 break  # noi dung truoc dich dau tien -> khong chia duoc
-        if len(chunks) == len(labels):
+        if len(chunks) == len(labels) and not _has_extra(chunks[-1], labels[-1][0]):
             return [_unquote("\n".join(c)) for c in chunks]
     return None
+
+
+def _has_extra(chunk: list[str], kind: str) -> bool:
+    """Them mot dich cung cap sau dich cuoi (vd '5.' sau khoan 4) -> nguon co nhieu dich hon tieu de."""
+    return any(re.match(_SIBLING[kind], line.lstrip('“"')) for line in chunk[1:])
 
 
 def _phrase(m: re.Match, ctx: str | None) -> list[dict] | None:

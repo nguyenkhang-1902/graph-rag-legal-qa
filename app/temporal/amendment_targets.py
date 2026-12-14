@@ -11,7 +11,8 @@ _KW = {"điểm": "d", "khoản": "k", "điều": "a"}
 _NUM = re.compile(r"^\d+[a-z]?$")
 _ID = {"d": re.compile(r"^[a-zđ]$"), "k": _NUM, "a": _NUM, "h": _NUM}
 _FILLER = {"và", "các"}
-_DOC_REF = re.compile(r"\s+của\s+.*$")
+# "... của Luật X" cuoi cau; neu sau "của" con dich ("... và khoản 3 Điều 4") thi giu lai -> tu la -> None
+_DOC_REF = re.compile(r"\s+của\s+(?!.*(?:[Đđ]iều|khoản|điểm)\s+(?:\d|[a-zđ]\b)).*$")
 
 
 @dataclass

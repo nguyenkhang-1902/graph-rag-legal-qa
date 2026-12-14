@@ -143,3 +143,30 @@ def test_target_count_guard_never_returns_fewer_patches():
 def test_bo_verb_is_an_instruction():
     r = parse_amendment_article("1. Bỏ khoản 2 Điều 4.", source_article_id="x", target_doc_id="t", effective=1)
     assert [(p.action, p.so_dieu, p.so_khoan) for p in r.patches] == [("repeal_clause", "4", "2")]
+
+
+# --- T010b fix round 1 ---
+KW1 = {"source_article_id": "x_dieu-1", "target_doc_id": "t", "effective": 1}
+
+
+def test_doc_reference_does_not_swallow_later_targets():
+    from app.temporal.amendment_targets import parse_targets
+    assert parse_targets("khoản 1 Điều 2 của Luật này và khoản 3 Điều 4") is None
+    r = parse_amendment_article("1. Bãi bỏ khoản 1 Điều 2 của Luật này và khoản 3 Điều 4.", **KW1)
+    assert r.patches == [] and r.unparsed == ["Bãi bỏ khoản 1 Điều 2 của Luật này và khoản 3 Điều 4."]
+    ok = parse_amendment_article("1. Bãi bỏ khoản 2 Điều 17 của Luật Người cao tuổi số 39/2009/QH12.", **KW1)
+    assert [(p.so_dieu, p.so_khoan) for p in ok.patches] == [("17", "2")]
+
+
+def test_point_letter_relaxation_never_reaches_into_a_clause_body():
+    header = ("Sửa đổi, bổ sung khoản 1; bãi bỏ điểm b khoản 2; sửa đổi, bổ sung điểm c khoản 2 Điều 5 như sau:")
+    text = f"1. {header}\n“1. Đầu khoản:\na) Ý một;\nb) Ý hai.\nb) Điểm c mới.”\n"
+    r = parse_amendment_article(text, **KW1)
+    assert r.patches == [] and r.unparsed == [header]
+
+
+def test_body_with_more_chunks_than_labels_is_unparsed():
+    for header, body in (("Sửa đổi, bổ sung khoản 3 và khoản 4 Điều 6 như sau:", '"3. A.\n4. B.\n5. C."'),
+                         ("Sửa đổi, bổ sung khoản 3 Điều 6 như sau:", '"3. A.\n4. B."')):
+        r = parse_amendment_article(f"1. {header}\n{body}\n", **KW1)
+        assert r.patches == [] and r.unparsed == [header], header

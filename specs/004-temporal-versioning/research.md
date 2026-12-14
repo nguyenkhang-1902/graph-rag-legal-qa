@@ -231,3 +231,23 @@ mất âm thầm); `test_real_data_luat_bhyt_regression` (áp 51/2024 thẳng l�
   ngoài phạm vi (phán quyết E); cả Điều lấy một ngày.
 - `replace_phrase` có điểm (vd "điểm b khoản 1 Điều 43") thay trong **cả khoản**, chưa giới hạn trong điểm.
 - 84/2015 Điều 92.2 dạng "… hết hiệu lực" (không phải lệnh "Bãi bỏ") vẫn chưa đọc được (xem T010).
+
+### Toàn bộ Điều/khoản sửa đổi văn bản khác trong kho (rà lại, T010b vòng 1)
+
+Quét mọi Điều trong 32 văn bản: tiêu đề "Sửa đổi…/Bãi bỏ…" **hoặc** có dòng lệnh "N./a) Sửa đổi|Bổ sung|Bãi bỏ|Thay|Bỏ … Điều/khoản/Luật/Nghị định".
+Kết quả: 11 điểm sửa đổi thật trong 10 văn bản (ước lượng T010 "~14 trong 9 văn bản" gồm cả các dương tính giả).
+
+| Điều | Đích | Xử lý |
+|---|---|---|
+| 46-2014 Đ1, 51-2024 Đ1 | 25/2008 (có) | khai `sua_doi` |
+| 53-2026 Đ1 | 41/2024 (có) | khai `sua_doi`; 3 bản vá nhắm 41/2024 Đ139 → `skipped_targets` (quyết định 1) |
+| 41-2024 Đ139, 45-2019 Đ219, 158-2025 Đ43 | nhiều luật | khai theo mục; mục ngoài kho → `skipped_targets` |
+| 74-2025 Đ53 | Luật Phí và lệ phí 97/2015 | không có trong kho → không khai (`suspect_amending`) |
+| 51-2024 Đ2 | Luật 30/2023/QH15 | không có trong kho → không khai (`suspect_amending`) |
+| 374-2025 Đ43 khoản 3 (Điều khoản chuyển tiếp) | "Sửa đổi Điều 1 Nghị định 212/2025/NĐ-CP" | không có trong kho → không khai; nằm trong điều nội dung nên không vào `suspect_amending` |
+| 293-2025 Đ5 khoản 3 (Hiệu lực) | "Bãi bỏ khoản 7 Điều 15 và Phụ lục I của NĐ 128/2025/NĐ-CP" | không có trong kho → không khai |
+| 84-2015 Đ92 khoản 2 (Hiệu lực) | một phần 58/2014 "hết hiệu lực" từ 2016-07-01 | dạng "hết hiệu lực", parser chưa đọc (giới hạn đã ghi ở T010) |
+
+Dương tính giả (điều nội dung, không sửa văn bản khác): 45-2019 Đ33, 82; 10-2012 Đ35, 77; 05-2015 Đ5, 13;
+74-2025 Đ42; 374-2025 Đ22; 219-2025 Đ11 (dòng "a) Thay đổi …", "2. Thay đổi …").
+Các điều "Hiệu lực thi hành" chỉ tuyên bố văn bản khác hết hiệu lực đã được phản ánh bằng `thay_the_boi` (T010).
