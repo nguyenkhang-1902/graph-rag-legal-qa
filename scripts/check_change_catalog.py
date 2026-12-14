@@ -100,7 +100,55 @@ def check_catalog(catalog: dict) -> list[str]:
                 errors.append(f"{where}: thiếu dau_hieu_{side}")
         if ends.get("cu") and ends.get("moi") and ends["cu"] + timedelta(days=1) != ends["moi"]:
             errors.append(f"{where}: cu.hieu_luc_den phải là ngày liền trước moi.hieu_luc_tu")
+        errors += _check_extras(row, where, _parse(catalog.get("hom_nay")))
+    lost = {r.get("ma") for r in catalog.get("dong_bi_loai") or []}
+    errors += [f"thay_doi {m}: ma nằm trong dong_bi_loai" for m in sorted(seen & lost, key=str)]
     return errors
+
+
+def _check_extras(row: dict, where: str, today: date | None) -> list[str]:
+    """Cac truong moi: dieu_phu, moi.hieu_luc_den, phien_ban_ke_tiep, sap_hieu_luc, quy_tac_rieng."""
+    errs: list[str] = []
+    cu, moi = row.get("cu"), row.get("moi")
+    for side, part in (("cu", cu), ("moi", moi)):
+        if not isinstance(part, dict) or "dieu_phu" not in part:
+            continue
+        extra = part["dieu_phu"]
+        if not isinstance(extra, list) or not all(
+                isinstance(x, dict) and isinstance(x.get("dieu"), int) and not isinstance(x["dieu"], bool)
+                and x["dieu"] > 0 and (x.get("khoan") is None or isinstance(x["khoan"], str)) for x in extra):
+            errs.append(f"{where}.{side}.dieu_phu: cần list {{dieu: số nguyên dương, khoan: chuỗi|null}}")
+    moi_tu = _parse(moi.get("hieu_luc_tu")) if isinstance(moi, dict) else None
+    moi_den = None
+    if isinstance(moi, dict) and "hieu_luc_den" in moi:
+        moi_den = _parse(moi["hieu_luc_den"])
+        if moi_den is None:
+            errs.append(f"{where}.moi.hieu_luc_den: ngày không đúng ISO YYYY-MM-DD: {moi['hieu_luc_den']!r}")
+        elif moi_tu and moi_den < moi_tu:
+            errs.append(f"{where}: moi.hieu_luc_den trước moi.hieu_luc_tu")
+    if "phien_ban_ke_tiep" in row:
+        nxt = row["phien_ban_ke_tiep"]
+        marks = nxt.get("dau_hieu") if isinstance(nxt, dict) else None
+        if not isinstance(nxt, dict) or not all(nxt.get(k) for k in ("so_hieu", "dieu", "sua_boi")) \
+                or not isinstance(marks, list) or not marks:
+            errs.append(f"{where}: phien_ban_ke_tiep thiếu so_hieu/dieu/sua_boi/dau_hieu (list khác rỗng)")
+        else:
+            start = _parse(nxt.get("hieu_luc_tu"))
+            if moi_den is None:
+                errs.append(f"{where}: phien_ban_ke_tiep cần moi.hieu_luc_den hợp lệ")
+            elif start != moi_den + timedelta(days=1):
+                errs.append(f"{where}: phien_ban_ke_tiep.hieu_luc_tu phải là ngày liền sau moi.hieu_luc_den")
+    if "sap_hieu_luc" in row:
+        if not isinstance(row["sap_hieu_luc"], bool):
+            errs.append(f"{where}: sap_hieu_luc phải là bool")
+        elif row["sap_hieu_luc"] and today:
+            cu_den = _parse(cu.get("hieu_luc_den")) if isinstance(cu, dict) else None
+            start = moi_tu if isinstance(moi, dict) else (cu_den + timedelta(days=1) if cu_den else None)
+            if not start or start <= today:
+                errs.append(f"{where}: sap_hieu_luc=true nhưng ngày hiệu lực không sau hom_nay")
+    if "quy_tac_rieng" in row and not (isinstance(row["quy_tac_rieng"], str) and row["quy_tac_rieng"].strip()):
+        errs.append(f"{where}: quy_tac_rieng phải là chuỗi khác rỗng")
+    return errs
 
 
 def in_force(catalog: dict, so_hieu: str, dieu: int, iso_date: str) -> bool:
@@ -133,13 +181,16 @@ def in_force(catalog: dict, so_hieu: str, dieu: int, iso_date: str) -> bool:
 
 
 def period_key(catalog: dict, ma: str, iso_date: str) -> str:
-    """'cu' | 'moi' - ben co hieu luc tai `iso_date` cua thay doi `ma`."""
+    """'cu' | 'moi' | 'ke_tiep' - ben co hieu luc tai `iso_date` cua thay doi `ma`."""
     row = next((r for r in catalog["thay_doi"] if r["ma"] == ma), None)
     if row is None:
         raise ValueError(f"ma khong ton tai: {ma}")
     boundary = (date.fromisoformat(row["moi"]["hieu_luc_tu"]) if row.get("moi")
                 else date.fromisoformat(row["cu"]["hieu_luc_den"]) + timedelta(days=1))
-    return "moi" if date.fromisoformat(iso_date) >= boundary else "cu"
+    d = date.fromisoformat(iso_date)
+    if (nxt := row.get("phien_ban_ke_tiep")) and d >= date.fromisoformat(nxt["hieu_luc_tu"]):
+        return "ke_tiep"
+    return "moi" if d >= boundary else "cu"
 
 
 def main(argv: list[str]) -> int:
@@ -152,6 +203,8 @@ def main(argv: list[str]) -> int:
                for r in raw.get(k, []) if not str(r.get("nguoi_duyet") or "").strip()]
     if pending:
         print(f"CẢNH BÁO  {len(pending)} dòng chưa duyệt (nguoi_duyet rỗng) - chưa được dùng để soạn/chấm.")
+    if raw.get("dong_bi_loai"):
+        print(f"{len(raw['dong_bi_loai'])} dòng bị loại (dong_bi_loai) — không dùng.")
     print(f"{len(raw.get('hieu_luc_van_ban', []))} văn bản, {len(raw.get('thay_doi', []))} thay đổi, "
           f"{len(errors)} lỗi cấu trúc.")
     return 1 if errors else 0
