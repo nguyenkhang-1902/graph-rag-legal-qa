@@ -5,7 +5,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Mỗi Điều luật có nhiều phiên bản kèm khoảng hiệu lực; truy hồi chỉ lấy phiên bản có hiệu lực tại ngày áp dụng của câu hỏi; câu trả lời ghi rõ ngày áp dụng và cảnh báo chuyển tiếp.
+**Goal:** Mỗi Điều luật có nhiều phiên bản kèm khoảng hiệu lực; truy hồi chỉ lấy phiên bản có hiệu lực tại ngày áp dụng của câu hỏi; câu trả lời ghi rõ ngày áp dụng và cảnh báo chuyển tiếp; quy định **đã ban hành nhưng chưa có hiệu lực** chỉ xuất hiện trong khối lưu ý (FR-037).
 
 **Eval:** đáp án lấy từ **danh mục thay đổi độc lập** do người duyệt theo văn bản chính thức — không từ dữ liệu hệ thống dựng ra (spec §7.0) — nên bộ eval soạn được ngay và kiểm được chính bộ dựng kho (SC-010).
 
@@ -23,6 +23,9 @@
 - File mới nên ≤ 250 dòng; **không** nhét logic mới vào `api.py` (đã ~930 dòng, vượt trần 700 của hiến pháp) — api chỉ nối dây.
 - Cửa sổ cảnh báo chuyển tiếp: `TRANSITION_WARNING_MONTHS` (mặc định 24). Mốc dữ liệu đầy đủ: `TEMPORAL_COVERAGE_START` (mặc định `2016-01-01`, chốt lại ở T010).
 - Ngày chỉ có tháng → ngày 15 của tháng; chỉ có năm → 31/12 của năm, nguồn `uoc_luong`.
+- **Ngày áp dụng không bao giờ vượt hôm nay** *(chốt 2026-12-14)*: câu nêu thời điểm tương lai → chọn phiên bản theo hôm nay, giữ ngày người hỏi nêu để tạo lưu ý FR-037. Phiên bản có `tu > hôm nay` (vd Luật 52/2026, 53/2026 từ 20270301) **có trong kho** nhưng **không bao giờ vào ngữ cảnh** — chỉ dùng để sinh khối lưu ý.
+- `TEMPORAL_COVERAGE_START = 2016-01-01` — **đã chốt** (danh mục 2026-12-14).
+- Danh mục thay đổi chuẩn: `data/eval/temporal_change_catalog.json` — **104 dòng đã duyệt** (50 đã có hiệu lực + 54 `sap_hieu_luc`), 6 dòng ở `dong_bi_loai` (không dùng).
 
 ---
 
@@ -94,10 +97,10 @@ docker-compose.yml               ✎ service neo4j-v2 (profile v2, cổng 7688)
 | 0. Setup | T001 | Nhánh + kho v2 chạy được |
 | 1. Lõi thời gian (thuần) | T002–T006 | Unit test xanh: ngày, manifest, bản vá, phiên bản, toàn vẹn |
 | 2. Dựng kho | T007–T011 | Kho v2 dựng xong, SC-006/007/008/010 đạt |
-| E. Bộ eval độc lập (**song song, bắt đầu ngay**) | T012, T018 | Danh mục thay đổi đã duyệt; tập dev 50 (35 soạn + 15 thật); tập test ~165 đã đóng băng |
+| E. Bộ eval độc lập (**song song, bắt đầu ngay**) | T012 ✅ dữ liệu, T018 | Danh mục thay đổi đã duyệt (✅ 104 dòng); tập dev 55 (35 soạn A–E + 5 soạn G + 15 thật); tập test ~195 đã đóng băng |
 | 3. Truy hồi theo ngày | T013–T016 | `/chat` lọc đúng phiên bản theo `as_of` |
-| 4. Câu trả lời | T017 | Dòng ngày, cảnh báo, trích dẫn phiên bản, trường API |
-| 5. Đánh giá & chuyển kho | T019–T021 | SC-001…011 trên dev rồi test (tách soạn/thật); chuyển cấu hình sang v2 |
+| 4. Câu trả lời | T017 | Dòng ngày, cảnh báo chuyển tiếp/ước lượng, **lưu ý luật sắp có hiệu lực (FR-037)**, trích dẫn phiên bản, trường API |
+| 5. Đánh giá & chuyển kho | T019–T021 | SC-001…012 trên dev rồi test (tách soạn/thật); chuyển cấu hình sang v2 |
 
 ## ⚠️ Complexity Tracking
 
@@ -105,3 +108,28 @@ docker-compose.yml               ✎ service neo4j-v2 (profile v2, cổng 7688)
 |---|---|---|
 | Thêm nút `ArticleVersion` thay vì thuộc tính trên `Article` | Một Điều có nhiều khoảng hiệu lực | Thuộc tính danh sách trên Article không lọc được theo khoảng trong Cypher/Chroma |
 | Neo4j thứ hai khi dựng | Không đụng kho đang phục vụ | Dựng đè kho cũ → mất khả năng quay lại |
+
+## 🔄 Cập nhật 2026-12-14 (sau khi chốt danh mục thay đổi)
+
+### 💡 Quyết định mới ảnh hưởng plan
+| # | Quyết định | Task bị ảnh hưởng |
+|---|---|---|
+| 1 | Luật **đã ban hành chưa có hiệu lực** (52/2026, 53/2026 từ 01/03/2027): nạp kho với `tu = 20270301`; câu trả lời **luôn theo luật đang áp dụng**, kể cả câu nêu thời điểm tương lai; quy định mới chỉ trong khối "Lưu ý: … sửa đổi/bãi bỏ theo [văn bản] từ [ngày] …" (bãi bỏ giao Chính phủ: "…sẽ do Chính phủ quy định") — FR-037, SC-012 | T010, T015 (kẹp ngày), T017 (`upcoming_notes`), T018 (nhóm G), T019 (chấm khối lưu ý) |
+| 2 | Bộ eval thêm **lượt 6 = nhóm G** (30 G1 + 20 G2); dev 55, test ~195 | T018, T019 |
+| 3 | Danh mục có trường mới: `dieu_phu` (đáp án nhiều Điều, vd BHYT-08), `quy_tac_rieng`, `phien_ban_ke_tiep` (BHXH-03 → Điều 141 k11 sửa bởi 53/2026), `sap_hieu_luc`, `dong_bi_loai` | T012 (loader), T018, T019, T011 (SC-010) |
+| 4 | Nguồn phiên bản Luật BHXH 2024 = **bản gốc** (`…--175027`) + luật sửa đổi (113/2025 Điều 29, 73/2025 Điều 40, 84/2025, 142/2025, 53/2026); văn bản hợp nhất 19/VBHN-VPQH/2026 chỉ dùng để **kiểm** (SC-008) | T010, T004, T011 |
+| 5 | Luật BHYT trước 2025: vbpl **không có** văn bản hợp nhất → ghép từ 25/2008 + **46/2014** (có lộ trình 2015/2016/2021) | T004, T005, T010 |
+
+### ✅ Đã làm ngoài plan (không làm lại)
+- Danh mục thay đổi **đã lập và duyệt** (T012 phần dữ liệu) — còn phần code `check_change_catalog.py`.
+- Sửa khẩn (commit `d04ff4a`): NĐ 12/2022 hết hiệu lực từ 10/09/2026 (thay bởi NĐ 283/2026), NĐ 219/2025 hết hiệu lực từ 05/12/2026 (thay bởi NĐ 393/2026); thêm Luật 46/2014, NĐ 188/2025 vào danh sách nguồn; thêm `ngay_het_hieu_luc` override. T003/T010 chuyển các khai báo này sang manifest.
+
+### ⚠️ Rủi ro đã biết
+| Rủi ro | Xử lý |
+|---|---|
+| **13/24 file Thuộc tính rỗng (0 byte)** → thiếu ngày hiệu lực | T010 Step 2: tải lại; sidecar rỗng mà không có ghi đè → dừng build |
+| Embed khi dựng kho dùng **~15 GB RAM** (văn bản rất dài: NĐ 188/2025 ~245.000 ký tự, NĐ 283/2026 ~216.000) | T008: giới hạn batch theo độ dài, đo RAM; chạy trên máy 32 GB |
+| Luật 35/2018, Luật Cư trú 68/2020 có thể đã sửa Luật BHYT giai đoạn 2015–2024 — **chưa đối chiếu** | T010 ghi research.md; ảnh hưởng chủ yếu BHYT-01 |
+| Luật Dân số 113/2025 ghi nhầm số hiệu "41/2024/QH14" | T004: phân giải văn bản đích theo tên + năm khi số hiệu không khớp kho |
+| Câu trả lời 45 đáp án cũ (bộ eval trước) dựa trên NĐ 12/2022, NĐ 219/2025 đã hết hiệu lực | T020 Step 3 (SC-005): gán lại gold các câu này trước khi so hồi quy |
+
