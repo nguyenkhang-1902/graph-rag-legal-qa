@@ -210,6 +210,7 @@ def parse_vbpl_content(
     # so hieu tu banner cookie, va ca ingest LAN embed (deu goi ham nay) cho
     # cung doc_id. Idempotent: text da sach -> khong tim thay marker -> no-op.
     noi_dung_text = _strip_page_chrome(noi_dung_text)
+    noi_dung_text = re.sub(r"(?m)^(\s*)Điêu(?=\s+\d)", r"\1Điều", noi_dung_text)  # loi go vbpl (41/2024 Đ38)
     if so_hieu_hint is not None:
         so, nam, ma_hieu = so_hieu_hint
     else:

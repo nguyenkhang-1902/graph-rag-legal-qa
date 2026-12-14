@@ -88,3 +88,11 @@ def test_thuoc_tinh_text_takes_priority_over_noi_dung_opening_sentence():
     thuoc_tinh = "Ngày có hiệu lực: 15/08/2026\n"
     doc = parse_vbpl_content(FIX.read_text(encoding="utf-8"), thuoc_tinh_text=thuoc_tinh)
     assert doc.ngay_hieu_luc == "2026-08-15"
+
+
+def test_typo_dieu_heading_does_not_merge_articles():
+    # vbpl 41/2024 goc ghi "Điêu 38." -> truoc day Dieu 38 bi nuot vao Dieu 37
+    text = ("Điều 1. A\n\n1. Một.\n\nĐiêu 2. B\n\n1. Hai.\n\nĐiều 3. C\n\n1. Ba.\n")
+    doc = parse_vbpl_content(text, so_hieu_hint=("1", "2024", "QH15"))
+    from app.ingest import _all_articles
+    assert [str(a.so_dieu) for a in _all_articles(doc.parsed)] == ["1", "2", "3"]

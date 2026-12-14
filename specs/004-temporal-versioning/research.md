@@ -287,3 +287,21 @@ mục `vai_tro: "vbhn_kiem"`, `kiem_cho: <doc_id>`.
 NĐ 219/2025: 05/12/2026 → đã ghi `2026-12-05`. NĐ 293/2025: "Còn hiệu lực", không có ngày → để trống.
 Lưu ý: ngày này (đã qua so với 14/12/2026) làm bản của NĐ 219/2025 đóng khoảng; hệ thống dùng `den` loại trừ = đúng ngày vbpl ghi.
 Không xác minh được văn bản thay thế (chưa có trong kho).
+
+## N4 — Luật BHXH 41/2024 bản gốc + luật sửa đổi + 52/2026 (2026-12-14)
+
+**Nguồn phiên bản đổi:** `41-2024-qh15` lấy từ bản gốc vbpl `…--175027` (hiệu lực 2025-07-01, giữ `sua_doi` Điều 139). VBHN 19/VBHN-VPQH/2026 thành `vai_tro: vbhn_kiem`, `kiem_cho: 41-2024-qh15` (chỉ dùng cho SC-008, không còn là nguồn phiên bản → không áp sửa đổi hai lần).
+
+| Luật | Hiệu lực | Khai `sua_doi` | Ghi chú |
+|---|---|---|---|
+| 113/2025/QH15 (Dân số) | 2026-07-01 | Điều 29: mục 1 → `45-2019-qh14` (Đ139 k1), mục 2 → `41-2024-qh15` (Đ53 k2 điểm c); mục 3–6 đích ngoài kho (skipped) | Điều 29 sửa nhiều luật nên khai theo mục chứ không cả Điều → 41/2024 |
+| 73/2025/QH15 (Nhà giáo) | 2026-01-01 | Điều 40 → `41-2024-qh15` (bổ sung Đ66 k3a) | |
+| 142/2025/QH15 (Phục hồi, phá sản) | 2026-03-01 | Điều 86 mục 2 → `41-2024-qh15` (Đ37 k1 điểm a); mục 1,3,4,5 đích ngoài kho | Thêm mới vào kho; **không có** trong danh mục đã duyệt (thay đổi có nội dung: cho tạm dừng đóng quỹ hưu trí khi áp dụng thủ tục phục hồi) |
+| 84/2025/QH15 (Thanh tra) | 2025-07-01 | **không khai** | Điều 62 khoản 1 điểm s liệt kê ~20 luật ở cấp điểm → `sua_doi` (cấp mục 1) không biểu diễn được. Hệ quả: chỉ **câu chữ** (bỏ cụm "thanh tra," ở Đ136 k5, Đ137 k2/k6; bỏ cụm "thanh tra chuyên ngành về đóng BHXH…" ở Đ16 k1, Đ17 k5) — hiệu lực trùng ngày với 41/2024 nên không có giai đoạn nào sai nội dung. Vẫn nạp vào manifest vì danh mục duyệt có dòng `hieu_luc_van_ban` cho 84/2025 |
+| 52/2026/QH16 | 2027-03-01 | Điều 1 → `45-2019-qh14`, Điều 5 → `74-2025-qh15` | Điều 2–4 sửa luật ngoài kho |
+
+Tên file raw của 52/2026 bị cắt ở 100 ký tự nên mất "so-52-2026" trong slug (`so_hieu_from_slug` trả None, doc_id vẫn đúng nhờ đọc từ nội dung).
+
+**Lỗi nguồn:** bản gốc 41/2024 trên vbpl ghi "Điêu 38." → parser nuốt Điều 38 vào Điều 37 (khoản bị ghi đè, mất Điều 38, vá 142/2025 trượt điểm a). Đã sửa chuẩn hoá "Điêu"→"Điều" ở `parse_vbpl_content` (có test).
+
+**Dry-run (`python -m scripts.dry_run_versions`):** 2246 phiên bản, 0 lỗi toàn vẹn, 6 unparsed, 11 suspect_amending, 14 skipped_targets. Còn lệch SC-010 đã biết nguyên nhân và chuyển task bộ tách bản vá: xem `.superpowers/sdd/tasks/N4-report.md`.
