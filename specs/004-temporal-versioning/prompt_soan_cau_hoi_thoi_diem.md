@@ -1,6 +1,6 @@
 # 📝 Prompt soạn bộ câu hỏi eval "theo thời điểm" — soạn mù (spec 004 §7)
 
-> **Khi nào chạy:** ngay khi **danh mục thay đổi** (`data/eval/temporal_change_catalog.json`, mẫu ở `temporal_change_catalog.template.json`) đã được **người duyệt** — không cần chờ dựng kho.
+> **Khi nào chạy:** danh mục `data/eval/temporal_change_catalog.json` **đã duyệt 2026-12-14** (50 thay đổi) — chạy được ngay, không cần chờ dựng kho. `{MOC_DU_LIEU_SOM_NHAT}` = 01/01/2016.
 > **Dán cho ai:** một mô hình ngôn ngữ mạnh bên ngoài (người soạn ≠ hệ thống được đo).
 > **Đính kèm DUY NHẤT** file danh mục thay đổi. **Không** đính kèm nguyên văn điều luật hay bất kỳ dữ liệu nào của hệ thống (bảng phiên bản, mã phiên bản) — đây là điều kiện chống điểm ảo (spec §7.0).
 > **Cách chạy:** **5 lượt × 50 câu** (đổi `{LUOT}` = 1…5 và `{ID_BAT_DAU}` = 001, 051, 101, 151, 201). Chỉ dùng các dòng có `nguoi_duyet` khác rỗng.
@@ -16,6 +16,7 @@ Bạn đóng vai **người thiết kế đề kiểm tra** cho một hệ thố
 Tôi đính kèm `temporal_change_catalog.json` gồm:
 - `hieu_luc_van_ban`: các văn bản và khoảng hiệu lực (`hieu_luc_den` là ngày cuối còn hiệu lực; `null` = còn hiệu lực).
 - `thay_doi`: mỗi dòng là một thay đổi pháp lý — `ma`, `chu_de`, `loai`, Điều/khoản cũ và mới, ngày đổi, tóm tắt cũ/mới bằng lời thường, dấu hiệu nội dung cũ/mới.
+- `quy_tac_nghiep_vu`: các quy tắc bắt buộc khi soạn câu hỏi và đáp án.
 
 ### Nhiệm vụ
 Soạn **50 câu hỏi** (lượt {LUOT}/5, mã từ `TD{ID_BAT_DAU}`):
@@ -40,9 +41,10 @@ Soạn **50 câu hỏi** (lượt {LUOT}/5, mã từ `TD{ID_BAT_DAU}`):
 
 ### Quy tắc đáp án
 7. `ngay_ap_dung_dung`: ngày phát sinh sự việc. Nêu tháng/năm → ngày 15 của tháng; chỉ nêu năm → `"YYYY"`; không nêu → `"hom_nay"`.
-8. `gold_dieu`: lấy **đúng** `so_hieu` + `dieu` từ `cu` hoặc `moi` của dòng `ma` tương ứng — bên nào có hiệu lực tại `ngay_ap_dung_dung`. Không thêm Điều ngoài danh mục. Nhóm E: `[]`.
+8. `gold_dieu`: lấy **đúng** `so_hieu` + `dieu` từ `cu` hoặc `moi` của dòng `ma` tương ứng — bên nào có hiệu lực tại `ngay_ap_dung_dung` — **cộng mọi Điều trong `dieu_phu`** của bên đó (cùng số hiệu). Không thêm Điều ngoài danh mục. Nhóm E: `[]`.
 9. `dau_hieu_dung` / `dau_hieu_sai`: chép từ `dau_hieu_moi` / `dau_hieu_cu` (hoặc ngược lại) tuỳ bên nào đúng tại thời điểm. Nhóm D (chỉ nêu năm) và E: để `[]`.
 10. Không bịa ngày, số liệu, quy định ngoài danh mục.
+11. **Tuân thủ mọi quy tắc trong `quy_tac_nghiep_vu`** của file đính kèm (vd không soạn câu ngụ ý mức đóng BHTN đã giảm; câu về BHXH-03/BHXH-06 phải nêu hoàn cảnh để chọn đúng quy định chuyển tiếp).
 
 ### Định dạng đầu ra
 Trả về **duy nhất một mảng JSON**, mỗi phần tử:

@@ -76,7 +76,7 @@ Có bộ eval câu hỏi theo thời điểm với **đáp án chuẩn độc l�
 
 **Nạp kho**
 - **FR-010**: Danh mục nguồn dạng file dữ liệu (không nằm trong code): URL, vai trò (gốc / sửa đổi / bị thay toàn bộ bởi …), ghi đè ngày hiệu lực cấp văn bản hoặc cấp Điều.
-- **FR-011**: Bổ sung thế hệ luật liền trước: Luật BHXH 58/2014, BLLĐ 10/2012, Luật Việc làm 38/2013 và các nghị định hướng dẫn chính (chốt danh sách ở plan).
+- **FR-011**: Bổ sung thế hệ luật liền trước: Luật BHXH 58/2014, BLLĐ 10/2012, Luật Việc làm 38/2013 và các nghị định hướng dẫn chính (chốt danh sách ở plan); các luật sửa đổi làm nguồn phiên bản: 46/2014 (BHYT), 113/2025 (Luật Dân số — sửa Đ53 Luật BHXH), 73/2025 (Luật Nhà giáo — bổ sung Đ66 k3a), 84/2025 (Luật Thanh tra — sửa câu chữ); và luật **đã ban hành chưa có hiệu lực** 52/2026/QH16, 53/2026/QH16 (từ 2027-03-01). Danh mục chuẩn: `data/eval/temporal_change_catalog.json` (đã duyệt 2026-12-14).
 - **FR-012**: Mọi văn bản phải có ngày hiệu lực (từ tab "Thuộc tính" vbpl hoặc ghi đè); thiếu → dừng.
 - **FR-013**: Bộ tách bản vá dựa trên quy tắc (không LLM) cho các mẫu: thay Điều, thay khoản, sửa lồng a)/b), bổ sung khoản/Điều, bãi bỏ, thay cụm từ. Không khớp → danh sách chờ xử lý tay.
 - **FR-014**: Bộ ghép áp bản vá theo thứ tự ngày ở cấp khoản; văn bản bị thay toàn bộ → đóng mọi phiên bản tại ngày luật mới hiệu lực.
@@ -96,6 +96,7 @@ Có bộ eval câu hỏi theo thời điểm với **đáp án chuẩn độc l�
 - **FR-030**: Dòng đầu luôn có ngày áp dụng và nguồn ngày (mặc định / theo câu hỏi / ước lượng) — do code thêm.
 - **FR-031**: Cảnh báo chuyển tiếp khi không nêu mốc và Điều được trích có phiên bản bắt đầu trong `TRANSITION_WARNING_MONTHS` (mặc định 24); sửa từng khoản → trích khoản cũ; thay toàn bộ → nêu luật trước đó + gợi ý hỏi kèm thời điểm. Do code thêm, không bịa nội dung cũ.
 - **FR-032**: Cảnh báo mốc ước lượng khi chỉ nêu năm và năm đó có thay đổi; nhãn tối đa 🟡.
+- **FR-037** *(bổ sung theo danh mục chốt 2026-12-14)*: Cảnh báo **luật sắp có hiệu lực** — khi Điều được trích có phiên bản đã ban hành bắt đầu **sau** ngày áp dụng (vd Luật 52/2026, 53/2026 từ 01/03/2027), trả lời theo phiên bản đang hiệu lực và thêm khối: "Lưu ý chuyển tiếp: Quy định này sắp được sửa đổi theo [văn bản] và áp dụng từ ngày [ngày]; theo quy định mới, [tóm tắt]." Do code thêm từ dữ liệu phiên bản; phần tóm tắt lấy từ phiên bản tương lai, không để LLM tự suy đoán.
 - **FR-033**: Trích dẫn kèm phiên bản khi không phải bản hiện hành hoặc là bản sửa đổi.
 - **FR-034**: Ngoài vùng dữ liệu → câu cố định, không gọi LLM sinh.
 - **FR-035**: Lời nhắc sinh thêm đúng 1 dòng "bản có hiệu lực tại {ngày}".
