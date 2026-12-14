@@ -9,11 +9,12 @@ import json
 import random
 import re
 import sys
+import unicodedata
 from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
-from scripts.check_change_catalog import DEFAULT_PATH, in_force, load_catalog
+from scripts.check_change_catalog import DEFAULT_PATH, in_force, load_catalog, norm_so_hieu
 from scripts.eval_temporal import _target_dates
 
 DATA = Path("data/eval")
@@ -28,7 +29,7 @@ MIN_CO_F = 10
 
 
 def _words(text: str) -> list[str]:
-    return re.findall(r"\w+", (text or "").lower())
+    return re.findall(r"\w+", unicodedata.normalize("NFC", text or "").lower())
 
 
 def _ngrams(text: str) -> set[tuple[str, ...]]:
@@ -47,34 +48,65 @@ def _months_before(d: date, months: int) -> date:
     return date(y, m + 1, min(d.day, 28))
 
 
+def _check_format(item: dict) -> list[str]:
+    errs = []
+    for key in ("id", "nguon", "nhom", "cau_hoi", "ngay_ap_dung_dung"):
+        if not isinstance(item.get(key), str) or not item[key].strip():
+            errs.append(f"dinh_dang: thiếu hoặc sai trường {key}")
+    if not isinstance(item.get("co_F"), bool):
+        errs.append("dinh_dang: thiếu hoặc sai trường co_F")
+    gold = item.get("gold_dieu")
+    if not isinstance(gold, list) or not all(
+            isinstance(g, dict) and isinstance(g.get("so_hieu"), str) and isinstance(g.get("dieu"), int) for g in gold):
+        errs.append("dinh_dang: gold_dieu phải là danh sách {so_hieu, dieu nguyên}")
+    d = item.get("ngay_ap_dung_dung")
+    if isinstance(d, str) and d != "hom_nay" and not (re.fullmatch(r"\d{4}", d) or _valid_iso(d)):
+        errs.append(f"dinh_dang: ngay_ap_dung_dung không hợp lệ: {d!r}")
+    return errs
+
+
+def _valid_iso(d: str) -> bool:
+    try:
+        date.fromisoformat(d)
+        return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", d))
+    except ValueError:
+        return False
+
+
 def validate_item(item: dict, catalog: dict) -> list[str]:
+    """Moi loi co dang 'ma_loi: mo ta'; ma_loi co dinh theo tung quy tac."""
+    if not isinstance(item, dict) or (errs := _check_format(item)):
+        return errs if isinstance(item, dict) else ["dinh_dang: câu không phải đối tượng JSON"]
     errors: list[str] = []
-    nhom, ma = item.get("nhom"), item.get("ma_thay_doi")
+    nhom, ma = item["nhom"], item.get("ma_thay_doi")
     if nhom not in LOAI_MOC or item.get("loai_moc") != LOAI_MOC[nhom]:
-        return [f"nhóm {nhom!r} không khớp loai_moc {item.get('loai_moc')!r}"]
+        return [f"nhom_loai_moc: nhóm {nhom!r} không khớp loai_moc {item.get('loai_moc')!r}"]
     row = next((r for r in catalog["thay_doi"] if r["ma"] == ma), None)
     if row is None and nhom != "E":
-        return [f"ma_thay_doi {ma!r} không có trong danh mục"]
+        return [f"ma_khong_co: ma_thay_doi {ma!r} không có trong danh mục"]
     dates = _target_dates(item, catalog)
     if nhom == "E":
         if any(d >= catalog["moc_du_lieu_som_nhat"] for d in dates):
-            errors.append("nhóm E: ngày phải trước moc_du_lieu_som_nhat")
-        if item.get("gold_dieu"):
-            errors.append("nhóm E: gold_dieu phải rỗng")
+            errors.append("nhom_e_ngay: ngày phải trước moc_du_lieu_som_nhat")
+        if item["gold_dieu"]:
+            errors.append("nhom_e_gold: gold_dieu phải rỗng")
     else:
-        for g in item.get("gold_dieu") or []:
-            if not any(in_force(catalog, g["so_hieu"], g["dieu"], d) for d in dates):
-                errors.append(f"gold {g['so_hieu']} Điều {g['dieu']} không có hiệu lực tại {item['ngay_ap_dung_dung']}")
-        changed = _change_date(row)
-        if nhom == "A" and not _months_before(date.fromisoformat(catalog["hom_nay"]), WINDOW_MONTHS) <= changed <= date.fromisoformat(catalog["hom_nay"]):
-            errors.append(f"nhóm A: ngày đổi {changed} ngoài {WINDOW_MONTHS} tháng trước hom_nay")
+        sides = {(norm_so_hieu(s["so_hieu"]), s["dieu"]) for s in (row.get("cu"), row.get("moi")) if s}
+        for g in item["gold_dieu"]:
+            if (norm_so_hieu(g["so_hieu"]), g["dieu"]) not in sides:
+                errors.append(f"gold_ngoai_danh_muc: {g['so_hieu']} Điều {g['dieu']} không thuộc cu/moi của {ma}")
+            elif not any(in_force(catalog, g["so_hieu"], g["dieu"], d) for d in dates):
+                errors.append(f"gold_sai_thoi_ky: {g['so_hieu']} Điều {g['dieu']} không có hiệu lực tại {item['ngay_ap_dung_dung']}")
+        changed, today = _change_date(row), date.fromisoformat(catalog["hom_nay"])
+        if nhom == "A" and not _months_before(today, WINDOW_MONTHS) <= changed <= today:
+            errors.append(f"nhom_a_cua_so: ngày đổi {changed} ngoài {WINDOW_MONTHS} tháng trước hom_nay")
         if nhom == "D" and str(changed.year) != item["ngay_ap_dung_dung"]:
-            errors.append(f"nhóm D: ngày đổi {changed} không nằm trong năm {item['ngay_ap_dung_dung']}")
+            errors.append(f"nhom_d_nam: ngày đổi {changed} không nằm trong năm {item['ngay_ap_dung_dung']}")
     if row:
         # tung truong rieng de cum 4 tu khong bac qua ranh gioi
         source = {g for part in (row.get("tom_tat_cu"), row.get("tom_tat_moi"), row.get("chu_de")) for g in _ngrams(part)}
-        if source & _ngrams(item.get("cau_hoi", "")):
-            errors.append(f"rò từ ngữ: câu hỏi chứa cụm {NGRAM} từ trùng danh mục")
+        if source & _ngrams(item["cau_hoi"]):
+            errors.append(f"ro_tu_ngu: câu hỏi chứa cụm {NGRAM} từ trùng danh mục")
     return errors
 
 
@@ -90,6 +122,9 @@ def dedupe(items: list[dict]) -> list[dict]:
 
 
 def split(items: list[dict], seed: int = 42) -> tuple[list[dict], list[dict]]:
+    dup = sorted(i for i, n in Counter(it["id"] for it in items).items() if n > 1)
+    if dup:
+        raise ValueError(f"Trùng id câu hỏi: {', '.join(dup)}")
     rng = random.Random(seed)
     dev: list[dict] = []
     for g in LOAI_MOC:
@@ -133,7 +168,7 @@ def main(argv: list[str] | None = None) -> int:
     valid = []
     for it in items:
         errs = validate_item(it, catalog)
-        dropped.update(e.split(":")[0] for e in errs[:1])
+        dropped.update(e.split(":")[0] for e in errs)
         if not errs:
             valid.append(it)
     kept = dedupe(valid)
