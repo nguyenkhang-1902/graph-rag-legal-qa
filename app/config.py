@@ -100,7 +100,6 @@ REFUSAL_NLI_THRESHOLD: float = float(os.getenv("REFUSAL_NLI_THRESHOLD", "0.5"))
 # Bo loc re nghi nhieu y -> 1 loi goi LLM JSON phan loai don/doc_lap/noi_tiep
 # -> moi y chay pipeline rieng voi ngu canh nho hon. OFF toi khi eval A/B dat.
 DECOMPOSE_ENABLED: bool = os.getenv("DECOMPOSE_ENABLED", "false").lower() == "true"
-DECOMPOSE_PART_ARTICLES: int = int(os.getenv("DECOMPOSE_PART_ARTICLES", "5"))
 DECOMPOSE_MAX_PARTS: int = int(os.getenv("DECOMPOSE_MAX_PARTS", "4"))
 
 # --- HyDE (Hypothetical Document Embeddings) ---

@@ -756,62 +756,12 @@ def _part(answer, refused=False, aid="45-2019-qh14_dieu-1"):
 def _fake_parts(monkeypatch, results):
     calls = []
 
-    def fake(asked, explain_simply=False, max_articles=None, prior=""):
-        calls.append({"asked": asked, "max_articles": max_articles, "prior": prior})
+    def fake(asked, explain_simply=False, sub_queries=()):
+        calls.append({"asked": asked, "sub_queries": list(sub_queries)})
         return results[len(calls) - 1]
 
     monkeypatch.setattr(api, "_answer_part", fake)
     return calls
-
-
-def test_decomposed_independent_parts_are_sectioned_and_merged(monkeypatch):
-    calls = _fake_parts(monkeypatch, [_part("Đáp A"), _part("Đáp B", aid="45-2019-qh14_dieu-2")])
-    analysis = Analysis("doc_lap", ["Ý một?", "Ý hai?"], "nữ, 30 tuổi", False)
-    out = api._answer_decomposed(analysis, False, "Câu gốc")
-    assert out["answer"].startswith("**1. Ý một?**\nĐáp A\n\n**2. Ý hai?**\nĐáp B")
-    assert out["cited_article_ids"] == ["45-2019-qh14_dieu-1", "45-2019-qh14_dieu-2"]
-    assert [c["article_id"] for c in out["citation_path"]] == out["cited_article_ids"]
-    assert out["parts"] == [{"y": "Ý một?", "loai": "doc_lap"}, {"y": "Ý hai?", "loai": "doc_lap"}]
-    assert all(c["max_articles"] == api.config.DECOMPOSE_PART_ARTICLES and c["prior"] == "" for c in calls)
-    assert "nữ, 30 tuổi" in calls[0]["asked"]
-
-
-def test_decomposed_refusal_stays_in_its_own_section(monkeypatch):
-    _fake_parts(monkeypatch, [_part("Đáp A"), _part(api._REFUSAL, refused=True)])
-    out = api._answer_decomposed(Analysis("doc_lap", ["Ý một?", "Ý hai?"], "", False), False, "Q")
-    assert "**2. Ý hai?**\n" + api._REFUSAL in out["answer"]
-    assert out["answer"].count(api._REFUSAL) == 1 and "Đáp A" in out["answer"]
-
-
-def test_decomposed_all_refused_or_not_found(monkeypatch):
-    _fake_parts(monkeypatch, [_part(api._REFUSAL, refused=True), None])
-    out = api._answer_decomposed(Analysis("doc_lap", ["a?", "b?"], "", False), False, "Q")
-    assert out["answer"] == api._REFUSAL
-    _fake_parts(monkeypatch, [None, None])
-    assert api._answer_decomposed(Analysis("doc_lap", ["a?", "b?"], "", False), False, "Q") is None
-
-
-def test_decomposed_chained_passes_prior_and_stops_after_refusal(monkeypatch):
-    calls = _fake_parts(monkeypatch, [_part("Nghỉ hưu ở 61 tuổi"), _part("Tỷ lệ 65%")])
-    api._answer_decomposed(Analysis("noi_tiep", ["Tuổi hưu?", "Tỷ lệ?"], "", False), False, "Q")
-    assert calls[0]["prior"] == "" and "Nghỉ hưu ở 61 tuổi" in calls[1]["prior"]
-
-    calls = _fake_parts(monkeypatch, [_part("Đáp A"), _part(api._REFUSAL, refused=True)])
-    chain = Analysis("noi_tiep", ["A?", "Tuổi hưu?", "Tỷ lệ?"], "", False)
-    out = api._answer_decomposed(chain, False, "Q")
-    assert len(calls) == 2
-    assert "**3. Tỷ lệ?**\nKhông xác định được vì thiếu căn cứ cho ý: Tuổi hưu?" in out["answer"]
-
-    # Ca chuoi khong y nao tra loi duoc -> tu choi 1 dong nhu luong cu (giu ngoai pham vi).
-    _fake_parts(monkeypatch, [_part(api._REFUSAL, refused=True)])
-    out = api._answer_decomposed(Analysis("noi_tiep", ["A?", "B?"], "", False), False, "Q")
-    assert out["answer"] == api._REFUSAL
-
-
-def test_decomposed_overflow_note(monkeypatch):
-    _fake_parts(monkeypatch, [_part("A"), _part("B")])
-    out = api._answer_decomposed(Analysis("doc_lap", ["a?", "b?"], "", True), False, "Q")
-    assert "nhiều hơn 2 ý" in out["answer"]
 
 
 @pytest.mark.parametrize("analysis", [None, Analysis("don", ["q"], "", False)])
@@ -821,8 +771,19 @@ def test_chat_falls_back_to_single_flow(monkeypatch, analysis):
     monkeypatch.setattr(api, "analyze", lambda q, call, max_parts: analysis)
     calls = _fake_parts(monkeypatch, [_part("Một ý")])
     out = api.chat(api.ChatRequest(question="A và B?"))
-    assert out["answer"] == "Một ý" and "parts" not in out
-    assert calls == [{"asked": "A và B?", "max_articles": None, "prior": ""}]
+    assert out["answer"] == "Một ý"
+    assert calls == [{"asked": "A và B?", "sub_queries": []}]
+
+
+def test_chat_passes_parts_as_sub_queries(monkeypatch):
+    monkeypatch.setattr(api.config, "DECOMPOSE_ENABLED", True)
+    monkeypatch.setattr(api, "_condense_question", lambda q, h: (q, False))
+    analysis = Analysis("doc_lap", ["Ý một?", "Ý hai?"], "nữ, 30 tuổi", False)
+    monkeypatch.setattr(api, "analyze", lambda q, call, max_parts: analysis)
+    calls = _fake_parts(monkeypatch, [_part("Đáp gộp")])
+    out = api.chat(api.ChatRequest(question="Ý một và ý hai?"))
+    assert out["answer"] == "Đáp gộp" and "parts" not in out
+    assert calls == [{"asked": "Ý một và ý hai?", "sub_queries": ["Ý một?", "Ý hai?"]}]
 
 
 def test_chat_skips_analysis_when_disabled_or_prefilter_misses(monkeypatch):
@@ -835,6 +796,58 @@ def test_chat_skips_analysis_when_disabled_or_prefilter_misses(monkeypatch):
     monkeypatch.setattr(api.config, "DECOMPOSE_ENABLED", True)
     api.chat(api.ChatRequest(question="Nghỉ phép mấy ngày?"))
     assert analyze_calls == []
+
+
+def test_interleave_round_robin_dedup_and_cut():
+    assert api._interleave([["a", "b", "c"], ["b", "d"], ["e"]], 4) == ["a", "b", "e", "d"]
+
+
+def test_sub_queries_widen_retrieval_rerank_each_and_list_parts_in_prompt(monkeypatch):
+    """Spec 003 v2: moi y tim entry point rieng, rerank rieng roi XEN KE ->
+    dieu tot nhat cua y 2 vao ngu canh du cau goc xep no cuoi; sinh 1 lan."""
+    monkeypatch.setattr(api.config, "RERANK_ENABLED", True)
+    monkeypatch.setattr(api.config, "MAX_CONTEXT_ARTICLES", 2)
+    eps = {"Q goc": ["art_1", "art_2"], "Y mot": ["art_1"], "Y hai": ["art_3"]}
+    fep = MagicMock(side_effect=lambda q, top_k: [EntryPointResult(article_id=a, similarity=0.9) for a in eps[q]])
+    monkeypatch.setattr(api, "find_entry_points", fep)
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1", "art_2", "art_3"}, edges=[], external_article_ids=set(), visited_term_ids=set())))
+    monkeypatch.setattr(api.embedder, "get_texts", MagicMock(side_effect=lambda ids: {i: "noi dung " + i for i in ids}))
+    ranks = {"Q goc": ["art_1", "art_2", "art_3"], "Y mot": ["art_1", "art_2", "art_3"], "Y hai": ["art_3", "art_1", "art_2"]}
+    rerank = MagicMock(side_effect=lambda q, pool, texts, k: ranks[q][:k])
+    monkeypatch.setattr(api, "rerank_ids", rerank)
+    monkeypatch.setattr(api, "Neo4jClient", lambda *a, **kw: _FakeNeo4jClient())
+    llm = MagicMock(return_value="tra loi [1] [2]")
+    monkeypatch.setattr(api, "_call_ollama", llm)
+
+    part = api._answer_part("Q goc", sub_queries=["Y mot", "Y hai"])
+
+    assert [c.args[0] for c in fep.call_args_list] == ["Q goc", "Y mot", "Y hai"]
+    assert fep.call_args_list[1].kwargs["top_k"] == api.config.RERANK_FETCH_K + 2 * api._SUB_QUERY_POOL
+    assert [c.args[0] for c in rerank.call_args_list] == ["Q goc", "Y mot", "Y hai"]
+    assert part.ranked_ids == ["art_1", "art_3"]
+    assert llm.call_count == 1
+    assert "- Y mot\n- Y hai" in llm.call_args.args[0]
+
+
+def test_sub_queries_without_rerank_keep_pool_at_max_and_interleave_entry_points(monkeypatch):
+    monkeypatch.setattr(api.config, "RERANK_ENABLED", False)
+    monkeypatch.setattr(api.config, "MAX_CONTEXT_ARTICLES", 2)
+    eps = {"Q goc": ["art_1", "art_2"], "Y mot": ["art_1"], "Y hai": ["art_3"]}
+    monkeypatch.setattr(api, "find_entry_points", MagicMock(
+        side_effect=lambda q, top_k: [EntryPointResult(article_id=a, similarity=0.9) for a in eps[q]]))
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1", "art_2", "art_3"}, edges=[], external_article_ids=set(), visited_term_ids=set())))
+    monkeypatch.setattr(api.embedder, "get_texts", MagicMock(side_effect=lambda ids: {i: "noi dung " + i for i in ids}))
+    rerank = MagicMock()
+    monkeypatch.setattr(api, "rerank_ids", rerank)
+    monkeypatch.setattr(api, "Neo4jClient", lambda *a, **kw: _FakeNeo4jClient())
+    monkeypatch.setattr(api, "_call_ollama", MagicMock(return_value="tra loi [1] [2]"))
+
+    part = api._answer_part("Q goc", sub_queries=["Y mot", "Y hai"])
+
+    rerank.assert_not_called()
+    assert part.ranked_ids == ["art_1", "art_3"]
 
 
 def test_finalize_merges_warnings_once_and_dedups_across_parts():
@@ -855,17 +868,3 @@ def test_finalize_refused_all_suppresses_warnings():
     p.temporal_warnings, p.ungrounded = [{"so_hieu": "A", "message": "VB A het hieu luc"}], ["30"]
     out = api._finalize([p], api._REFUSAL, "Q")
     assert out["answer"] == api._REFUSAL
-
-
-def test_decomposed_part_error_keeps_other_parts(monkeypatch):
-    results = iter([_part("Đáp A"), RuntimeError("ollama timeout")])
-
-    def fake(*a, **k):
-        r = next(results)
-        if isinstance(r, Exception):
-            raise r
-        return r
-
-    monkeypatch.setattr(api, "_answer_part", fake)
-    out = api._answer_decomposed(Analysis("doc_lap", ["a?", "b?"], "", False), False, "Q")
-    assert "Đáp A" in out["answer"] and "**2. b?**\n" + api._REFUSAL in out["answer"]

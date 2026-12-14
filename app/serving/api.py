@@ -648,17 +648,24 @@ def _condense_question(question: str, history: list[ChatTurn]) -> tuple[str, boo
     return (standalone or question), False
 
 
-def _merge_entry_points(a: list, b: list, top_k: int) -> list:
-    """Gop 2 danh sach entry point XEN KE theo hang (a1, b1, a2, b2...), bo
-    trung, cat top_k. Khong so similarity tho: query thuat ngu ngan cho diem
-    cao hon he thong -> se day het ket qua cua cau hoi goc ra khoi pool."""
+def _interleave(lists: list[list], top_k: int, key=lambda x: x) -> list:
+    """Gop nhieu bang xep hang XEN KE theo hang (a1, b1, a2, b2...), bo trung,
+    cat top_k. Khong so diem tho giua cac truy van: query ngan/thuat ngu cho
+    diem cao hon he thong -> se day het ket qua cua cau hoi goc ra khoi pool."""
     out, seen = [], set()
-    for pair in zip_longest(a, b):
-        for ep in pair:
-            if ep is not None and ep.article_id not in seen:
-                seen.add(ep.article_id)
-                out.append(ep)
+    for row in zip_longest(*lists):
+        for item in row:
+            if item is not None and key(item) not in seen:
+                seen.add(key(item))
+                out.append(item)
     return out[:top_k]
+
+
+def _merge_entry_points(a: list, b: list, top_k: int) -> list:
+    return _interleave([a, b], top_k, key=lambda ep: ep.article_id)
+
+
+_SUB_QUERY_POOL = 5  # them ung vien/y de y phu khong bi day khoi pool (spec 003 v2 FR-002)
 
 
 def _require_token(authorization: str | None = Header(default=None)) -> None:
@@ -697,12 +704,12 @@ class _PartAnswer:
 
 
 def _answer_part(
-    asked: str, explain_simply: bool = False, max_articles: int | None = None, prior: str = ""
+    asked: str, explain_simply: bool = False, sub_queries: list[str] | tuple = ()
 ) -> _PartAnswer | None:
     """Retrieval -> sinh -> hau xu ly tu choi -> resolve citation cho MOT cau
-    hoi. None = khong tim duoc entry point nao. `prior`: ket qua cac y truoc
-    (luong noi tiep) - chi dua vao prompt, khong dua vao retrieval."""
-    max_articles = max_articles or config.MAX_CONTEXT_ARTICLES
+    hoi. None = khong tim duoc entry point nao. `sub_queries`: cac y cua cau
+    nhieu y (spec 003 v2) - chi de TRUY HOI them, van sinh 1 lan cho ca cau."""
+    max_articles = config.MAX_CONTEXT_ARTICLES
     # Khi rerank: fetch RONG hon (RERANK_FETCH_K) de cross-encoder co du ung
     # vien cham diem lai truoc khi cat max_articles.
     # Khong rerank: van fetch RONG bang so dieu se giu (max_articles),
@@ -710,6 +717,7 @@ def _answer_part(
     _entry_top_k = config.RERANK_FETCH_K if config.RERANK_ENABLED else max_articles
     # Bac cau tu vung loi thuong -> thuat ngu luat cho CA retrieval, rerank, prompt.
     question = expand_lay_terms(asked)
+    sub_questions = [expand_lay_terms(q) for q in sub_queries]
     entry_points = find_entry_points(_hyde_query(question), top_k=_entry_top_k)
     legal_terms = lay_legal_terms(asked)
     if legal_terms:
@@ -717,6 +725,12 @@ def _answer_part(
         # (vd "nghi" keo ve Dieu nghi ngoi, che mat Dieu 125 "tu y bo viec").
         entry_points = _merge_entry_points(
             entry_points, find_entry_points("; ".join(legal_terms), top_k=_entry_top_k), _entry_top_k
+        )
+    if sub_questions:
+        _entry_top_k += _SUB_QUERY_POOL * len(sub_questions)
+        entry_points = _interleave(
+            [entry_points] + [find_entry_points(q, top_k=_entry_top_k) for q in sub_questions],
+            _entry_top_k, key=lambda ep: ep.article_id,
         )
     if not entry_points:
         return None
@@ -733,13 +747,18 @@ def _answer_part(
         traversal_result = traverse(client, sorted(entry_point_ids))
         # T028: xep hang roi CAT o max_articles (recall bao hoa o muc cat 10,
         # do tren 793 cau Zalo gold). Cat theo THU TU XEP HANG: entry point
-        # truoc, roi Article traversal. Khi rerank: lay pool rong
-        # (RERANK_FETCH_K) roi cross-encoder cham diem lai -> cat max_articles.
-        _pool_limit = config.RERANK_FETCH_K if config.RERANK_ENABLED else max_articles
+        # truoc, roi Article traversal. Khi rerank: lay pool rong (RERANK_FETCH_K,
+        # +_SUB_QUERY_POOL/y khi nhieu y) roi cross-encoder cham diem lai -> cat max_articles.
+        _pool_limit = _entry_top_k if config.RERANK_ENABLED else max_articles
         ranked_pool = rank_article_ids(ranked_entry_ids, traversal_result, limit=_pool_limit)
         texts = embedder.get_texts(ranked_pool)
         if config.RERANK_ENABLED:
-            ranked_ids = rerank_ids(question, ranked_pool, texts, max_articles)
+            # Nhieu y: xep hang rieng theo cau goc + tung y roi XEN KE -> moi y
+            # chac chan co dieu tot nhat cua no trong ngu canh (FR-003).
+            ranked_ids = _interleave(
+                [rerank_ids(q, ranked_pool, texts, max_articles) for q in [question, *sub_questions]],
+                max_articles,
+            )
         else:
             ranked_ids = ranked_pool
         if calc:
@@ -754,7 +773,9 @@ def _answer_part(
         temporal_warnings = _temporal_warnings(client, context_doc_ids, _today())
 
     calc_text = calc.text if calc else None
-    prompt_question = f"{question}\n{prior}" if prior else question
+    prompt_question = question
+    if sub_queries:
+        prompt_question += "\nCâu hỏi gồm các ý (trả lời lần lượt từng ý; ý nào ngữ cảnh không có căn cứ thì nói rõ chưa tìm thấy, không suy đoán):\n" + "\n".join(f"- {q}" for q in sub_queries)
     prompt = _build_prompt(prompt_question, contexts, ranked_ids, calc_text, explain_simply)
     answer = _call_ollama(prompt)
 
@@ -881,59 +902,6 @@ def _not_found_response(asked: str) -> dict:
     }
 
 
-_PRIOR_CHARS = 400  # tom tat y truoc dua sang y sau (luong noi tiep)
-_OVERFLOW_NOTE = "\n\n_Câu hỏi có nhiều hơn {n} ý — vui lòng hỏi tiếp phần còn lại._"
-_DEPENDENT_SKIPPED = "Không xác định được vì thiếu căn cứ cho ý: {prev}"
-
-
-def _answer_decomposed(analysis: Analysis, explain_simply: bool, asked: str) -> dict | None:
-    """Moi y chay pipeline rieng (ngu canh nho hon), ghep thanh cac phan
-    "**N. <y>**". None = khong y nao tim duoc entry point (caller tra not-found).
-    Noi tiep: y truoc tu choi -> cac y sau khong doan (spec US2 AS2)."""
-    profile = f" (Hoàn cảnh người hỏi: {analysis.profile})" if analysis.profile else ""
-    parts: list[_PartAnswer] = []
-    sections: list[str] = []
-    prior_lines: list[str] = []
-    blocked_by = None
-    for i, part_question in enumerate(analysis.parts, 1):
-        part = None
-        if blocked_by is None:
-            prior = (
-                "KẾT QUẢ CÁC Ý TRƯỚC (dùng làm dữ kiện):\n" + "\n".join(prior_lines)
-                if analysis.kind == "noi_tiep" and prior_lines else ""
-            )
-            try:
-                part = _answer_part(
-                    part_question + profile, explain_simply, config.DECOMPOSE_PART_ARTICLES, prior
-                )
-            except Exception:
-                # 1 y loi khong duoc lam mat cac y da tra loi -> coi nhu tu choi y do.
-                logger.exception("decompose: part %d failed", i)
-                part = None
-        if part is None or part.refused:
-            body = _DEPENDENT_SKIPPED.format(prev=blocked_by) if blocked_by else _REFUSAL + "."
-            if analysis.kind == "noi_tiep" and blocked_by is None:
-                blocked_by = part_question
-        else:
-            body = part.answer
-            prior_lines.append(f"- {part_question} -> {' '.join(body.split())[:_PRIOR_CHARS]}")
-        if part is not None:
-            parts.append(part)
-        sections.append(f"**{i}. {part_question}**\n{body}")
-
-    if not parts:
-        return None
-    if all(p.refused for p in parts):
-        answer = _REFUSAL
-    else:
-        answer = "\n\n".join(sections)
-        if analysis.overflow:
-            answer += _OVERFLOW_NOTE.format(n=len(analysis.parts))
-    result = _finalize(parts, answer, asked)
-    result["parts"] = [{"y": q, "loai": analysis.kind} for q in analysis.parts]
-    return result
-
-
 def _analyze_question(asked: str) -> Analysis | None:
     if not config.DECOMPOSE_ENABLED or not looks_multi_part(asked):
         return None
@@ -951,18 +919,15 @@ def chat(request: ChatRequest) -> dict:
     tieng Viet, kem citation path (danh sach Article da dung + relationship
     da traverse) de con nguoi kiem chung duoc.
 
-    Cau nhieu y (specs/003, cờ DECOMPOSE_ENABLED) -> tach va tra loi tung y;
-    moi loi o buoc tach -> luong 1 y.
+    Cau nhieu y (specs/003 v2, co DECOMPOSE_ENABLED) -> tach y de TRUY HOI
+    them cho tung y, van sinh 1 lan; moi loi o buoc tach -> luong 1 y.
 
     Khong co entry point nao tim duoc -> tra ve som (HTTP 200, answer giai
     thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
     gi de traverse/tra loi tu)."""
     asked, explain_simply = _condense_question(request.question, request.history)
     analysis = _analyze_question(asked)
-    if analysis:
-        result = _answer_decomposed(analysis, explain_simply, asked)
-        return result or _not_found_response(asked)
-    part = _answer_part(asked, explain_simply)
+    part = _answer_part(asked, explain_simply, analysis.parts if analysis else ())
     if part is None:
         return _not_found_response(asked)
     return _finalize([part], part.answer, asked)
