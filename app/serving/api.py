@@ -28,7 +28,7 @@ from __future__ import annotations
 import logging
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 from datetime import date
 from itertools import zip_longest
@@ -58,6 +58,9 @@ from app.retrieval.lay_terms import expand_lay_terms, lay_legal_terms
 from app.retrieval.ranking import rank_article_ids
 from app.retrieval.reranker import rerank_ids
 from app.retrieval.traversal import traverse
+from app.temporal.applicable_date import ApplicableDate, resolve_applicable_date
+from app.temporal.dates import fmt_vn, to_int, today_int
+from app.temporal.retrieval_filter import filter_valid_versions
 
 logger = logging.getLogger(__name__)
 
@@ -591,6 +594,8 @@ _CONDENSE_PROMPT = (
     "thoại chỉ dùng để bổ sung chủ đề. KHÔNG lặp lại câu hỏi cũ.\n"
     "Nếu TIN NHẮN MỚI chỉ nhờ giải thích lại / nói dễ hiểu hơn câu trả lời trước "
     f"mà KHÔNG hỏi thêm điều gì mới: in ĐÚNG chữ {_EXPLAIN_AGAIN}.\n"
+    "GIỮ NGUYÊN mọi mốc thời gian (ngày, tháng, năm, 'năm ngoái'…) người hỏi đã nêu "
+    "trong hội thoại khi viết lại câu hỏi.\n"
     "Chỉ in câu hỏi đã viết lại bằng tiếng Việt, không giải thích.\n\n"
     # Vi du co y KHAC chu de bo eval followup (tranh ro ri dap an vao prompt).
     "VÍ DỤ:\n"
@@ -701,10 +706,12 @@ class _PartAnswer:
     ungrounded: list[str]
     bogus_refs: list[int]
     calc_text: str | None
+    versions: dict[str, dict] = field(default_factory=dict)  # article_id -> phien ban da dung
 
 
 def _answer_part(
-    asked: str, explain_simply: bool = False, sub_queries: list[str] | tuple = ()
+    asked: str, explain_simply: bool = False, sub_queries: list[str] | tuple = (),
+    as_of: int | None = None,
 ) -> _PartAnswer | None:
     """Retrieval -> sinh -> hau xu ly tu choi -> resolve citation cho MOT cau
     hoi. None = khong tim duoc entry point nao. `sub_queries`: cac y cua cau
@@ -718,25 +725,25 @@ def _answer_part(
     # Bac cau tu vung loi thuong -> thuat ngu luat cho CA retrieval, rerank, prompt.
     question = expand_lay_terms(asked)
     sub_questions = [expand_lay_terms(q) for q in sub_queries]
-    entry_points = find_entry_points(_hyde_query(question), top_k=_entry_top_k)
+    entry_points = find_entry_points(_hyde_query(question), top_k=_entry_top_k, as_of=as_of)
     legal_terms = lay_legal_terms(asked)
     if legal_terms:
         # Multi-query: chuoi thuat ngu THUAN khong bi tu doi thuong keo lech
         # (vd "nghi" keo ve Dieu nghi ngoi, che mat Dieu 125 "tu y bo viec").
         entry_points = _merge_entry_points(
-            entry_points, find_entry_points("; ".join(legal_terms), top_k=_entry_top_k), _entry_top_k
+            entry_points, find_entry_points("; ".join(legal_terms), top_k=_entry_top_k, as_of=as_of), _entry_top_k
         )
     if sub_questions:
         _entry_top_k += _SUB_QUERY_POOL * len(sub_questions)
         entry_points = _interleave(
-            [entry_points] + [find_entry_points(q, top_k=_entry_top_k) for q in sub_questions],
+            [entry_points] + [find_entry_points(q, top_k=_entry_top_k, as_of=as_of) for q in sub_questions],
             _entry_top_k, key=lambda ep: ep.article_id,
         )
     if not entry_points:
         return None
 
     # Cau can TINH (thue, tuoi huu): code tinh, LLM chi dien giai (7b tinh sai).
-    calc = route_calculation(asked)
+    calc = route_calculation(asked, as_of)
 
     # Thu tu theo similarity giam dan (find_entry_points da sap) - GIU thu tu
     # nay, khong dung set, vi `rank_article_ids` phu thuoc vao no.
@@ -752,6 +759,10 @@ def _answer_part(
         _pool_limit = _entry_top_k if config.RERANK_ENABLED else max_articles
         ranked_pool = rank_article_ids(ranked_entry_ids, traversal_result, limit=_pool_limit)
         texts = embedder.get_texts(ranked_pool)
+        versions: dict[str, dict] = {}
+        if as_of is not None:
+            ranked_pool, versions = filter_valid_versions(ranked_pool, as_of)
+            texts = {**texts, **{i: v["text"] for i, v in versions.items()}}
         if config.RERANK_ENABLED:
             # Nhieu y: xep hang rieng theo cau goc + tung y roi XEN KE -> moi y
             # chac chan co dieu tot nhat cua no trong ngu canh (FR-003).
@@ -764,8 +775,12 @@ def _answer_part(
         if calc:
             # Dieu luat lam can cu cho phep tinh PHAI co trong ngu canh de LLM trich.
             sources = calc.source_article_ids
+            if as_of is not None:
+                sources, source_versions = filter_valid_versions(sources, as_of)
+                versions = {**versions, **source_versions}
             ranked_ids = (sources + [i for i in ranked_ids if i not in sources])[:max_articles]
             texts = {**texts, **embedder.get_texts([i for i in sources if i not in texts])}
+            texts = {**texts, **{i: v["text"] for i, v in versions.items() if i in sources}}
         contexts = _classify_articles(client, set(ranked_ids), texts)
         # Temporal Resolver (GD2): soat hieu luc cac van ban trong ngu canh -
         # PHAI goi trong block `with` vi client dong sau day.
@@ -799,6 +814,7 @@ def _answer_part(
         edges=traversal_result.edges, context_doc_ids=context_doc_ids,
         temporal_warnings=temporal_warnings, ungrounded=ungrounded,
         bogus_refs=bogus_refs, calc_text=calc_text,
+        versions={i: versions[i] for i in ranked_ids if i in versions},
     )
 
 
@@ -887,6 +903,23 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
     }
 
 
+_OUT_OF_COVERAGE = (
+    "Hệ thống chỉ có dữ liệu pháp luật từ ngày {ngay}. Với sự việc xảy ra trước thời điểm này, "
+    "vui lòng tra cứu văn bản pháp luật có hiệu lực khi đó hoặc hỏi cơ quan BHXH/Lao động địa phương."
+)
+
+
+def _applicable_date(asked: str) -> ApplicableDate:
+    today = today_int(config.TEMPORAL_TODAY)
+    try:
+        return resolve_applicable_date(
+            asked, lambda p, s: call_ollama_json(p, s, _OLLAMA_TIMEOUT_SECONDS), today
+        )
+    except Exception:
+        logger.exception("resolve_applicable_date failed; using today")
+        return ApplicableDate(today, "mac_dinh")
+
+
 def _not_found_response(asked: str) -> dict:
     return {
         "answer": _NOT_FOUND_ANSWER,
@@ -926,8 +959,19 @@ def chat(request: ChatRequest) -> dict:
     thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
     gi de traverse/tra loi tu)."""
     asked, explain_simply = _condense_question(request.question, request.history)
+    applicable = _applicable_date(asked)
+    try:
+        coverage_start = to_int(config.TEMPORAL_COVERAGE_START)
+    except Exception:
+        coverage_start = 0
+    if applicable.value < coverage_start:
+        out = _not_found_response(asked)
+        out["answer"] = _OUT_OF_COVERAGE.format(ngay=fmt_vn(coverage_start))
+        return out
     analysis = _analyze_question(asked)
-    part = _answer_part(asked, explain_simply, analysis.parts if analysis else ())
+    part = _answer_part(
+        asked, explain_simply, analysis.parts if analysis else (), as_of=applicable.value
+    )
     if part is None:
         return _not_found_response(asked)
     return _finalize([part], part.answer, asked)

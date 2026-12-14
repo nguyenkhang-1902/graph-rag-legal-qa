@@ -17,6 +17,7 @@ import httpx
 
 from app import config
 from app.retrieval.lay_terms import fold_accents
+from app.temporal.dates import OPEN_END
 
 # --- Thue TNCN (Luat 109/2025/QH15) -----------------------------------------
 PERSONAL_DEDUCTION = 15_500_000  # Dieu 10 k1a
@@ -32,6 +33,11 @@ TAX_SOURCES = ["109-2025-qh15_dieu-9", "109-2025-qh15_dieu-10", "109-2025-qh15_d
 
 # --- Tuoi nghi huu (Dieu 169 BLLD 2019, Dieu 4 ND 135/2020) -----------------
 RETIREMENT_SOURCES = ["135-2020-nd-cp_dieu-4", "45-2019-qh14_dieu-169"]
+
+# Khoang ngay (YYYYMMDD) cong thuc con dung: Luat 109/2025 hieu luc 01/07/2026; ND 135/2020 tu 01/01/2021.
+TAX_VALID = (20260701, OPEN_END)
+RETIREMENT_VALID = (20210101, OPEN_END)
+_VALID_RANGE = {"tinh_thue_tncn": TAX_VALID, "tinh_tuoi_nghi_huu": RETIREMENT_VALID}
 
 
 @dataclass
@@ -201,9 +207,10 @@ def _dispatch(name: str, args: dict, question: str) -> CalcResult | None:
     return None
 
 
-def route_calculation(question: str) -> CalcResult | None:
+def route_calculation(question: str, as_of: int | None = None) -> CalcResult | None:
     """Tra ket qua tinh neu cau hoi can tinh, nguoc lai None. Moi loi router
-    (timeout, JSON hong) -> None: buoc phu KHONG duoc lam vo /chat."""
+    (timeout, JSON hong) -> None: buoc phu KHONG duoc lam vo /chat.
+    `as_of` ngoai khoang hieu luc cua ham tinh -> None (cong thuc khong ap dung)."""
     if not config.CALC_TOOLS_ENABLED or not _GATE_RE.search(fold_accents(question.lower())):
         return None
     headers = {"Authorization": f"Bearer {config.CALC_ROUTER_API_KEY}"} if config.CALC_ROUTER_API_KEY else {}
@@ -228,6 +235,9 @@ def route_calculation(question: str) -> CalcResult | None:
             return None
         fn = calls[0]["function"]
         args = fn["arguments"]
+        low, high = _VALID_RANGE.get(fn["name"], (0, OPEN_END))
+        if as_of is not None and not low <= as_of <= high:
+            return None
         return _dispatch(fn["name"], json.loads(args) if isinstance(args, str) else args, question)
     except Exception:
         return None
