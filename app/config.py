@@ -73,6 +73,8 @@ RAG_API_TOKEN: str = os.getenv("RAG_API_TOKEN", "")
 # canh bao phap ly. Rong = dung ngay thuc (date.today()). Dat ISO YYYY-MM-DD
 # de test deterministic (vd gia lap truoc/sau ngay chuyen tiep luat).
 TEMPORAL_TODAY: str = os.getenv("TEMPORAL_TODAY", "")
+TRANSITION_WARNING_MONTHS: int = int(os.getenv("TRANSITION_WARNING_MONTHS", "24"))
+TEMPORAL_COVERAGE_START: str = os.getenv("TEMPORAL_COVERAGE_START", "2016-01-01")
 
 # --- Reranker (cross-encoder, P3) ---
 # Sau entry-point (dense) + traversal, cham diem lai ung vien theo query bang
