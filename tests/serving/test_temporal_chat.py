@@ -143,3 +143,52 @@ def test_expired_neighbour_does_not_take_a_pool_slot(client, wired, monkeypatch)
     monkeypatch.setattr(api.config, "MAX_CONTEXT_ARTICLES", 2)
     ids = [p["article_id"] for p in client.post("/chat", json={"question": "q"}).json()["citation_path"]]
     assert ids == ["art_1", "art_3"]
+
+
+def _full(text, tu, den, **kw):
+    return {"version_id": f"art_1@{tu}", "text": text, "tu": tu, "den": den, "nguon": "goc",
+            "so_hieu": "51/2024/QH15", "sua_doi_boi": "", "thay_cho": "", "doc_id": "d", **kw}
+
+
+def _versions(monkeypatch, *vs):
+    monkeypatch.setattr(api.embedder, "get_texts", MagicMock(return_value={"art_1": "Điều 1. nội dung"}))
+    monkeypatch.setattr(api.embedder, "get_versions", MagicMock(return_value={"art_1": list(vs)}))
+
+
+def test_header_prepended_and_new_response_fields(client, wired):
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert body["answer"].startswith("📅 Áp dụng quy định tại thời điểm 15/03/2025 (theo câu hỏi).\n\n")
+    assert (body["ngay_ap_dung"], body["nguon_ngay"], body["canh_bao_chuyen_tiep"]) == ("2025-03-15", "cau_hoi", [])
+
+
+def test_out_of_coverage_carries_date_fields(client, wired, monkeypatch):
+    monkeypatch.setattr(api, "resolve_applicable_date", lambda q, c, t: ApplicableDate(20100601, "cau_hoi"))
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert (body["ngay_ap_dung"], body["nguon_ngay"], body["canh_bao_chuyen_tiep"]) == ("2010-06-01", "cau_hoi", [])
+
+
+def test_transition_note_for_default_date_only_for_cited(client, wired, monkeypatch):
+    monkeypatch.setattr(api, "resolve_applicable_date", lambda q, c, t: ApplicableDate(20250915, "mac_dinh"))
+    _versions(monkeypatch, _full("Điều 1.\n1. cũ.", 20200101, 20250701),
+              _full("Điều 1.\n1. mới.", 20250701, OPEN_END, sua_doi_boi="x"))
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert len(body["canh_bao_chuyen_tiep"]) == 1 and "1. cũ." in body["canh_bao_chuyen_tiep"][0]
+    assert body["canh_bao_chuyen_tiep"][0] in body["answer"]
+    wired["llm"].return_value = "khong trich"
+    assert client.post("/chat", json={"question": "q"}).json()["canh_bao_chuyen_tiep"] == []
+
+
+def test_no_transition_note_when_date_from_question(client, wired, monkeypatch):
+    _versions(monkeypatch, _full("a", 20200101, 20250101), _full("b", 20250101, OPEN_END))
+    assert client.post("/chat", json={"question": "q"}).json()["canh_bao_chuyen_tiep"] == []
+
+
+def test_estimate_note_lowers_label_and_citation_carries_version(client, wired, monkeypatch):
+    monkeypatch.setattr(api, "resolve_applicable_date", lambda q, c, t: ApplicableDate(20251231, "uoc_luong", year=2025))
+    _versions(monkeypatch, _full("a", 20200101, 20250701), _full("b", 20250701, OPEN_END, sua_doi_boi="51-2024-qh15"))
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert any(w["kind"] == "uoc_luong" for w in body["temporal_warnings"])
+    assert body["evidence_label"] == api.CAN_KIEM_CHUNG
+    assert "— sửa đổi bởi 51-2024-qh15" in body["answer"]
+    item = body["citation_path"][0]
+    assert (item["version_id"], item["tu"], item["den"]) == ("art_1@20250701", 20250701, OPEN_END)

@@ -133,7 +133,7 @@ def test_normal_case_all_embedded_builds_context_and_returns_citation_path(
 
     assert response.status_code == 200
     body = response.json()
-    assert body["answer"] == "cau tra loi mo phong"
+    assert body["answer"].endswith("\n\ncau tra loi mo phong")
     assert body["citation_path"] == [
         {"article_id": "art_1", "is_entry_point": True, "is_external": False, "is_preview": False},
         {"article_id": "art_2", "is_entry_point": False, "is_external": False, "is_preview": False},
@@ -771,7 +771,7 @@ def test_chat_falls_back_to_single_flow(monkeypatch, analysis):
     monkeypatch.setattr(api, "analyze", lambda q, call, max_parts: analysis)
     calls = _fake_parts(monkeypatch, [_part("Một ý")])
     out = api.chat(api.ChatRequest(question="A và B?"))
-    assert out["answer"] == "Một ý"
+    assert out["answer"].endswith("\n\nMột ý")
     assert calls == [{"asked": "A và B?", "sub_queries": []}]
 
 
@@ -782,7 +782,7 @@ def test_chat_passes_parts_as_sub_queries(monkeypatch):
     monkeypatch.setattr(api, "analyze", lambda q, call, max_parts: analysis)
     calls = _fake_parts(monkeypatch, [_part("Đáp gộp")])
     out = api.chat(api.ChatRequest(question="Ý một và ý hai?"))
-    assert out["answer"] == "Đáp gộp" and "parts" not in out
+    assert out["answer"].endswith("\n\nĐáp gộp") and "parts" not in out
     assert calls == [{"asked": "Ý một và ý hai?", "sub_queries": ["Ý một?", "Ý hai?"]}]
 
 

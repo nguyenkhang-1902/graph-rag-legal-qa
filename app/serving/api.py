@@ -58,8 +58,9 @@ from app.retrieval.lay_terms import expand_lay_terms, lay_legal_terms
 from app.retrieval.ranking import rank_article_ids
 from app.retrieval.reranker import rerank_ids
 from app.retrieval.traversal import traverse
+from app.temporal.answer_notes import date_header, estimate_notes, transition_notes, version_suffix
 from app.temporal.applicable_date import ApplicableDate, resolve_applicable_date
-from app.temporal.dates import fmt_vn, to_int, today_int
+from app.temporal.dates import fmt_vn, to_int, to_iso, today_int
 from app.temporal.retrieval_filter import filter_valid_versions
 
 logger = logging.getLogger(__name__)
@@ -291,7 +292,7 @@ def _collapse_citation_dumps(answer: str) -> str:
     return "\n".join(out)
 
 
-def _resolve_citations(answer, article_order):
+def _resolve_citations(answer, article_order, versions=None):
     """(1) Map [N] -> article_id theo thu tu khoi, viet lai [N] thanh
     '(Dieu X, doc)' do HE THONG sinh (slug luon dung). Tra ve (cited, answer_moi)."""
     cited = []
@@ -303,7 +304,8 @@ def _resolve_citations(answer, article_order):
             if aid not in cited:
                 cited.append(aid)
             so_dieu, doc = _split_article_id(aid)
-            return f"(Điều {so_dieu}, {doc})"
+            suffix = version_suffix(versions[aid]) if versions and aid in versions else ""
+            return f"(Điều {so_dieu}, {doc}{suffix})"
         return ""
 
     return cited, _CITE_NUM_RE.sub(_repl, answer)
@@ -351,6 +353,7 @@ def _build_prompt(
     article_order: list[str],
     calc_text: str | None = None,
     explain_simply: bool = False,
+    as_of_text: str | None = None,
 ) -> str:
     """Dung prompt tieng Viet: chi tra loi tu NGU CANH duoc cung cap, trich
     dan ro Dieu/article_id cho tung phan, va noi ro khi mot Dieu duoc nhac
@@ -407,7 +410,8 @@ def _build_prompt(
             "khối cho từng ý.\n\n" if explain_simply else ""
         )
         + f"CÂU HỎI: {question}\n\n"
-        f"NGỮ CẢNH:\n{context_text}\n\n"
+        + (f"Các điều luật dưới đây là bản có hiệu lực tại {as_of_text}; chỉ trả lời theo các điều này.\n" if as_of_text else "")
+        + f"NGỮ CẢNH:\n{context_text}\n\n"
         "TRẢ LỜI (mỗi ý kèm [số] khối):"
     )
 
@@ -796,7 +800,10 @@ def _answer_part(
     prompt_question = question
     if sub_queries:
         prompt_question += "\nCâu hỏi gồm các ý (trả lời lần lượt từng ý; ý nào ngữ cảnh không có căn cứ thì nói rõ chưa tìm thấy, không suy đoán):\n" + "\n".join(f"- {q}" for q in sub_queries)
-    prompt = _build_prompt(prompt_question, contexts, ranked_ids, calc_text, explain_simply)
+    prompt = _build_prompt(
+        prompt_question, contexts, ranked_ids, calc_text, explain_simply,
+        fmt_vn(as_of) if as_of is not None else None,
+    )
     answer = _call_ollama(prompt)
 
     # (2) Tu choi SACH: cat bo phan bia sau dong tu choi.
@@ -812,7 +819,7 @@ def _answer_part(
     ungrounded = ungrounded_numbers(answer, source_text)
 
     # (1) Map [N] -> article_id + viet lai [N] thanh "(Dieu X, doc)".
-    cited_article_ids, answer = _resolve_citations(answer, ranked_ids)
+    cited_article_ids, answer = _resolve_citations(answer, ranked_ids, versions)
     return _PartAnswer(
         answer=answer, refused=refused, cited_article_ids=cited_article_ids,
         ranked_ids=ranked_ids, contexts=contexts, entry_point_ids=entry_point_ids,
@@ -831,7 +838,7 @@ def _unique(items) -> list:
     return out
 
 
-def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
+def _finalize(parts: list[_PartAnswer], answer: str, asked: str, ad: ApplicableDate | None = None) -> dict:
     """Gan canh bao (1 lan cho ca cau tra loi) + nhan can cu + dung response.
     Nhieu phan -> trich dan/ngu canh/canh bao la HOP cac phan."""
     refused = all(p.refused for p in parts)
@@ -843,6 +850,8 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
         _unique(w for p in parts for w in p.temporal_warnings), key=lambda w: w["so_hieu"]
     )
 
+    picked = {a: v for p in parts for a, v in p.versions.items()}
+    context_doc_ids |= {v["sua_doi_boi"] for v in picked.values() if v.get("sua_doi_boi")}  # hau to trich dan
     # Guardrail: bat slug LLM lo go (ngoai [N]) ma khong co trong ngu canh.
     answer, hallucinated = _guard_hallucinated_citations(answer, context_doc_ids)
     if ungrounded and not refused:
@@ -855,6 +864,17 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
             lines="\n".join(f"- {w['message']}" for w in temporal_warnings)
         )
 
+    cited_article_ids = _unique(a for p in parts for a in p.cited_article_ids)
+    notes: list[str] = []
+    if ad and not refused:
+        cited_versions = embedder.get_versions(cited_article_ids) if cited_article_ids else {}
+        if ad.source == "mac_dinh":
+            notes = transition_notes(cited_versions, ad, config.TRANSITION_WARNING_MONTHS)
+        estimates = estimate_notes(cited_versions, ad)
+        answer += "".join(f"\n\n{n}" for n in notes + estimates)
+        temporal_warnings += [{"kind": "uoc_luong", "so_hieu": "", "message": n} for n in estimates]
+        answer = f"{date_header(ad)}\n\n{answer}"
+
     # Theo THU TU XEP HANG (khong phai sorted() theo chu cai): entry point
     # truoc roi Article traversal - de nguoi doc thay dung thu tu uu tien
     # ma he thong da dung, va de khop voi thu tu trong prompt.
@@ -864,6 +884,7 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
             "is_entry_point": article_id in entry_point_ids,
             "is_external": p.contexts[article_id].is_external,
             "is_preview": p.contexts[article_id].is_preview,
+            **{k: picked[article_id][k] for k in ("version_id", "tu", "den") if k in picked.get(article_id, {})},
         }
         for p in parts
         for article_id in p.ranked_ids
@@ -879,7 +900,6 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
     ]
     if len(parts) > 1:
         edges_used = _unique(edges_used)
-    cited_article_ids = _unique(a for p in parts for a in p.cited_article_ids)
 
     # Nhan can cu (muon tu NK support): muc yeu nhat trong cac tin hieu tren.
     label = evidence_label(
@@ -905,7 +925,14 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
         "evidence_label_text": LABEL_TEXT[label],
         "calculation": "\n\n".join(calc_texts) or None,
         "standalone_question": asked,
+        **_date_fields(ad, notes),
     }
+
+
+def _date_fields(ad: ApplicableDate | None, notes: list[str]) -> dict:
+    if ad is None:
+        return {}
+    return {"ngay_ap_dung": to_iso(ad.value), "nguon_ngay": ad.source, "canh_bao_chuyen_tiep": notes}
 
 
 _OUT_OF_COVERAGE = (
@@ -973,6 +1000,7 @@ def chat(request: ChatRequest) -> dict:
     if applicable.value < coverage_start:
         out = _not_found_response(asked)
         out["answer"] = _OUT_OF_COVERAGE.format(ngay=fmt_vn(coverage_start))
+        out.update(_date_fields(applicable, []))
         return out
     analysis = _analyze_question(asked)
     part = _answer_part(
@@ -980,4 +1008,4 @@ def chat(request: ChatRequest) -> dict:
     )
     if part is None:
         return _not_found_response(asked)
-    return _finalize([part], part.answer, asked)
+    return _finalize([part], part.answer, asked, applicable)
