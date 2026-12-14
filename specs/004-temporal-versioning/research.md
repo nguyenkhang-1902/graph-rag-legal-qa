@@ -305,3 +305,12 @@ Tên file raw của 52/2026 bị cắt ở 100 ký tự nên mất "so-52-2026" 
 **Lỗi nguồn:** bản gốc 41/2024 trên vbpl ghi "Điêu 38." → parser nuốt Điều 38 vào Điều 37 (khoản bị ghi đè, mất Điều 38, vá 142/2025 trượt điểm a). Đã sửa chuẩn hoá "Điêu"→"Điều" ở `parse_vbpl_content` (có test).
 
 **Dry-run (`python -m scripts.dry_run_versions`):** 2246 phiên bản, 0 lỗi toàn vẹn, 6 unparsed, 11 suspect_amending, 14 skipped_targets. Còn lệch SC-010 đã biết nguyên nhân và chuyển task bộ tách bản vá: xem `.superpowers/sdd/tasks/N4-report.md`.
+
+### Ngày hiệu lực cấp khoản của luật sửa đổi (N9)
+
+Manifest có khóa tùy chọn `ngay_hieu_luc_khoan` = `{số Điều sửa đổi: {số mục cấp 1: ngày}}`; ưu tiên khoản > Điều > cả văn bản.
+Khai cho 51/2024 Điều 1: mục **17, 21, 22, 23** (sửa Điều 22, 26, 27, 28 của Luật BHYT 25/2008) có hiệu lực **2025-01-01**.
+Nguồn: 51/2024 Điều 3 (Điều khoản thi hành) khoản 2 (các khoản 3, 16, 17, 21, 22, 23 và 28 Điều 1 — riêng các quy định về cấp
+chuyên môn kỹ thuật, đăng ký KCB ban đầu, chuyển tuyến, thủ tục KCB) và khoản 3 (phạm vi/mức hưởng tại khoản 16, 17 cho một số đối tượng).
+**Giới hạn đã biết:** mục 3 (Điều 6), 16 (Điều 21), 28 (Điều 36) KHÔNG khai: luật chỉ cho sớm một phần nội dung, còn catalog đã duyệt
+(BHYT-04) giữ Điều 21 ở 2025-07-01. Mục 17, 21, 22, 23 cũng chỉ sớm một phần theo văn bản nhưng catalog duyệt cả Điều → theo catalog.

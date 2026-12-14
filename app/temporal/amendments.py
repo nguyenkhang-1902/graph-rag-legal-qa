@@ -13,6 +13,8 @@ _TOP_RE = re.compile(r"^(\d+)\.\s+(.*)")
 _SUB_RE = re.compile(rf"^[a-zđ]\)\s+(?={_VERB})")
 _CONTAINER_RE = re.compile(r"một số|sau đây:?\s*$")
 _DIEU_RE = re.compile(r"[Đđ]iều (\d+[a-z]?)")
+_KHOAN_CTX_RE = re.compile(r"khoản (\d+[a-z]?)\s+Điều")
+_INLINE_RE = re.compile(r'như sau:\s*(?=["“])')  # noi dung trich dan nam cung dong lenh
 _PHRASE_RE = re.compile(r'^(?:Thay thế|Thay) cụm từ ["“](.+?)["”] bằng cụm từ ["“](.+?)["”] (?:tại|ở) (.+)')
 _SEG_RE = re.compile(r"^(Bãi bỏ|Bỏ|Sửa đổi, bổ sung|Sửa đổi|Bổ sung) (.+)$")
 _QUOTED_RE = re.compile(r'["“](.*)', re.S)
@@ -94,17 +96,17 @@ def _has_extra(chunk: list[str], kind: str) -> bool:
     return any(re.match(_SIBLING[kind], line.lstrip('“"')) for line in chunk[1:])
 
 
-def _phrase(m: re.Match, ctx: str | None) -> list[dict] | None:
-    targets = parse_targets(m.group(3), ctx)
+def _phrase(m: re.Match, ctx: str | None, khoan: str | None) -> list[dict] | None:
+    targets = parse_targets(m.group(3), ctx, khoan)
     return targets and [dict(action="replace_phrase_heading" if t.kind == "h" else "replace_phrase",
                              so_dieu=t.dieu, so_khoan=t.khoan, diem=t.diem,
                              old_phrase=m.group(1), new_text=m.group(2)) for t in targets]
 
 
-def _segment(verb: str, text: str, dieu: str | None) -> list[tuple] | None:
+def _segment(verb: str, text: str, dieu: str | None, khoan: str | None) -> list[tuple] | None:
     """Mot ve cua tieu de ghep bang ';' -> [(action, dich, after)]."""
     if verb != "Bổ sung":
-        targets = parse_targets(text, dieu)
+        targets = parse_targets(text, dieu, khoan)
         table = _REPEAL if verb in ("Bãi bỏ", "Bỏ") else _REPLACE
         return targets and [(table.get(t.kind), t, None) for t in targets]
     tgt, _, after = text.partition(" vào sau ")
@@ -118,16 +120,16 @@ def _segment(verb: str, text: str, dieu: str | None) -> list[tuple] | None:
             return None
         first = a.leaf
     else:
-        targets, first = parse_targets(tgt, dieu), None
+        targets, first = parse_targets(tgt, dieu, khoan), None
         if not targets:
             return None
     afters = [first] + [t.leaf for t in targets[:-1]]
     return [(_INSERT.get(t.kind), t, af) for t, af in zip(targets, afters)]
 
 
-def _patches_for(h: str, body: str, ctx: str | None) -> list[dict] | None:
+def _patches_for(h: str, body: str, ctx: str | None, khoan: str | None) -> list[dict] | None:
     if m := _PHRASE_RE.match(h):
-        return _phrase(m, ctx)
+        return _phrase(m, ctx, khoan)
     segs = []
     for seg in (s.strip() for s in h.split(";")):
         m = _SEG_RE.match(seg[:1].upper() + seg[1:])
@@ -140,7 +142,7 @@ def _patches_for(h: str, body: str, ctx: str | None) -> list[dict] | None:
         ctxs.insert(0, nxt)
     ops: list[tuple[str, Target, str | None]] = []
     for (verb, text), d in zip(segs, ctxs):
-        got = _segment(verb, text, d)
+        got = _segment(verb, text, d, khoan)
         if not got or any(action is None for action, _, _ in got):
             return None
         ops += got
@@ -158,9 +160,13 @@ def _patches_for(h: str, body: str, ctx: str | None) -> list[dict] | None:
     return out
 
 
-def _parse_one(header: str, body: str, ctx: str | None, base: dict, out: ParseResult) -> None:
-    h = header.strip().removesuffix(":").removesuffix(" như sau").strip(" .;")
-    found = _patches_for(h, body, ctx)
+def _parse_one(header: str, body: str, ctx: str | None, base: dict, out: ParseResult,
+               khoan: str | None = None) -> None:
+    head = header.strip()
+    if m := _INLINE_RE.search(head):
+        head, body = head[:m.end()], head[m.end():] + "\n" + body
+    h = head.removesuffix(":").removesuffix(" như sau").strip(" .;")
+    found = _patches_for(h, body, ctx, khoan)
     if not found:
         out.unparsed.append(header)
         return
@@ -184,32 +190,42 @@ def _starts_top(lines: list[str]) -> list[int]:
 
 
 def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id: str, effective: int,
-                            target_by_item: dict[str, str] | None = None) -> ParseResult:
-    """target_by_item: Dieu sua nhieu van ban - so muc cap 1 -> doc_id dich; muc khong co -> skipped."""
+                            target_by_item: dict[str, str] | None = None,
+                            effective_by_item: dict[str, int] | None = None) -> ParseResult:
+    """target_by_item: Dieu sua nhieu van ban - so muc cap 1 -> doc_id dich; muc khong co -> skipped.
+    effective_by_item: so muc cap 1 -> ngay hieu luc rieng (uu tien hon `effective`)."""
     base = {"target_doc_id": target_doc_id, "source_article_id": source_article_id, "effective": effective}
     out = ParseResult()
     lines = text.split("\n")
     handled: set[int] = set()
     tops = _starts_top(lines)
+    if not tops and target_by_item is None:  # Dieu chi co mot lenh khong danh so (73/2025 Dieu 40)
+        tops = [i for i, l in enumerate(lines) if i and re.match(_VERB, l)][:1]
     for a, b in zip(tops, tops[1:] + [len(lines)]):
         handled.add(a)
+        m_top = _TOP_RE.match(lines[a])
         item_base = base
+        if effective_by_item and m_top and m_top.group(1) in effective_by_item:
+            item_base = {**base, "effective": effective_by_item[m_top.group(1)]}
         if target_by_item is not None:
-            n = _TOP_RE.match(lines[a]).group(1)
+            n = m_top.group(1)
             if n not in target_by_item:
                 out.skipped.append((n, _norm(lines[a])))
                 handled.update(range(a, b))
                 continue
-            item_base = {**base, "target_doc_id": target_by_item[n]}
+            item_base = {**item_base, "target_doc_id": target_by_item[n]}
         subs = [i for i in range(a + 1, b) if _SUB_RE.match(lines[i])]
         if subs and _CONTAINER_RE.search(lines[a]):
             ctx = (_DIEU_RE.search(lines[a]) or [None, None])[1]
+            khoan = (_KHOAN_CTX_RE.search(lines[a]) or [None, None])[1]
             for s, e in zip(subs, subs[1:] + [b]):
                 handled.add(s)
-                _parse_one(_norm(lines[s]), "\n".join(lines[s + 1:e]), ctx, item_base, out)
+                _parse_one(_norm(lines[s]), "\n".join(lines[s + 1:e]), ctx, item_base, out, khoan)
         else:
             _parse_one(_norm(lines[a]), "\n".join(lines[a + 1:b]), None, item_base, out)
     for i, line in enumerate(lines):
         if i not in handled and _INSTR_RE.match(line):
             out.unparsed.append(_norm(line))
+    if not (out.patches or out.unparsed or out.skipped) and any(l.strip() for l in lines[1:]):
+        out.unparsed.append(f"{lines[0].strip()} [khong nhan dien duoc lenh sua doi nao trong Dieu]")  # FR-015
     return out

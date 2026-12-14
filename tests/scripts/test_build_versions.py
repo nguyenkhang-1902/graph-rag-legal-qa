@@ -174,3 +174,13 @@ def test_patch_on_an_amending_article_is_recorded_not_applied(raw_dir, tmp_path)
     assert r.errors == [] and r.unparsed == []
     assert [(s["source_article_id"], s["target"], s["reason"]) for s in r.skipped_targets] == [
         ("99-2026-qh16_dieu-1", f"{AMEND_ID}_dieu-1", "dich la Dieu sua doi")]
+
+
+def test_ngay_hieu_luc_khoan_beats_dieu_and_document_date(raw_dir, tmp_path):
+    rs = rows()
+    rs[1]["ngay_hieu_luc_dieu"] = {"1": "2025-03-01"}
+    rs[1]["ngay_hieu_luc_khoan"] = {"1": {"1": "2025-02-01"}}
+    r = build_all_versions(raw_dir, manifest(tmp_path, rs))
+    assert r.errors == []
+    assert [(v.tu, v.den) for v in r.versions if v.article_id == f"{BASE_ID}_dieu-2"] == [
+        (20090701, 20250201), (20250201, OPEN_END)]

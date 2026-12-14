@@ -92,9 +92,12 @@ def build_all_versions(raw_dir: Path, manifest: list[ManifestEntry]) -> BuildRes
                 eff = _to_int(entry.ngay_hieu_luc_dieu.get(so_dieu), doc_id, []) or tu
                 target = entry.sua_doi[so_dieu]
                 by_item = {n: t for n, t in target.items() if t in res.spans} if isinstance(target, dict) else None
+                eff_items = {k: v for k, d in entry.ngay_hieu_luc_khoan.get(so_dieu, {}).items()
+                             if (v := _to_int(d, doc_id, res.errors)) is not None}
                 parsed = parse_amendment_article(
                     article.full_text, source_article_id=article.article_id,
-                    target_doc_id="" if by_item is not None else target, effective=eff, target_by_item=by_item)
+                    target_doc_id="" if by_item is not None else target, effective=eff, target_by_item=by_item,
+                    effective_by_item=eff_items)
                 patches += parsed.patches
                 for item, header in parsed.skipped:
                     t = target.get(item)

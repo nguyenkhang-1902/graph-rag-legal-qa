@@ -17,6 +17,8 @@ class ManifestEntry:
     ngay_hieu_luc: str | None = None
     ngay_het_hieu_luc: str | None = None
     ngay_hieu_luc_dieu: dict[str, str] = field(default_factory=dict)
+    # so Dieu sua doi -> {so muc cap 1 (khoan) cua Dieu do -> ngay hieu luc rieng}; uu tien: khoan > Dieu > ca van ban
+    ngay_hieu_luc_khoan: dict[str, dict[str, str]] = field(default_factory=dict)
     # so Dieu sua doi -> doc_id dich, hoac {so muc cap 1: doc_id} khi Dieu sua nhieu van ban
     sua_doi: dict[str, str | dict[str, str]] = field(default_factory=dict)
     kiem_cho: str | None = None
