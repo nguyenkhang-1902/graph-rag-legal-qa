@@ -1,0 +1,1347 @@
+{
+  "_huong_dan": [
+    "Danh mục thay đổi pháp lý — NGUỒN SỰ THẬT ĐỘC LẬP cho eval spec 004 (§7.3) và cho kiểm tra bộ dựng kho (SC-010).",
+    "Lập từ VĂN BẢN CHÍNH THỨC trên vbpl.vn (Điều khoản thi hành, điều sửa đổi, văn bản hợp nhất) — KHÔNG lấy từ đầu ra của bộ tách bản vá/bảng phiên bản của hệ thống.",
+    "Mỗi dòng phải có nguồn kiểm chứng và người duyệt. Dòng chưa duyệt (nguoi_duyet rỗng) không được dùng để soạn hay chấm.",
+    "Ngày theo ISO YYYY-MM-DD. hieu_luc_den = ngày CUỐI CÙNG còn hiệu lực (bao gồm). null = còn hiệu lực.",
+    "BẢN NHÁP do Claude soạn (T012) — người duyệt kiểm từng dòng theo data/eval/temporal/catalog_review.md rồi điền nguoi_duyet.",
+    "Kiểm cấu trúc: python -m scripts.check_change_catalog"
+  ],
+  "hom_nay": "2026-12-14",
+  "moc_du_lieu_som_nhat": "2016-01-01",
+  "_ghi_chu_moc": "Tạm lấy theo TEMPORAL_COVERAGE_START (mặc định 2016-01-01), chốt lại ở T010.",
+  "hieu_luc_van_ban": [
+    {
+      "so_hieu": "41/2024/QH15",
+      "ten": "Luật Bảo hiểm xã hội 2024 (kho dùng VBHN 19/VBHN-VPQH 2026)",
+      "hieu_luc_tu": "2025-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ghi_chu": "VBHN ghi các sửa đổi sau: Luật Thanh tra 84/2025/QH15 (bỏ cụm từ, từ 2025-07-01); Luật Nhà giáo 73/2025/QH15 (bổ sung khoản 3a Điều 66, từ 2026-01-01); Luật Phục hồi, phá sản 142/2025/QH15 (sửa một điểm Điều 37, từ 2026-03-01); Luật Dân số 113/2025/QH15 (sửa điểm c khoản 2 Điều 53, từ 2026-07-01).",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — khoản 1 Điều 140 (VBHN 19/VBHN-VPQH); bản gốc: https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-41-2024-qh15--175027 — khoản 1 Điều 140",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "45/2019/QH14",
+      "ten": "Bộ luật Lao động 2019",
+      "hieu_luc_tu": "2021-01-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — khoản 1 Điều 220",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "84/2015/QH13",
+      "ten": "Luật An toàn, vệ sinh lao động 2015",
+      "hieu_luc_tu": "2016-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-an-toan-ve-sinh-lao-dong-so-84-2015-qh13--70811 — khoản 1 Điều 92",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "25/2008/QH12",
+      "ten": "Luật Bảo hiểm y tế 2008 (đã sửa đổi nhiều lần)",
+      "hieu_luc_tu": "2009-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ghi_chu": "Văn bản gốc vẫn còn hiệu lực; nội dung từng Điều đã bị sửa bởi 46/2014/QH13 và 51/2024/QH15 (xem các dòng sua_khoan).",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 — khoản 1 Điều 51",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "51/2024/QH15",
+      "ten": "Luật sửa đổi, bổ sung một số điều của Luật Bảo hiểm y tế 2024",
+      "hieu_luc_tu": "2025-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ghi_chu": "Ngoại lệ không gắn được vào số Điều của luật sửa đổi (chỉ có Điều 1-3): quy định về cấp chuyên môn kỹ thuật, đăng ký KCB ban đầu, chuyển người bệnh, thủ tục KCB tại các khoản 3, 16, 17, 21, 22, 23 và 28 Điều 1 có hiệu lực từ 2025-01-01 (khoản 2 Điều 3); một phần khoản 16, 17 Điều 1 áp dụng từ 2025-01-01 cho một số đối tượng (khoản 3 Điều 3). Phản ánh ở các dòng thay_doi của Luật 25/2008/QH12.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923 — khoản 1, 2, 3 Điều 3",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "50/2024/QH15",
+      "ten": "Luật Công đoàn 2024",
+      "hieu_luc_tu": "2025-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ghi_chu": "vbpl (tab Thuộc tính) ghi 'Hết hiệu lực một phần' nhưng không nêu Điều nào — chưa xác định được phần hết hiệu lực.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-cong-doan-so-50-2024-qh15--172553 — Điều 37 (Luật Công đoàn 12/2012/QH13 hết hiệu lực từ ngày này)",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "109/2025/QH15",
+      "ten": "Luật Thuế thu nhập cá nhân 2025",
+      "hieu_luc_tu": "2026-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ngoai_le_dieu": [
+        {
+          "dieu": 10,
+          "hieu_luc_tu": "2026-01-01",
+          "ghi_chu": "Khoản 2 Điều 29: quy định liên quan thu nhập từ tiền lương, tiền công của cá nhân cư trú áp dụng từ kỳ tính thuế năm 2026; Điều 10 (giảm trừ gia cảnh) thuộc nhóm này — người duyệt xác nhận."
+        }
+      ],
+      "ghi_chu": "vbpl ghi 'Hết hiệu lực một phần' nhưng không nêu Điều nào. Ngoại lệ khoản 2 Điều 29 áp cho mọi quy định về thu nhập kinh doanh/tiền lương, không chỉ Điều 10.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-thue-thu-nhap-ca-nhan-so-109-2025-qh15--187045 — khoản 1, 2, 3 Điều 29",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "74/2025/QH15",
+      "ten": "Luật Việc làm 2025",
+      "hieu_luc_tu": "2026-01-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-74-2025-qh15--179273 — khoản 1 Điều 54",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "12/2022/NĐ-CP",
+      "ten": "Nghị định 12/2022/NĐ-CP xử phạt VPHC lĩnh vực lao động, BHXH",
+      "hieu_luc_tu": "2022-01-17",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-12-2022-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-lao-dong-bao-hiem-xa-hoi-nguoi-lao-dong-viet-nam-di-lam-viec-o-nuoc-ngoai-theo-hop-dong--153913 — khoản 1 Điều 62",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "135/2020/NĐ-CP",
+      "ten": "Nghị định 135/2020/NĐ-CP quy định về tuổi nghỉ hưu",
+      "hieu_luc_tu": "2021-01-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ghi_chu": "Từ 2025-07-01 hết hiệu lực: khoản 2 Điều 3; khoản 1, 3 Điều 7; khoản 2 Điều 8; Phụ lục III (điểm c khoản 2 Điều 44 NĐ 158/2025/NĐ-CP).",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-135-2020-nd-cp-quy-dinh-ve-tuoi-nghi-huu--152734 — khoản 1 Điều 8; hết hiệu lực một phần theo điểm c khoản 2 Điều 44 Nghị định 158/2025/NĐ-CP (https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-158-2025-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-ve-bao-hiem-xa-hoi-bat-buoc--178757)",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "145/2020/NĐ-CP",
+      "ten": "Nghị định 145/2020/NĐ-CP hướng dẫn Bộ luật Lao động về điều kiện lao động và quan hệ lao động",
+      "hieu_luc_tu": "2021-02-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-145-2020-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-bo-luat-lao-dong-ve-dieu-kien-lao-dong-va-quan-he-lao-dong--152668 — khoản 1 Điều 114",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "157/2025/NĐ-CP",
+      "ten": "Nghị định 157/2025/NĐ-CP BHXH bắt buộc đối với quân nhân, công an",
+      "hieu_luc_tu": "2025-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-157-2025-nd-cp-quy-dinh-chi-tiet-va-bien-phap-thi-hanh-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-ve-bao-hiem-xa-hoi-bat-buoc-doi-voi-quan-nhan-cong-an-nhan-dan-dan-quan-thuong-truc-va-nguoi-lam-cong-tac-co-yeu-huong-luong-nhu-doi-voi-quan-nhan--179780 — khoản 1 Điều 20",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "158/2025/NĐ-CP",
+      "ten": "Nghị định 158/2025/NĐ-CP hướng dẫn Luật BHXH về BHXH bắt buộc",
+      "hieu_luc_tu": "2025-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-158-2025-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-ve-bao-hiem-xa-hoi-bat-buoc--178757 — khoản 1 Điều 44",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "159/2025/NĐ-CP",
+      "ten": "Nghị định 159/2025/NĐ-CP hướng dẫn Luật BHXH về BHXH tự nguyện",
+      "hieu_luc_tu": "2025-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-159-2025-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-ve-bao-hiem-xa-hoi-tu-nguyen--179149 — khoản 1 Điều 17",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "162/2026/NĐ-CP",
+      "ten": "Nghị định 162/2026/NĐ-CP điều chỉnh lương hưu, trợ cấp BHXH và trợ cấp hằng tháng",
+      "hieu_luc_tu": "2026-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-162-2026-nd-cp-dieu-chinh-luong-huu-tro-cap-bao-hiem-xa-hoi-va-tro-cap-hang-thang--2d2f4fe0-59a4-11f1-88ec-354c1d3c22f4 — khoản 1 Điều 5",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "176/2025/NĐ-CP",
+      "ten": "Nghị định 176/2025/NĐ-CP về trợ cấp hưu trí xã hội",
+      "hieu_luc_tu": "2025-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-176-2025-nd-cp-huong-dan-luat-bao-hiem-xa-hoi-ve-tro-cap-huu-tri-xa-hoi--184035 — khoản 1 Điều 8",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "219/2025/NĐ-CP",
+      "ten": "Nghị định 219/2025/NĐ-CP về người lao động nước ngoài làm việc tại Việt Nam",
+      "hieu_luc_tu": "2025-08-07",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam--180273 — khoản 1 Điều 35",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "253/2026/NĐ-CP",
+      "ten": "Nghị định 253/2026/NĐ-CP hướng dẫn Luật Thuế thu nhập cá nhân",
+      "hieu_luc_tu": "2026-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ghi_chu": "Khoản 1 Điều 69 có các trường hợp xác định thời gian áp dụng riêng (người duyệt xem nguyên văn).",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-253-2026-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-de-to-chuc-huong-dan-thi-hanh-luat-thue-thu-nhap-ca-nhan--56844f80-7e93-11f1-92c2-fd52353fce98 — khoản 1 Điều 69",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "293/2025/NĐ-CP",
+      "ten": "Nghị định 293/2025/NĐ-CP quy định mức lương tối thiểu",
+      "hieu_luc_tu": "2026-01-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939 — khoản 1 Điều 5",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "374/2025/NĐ-CP",
+      "ten": "Nghị định 374/2025/NĐ-CP hướng dẫn Luật Việc làm về bảo hiểm thất nghiệp",
+      "hieu_luc_tu": "2026-01-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-374-2025-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-cua-luat-viec-lam-ve-bao-hiem-that-nghiep--186281 — khoản 1 Điều 45",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "88/2020/NĐ-CP",
+      "ten": "Nghị định 88/2020/NĐ-CP về bảo hiểm tai nạn lao động, bệnh nghề nghiệp bắt buộc",
+      "hieu_luc_tu": "2020-09-15",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-88-2020-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-luat-an-toan-ve-sinh-lao-dong-ve-bao-hiem-tai-nan-lao-dong-benh-nghe-nghiep-bat-buoc--143470 — khoản 1 Điều 45",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "10/2020/TT-BLĐTBXH",
+      "ten": "Thông tư 10/2020/TT-BLĐTBXH về nội dung hợp đồng lao động",
+      "hieu_luc_tu": "2021-01-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-10-2020-tt-bldtbxh-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-khoan-sau-day-cua-bo-luat-lao-dong-ve-noi-dung-cua-hop-dong-lao-dong-hoi-dong-thuong-luong-tap-the-va-nghe-cong-viec-co-anh-huong-xau-toi-chuc-nang-sinh-san-nuoi-con--146696 — khoản 1 Điều 12",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "60/2025/TT-BYT",
+      "ten": "Thông tư 60/2025/TT-BYT về bệnh nghề nghiệp được hưởng BHXH",
+      "hieu_luc_tu": "2026-02-15",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-60-2025-tt-byt-quy-dinh-ve-benh-nghe-nghiep-duoc-huong-bao-hiem-xa-hoi-va-huong-dan-chan-doan-giam-dinh-muc-suy-giam-kha-nang-lao-dong-do-benh-nghe-nghiep--187267 — khoản 1 Điều 9",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "87/2026/TT-BTC",
+      "ten": "Thông tư 87/2026/TT-BTC hướng dẫn Luật Thuế TNCN và NĐ 253/2026/NĐ-CP",
+      "hieu_luc_tu": "2026-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ghi_chu": "Khoản 1 Điều 6: nội dung về thu nhập từ kinh doanh, tiền lương, tiền công của cá nhân cư trú áp dụng từ kỳ tính thuế năm 2026.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-so-87-2026-tt-btc-quy-dinh-chi-tiet-mot-so-dieu-cua-luat-thue-thu-nhap-ca-nhan-va-nghi-dinh-so-253-2026-nd-cp-cua-chinh-phu-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-de-to-chuc-huong-dan-thi-hanh-luat-thue-thu-nhap-ca-nhan--34c6a180-7e67-11f1-ae2e-f33fa8a54625 — khoản 1 Điều 6",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "58/2014/QH13",
+      "ten": "Luật Bảo hiểm xã hội 2014",
+      "hieu_luc_tu": "2016-01-01",
+      "hieu_luc_den": "2025-06-30",
+      "bi_thay_boi": "41/2024/QH15",
+      "ghi_chu": "Điểm b khoản 1 và khoản 2 Điều 2 có hiệu lực từ 2018-01-01 (khoản 1 Điều 124) — ngoại lệ cấp điểm/khoản, không ghi được vào ngoai_le_dieu. Mục 3 Chương III và một số điều về TNLĐ-BNN hết hiệu lực từ 2016-07-01 (khoản 2 Điều 92 Luật ATVSLD 84/2015/QH13). Điều 54, 55... được sửa bởi Điều 219 Bộ luật Lao động 45/2019/QH14 từ 2021-01-01.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — khoản 1 Điều 124 (hiệu lực); hết hiệu lực: khoản 2 Điều 140 Luật 41/2024/QH15 (https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0)",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "10/2012/QH13",
+      "ten": "Bộ luật Lao động 2012",
+      "hieu_luc_tu": "2013-05-01",
+      "hieu_luc_den": "2020-12-31",
+      "bi_thay_boi": "45/2019/QH14",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-10-2012-qh13--27615 — khoản 1 Điều 240 (hiệu lực); hết hiệu lực: khoản 1 Điều 220 Bộ luật 45/2019/QH14 (https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264)",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "38/2013/QH13",
+      "ten": "Luật Việc làm 2013",
+      "hieu_luc_tu": "2015-01-01",
+      "hieu_luc_den": "2025-12-31",
+      "bi_thay_boi": "74/2025/QH15",
+      "ghi_chu": "Khoản 2 Điều 54 Luật 74/2025/QH15 giữ lại các trường hợp chuyển tiếp tại khoản 1, 2, 3 Điều 55 (vốn vay Quỹ quốc gia về việc làm, giấy chứng nhận đánh giá kỹ năng nghề).",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-38-2013-qh13--32912 — khoản 1 Điều 61 (hiệu lực); hết hiệu lực: khoản 2 Điều 54 Luật 74/2025/QH15 (https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-74-2025-qh15--179273)",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "46/2014/QH13",
+      "ten": "Luật sửa đổi, bổ sung một số điều của Luật Bảo hiểm y tế 2014",
+      "hieu_luc_tu": "2015-01-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ghi_chu": "Luật sửa đổi — nội dung đã nhập vào 25/2008/QH12; vbpl ghi 'Hết hiệu lực một phần' (các khoản bị Luật 51/2024/QH15 sửa tiếp, xem dòng sua_khoan).",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793 — khoản 1 Điều 2",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "115/2015/NĐ-CP",
+      "ten": "Nghị định 115/2015/NĐ-CP hướng dẫn Luật BHXH về BHXH bắt buộc",
+      "hieu_luc_tu": "2016-01-01",
+      "hieu_luc_den": "2025-06-30",
+      "bi_thay_boi": "158/2025/NĐ-CP",
+      "ghi_chu": "Điểm b khoản 1 Điều 2 có hiệu lực từ 2018-01-01 (khoản 1 Điều 29). Điều 6, khoản 3 Điều 7, khoản 2 Điều 11 đã hết hiệu lực từ 2021-01-01 (điểm a khoản 2 Điều 8 NĐ 135/2020/NĐ-CP).",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-115-2015-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-ve-bao-hiem-xa-hoi-bat-buoc--94953 — khoản 1 Điều 29 (hiệu lực); hết hiệu lực: điểm a khoản 2 Điều 44 NĐ 158/2025/NĐ-CP (https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-158-2025-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-ve-bao-hiem-xa-hoi-bat-buoc--178757)",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "05/2015/NĐ-CP",
+      "ten": "Nghị định 05/2015/NĐ-CP hướng dẫn Bộ luật Lao động 2012",
+      "hieu_luc_tu": "2015-03-01",
+      "hieu_luc_den": "2021-01-31",
+      "bi_thay_boi": "145/2020/NĐ-CP",
+      "ghi_chu": "vbpl (kết quả tìm kiếm) vẫn ghi 'Hết hiệu lực một phần' — lệch với điểm b khoản 2 Điều 114 NĐ 145/2020 (bãi bỏ toàn bộ NĐ 05/2015). Người duyệt xác nhận.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-05-2015-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-noi-dung-cua-bo-luat-lao-dong--48298 — khoản 1 Điều 37 (hiệu lực); hết hiệu lực: điểm b khoản 2 Điều 114 NĐ 145/2020/NĐ-CP (https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-145-2020-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-bo-luat-lao-dong-ve-dieu-kien-lao-dong-va-quan-he-lao-dong--152668)",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "28/2015/NĐ-CP",
+      "ten": "Nghị định 28/2015/NĐ-CP hướng dẫn Luật Việc làm về bảo hiểm thất nghiệp",
+      "hieu_luc_tu": "2015-05-01",
+      "hieu_luc_den": "2025-12-31",
+      "bi_thay_boi": "374/2025/NĐ-CP",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-28-2015-nd-cp-quy-dinh-chi-tiet-thi-hanh-mot-so-dieu-cua-luat-viec-lam-ve-bao-hiem-that-nghiep--55726 — khoản 1 Điều 41 (hiệu lực; các chế độ thực hiện từ 2015-01-01); hết hiệu lực: điểm a khoản 2 Điều 45 NĐ 374/2025/NĐ-CP (https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-374-2025-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-cua-luat-viec-lam-ve-bao-hiem-that-nghiep--186281)",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "74/2024/NĐ-CP",
+      "ten": "Nghị định 74/2024/NĐ-CP quy định mức lương tối thiểu",
+      "hieu_luc_tu": "2024-07-01",
+      "hieu_luc_den": "2025-12-31",
+      "bi_thay_boi": "293/2025/NĐ-CP",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-74-2024-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--168670 — khoản 1 Điều 5 (hiệu lực); hết hiệu lực: khoản 2 Điều 5 NĐ 293/2025/NĐ-CP (https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939)",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "75/2024/NĐ-CP",
+      "ten": "Nghị định 75/2024/NĐ-CP điều chỉnh lương hưu, trợ cấp BHXH và trợ cấp hằng tháng",
+      "hieu_luc_tu": "2024-07-01",
+      "hieu_luc_den": "2026-06-30",
+      "bi_thay_boi": "162/2026/NĐ-CP",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-75-2024-nd-cp-dieu-chinh-luong-huu-tro-cap-bao-hiem-xa-hoi-va-tro-cap-hang-thang--168671 — khoản 1 Điều 5 (hiệu lực); hết hiệu lực: khoản 2 Điều 5 NĐ 162/2026/NĐ-CP (https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-162-2026-nd-cp-dieu-chinh-luong-huu-tro-cap-bao-hiem-xa-hoi-va-tro-cap-hang-thang--2d2f4fe0-59a4-11f1-88ec-354c1d3c22f4)",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "113/2025/QH15",
+      "ten": "Luật Dân số 2025 (sửa Điều 139 BLLD và Điều 53 Luật BHXH)",
+      "hieu_luc_tu": "2026-07-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ghi_chu": "Ngoại lệ: điểm c, d khoản 1 Điều 14 có hiệu lực từ 2027-01-01 (khoản 2 Điều 30) — cấp điểm, không ghi vào ngoai_le_dieu.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-dan-so-so-113-2025-qh15--6fa2fd20-597e-11f1-add2-7717d93a2118 — khoản 1, 2 Điều 30",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "53/2026/QH16",
+      "ten": "Luật sửa đổi, bổ sung một số điều của Luật Bảo hiểm xã hội 2026 (CHƯA có hiệu lực)",
+      "hieu_luc_tu": "2027-03-01",
+      "hieu_luc_den": null,
+      "bi_thay_boi": null,
+      "ghi_chu": "Thông qua 2026-11-21; tại hom_nay chưa có hiệu lực. Kho hiện chưa có văn bản này.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 — khoản 1 Điều 2",
+      "nguoi_duyet": ""
+    },
+    {
+      "so_hieu": "93/2015/QH13",
+      "ten": "Nghị quyết 93/2015/QH13 về hưởng BHXH một lần",
+      "hieu_luc_tu": "2016-01-01",
+      "hieu_luc_den": "2025-06-30",
+      "bi_thay_boi": "41/2024/QH15",
+      "ghi_chu": "Lưu ý trùng số với Luật Tố tụng hành chính 93/2015/QH13 — khi so khớp số hiệu cần phân biệt loại văn bản.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-quyet-so-93-2015-qh13-ve-viec-thuc-hien-chinh-sach-huong-bao-hiem-xa-hoi-mot-lan-doi-voi-nguoi-lao-dong--70824 — Điều 4 (hiệu lực); hết hiệu lực: khoản 2 Điều 140 Luật 41/2024/QH15 (https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0)",
+      "nguoi_duyet": ""
+    }
+  ],
+  "thay_doi": [
+    {
+      "ma": "TD-01",
+      "chu_de": "Số năm đóng BHXH tối thiểu để hưởng lương hưu",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "58/2014/QH13",
+        "dieu": 54,
+        "khoan": "1",
+        "hieu_luc_den": "2025-06-30"
+      },
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 64,
+        "khoan": "1",
+        "hieu_luc_tu": "2025-07-01"
+      },
+      "tom_tat_cu": "phải đóng BHXH đủ 20 năm trở lên mới được hưởng lương hưu",
+      "tom_tat_moi": "chỉ cần đóng BHXH bắt buộc đủ 15 năm trở lên là được hưởng lương hưu",
+      "dau_hieu_cu": [
+        "20 năm"
+      ],
+      "dau_hieu_moi": [
+        "15 năm"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — khoản 1 Điều 54 (nguyên văn gốc; khoản 1 Điều 54 sau sửa đổi tại điểm a khoản 1 Điều 219 BLLD 45/2019/QH14 vẫn giữ 'đủ 20 năm'); https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — khoản 1 Điều 64 (VBHN 19/VBHN-VPQH)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-02",
+      "chu_de": "Tuổi hưởng lương hưu ghi trong Luật BHXH (điều kiện về tuổi)",
+      "loai": "sua_khoan",
+      "cu": {
+        "so_hieu": "58/2014/QH13",
+        "dieu": 54,
+        "khoan": "1",
+        "hieu_luc_den": "2020-12-31",
+        "diem": "a"
+      },
+      "moi": {
+        "so_hieu": "58/2014/QH13",
+        "dieu": 54,
+        "khoan": "1",
+        "hieu_luc_tu": "2021-01-01",
+        "diem": "a",
+        "sua_boi": "45/2019/QH14, điểm a khoản 1 Điều 219"
+      },
+      "tom_tat_cu": "nam đủ 60 tuổi, nữ đủ 55 tuổi",
+      "tom_tat_moi": "đủ tuổi nghỉ hưu theo lộ trình tại khoản 2 Điều 169 Bộ luật Lao động 2019",
+      "dau_hieu_cu": [
+        "nữ đủ 55 tuổi"
+      ],
+      "dau_hieu_moi": [
+        "Điều 169"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — điểm a khoản 1 Điều 54 (nguyên văn gốc); https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — điểm a khoản 1 Điều 219 (sửa Điều 54 Luật BHXH) + khoản 1 Điều 220 (hiệu lực 2021-01-01)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-03",
+      "chu_de": "Tỷ lệ lương hưu của lao động nam đóng BHXH 15 đến dưới 20 năm",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "58/2014/QH13",
+        "dieu": 56,
+        "khoan": "2",
+        "hieu_luc_den": "2025-06-30"
+      },
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 66,
+        "khoan": "1",
+        "hieu_luc_tu": "2025-07-01",
+        "diem": "b"
+      },
+      "tom_tat_cu": "45% ứng với số năm đóng theo lộ trình (nam nghỉ hưu từ năm 2022 trở đi là 20 năm), mỗi năm thêm 2%, tối đa 75%; nam chưa đủ 20 năm thì chưa đủ điều kiện lương hưu",
+      "tom_tat_moi": "nam vẫn 45% ứng với 20 năm, mỗi năm thêm 2%, tối đa 75%; riêng nam đóng từ đủ 15 đến dưới 20 năm được hưởng 40% ứng với 15 năm, mỗi năm thêm 1%",
+      "dau_hieu_cu": [
+        "20 năm"
+      ],
+      "dau_hieu_moi": [
+        "40%"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — khoản 2 Điều 56; https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — điểm b khoản 1 Điều 66 (VBHN)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-04",
+      "chu_de": "Giảm tỷ lệ lương hưu khi nghỉ hưu trước tuổi có tháng lẻ",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "58/2014/QH13",
+        "dieu": 56,
+        "khoan": "3",
+        "hieu_luc_den": "2025-06-30"
+      },
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 66,
+        "khoan": "3",
+        "hieu_luc_tu": "2025-07-01"
+      },
+      "tom_tat_cu": "mỗi năm nghỉ trước tuổi giảm 2%; tháng lẻ đến đủ 06 tháng giảm 1%, trên 06 tháng thì không giảm",
+      "tom_tat_moi": "mỗi năm nghỉ trước tuổi giảm 2%; tháng lẻ dưới 06 tháng thì không giảm, từ đủ 06 tháng đến dưới 12 tháng giảm 1%",
+      "dau_hieu_cu": [
+        "trên 06 tháng thì không giảm"
+      ],
+      "dau_hieu_moi": [
+        "dưới 06 tháng thì không giảm"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — khoản 3 Điều 56; https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — khoản 3 Điều 66 (VBHN)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-05",
+      "chu_de": "Hưởng BHXH một lần khi đủ tuổi nghỉ hưu mà chưa đủ số năm đóng",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "58/2014/QH13",
+        "dieu": 60,
+        "khoan": "1",
+        "hieu_luc_den": "2025-06-30",
+        "diem": "a"
+      },
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 70,
+        "khoan": "1",
+        "hieu_luc_tu": "2025-07-01",
+        "diem": "a"
+      },
+      "tom_tat_cu": "đủ tuổi nghỉ hưu mà chưa đủ 20 năm đóng BHXH (và không đóng tiếp tự nguyện) thì được nhận BHXH một lần",
+      "tom_tat_moi": "đủ tuổi nghỉ hưu mà chưa đủ 15 năm đóng BHXH thì được nhận một lần, hoặc chọn trợ cấp hằng tháng theo Điều 23",
+      "dau_hieu_cu": [
+        "chưa đủ 20 năm"
+      ],
+      "dau_hieu_moi": [
+        "chưa đủ 15 năm"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — điểm a khoản 1 Điều 60; https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — điểm a khoản 1 Điều 70 (VBHN)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-06",
+      "chu_de": "Hưởng BHXH một lần vì bệnh nặng / suy giảm khả năng lao động",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "58/2014/QH13",
+        "dieu": 60,
+        "khoan": "1",
+        "hieu_luc_den": "2025-06-30",
+        "diem": "c"
+      },
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 70,
+        "khoan": "1",
+        "hieu_luc_tu": "2025-07-01",
+        "diem": "c, d"
+      },
+      "tom_tat_cu": "người mắc bệnh nguy hiểm đến tính mạng (ung thư, bại liệt, xơ gan cổ chướng, phong, lao nặng, HIV giai đoạn AIDS và bệnh khác do Bộ Y tế quy định)",
+      "tom_tat_moi": "người mắc ung thư, bại liệt, xơ gan mất bù, lao nặng, AIDS; thêm trường hợp suy giảm khả năng lao động từ 81% trở lên hoặc khuyết tật đặc biệt nặng",
+      "dau_hieu_cu": [
+        "xơ gan cổ chướng"
+      ],
+      "dau_hieu_moi": [
+        "xơ gan mất bù",
+        "81%"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — điểm c khoản 1 Điều 60; https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — điểm c, d khoản 1 Điều 70 (VBHN)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-07",
+      "chu_de": "Đối tượng bắt buộc tham gia BHXH (người lao động Việt Nam)",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "58/2014/QH13",
+        "dieu": 2,
+        "khoan": "1",
+        "hieu_luc_den": "2025-06-30"
+      },
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 2,
+        "khoan": "1",
+        "hieu_luc_tu": "2025-07-01"
+      },
+      "tom_tat_cu": "HĐLĐ từ đủ 01 tháng trở lên (HĐ 01 đến dưới 03 tháng bắt buộc từ 2018), cán bộ công chức, quân nhân...; chưa có chủ hộ kinh doanh, người làm không trọn thời gian",
+      "tom_tat_moi": "thêm: người làm không trọn thời gian có lương từ mức thấp nhất làm căn cứ đóng, chủ hộ kinh doanh có đăng ký kinh doanh, người quản lý doanh nghiệp không hưởng lương...",
+      "dau_hieu_cu": [
+        "mùa vụ"
+      ],
+      "dau_hieu_moi": [
+        "chủ hộ kinh doanh",
+        "không trọn thời gian"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — khoản 1 Điều 2 (điểm b hiệu lực từ 2018-01-01 theo khoản 1 Điều 124); https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — khoản 1 Điều 2, điểm l, m (VBHN)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-08",
+      "chu_de": "Thời hạn lao động nam nghỉ hưởng thai sản khi vợ sinh con",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "58/2014/QH13",
+        "dieu": 34,
+        "khoan": "2",
+        "hieu_luc_den": "2025-06-30"
+      },
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 53,
+        "khoan": "3",
+        "hieu_luc_tu": "2025-07-01"
+      },
+      "tom_tat_cu": "nghỉ 5-14 ngày làm việc, phải nghỉ trong 30 ngày đầu kể từ ngày vợ sinh",
+      "tom_tat_moi": "số ngày nghỉ gần như cũ nhưng được nghỉ trong 60 ngày kể từ ngày vợ sinh, được chia nhiều lần",
+      "dau_hieu_cu": [
+        "30 ngày đầu"
+      ],
+      "dau_hieu_moi": [
+        "60 ngày"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — khoản 2 Điều 34; https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — khoản 2, 3 Điều 53 (VBHN)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-09",
+      "chu_de": "Trợ cấp thai sản cho người tham gia BHXH tự nguyện",
+      "loai": "bo_sung",
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 95,
+        "khoan": "",
+        "hieu_luc_tu": "2025-07-01"
+      },
+      "tom_tat_cu": "BHXH tự nguyện không có chế độ thai sản",
+      "tom_tat_moi": "người đóng BHXH tự nguyện đủ 06 tháng trong 12 tháng trước khi sinh được trợ cấp 2.000.000 đồng cho mỗi con",
+      "dau_hieu_moi": [
+        "2.000.000 đồng"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — Điều 94, khoản 1 Điều 95 (VBHN); https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — khoản 2 Điều 4 (BHXH tự nguyện chỉ có hưu trí và tử tuất)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-10",
+      "chu_de": "Trợ cấp hưu trí xã hội cho người cao tuổi không có lương hưu",
+      "loai": "bo_sung",
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 21,
+        "khoan": "",
+        "hieu_luc_tu": "2025-07-01"
+      },
+      "tom_tat_cu": "Luật BHXH 2014 không có chế độ trợ cấp hưu trí xã hội",
+      "tom_tat_moi": "công dân từ đủ 75 tuổi (hộ nghèo, cận nghèo từ đủ 70 tuổi) không có lương hưu/trợ cấp BHXH hằng tháng được trợ cấp hưu trí xã hội",
+      "dau_hieu_moi": [
+        "75 tuổi"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — khoản 1, 2 Điều 21 (VBHN)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-11",
+      "chu_de": "Trợ cấp hằng tháng cho người đủ tuổi nghỉ hưu nhưng không đủ điều kiện lương hưu",
+      "loai": "bo_sung",
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 23,
+        "khoan": "",
+        "hieu_luc_tu": "2025-07-01"
+      },
+      "tom_tat_cu": "chỉ có lựa chọn nhận BHXH một lần hoặc bảo lưu",
+      "tom_tat_moi": "nếu không nhận một lần và không bảo lưu thì được nhận trợ cấp hằng tháng từ chính khoản đã đóng cho đến khi đủ tuổi hưởng trợ cấp hưu trí xã hội",
+      "dau_hieu_moi": [
+        "trợ cấp hằng tháng từ chính khoản đóng"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — khoản 1 Điều 23 (VBHN)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-12",
+      "chu_de": "Số năm đóng BHXH tự nguyện tối thiểu để hưởng lương hưu",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "58/2014/QH13",
+        "dieu": 73,
+        "khoan": "1",
+        "hieu_luc_den": "2025-06-30"
+      },
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 98,
+        "khoan": "",
+        "hieu_luc_tu": "2025-07-01"
+      },
+      "tom_tat_cu": "nam đủ 60, nữ đủ 55 tuổi và đủ 20 năm đóng BHXH; thiếu năm thì được đóng tiếp cho đủ 20 năm",
+      "tom_tat_moi": "đủ tuổi nghỉ hưu theo khoản 2 Điều 169 BLLD và đóng BHXH từ đủ 15 năm trở lên",
+      "dau_hieu_cu": [
+        "20 năm"
+      ],
+      "dau_hieu_moi": [
+        "15 năm"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — khoản 1, 2 Điều 73; https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — Điều 98 (VBHN)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-13",
+      "chu_de": "Lao động nam nghỉ thai sản khi vợ sinh con thứ hai",
+      "loai": "sua_khoan",
+      "cu": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 53,
+        "khoan": "2",
+        "hieu_luc_den": "2026-06-30",
+        "diem": "c"
+      },
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 53,
+        "khoan": "2",
+        "hieu_luc_tu": "2026-07-01",
+        "diem": "c",
+        "sua_boi": "113/2025/QH15, khoản 2 Điều 29"
+      },
+      "tom_tat_cu": "chỉ vợ sinh đôi mới được nghỉ 10 ngày làm việc; sinh con thứ hai (một con) vẫn 05 ngày (07 ngày nếu phẫu thuật/dưới 32 tuần)",
+      "tom_tat_moi": "vợ sinh đôi hoặc vợ sinh con thứ hai đều được nghỉ 10 ngày làm việc",
+      "dau_hieu_cu": [
+        "05 ngày"
+      ],
+      "dau_hieu_moi": [
+        "10 ngày"
+      ],
+      "ghi_chu": "Điều 29 Luật Dân số ghi nhầm 'Luật Bảo hiểm xã hội số 41/2024/QH14' (nguyên văn trên vbpl).",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-41-2024-qh15--175027 — điểm c khoản 2 Điều 53 (bản gốc); https://vbpl.vn/van-ban/chi-tiet/luat-dan-so-so-113-2025-qh15--6fa2fd20-597e-11f1-add2-7717d93a2118 — khoản 2 Điều 29 (sửa điểm c khoản 2 Điều 53) + khoản 1 Điều 30 (hiệu lực 2026-07-01); VBHN 19/VBHN-VPQH chú thích [5]",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-14",
+      "chu_de": "Tuổi nghỉ hưu trong điều kiện lao động bình thường",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "10/2012/QH13",
+        "dieu": 187,
+        "khoan": "1",
+        "hieu_luc_den": "2020-12-31"
+      },
+      "moi": {
+        "so_hieu": "45/2019/QH14",
+        "dieu": 169,
+        "khoan": "2",
+        "hieu_luc_tu": "2021-01-01"
+      },
+      "tom_tat_cu": "nam đủ 60 tuổi, nữ đủ 55 tuổi",
+      "tom_tat_moi": "tăng dần theo lộ trình: năm 2021 nam 60 tuổi 3 tháng, nữ 55 tuổi 4 tháng; mỗi năm nam thêm 3 tháng, nữ thêm 4 tháng đến nam 62 tuổi (2028), nữ 60 tuổi (2035)",
+      "dau_hieu_cu": [
+        "nữ đủ 55 tuổi"
+      ],
+      "dau_hieu_moi": [
+        "62 tuổi",
+        "60 tuổi 03 tháng"
+      ],
+      "ghi_chu": "Mốc tuổi từng năm (bảng lộ trình) chi tiết tại Phụ lục I Nghị định 135/2020/NĐ-CP.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-10-2012-qh13--27615 — khoản 1 Điều 187; https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — khoản 2 Điều 169",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-15",
+      "chu_de": "Giới hạn giờ làm thêm trong tháng",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "10/2012/QH13",
+        "dieu": 106,
+        "khoan": "2",
+        "hieu_luc_den": "2020-12-31",
+        "diem": "b"
+      },
+      "moi": {
+        "so_hieu": "45/2019/QH14",
+        "dieu": 107,
+        "khoan": "2",
+        "hieu_luc_tu": "2021-01-01",
+        "diem": "b, c"
+      },
+      "tom_tat_cu": "không quá 30 giờ/tháng, tổng không quá 200 giờ/năm (một số trường hợp 300 giờ)",
+      "tom_tat_moi": "không quá 40 giờ/tháng, không quá 200 giờ/năm (một số ngành, trường hợp được tới 300 giờ/năm)",
+      "dau_hieu_cu": [
+        "30 giờ"
+      ],
+      "dau_hieu_moi": [
+        "40 giờ"
+      ],
+      "ghi_chu": "Không xét các quy định tạm thời ngoài danh mục (vd nghị quyết của UBTVQH cho phép tăng giờ làm thêm năm 2022).",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-10-2012-qh13--27615 — điểm b khoản 2 Điều 106; https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — điểm b, c khoản 2 và khoản 3 Điều 107",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-16",
+      "chu_de": "Người lao động đơn phương chấm dứt hợp đồng lao động",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "10/2012/QH13",
+        "dieu": 37,
+        "khoan": "",
+        "hieu_luc_den": "2020-12-31"
+      },
+      "moi": {
+        "so_hieu": "45/2019/QH14",
+        "dieu": 35,
+        "khoan": "",
+        "hieu_luc_tu": "2021-01-01"
+      },
+      "tom_tat_cu": "người làm HĐ xác định thời hạn/mùa vụ chỉ được đơn phương nghỉ khi có một trong các lý do luật định và phải báo trước; HĐ không xác định thời hạn báo trước 45 ngày",
+      "tom_tat_moi": "được đơn phương nghỉ không cần lý do, chỉ cần báo trước (45/30/03 ngày làm việc tùy loại HĐ); một số trường hợp không cần báo trước",
+      "dau_hieu_cu": [
+        "hoàn cảnh khó khăn"
+      ],
+      "dau_hieu_moi": [
+        "nhưng phải báo trước"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-10-2012-qh13--27615 — khoản 1, 2, 3 Điều 37; https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — khoản 1, 2 Điều 35",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-17",
+      "chu_de": "Thời gian thử việc tối đa",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "10/2012/QH13",
+        "dieu": 27,
+        "khoan": "",
+        "hieu_luc_den": "2020-12-31"
+      },
+      "moi": {
+        "so_hieu": "45/2019/QH14",
+        "dieu": 25,
+        "khoan": "",
+        "hieu_luc_tu": "2021-01-01"
+      },
+      "tom_tat_cu": "tối đa 60 ngày (cao đẳng trở lên), 30 ngày (trung cấp...), 6 ngày làm việc (việc khác)",
+      "tom_tat_moi": "thêm mức tối đa 180 ngày cho công việc của người quản lý doanh nghiệp; các mức 60/30/6 ngày giữ nguyên",
+      "dau_hieu_cu": [
+        "trung cấp nghề"
+      ],
+      "dau_hieu_moi": [
+        "180 ngày"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-10-2012-qh13--27615 — Điều 27; https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — Điều 25",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-18",
+      "chu_de": "Các loại hợp đồng lao động",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "10/2012/QH13",
+        "dieu": 22,
+        "khoan": "1",
+        "hieu_luc_den": "2020-12-31"
+      },
+      "moi": {
+        "so_hieu": "45/2019/QH14",
+        "dieu": 20,
+        "khoan": "1",
+        "hieu_luc_tu": "2021-01-01"
+      },
+      "tom_tat_cu": "3 loại: không xác định thời hạn; xác định thời hạn 12-36 tháng; mùa vụ/công việc nhất định dưới 12 tháng",
+      "tom_tat_moi": "chỉ còn 2 loại: không xác định thời hạn và xác định thời hạn không quá 36 tháng (bỏ HĐ mùa vụ)",
+      "dau_hieu_cu": [
+        "mùa vụ"
+      ],
+      "dau_hieu_moi": [
+        "không quá 36 tháng"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-10-2012-qh13--27615 — khoản 1 Điều 22; https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — khoản 1 Điều 20",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-19",
+      "chu_de": "Số ngày nghỉ lễ Quốc khánh",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "10/2012/QH13",
+        "dieu": 115,
+        "khoan": "1",
+        "hieu_luc_den": "2020-12-31",
+        "diem": "đ"
+      },
+      "moi": {
+        "so_hieu": "45/2019/QH14",
+        "dieu": 112,
+        "khoan": "1",
+        "hieu_luc_tu": "2021-01-01",
+        "diem": "đ"
+      },
+      "tom_tat_cu": "nghỉ 01 ngày (02/9)",
+      "tom_tat_moi": "nghỉ 02 ngày (02/9 và 01 ngày liền kề trước hoặc sau)",
+      "dau_hieu_cu": [
+        "Quốc khánh 01 ngày"
+      ],
+      "dau_hieu_moi": [
+        "02 ngày"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-10-2012-qh13--27615 — điểm đ khoản 1 Điều 115; https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — điểm đ khoản 1 Điều 112",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-20",
+      "chu_de": "Trợ cấp thôi việc",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "10/2012/QH13",
+        "dieu": 48,
+        "khoan": "1",
+        "hieu_luc_den": "2020-12-31"
+      },
+      "moi": {
+        "so_hieu": "45/2019/QH14",
+        "dieu": 46,
+        "khoan": "1",
+        "hieu_luc_tu": "2021-01-01"
+      },
+      "tom_tat_cu": "làm việc thường xuyên đủ 12 tháng trở lên, mỗi năm được nửa tháng lương khi HĐ chấm dứt theo các khoản 1, 2, 3, 5, 6, 7, 9, 10 Điều 36",
+      "tom_tat_moi": "mức vẫn nửa tháng lương/năm nhưng loại trừ người đủ điều kiện hưởng lương hưu và người tự ý bỏ việc 05 ngày làm việc liên tục không lý do",
+      "dau_hieu_cu": [
+        "Điều 36"
+      ],
+      "dau_hieu_moi": [
+        "đủ điều kiện hưởng lương hưu"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-10-2012-qh13--27615 — khoản 1 Điều 48; https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — khoản 1 Điều 46",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-21",
+      "chu_de": "Điều kiện hưởng trợ cấp thất nghiệp",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "38/2013/QH13",
+        "dieu": 49,
+        "khoan": "",
+        "hieu_luc_den": "2025-12-31"
+      },
+      "moi": {
+        "so_hieu": "74/2025/QH15",
+        "dieu": 38,
+        "khoan": "1",
+        "hieu_luc_tu": "2026-01-01"
+      },
+      "tom_tat_cu": "đóng BHTN đủ 12 tháng trong 24 tháng trước khi nghỉ; nộp hồ sơ; chưa tìm được việc làm sau 15 ngày kể từ ngày nộp hồ sơ",
+      "tom_tat_moi": "đóng đủ 12 tháng trong 24 tháng (HĐ từ 01 đến dưới 12 tháng: 12 tháng trong 36 tháng); nộp đủ hồ sơ trong 03 tháng kể từ khi chấm dứt HĐ; trong 10 ngày làm việc kể từ khi nộp hồ sơ không có việc làm thuộc diện đóng BHXH bắt buộc",
+      "dau_hieu_cu": [
+        "15 ngày"
+      ],
+      "dau_hieu_moi": [
+        "10 ngày làm việc"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-38-2013-qh13--32912 — Điều 49; https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-74-2025-qh15--179273 — khoản 1 Điều 38",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-22",
+      "chu_de": "Mức trợ cấp thất nghiệp tối đa",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "38/2013/QH13",
+        "dieu": 50,
+        "khoan": "1",
+        "hieu_luc_den": "2025-12-31"
+      },
+      "moi": {
+        "so_hieu": "74/2025/QH15",
+        "dieu": 39,
+        "khoan": "1",
+        "hieu_luc_tu": "2026-01-01"
+      },
+      "tom_tat_cu": "60% bình quân lương đóng BHTN 06 tháng liền kề, tối đa 05 lần lương cơ sở (khu vực Nhà nước) hoặc 05 lần lương tối thiểu vùng",
+      "tom_tat_moi": "60% bình quân lương đóng BHTN của 06 tháng đã đóng gần nhất, tối đa 05 lần lương tối thiểu tháng theo vùng cho mọi người",
+      "dau_hieu_cu": [
+        "lương cơ sở"
+      ],
+      "dau_hieu_moi": [
+        "lương tối thiểu tháng theo vùng"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-38-2013-qh13--32912 — khoản 1 Điều 50; https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-74-2025-qh15--179273 — khoản 1 Điều 39",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-23",
+      "chu_de": "Ngày bắt đầu hưởng trợ cấp thất nghiệp",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "38/2013/QH13",
+        "dieu": 50,
+        "khoan": "3",
+        "hieu_luc_den": "2025-12-31"
+      },
+      "moi": {
+        "so_hieu": "74/2025/QH15",
+        "dieu": 39,
+        "khoan": "3",
+        "hieu_luc_tu": "2026-01-01"
+      },
+      "tom_tat_cu": "tính từ ngày thứ 16 kể từ ngày nộp đủ hồ sơ",
+      "tom_tat_moi": "từ ngày làm việc thứ 11 kể từ ngày nộp đủ hồ sơ",
+      "dau_hieu_cu": [
+        "ngày thứ 16"
+      ],
+      "dau_hieu_moi": [
+        "ngày làm việc thứ 11"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-38-2013-qh13--32912 — khoản 3 Điều 50; https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-74-2025-qh15--179273 — khoản 3 Điều 39",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-24",
+      "chu_de": "Mức đóng bảo hiểm thất nghiệp của người lao động",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "38/2013/QH13",
+        "dieu": 57,
+        "khoan": "1",
+        "hieu_luc_den": "2025-12-31"
+      },
+      "moi": {
+        "so_hieu": "74/2025/QH15",
+        "dieu": 33,
+        "khoan": "1",
+        "hieu_luc_tu": "2026-01-01"
+      },
+      "tom_tat_cu": "người lao động đóng bằng 1% tiền lương tháng; người sử dụng lao động đóng 1%",
+      "tom_tat_moi": "người lao động đóng tối đa bằng 1% tiền lương tháng; người sử dụng lao động đóng tối đa 1% (mức cụ thể do Chính phủ quy định)",
+      "dau_hieu_cu": [
+        "đóng bằng 1%"
+      ],
+      "dau_hieu_moi": [
+        "tối đa bằng 1%"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-38-2013-qh13--32912 — khoản 1 Điều 57; https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-74-2025-qh15--179273 — khoản 1 Điều 33",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-25",
+      "chu_de": "Mức lương tối thiểu tháng theo vùng",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "74/2024/NĐ-CP",
+        "dieu": 3,
+        "khoan": "1",
+        "hieu_luc_den": "2025-12-31"
+      },
+      "moi": {
+        "so_hieu": "293/2025/NĐ-CP",
+        "dieu": 3,
+        "khoan": "1",
+        "hieu_luc_tu": "2026-01-01"
+      },
+      "tom_tat_cu": "vùng I 4.960.000, vùng II 4.410.000, vùng III 3.860.000, vùng IV 3.450.000 đồng/tháng",
+      "tom_tat_moi": "vùng I 5.310.000, vùng II 4.730.000, vùng III 4.140.000, vùng IV 3.700.000 đồng/tháng",
+      "dau_hieu_cu": [
+        "4.960.000"
+      ],
+      "dau_hieu_moi": [
+        "5.310.000"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-74-2024-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--168670 — khoản 1 Điều 3; https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939 — khoản 1 Điều 3",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-26",
+      "chu_de": "Mức điều chỉnh tăng lương hưu, trợ cấp BHXH hằng tháng",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "75/2024/NĐ-CP",
+        "dieu": 2,
+        "khoan": "1",
+        "hieu_luc_den": "2026-06-30"
+      },
+      "moi": {
+        "so_hieu": "162/2026/NĐ-CP",
+        "dieu": 2,
+        "khoan": "1",
+        "hieu_luc_tu": "2026-07-01"
+      },
+      "tom_tat_cu": "từ 01/7/2024 tăng thêm 15% trên mức hưởng của tháng 6/2024",
+      "tom_tat_moi": "từ 01/7/2026 tăng thêm 8% trên mức hưởng của tháng 6/2026",
+      "dau_hieu_cu": [
+        "15%"
+      ],
+      "dau_hieu_moi": [
+        "8%"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-75-2024-nd-cp-dieu-chinh-luong-huu-tro-cap-bao-hiem-xa-hoi-va-tro-cap-hang-thang--168671 — khoản 1 Điều 2; https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-162-2026-nd-cp-dieu-chinh-luong-huu-tro-cap-bao-hiem-xa-hoi-va-tro-cap-hang-thang--2d2f4fe0-59a4-11f1-88ec-354c1d3c22f4 — khoản 1 Điều 2",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-27",
+      "chu_de": "Thời gian lao động nữ nghỉ thai sản khi sinh con thứ hai",
+      "loai": "sua_khoan",
+      "cu": {
+        "so_hieu": "45/2019/QH14",
+        "dieu": 139,
+        "khoan": "1",
+        "hieu_luc_den": "2026-06-30"
+      },
+      "moi": {
+        "so_hieu": "45/2019/QH14",
+        "dieu": 139,
+        "khoan": "1",
+        "hieu_luc_tu": "2026-07-01",
+        "sua_boi": "113/2025/QH15, khoản 1 Điều 29"
+      },
+      "tom_tat_cu": "nghỉ thai sản 06 tháng cho mọi lần sinh (sinh đôi trở lên thêm 01 tháng mỗi con từ con thứ hai)",
+      "tom_tat_moi": "sinh con thứ hai được nghỉ 07 tháng; các trường hợp khác vẫn 06 tháng",
+      "dau_hieu_cu": [
+        "06 tháng"
+      ],
+      "dau_hieu_moi": [
+        "07 tháng"
+      ],
+      "ghi_chu": "Điều 29 Luật Dân số ghi BLLD 'đã được sửa đổi, bổ sung theo Luật số 71/2025/QH15' — chưa đối chiếu được Luật 71/2025 (xem mục Không xác minh được). Thời gian nghỉ thai sản hưởng BHXH dẫn chiếu khoản 1 Điều 139 BLLD (khoản 1 Điều 53 Luật BHXH 41/2024).",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — khoản 1 Điều 139 (nguyên văn gốc); https://vbpl.vn/van-ban/chi-tiet/luat-dan-so-so-113-2025-qh15--6fa2fd20-597e-11f1-add2-7717d93a2118 — khoản 1 Điều 29 (sửa khoản 1 Điều 139 BLLD) + khoản 1 Điều 30 (hiệu lực 2026-07-01)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-28",
+      "chu_de": "Mức hưởng BHYT khi tự đi khám chữa bệnh không đúng tuyến / không đúng nơi đăng ký",
+      "loai": "sua_khoan",
+      "cu": {
+        "so_hieu": "25/2008/QH12",
+        "dieu": 22,
+        "khoan": "3",
+        "hieu_luc_den": "2024-12-31",
+        "sua_boi": "46/2014/QH13, khoản 15 Điều 1"
+      },
+      "moi": {
+        "so_hieu": "25/2008/QH12",
+        "dieu": 22,
+        "khoan": "4",
+        "hieu_luc_tu": "2025-01-01",
+        "sua_boi": "51/2024/QH15, khoản 17 Điều 1; hiệu lực theo khoản 2 Điều 3"
+      },
+      "tom_tat_cu": "trái tuyến: bệnh viện tuyến trung ương 40% chi phí nội trú; tuyến tỉnh 60% nội trú (đến 31/12/2020), 100% nội trú từ 01/01/2021; tuyến huyện 100% từ 01/01/2016; ngoại trú trái tuyến tỉnh/trung ương không được thanh toán",
+      "tom_tat_moi": "theo cấp chuyên môn: cơ sở cấp chuyên sâu nội trú 40%; cơ sở trước đây là tuyến tỉnh: ngoại trú 50% (theo lộ trình Chính phủ), nội trú 100%; cấp cơ bản nội trú 100%, ngoại trú 50-100%; cấp ban đầu và cơ sở trước đây là tuyến huyện 100%",
+      "dau_hieu_cu": [
+        "tuyến trung ương"
+      ],
+      "dau_hieu_moi": [
+        "cấp chuyên sâu",
+        "cấp cơ bản"
+      ],
+      "ghi_chu": "Ngày 2025-01-01 suy từ khoản 2 Điều 3 Luật 51/2024 (quy định về cấp chuyên môn kỹ thuật tại khoản 17 Điều 1 có hiệu lực 01/01/2025); khoản 3 Điều 3 nói thêm phạm vi/mức hưởng tại khoản 16, 17 áp dụng từ 01/01/2025 cho một số đối tượng. Người duyệt xác nhận ngày chuyển của toàn khoản 4 Điều 22.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793 — khoản 15 Điều 1 (khoản 3 Điều 22 mới); https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923 — khoản 17 Điều 1 (khoản 4 Điều 22 mới) + khoản 2, 3 Điều 3 (hiệu lực)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-29",
+      "chu_de": "Điều trị lác, tật khúc xạ của mắt (cận thị) có được BHYT chi trả",
+      "loai": "sua_khoan",
+      "cu": {
+        "so_hieu": "25/2008/QH12",
+        "dieu": 23,
+        "khoan": "7",
+        "hieu_luc_den": "2025-06-30",
+        "sua_boi": "46/2014/QH13, khoản 16 Điều 1"
+      },
+      "moi": {
+        "so_hieu": "25/2008/QH12",
+        "dieu": 23,
+        "khoan": "7",
+        "hieu_luc_tu": "2025-07-01",
+        "sua_boi": "51/2024/QH15, khoản 18 Điều 1"
+      },
+      "tom_tat_cu": "không được BHYT chi trả, trừ trẻ em dưới 6 tuổi",
+      "tom_tat_moi": "chỉ loại trừ người từ đủ 18 tuổi trở lên — người dưới 18 tuổi được BHYT chi trả",
+      "dau_hieu_cu": [
+        "dưới 6 tuổi"
+      ],
+      "dau_hieu_moi": [
+        "18 tuổi"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793 — khoản 16 Điều 1 (khoản 7 Điều 23 mới); https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923 — khoản 18 Điều 1 (khoản 7 Điều 23 mới) + khoản 1 Điều 3",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-30",
+      "chu_de": "Căn cứ tính mức đóng BHYT theo mức cố định (lương cơ sở → mức tham chiếu)",
+      "loai": "sua_khoan",
+      "cu": {
+        "so_hieu": "25/2008/QH12",
+        "dieu": 13,
+        "khoan": "1",
+        "hieu_luc_den": "2025-06-30",
+        "sua_boi": "46/2014/QH13, khoản 7 Điều 1"
+      },
+      "moi": {
+        "so_hieu": "25/2008/QH12",
+        "dieu": 13,
+        "khoan": "1",
+        "hieu_luc_tu": "2025-07-01",
+        "sua_boi": "51/2024/QH15, khoản 11 Điều 1"
+      },
+      "tom_tat_cu": "các nhóm không có tiền lương đóng tối đa 6% mức lương cơ sở",
+      "tom_tat_moi": "đóng tối đa 6% mức tham chiếu (hiện áp dụng bằng mức lương cơ sở theo điểm b khoản 5 Điều 3 Luật 51/2024)",
+      "dau_hieu_cu": [
+        "mức lương cơ sở"
+      ],
+      "dau_hieu_moi": [
+        "mức tham chiếu"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793 — khoản 7 Điều 1 (Điều 13 mới); https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923 — khoản 11 Điều 1 (Điều 13 mới) + điểm b khoản 5 Điều 3",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-31",
+      "chu_de": "Thời điểm hưởng chế độ hưu trí quy định trong NĐ 135/2020",
+      "loai": "bai_bo",
+      "cu": {
+        "so_hieu": "135/2020/NĐ-CP",
+        "dieu": 3,
+        "khoan": "2",
+        "hieu_luc_den": "2025-06-30"
+      },
+      "tom_tat_cu": "thời điểm hưởng chế độ hưu trí là ngày đầu tiên của tháng liền kề sau thời điểm nghỉ hưu (khoản 2 Điều 3 NĐ 135/2020)",
+      "tom_tat_moi": "khoản này hết hiệu lực; thời điểm hưởng lương hưu do Điều 69 Luật BHXH 2024 quy định",
+      "dau_hieu_cu": [
+        "tháng liền kề sau thời điểm nghỉ hưu"
+      ],
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-135-2020-nd-cp-quy-dinh-ve-tuoi-nghi-huu--152734 — khoản 2 Điều 3; https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-158-2025-nd-cp-quy-dinh-chi-tiet-va-huong-dan-thi-hanh-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-ve-bao-hiem-xa-hoi-bat-buoc--178757 — điểm c khoản 2 Điều 44",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-32",
+      "chu_de": "Hồ sơ đề nghị hưởng lương hưu quy định trong Luật BHXH",
+      "loai": "bai_bo",
+      "cu": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 77,
+        "khoan": "",
+        "hieu_luc_den": "2027-02-28"
+      },
+      "tom_tat_cu": "hồ sơ hưởng lương hưu liệt kê tại Điều 77 Luật BHXH 2024",
+      "tom_tat_moi": "từ 01/3/2027 Điều 77 bị bãi bỏ (chưa có hiệu lực tại hom_nay)",
+      "dau_hieu_cu": [
+        "Hồ sơ đề nghị hưởng lương hưu"
+      ],
+      "ghi_chu": "Thay đổi TƯƠNG LAI (sau hom_nay). Luật 53/2026 cũng bãi bỏ các Điều 24, 27, 29, 47-49, 61-63, 78-81, 90-92, 96, 97, 105-107, 112, 113.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — Điều 77 (VBHN); https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi-so-53-2026-qh16--72a3d890-f754-11f1-9293-f18291308271 — điểm c khoản 33 Điều 1 + khoản 1 Điều 2 (hiệu lực 2027-03-01)",
+      "nguoi_duyet": ""
+    },
+    {
+      "ma": "TD-33",
+      "chu_de": "Trợ cấp một lần khi sinh con",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "58/2014/QH13",
+        "dieu": 38,
+        "khoan": "",
+        "hieu_luc_den": "2025-06-30"
+      },
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 58,
+        "khoan": "4",
+        "hieu_luc_tu": "2025-07-01"
+      },
+      "tom_tat_cu": "mỗi con được 02 lần mức lương cơ sở; chỉ cha đóng BHXH thì cha được nhận",
+      "tom_tat_moi": "mỗi con được 02 lần mức tham chiếu; vợ không đủ điều kiện mà chồng đủ điều kiện thì chồng được nhận",
+      "ghi_chu": "Mức tham chiếu hiện vẫn bằng mức lương cơ sở (khoản 13 Điều 141 Luật 41/2024 — người duyệt kiểm).",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 — Điều 38; https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — khoản 1, 4 Điều 58 (VBHN)",
+      "nguoi_duyet": "",
+      "dau_hieu_cu": [
+        "lương cơ sở"
+      ],
+      "dau_hieu_moi": [
+        "mức tham chiếu"
+      ]
+    },
+    {
+      "ma": "TD-34",
+      "chu_de": "Đối tượng phải tham gia bảo hiểm thất nghiệp",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "38/2013/QH13",
+        "dieu": 43,
+        "khoan": "1",
+        "hieu_luc_den": "2025-12-31"
+      },
+      "moi": {
+        "so_hieu": "74/2025/QH15",
+        "dieu": 31,
+        "khoan": "1",
+        "hieu_luc_tu": "2026-01-01"
+      },
+      "tom_tat_cu": "HĐLĐ không xác định thời hạn, xác định thời hạn, mùa vụ/công việc nhất định từ đủ 03 tháng đến dưới 12 tháng",
+      "tom_tat_moi": "HĐLĐ từ đủ 01 tháng trở lên (kể cả tên gọi khác), người làm không trọn thời gian có lương từ mức thấp nhất, người quản lý doanh nghiệp có hưởng lương...",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-38-2013-qh13--32912 — khoản 1 Điều 43; https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-74-2025-qh15--179273 — khoản 1 Điều 31",
+      "nguoi_duyet": "",
+      "dau_hieu_cu": [
+        "từ đủ 03 tháng đến dưới 12 tháng"
+      ],
+      "dau_hieu_moi": [
+        "từ đủ 01 tháng trở lên"
+      ]
+    },
+    {
+      "ma": "TD-35",
+      "chu_de": "Thời hạn thanh toán quyền lợi khi chấm dứt hợp đồng lao động",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "10/2012/QH13",
+        "dieu": 47,
+        "khoan": "2",
+        "hieu_luc_den": "2020-12-31"
+      },
+      "moi": {
+        "so_hieu": "45/2019/QH14",
+        "dieu": 48,
+        "khoan": "1",
+        "hieu_luc_tu": "2021-01-01"
+      },
+      "tom_tat_cu": "trong 07 ngày làm việc kể từ ngày chấm dứt HĐLĐ (đặc biệt không quá 30 ngày)",
+      "tom_tat_moi": "trong 14 ngày làm việc kể từ ngày chấm dứt HĐLĐ (một số trường hợp kéo dài không quá 30 ngày)",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-10-2012-qh13--27615 — khoản 2 Điều 47; https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — khoản 1 Điều 48",
+      "nguoi_duyet": "",
+      "dau_hieu_cu": [
+        "07 ngày làm việc"
+      ],
+      "dau_hieu_moi": [
+        "14 ngày làm việc"
+      ]
+    },
+    {
+      "ma": "TD-36",
+      "chu_de": "Người lao động nước ngoài không phải xin giấy phép lao động: nhân lực công nghệ số chất lượng cao",
+      "loai": "bo_sung",
+      "moi": {
+        "so_hieu": "45/2019/QH14",
+        "dieu": 154,
+        "khoan": "8a",
+        "hieu_luc_tu": "2026-01-01",
+        "sua_boi": "71/2025/QH15, khoản 4 Điều 49"
+      },
+      "tom_tat_cu": "chưa có trường hợp miễn giấy phép lao động riêng cho nhân lực công nghệ số",
+      "tom_tat_moi": "bổ sung trường hợp không thuộc diện cấp giấy phép lao động: nhân lực công nghiệp công nghệ số chất lượng cao",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-cong-nghiep-cong-nghe-so-so-71-2025-qh15--179989 — khoản 4 Điều 49 (bổ sung khoản 8a Điều 154 BLLD) + khoản 1 Điều 50 (hiệu lực 2026-01-01); https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264 — Điều 154 (nguyên văn gốc, chưa có khoản 8a)",
+      "nguoi_duyet": "",
+      "dau_hieu_moi": [
+        "công nghệ số chất lượng cao"
+      ]
+    },
+    {
+      "ma": "TD-37",
+      "chu_de": "Rút BHXH một lần sau khi nghỉ việc (chưa đủ tuổi nghỉ hưu)",
+      "loai": "thay_toan_bo",
+      "cu": {
+        "so_hieu": "93/2015/QH13",
+        "dieu": 1,
+        "khoan": "1",
+        "hieu_luc_den": "2025-06-30"
+      },
+      "moi": {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 70,
+        "khoan": "1",
+        "hieu_luc_tu": "2025-07-01",
+        "diem": "đ"
+      },
+      "tom_tat_cu": "nghỉ việc (hoặc ngừng đóng tự nguyện) sau một năm mà chưa đủ 20 năm đóng thì được nhận BHXH một lần nếu có yêu cầu",
+      "tom_tat_moi": "chỉ người đã có thời gian đóng trước 01/7/2025: sau 12 tháng không thuộc diện bắt buộc và không đóng tự nguyện, chưa đủ 20 năm đóng thì được nhận một lần; người bắt đầu đóng từ 01/7/2025 không còn được rút vì lý do nghỉ việc",
+      "ghi_chu": "Khoản 1 Điều 60 Luật 58/2014/QH13 không có trường hợp nghỉ việc sau 1 năm; quy định này đến từ NQ 93/2015/QH13.",
+      "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-quyet-so-93-2015-qh13-ve-viec-thuc-hien-chinh-sach-huong-bao-hiem-xa-hoi-mot-lan-doi-voi-nguoi-lao-dong--70824 — khoản 1 Điều 1; https://vbpl.vn/van-ban/chi-tiet/van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15--ff9cd9e0-97aa-11f1-a50f-4bcbcb89bfc0 — điểm đ khoản 1 Điều 70 (VBHN)",
+      "nguoi_duyet": "",
+      "dau_hieu_cu": [
+        "sau một năm nghỉ việc"
+      ],
+      "dau_hieu_moi": [
+        "sau 12 tháng",
+        "trước ngày Luật này có hiệu lực thi hành"
+      ]
+    }
+  ],
+  "_gia_tri_loai": "thay_toan_bo (cả luật bị thay, số Điều có thể khác) | sua_khoan | bo_sung (khoản/Điều mới) | bai_bo (khoản/Điều hết hiệu lực, không có bản mới)"
+}
