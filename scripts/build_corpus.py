@@ -9,7 +9,7 @@ Cac buoc (tu dong, dung thu tu):
   2. CRAWL  - neu --refresh HOAC data/raw/bhxh trong: fetch_bhxh_corpus persist
               .txt + sidecar tu vbpl.vn. Nguoc lai dung .txt da co (offline, nhanh).
   3. INGEST - doc .txt + sidecar -> ingest_vbpl_doc -> Neo4j (doc_id/hieu luc dung).
-  4. EMBED  - embed_bhxh_txt -> Chroma (article_id = khoa khop Neo4j).
+  4. VERSIONS - build_all_versions -> kiem toan ven -> Version + embed Chroma.
   5. REFS   - extract_bhxh_references (alias cross-doc) -> canh REFERENCES.
   6. TERMS  - extract_bhxh_terms (rule-based) -> Term + DEFINES + USES_TERM
               (WIPE xoa chung, buoc nay tao lai; traversal dung REFERENCES|DEFINES).
@@ -22,13 +22,17 @@ CACH DUNG:
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 import chromadb
 
 from app import config
 from app.graph_store.neo4j_client import Neo4jClient
-from scripts.embed_bhxh import embed_bhxh_txt
+from app.graph_store.upsert import mark_amending_articles, upsert_version_amends, upsert_versions
+from app.temporal.manifest import load_manifest
+from scripts.build_versions import build_all_versions
+from scripts.embed_versions import embed_versions
 from scripts.extract_bhxh_references import _noidung_files, extract_bhxh_references
 from scripts.extract_bhxh_terms import extract_bhxh_terms
 from scripts.fetch_bhxh_corpus import (
@@ -40,6 +44,7 @@ from scripts.fetch_bhxh_corpus import (
 )
 
 RAW_DIR = Path("data/raw/bhxh")
+BUILD_REPORT = Path("data/build_report.json")
 
 
 def _wipe(client: Neo4jClient) -> None:
@@ -78,6 +83,20 @@ def _ingest_from_disk(client: Neo4jClient) -> tuple[int, list[str]]:
     return ok, missing
 
 
+def _build_versions_step(client: Neo4jClient):
+    result = build_all_versions(RAW_DIR, load_manifest())
+    BUILD_REPORT.write_text(json.dumps({
+        "versions": len(result.versions), "errors": result.errors, "unparsed": result.unparsed,
+        "suspect_amending": result.suspect_amending}, ensure_ascii=False, indent=2), encoding="utf-8")
+    if result.errors:
+        raise SystemExit(f"TOAN VEN LOI ({len(result.errors)}) - xem {BUILD_REPORT}")
+    upsert_versions(client, result.versions)
+    upsert_version_amends(client, result.versions)
+    mark_amending_articles(client, result.amending_article_ids)
+    embed_versions(result.versions, result.doc_meta)
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Xay lai corpus (idempotent).")
     parser.add_argument(
@@ -108,8 +127,9 @@ def main() -> None:
         print(f"        {ok} van ban ingested; {len(missing)} thieu file: {missing}")
 
         paths = _noidung_files(RAW_DIR)
-        print(f"[build] 4/7 EMBED {len(paths)} van ban -> Chroma...")
-        n_vec = embed_bhxh_txt(paths)
+        print("[build] 4/7 VERSIONS dung phien ban + embed -> Neo4j/Chroma...")
+        result = _build_versions_step(client)
+        n_vec = len(result.versions)
 
         print("[build] 5/7 REFERENCES (alias cross-doc)...")
         n_ref = extract_bhxh_references(paths, client)
@@ -135,14 +155,19 @@ def main() -> None:
     print("\n=== KET QUA BUILD ===")
     print(f"  Document (che_do): {docs}")
     print(f"  Article that:      {real}")
-    print(f"  Chroma vector:     {chroma}  ({n_vec} embed lan nay)")
+    print(f"  Chroma vector:     {chroma}  ({n_vec} phien ban embed lan nay)")
+    print(f"  Phien ban sua_doi: {sum(1 for v in result.versions if v.sua_doi_boi)}")
+    print(f"  unparsed:          {len(result.unparsed)}")
+    print(f"  suspect_amending:  {len(result.suspect_amending)}")
     print(f"  REFERENCES:        {n_ref}")
-    if chroma != real:
+    if chroma != len(result.versions):
         raise SystemExit(
-            f"!! RECONCILE FAIL: Chroma ({chroma}) != Article that ({real}). "
+            f"!! RECONCILE FAIL: Chroma ({chroma}) != so phien ban ({len(result.versions)}). "
             "Build KHONG sach - kiem tra lai."
         )
-    print("  RECONCILE OK: Chroma == Article that. Build SACH.")
+    print("  RECONCILE OK: Chroma == so phien ban. Build SACH.")
+    if result.unparsed or result.suspect_amending:
+        print("  BẢN DỰNG CHƯA HOÀN CHỈNH: con dong sua doi chua parse / dieu nghi sua doi chua khai bao.")
 
 
 if __name__ == "__main__":
