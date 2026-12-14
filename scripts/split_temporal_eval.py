@@ -19,12 +19,13 @@ from scripts.eval_temporal import _target_dates
 
 DATA = Path("data/eval")
 OUT_DIR = DATA / "temporal"
-LOAI_MOC = {"A": "khong_neu", "B": "ro_rang", "C": "nhieu_moc", "D": "chi_nam", "E": "ngoai_vung"}
+LOAI_MOC = {"A": "khong_neu", "B": "ro_rang", "C": "nhieu_moc", "D": "chi_nam", "E": "ngoai_vung",
+            "G1": "sap_hieu_luc", "G2": "sap_hieu_luc"}
 WINDOW_MONTHS = 24
 NGRAM = 4
-# dev = 50: 35 soan + 15 that; nhom A10 B15 C11 D9 E5 (chia 15 cau "that" theo ti le, phan con lai la "soan")
-DEV_THAT = {"A": 3, "B": 5, "C": 3, "D": 3, "E": 1}
-DEV_GROUP = {"A": 10, "B": 15, "C": 11, "D": 9, "E": 5}
+# dev = 55: 35 soan A-E + 5 soan G + 15 that A-E; nhom A10 B15 C11 D9 E5 G1 3 G2 2
+DEV_THAT = {"A": 3, "B": 5, "C": 3, "D": 3, "E": 1, "G1": 0, "G2": 0}
+DEV_GROUP = {"A": 10, "B": 15, "C": 11, "D": 9, "E": 5, "G1": 3, "G2": 2}
 MIN_CO_F = 10
 
 
@@ -73,6 +74,26 @@ def _valid_iso(d: str) -> bool:
         return False
 
 
+def _side_keys(part: dict | None) -> set[tuple[str, int]]:
+    if not part:
+        return set()
+    key = norm_so_hieu(part["so_hieu"])
+    return {(key, part["dieu"])} | {(key, x["dieu"]) for x in part.get("dieu_phu") or []}
+
+
+def _check_group_g(item: dict, row: dict) -> list[str]:
+    errs = []
+    if not (row.get("sap_hieu_luc") is True or row.get("phien_ban_ke_tiep")):
+        errs.append(f"nhom_g_dong: dòng {row['ma']} không có sap_hieu_luc hoặc phien_ban_ke_tiep")
+    if item["ngay_ap_dung_dung"] != "hom_nay":
+        errs.append("nhom_g_ngay: ngay_ap_dung_dung phải là hom_nay")
+    if (item.get("ky_vong") or {}).get("canh_bao_sap_hieu_luc") is not True:
+        errs.append("nhom_g_ky_vong: ky_vong.canh_bao_sap_hieu_luc phải là true")
+    if row.get("loai") != "bai_bo" and not item.get("dau_hieu_luu_y"):
+        errs.append("nhom_g_dau_hieu: dau_hieu_luu_y phải khác rỗng (trừ dòng bai_bo)")
+    return errs
+
+
 def validate_item(item: dict, catalog: dict) -> list[str]:
     """Moi loi co dang 'ma_loi: mo ta'; ma_loi co dinh theo tung quy tac."""
     if not isinstance(item, dict) or (errs := _check_format(item)):
@@ -91,12 +112,16 @@ def validate_item(item: dict, catalog: dict) -> list[str]:
         if item["gold_dieu"]:
             errors.append("nhom_e_gold: gold_dieu phải rỗng")
     else:
-        sides = {(norm_so_hieu(s["so_hieu"]), s["dieu"]) for s in (row.get("cu"), row.get("moi")) if s}
+        applying = ("moi" if row.get("phien_ban_ke_tiep") else "cu") if nhom[0] == "G" else None
+        sides = _side_keys(row.get(applying)) if applying else _side_keys(row.get("cu")) | _side_keys(row.get("moi"))
         for g in item["gold_dieu"]:
             if (norm_so_hieu(g["so_hieu"]), g["dieu"]) not in sides:
-                errors.append(f"gold_ngoai_danh_muc: {g['so_hieu']} Điều {g['dieu']} không thuộc cu/moi của {ma}")
+                where = f"phía đang áp dụng ({applying}) của" if applying else "cu/moi của"
+                errors.append(f"gold_ngoai_danh_muc: {g['so_hieu']} Điều {g['dieu']} không thuộc {where} {ma}")
             elif not any(in_force(catalog, g["so_hieu"], g["dieu"], d) for d in dates):
                 errors.append(f"gold_sai_thoi_ky: {g['so_hieu']} Điều {g['dieu']} không có hiệu lực tại {item['ngay_ap_dung_dung']}")
+        errors += _check_group_g(item, row) if nhom[0] == "G" else (
+            ["nhom_sap_hieu_luc: nhóm A–E không được dùng dòng sap_hieu_luc"] if row.get("sap_hieu_luc") else [])
         changed, today = _change_date(row), date.fromisoformat(catalog["hom_nay"])
         if nhom == "A" and not _months_before(today, WINDOW_MONTHS) <= changed <= today:
             errors.append(f"nhom_a_cua_so: ngày đổi {changed} ngoài {WINDOW_MONTHS} tháng trước hom_nay")

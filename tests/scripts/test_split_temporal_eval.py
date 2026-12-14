@@ -4,6 +4,7 @@ import json
 import unicodedata
 from collections import Counter
 
+from scripts.check_change_catalog import DEFAULT_PATH, load_catalog
 from scripts.split_temporal_eval import DEV_GROUP, DEV_THAT, dedupe, main, split, validate_item
 
 CATALOG = {
@@ -19,6 +20,22 @@ CATALOG = {
         "moi": {"so_hieu": "41/2024/QH15", "dieu": 64, "hieu_luc_tu": "2025-07-01"},
         "tom_tat_cu": "phải đóng đủ 20 năm trở lên mới được hưởng lương hưu",
         "tom_tat_moi": "chỉ cần đóng đủ 15 năm trở lên là được hưởng lương hưu",
+    }, {
+        "ma": "G-01", "chu_de": "Quy định sắp đổi một", "loai": "thay_toan_bo", "sap_hieu_luc": True,
+        "cu": {"so_hieu": "41/2024/QH15", "dieu": 10, "hieu_luc_den": "2027-02-28", "dieu_phu": [{"dieu": 11, "khoan": None}]},
+        "moi": {"so_hieu": "41/2024/QH15", "dieu": 12, "hieu_luc_tu": "2027-03-01", "sua_boi": "53/2026/QH16, Điều 1"},
+        "tom_tat_cu": "nội dung cũ alpha beta", "tom_tat_moi": "nội dung mới gamma delta",
+    }, {
+        "ma": "G-02", "chu_de": "Điều bị bãi bỏ", "loai": "bai_bo", "sap_hieu_luc": True,
+        "cu": {"so_hieu": "41/2024/QH15", "dieu": 20, "hieu_luc_den": "2027-02-28"},
+        "moi": {"so_hieu": "41/2024/QH15", "dieu": 20, "hieu_luc_tu": "2027-03-01", "sua_boi": "53/2026/QH16, Điều 1"},
+    }, {
+        "ma": "G-03", "chu_de": "Có bản kế tiếp", "loai": "thay_toan_bo",
+        "cu": {"so_hieu": "58/2014/QH13", "dieu": 56, "hieu_luc_den": "2025-06-30"},
+        "moi": {"so_hieu": "41/2024/QH15", "dieu": 141, "hieu_luc_tu": "2025-07-01", "hieu_luc_den": "2027-02-28",
+                "dieu_phu": [{"dieu": 142, "khoan": None}]},
+        "phien_ban_ke_tiep": {"so_hieu": "41/2024/QH15", "dieu": 141, "hieu_luc_tu": "2027-03-01",
+                              "sua_boi": "53/2026/QH16, Điều 1", "dau_hieu": ["mốc kế tiếp"]},
     }],
 }
 OLD = {"so_hieu": "58/2014/QH13", "dieu": 54}
@@ -67,7 +84,8 @@ def test_dedupe_merges():
     assert [i["id"] for i in dedupe(items)] == ["1", "4"]  # 2 trùng câu, 3 trùng ma+nhom+ngày
 
 
-GROUPS = {"A": "khong_neu", "B": "ro_rang", "C": "nhieu_moc", "D": "chi_nam", "E": "ngoai_vung"}
+GROUPS = {"A": "khong_neu", "B": "ro_rang", "C": "nhieu_moc", "D": "chi_nam", "E": "ngoai_vung",
+          "G1": "sap_hieu_luc", "G2": "sap_hieu_luc"}
 
 
 def pool():
@@ -81,10 +99,10 @@ def pool():
 
 def test_split_allocation_and_seed_stable():
     dev, test = split(pool())
-    assert len(dev) == 50 and len(test) == 300 - 50
-    assert sum(i["nguon"] == "soan" for i in dev) == 35
+    assert len(dev) == 55 and len(test) == 420 - 55
+    assert sum(i["nguon"] == "soan" for i in dev) == 40
     counts = {g: sum(i["nhom"] == g for i in dev) for g in GROUPS}
-    assert counts == {"A": 10, "B": 15, "C": 11, "D": 9, "E": 5}
+    assert counts == {"A": 10, "B": 15, "C": 11, "D": 9, "E": 5, "G1": 3, "G2": 2}
     assert sum(i["co_F"] for i in dev) >= 10
     assert {i["id"] for i in dev}.isdisjoint(i["id"] for i in test)
     assert split(pool())[0] == dev
@@ -135,12 +153,13 @@ def test_co_f_swap_keeps_strata():
     dev, _ = split(items)
     assert sum(i["co_F"] for i in dev) >= 10
     c = Counter((i["nhom"], i["nguon"]) for i in dev)
-    assert c == {(g, s): n for g, t in DEV_THAT.items() for s, n in (("that", t), ("soan", DEV_GROUP[g] - t))}
+    assert c == {(g, s): n for g, t in DEV_THAT.items() for s, n in (("that", t), ("soan", DEV_GROUP[g] - t)) if n}
 
 
 def _write_inputs(tmp_path, soan, that):
     cat = {**CATALOG, "hieu_luc_van_ban": [{**d, "nguoi_duyet": "x"} for d in CATALOG["hieu_luc_van_ban"]],
-           "thay_doi": [{**CATALOG["thay_doi"][0], "ma": f"TD-{k}", "nguoi_duyet": "x"} for k in range(60)]}
+           "thay_doi": [{**CATALOG["thay_doi"][0], "ma": f"TD-{k}", "nguoi_duyet": "x"} for k in range(60)]
+           + [{**CATALOG["thay_doi"][1], "ma": f"G-{k}", "nguoi_duyet": "x"} for k in range(20)]}
     for name, data in (("cat", cat), ("soan", soan), ("that", that)):
         (tmp_path / f"{name}.json").write_text(json.dumps(data), encoding="utf-8")
     return ["--soan", str(tmp_path / "soan.json"), "--that", str(tmp_path / "that.json"),
@@ -151,8 +170,12 @@ def _full_pool():
     items = []
     for g, loai in GROUPS.items():
         for src in ("soan", "that"):
-            for k in range(30):
+            for k in range(10 if g[0] == "G" else 30):
                 extra = {"ma_thay_doi": f"TD-{k + (30 if src == 'that' else 0)}"}
+                if g[0] == "G":
+                    extra = {"ma_thay_doi": f"G-{k + (10 if src == 'that' else 0)}", "ngay_ap_dung_dung": "hom_nay",
+                             "gold_dieu": [{"so_hieu": "41/2024/QH15", "dieu": 10}], "dau_hieu_luu_y": ["x"],
+                             "ky_vong": {"canh_bao_sap_hieu_luc": True}}
                 if g == "A":
                     extra |= {"ngay_ap_dung_dung": "hom_nay", "gold_dieu": [NEW]}
                 if g == "D":
@@ -173,5 +196,51 @@ def test_main_groups_reasons_and_writes_files(tmp_path, capsys):
     text = capsys.readouterr().out
     assert "loại 3: ma_khong_co" in text and "loại 1: gold_sai_thoi_ky" in text
     out = tmp_path / "out"
-    assert len(json.loads((out / "temporal_dev.json").read_text(encoding="utf-8"))) == 50
-    assert len(json.loads((out / "temporal_test.json").read_text(encoding="utf-8"))) == 300 - 50
+    assert len(json.loads((out / "temporal_dev.json").read_text(encoding="utf-8"))) == 55
+    assert len(json.loads((out / "temporal_test.json").read_text(encoding="utf-8"))) == 340 - 55
+
+
+def gitem(**kw):
+    base = item(id="G001", ma_thay_doi="G-01", nhom="G1", loai_moc="sap_hieu_luc", ngay_ap_dung_dung="hom_nay",
+                cau_hoi="mẹ em hỏi chuyện này hiện nay ra sao ạ", gold_dieu=[{"so_hieu": "41/2024/QH15", "dieu": 10}],
+                dau_hieu_luu_y=["gamma"], ky_vong={"canh_bao_sap_hieu_luc": True})
+    return {**base, **kw}
+
+
+def test_group_g_valid_and_each_rule_fails():
+    assert codes(gitem()) == []
+    assert codes(gitem(nhom="G2")) == []
+    assert codes(gitem(ma_thay_doi="TD-01")) != []  # dòng không sắp hiệu lực
+    assert codes(gitem(ngay_ap_dung_dung="2027-05-01")) != []
+    assert codes(gitem(gold_dieu=[{"so_hieu": "41/2024/QH15", "dieu": 12}])) != []  # phía mới
+    assert codes(gitem(ky_vong={"canh_bao_sap_hieu_luc": False})) != []
+    assert codes(gitem(dau_hieu_luu_y=[])) != []
+    assert codes(gitem(nhom="A", loai_moc="sap_hieu_luc")) != []  # nhóm không khớp loai_moc
+
+
+def test_group_g_dieu_phu_and_bai_bo_exemption():
+    assert codes(gitem(gold_dieu=[{"so_hieu": "41/2024/QH15", "dieu": 11}])) == []  # dieu_phu phía cu
+    bb = gitem(ma_thay_doi="G-02", gold_dieu=[{"so_hieu": "41/2024/QH15", "dieu": 20}], dau_hieu_luu_y=[])
+    assert codes(bb) == []
+    assert codes({**bb, "ma_thay_doi": "G-01", "gold_dieu": gitem()["gold_dieu"]}) != []
+
+
+def test_group_g_next_version_row_uses_moi_side():
+    ok = gitem(ma_thay_doi="G-03", gold_dieu=[{"so_hieu": "41/2024/QH15", "dieu": 141}], dau_hieu_luu_y=["mốc kế tiếp"])
+    assert codes(ok) == []
+    assert codes({**ok, "gold_dieu": [{"so_hieu": "41/2024/QH15", "dieu": 142}]}) == []  # dieu_phu của moi
+    assert codes({**ok, "gold_dieu": [{"so_hieu": "58/2014/QH13", "dieu": 56}]}) != []  # phía cu
+
+
+def test_groups_a_to_e_reject_sap_hieu_luc_row_and_accept_dieu_phu():
+    assert "nhom_sap_hieu_luc" in codes(item(ma_thay_doi="G-01", gold_dieu=[{"so_hieu": "41/2024/QH15", "dieu": 10}]))
+    ok = item(ma_thay_doi="G-03", ngay_ap_dung_dung="hom_nay", gold_dieu=[{"so_hieu": "41/2024/QH15", "dieu": 142}])
+    assert codes(ok) == []
+
+
+def test_real_catalog_bhxh03_group_g_item():
+    catalog = load_catalog(DEFAULT_PATH)
+    row = next(r for r in catalog["thay_doi"] if r["ma"] == "BHXH-03")
+    g = gitem(ma_thay_doi="BHXH-03", gold_dieu=[{"so_hieu": row["moi"]["so_hieu"], "dieu": row["moi"]["dieu"]}],
+              dau_hieu_luu_y=row["phien_ban_ke_tiep"]["dau_hieu"], cau_hoi="bác em lương hưu thấp thì nhận bao nhiêu")
+    assert validate_item(g, catalog) == []
