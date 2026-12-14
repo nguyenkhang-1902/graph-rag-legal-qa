@@ -33,7 +33,7 @@ def _target_dates(item: dict, catalog: dict) -> list[str]:
 
 def _parse_citation(article_id: str) -> tuple[str, int] | None:
     doc_id, sep, so_dieu = str(article_id).split("@")[0].rpartition("_dieu-")
-    return (doc_id, int(so_dieu)) if sep and doc_id and so_dieu.isdigit() else None
+    return (doc_id, int(so_dieu)) if sep and doc_id and so_dieu.isdecimal() else None
 
 
 def _is_cited(gold: dict, cited: set[tuple[str, int]]) -> bool:

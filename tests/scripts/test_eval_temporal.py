@@ -106,7 +106,7 @@ def test_null_date_does_not_crash():
     assert score(item(), r, CAT)["sc002"] is False
 
 
-@pytest.mark.parametrize("bad", ["abc", "58-2014-qh13_dieu-5a", "x_dieu-"])
+@pytest.mark.parametrize("bad", ["abc", "58-2014-qh13_dieu-5a", "x_dieu-", "x_dieu-²"])
 def test_malformed_citation_counts_wrong(bad):
     r = score(item(), resp([bad]), CAT)
     assert r["n_trich_dan"] == 1 and r["sai_trich"] == 1
