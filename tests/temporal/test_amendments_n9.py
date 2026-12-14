@@ -72,3 +72,11 @@ def test_two_unnumbered_instructions_are_both_handled():
     r = parse_amendment_article(text, **KW)
     assert [(p.action, p.so_khoan) for p in r.patches] == [("insert_clause", "3a"), ("repeal_clause", "5")]
     assert r.unparsed == ["Sửa đổi tùy ý điều khoản không rõ."]
+
+
+def test_verb_line_inside_open_quote_stays_in_quoted_text():
+    text = ("Sửa đổi, bổ sung một số điều\nBổ sung khoản 3a vào sau khoản 3 Điều 66 như sau:\n"
+            '"3a. Quy định mới.\nBổ sung thêm trường hợp sau đây thì được hưởng."')
+    r = parse_amendment_article(text, **KW)
+    assert r.unparsed == []
+    assert len(r.patches) == 1 and "Bổ sung thêm trường hợp" in r.patches[0].new_text

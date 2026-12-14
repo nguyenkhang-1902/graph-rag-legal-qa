@@ -189,6 +189,18 @@ def _starts_top(lines: list[str]) -> list[int]:
     return out
 
 
+def _unquoted_verb_lines(lines: list[str]) -> list[int]:
+    """Dong dau bang dong tu o ngoai ngoac kep dang mo (ngoac cong va thang, nhu _unquote)."""
+    out, depth = [], 0
+    for i, l in enumerate(lines):
+        if i and depth == 0 and re.match(_VERB, l):
+            out.append(i)
+        depth = max(0, depth + l.count("“") - l.count("”"))
+        if l.count('"') % 2:
+            depth = 0 if depth else 1
+    return out
+
+
 def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id: str, effective: int,
                             target_by_item: dict[str, str] | None = None,
                             effective_by_item: dict[str, int] | None = None) -> ParseResult:
@@ -200,7 +212,7 @@ def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id:
     handled: set[int] = set()
     tops = _starts_top(lines)
     if not tops and target_by_item is None:  # Dieu co lenh khong danh so, moi dong dong dau la mot muc (73/2025 Dieu 40)
-        tops = [i for i, l in enumerate(lines) if i and re.match(_VERB, l)]
+        tops = _unquoted_verb_lines(lines)
     for a, b in zip(tops, tops[1:] + [len(lines)]):
         handled.add(a)
         m_top = _TOP_RE.match(lines[a])
