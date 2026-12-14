@@ -129,3 +129,5 @@ EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
 # (batch số file ingest vào Neo4j/checkpoint): đây là batch số text đưa vào
 # 1 lần gọi model, throughput characteristics khác nhau, không gộp chung.
 EMBED_BATCH_SIZE: int = int(os.getenv("EMBED_BATCH_SIZE", "32"))
+# Tran tong ky tu moi lan upsert phien ban (scripts/embed_versions.py) - gioi han RAM khi Dieu rat dai.
+EMBED_MAX_BATCH_CHARS: int = int(os.getenv("EMBED_MAX_BATCH_CHARS", "200000"))

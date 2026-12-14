@@ -62,7 +62,7 @@ def test_embed_texts_calls_encode_once_with_full_batch(monkeypatch):
     result = embedder.embed_texts(texts)
 
     mock_cls.return_value.encode.assert_called_once_with(
-        texts, convert_to_numpy=True
+        texts, convert_to_numpy=True, batch_size=embedder.config.EMBED_BATCH_SIZE
     )
     assert result == [[0.1, 0.2], [0.3, 0.4], [0.5, 0.6]]
 
@@ -306,3 +306,10 @@ def test_get_texts_as_of_none_keeps_old_path(monkeypatch):
     monkeypatch.setattr(embedder, "get_chroma_collection", lambda: col)
     assert embedder.get_texts(["art_1"], as_of=None) == {"art_1": "x"}
     col.get.assert_called_once_with(ids=["art_1"])
+
+
+def test_embed_texts_passes_configured_batch_size(monkeypatch):
+    mock_cls = _mock_sentence_transformer_cls(np.array([[0.1, 0.2]]))
+    monkeypatch.setattr(embedder, "SentenceTransformer", mock_cls)
+    embedder.embed_texts(["a"])
+    assert mock_cls.return_value.encode.call_args.kwargs["batch_size"] == embedder.config.EMBED_BATCH_SIZE

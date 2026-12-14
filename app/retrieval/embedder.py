@@ -123,7 +123,7 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
     Tra ve list of list[float] (mot vector cho moi text dau vao, cung thu
     tu)."""
     model = _get_model()
-    embeddings = model.encode(texts, convert_to_numpy=True)
+    embeddings = model.encode(texts, convert_to_numpy=True, batch_size=config.EMBED_BATCH_SIZE)
     return embeddings.tolist()
 
 
