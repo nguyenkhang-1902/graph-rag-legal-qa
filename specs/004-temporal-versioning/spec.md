@@ -58,7 +58,7 @@ Có bộ eval câu hỏi theo thời điểm với **đáp án chuẩn độc l�
 - Bản vá trỏ tới **văn bản không có trong kho** → ghi nhận, bỏ qua có báo cáo.
 - Điều hàng xóm trên đồ thị **đã hết hiệu lực** tại ngày áp dụng → loại khỏi ngữ cảnh.
 - **Bộ tính** (thuế TNCN, tuổi hưu) ngoài khoảng thời gian bộ tính đúng → không dùng bộ tính, LLM trả lời từ điều luật kèm cảnh báo.
-- Ngày áp dụng **ở tương lai** → áp luật đã ban hành có hiệu lực tại ngày đó.
+- Ngày áp dụng **ở tương lai** → vẫn trả lời theo luật **đang áp dụng hôm nay**; luật đã ban hành có hiệu lực sau hôm nay chỉ nêu trong khối lưu ý (FR-037). *(Chốt 2026-12-14: không bao giờ trả lời theo luật chưa có hiệu lực.)*
 - Câu hỏi **so sánh hai thời kỳ** → ngoài phạm vi lần này (mỗi câu một ngày áp dụng); ghi hạn chế.
 
 ---
@@ -86,7 +86,7 @@ Có bộ eval câu hỏi theo thời điểm với **đáp án chuẩn độc l�
 
 **Truy hồi**
 - **FR-020**: Bộ lọc rẻ (regex mốc thời gian) quyết định có gọi LLM xác định ngày hay không; không khớp → hôm nay.
-- **FR-021**: Xác định ngày bằng 1 lời gọi LLM JSON `{ngay_ap_dung, su_kien}`; quy tắc "thời điểm phát sinh quyền lợi/nghĩa vụ"; mốc tương đối theo hôm nay; chỉ nêu năm → ngày ước lượng (chốt cách ước lượng ở plan) và `nguon_ngay = uoc_luong`; lỗi → hôm nay.
+- **FR-021**: Xác định ngày bằng 1 lời gọi LLM JSON `{ngay_ap_dung, su_kien}`; quy tắc "thời điểm phát sinh quyền lợi/nghĩa vụ"; mốc tương đối theo hôm nay; chỉ nêu năm → ngày ước lượng (chốt cách ước lượng ở plan) và `nguon_ngay = uoc_luong`; lỗi → hôm nay. Ngày áp dụng **sau hôm nay** → dùng **hôm nay** để chọn phiên bản (giữ ngày người hỏi nêu để tạo lưu ý FR-037).
 - **FR-022**: Bước viết lại câu hỏi giữ mốc thời gian từ lịch sử hội thoại.
 - **FR-023**: Truy vấn vector lọc `tu ≤ ngày < den`; mã phiên bản ánh xạ về mã Điều cho trích dẫn.
 - **FR-024**: Duyệt đồ thị chỉ giữ Điều có phiên bản hiệu lực tại ngày áp dụng; nội dung đưa LLM là nội dung của phiên bản đó.
@@ -96,7 +96,7 @@ Có bộ eval câu hỏi theo thời điểm với **đáp án chuẩn độc l�
 - **FR-030**: Dòng đầu luôn có ngày áp dụng và nguồn ngày (mặc định / theo câu hỏi / ước lượng) — do code thêm.
 - **FR-031**: Cảnh báo chuyển tiếp khi không nêu mốc và Điều được trích có phiên bản bắt đầu trong `TRANSITION_WARNING_MONTHS` (mặc định 24); sửa từng khoản → trích khoản cũ; thay toàn bộ → nêu luật trước đó + gợi ý hỏi kèm thời điểm. Do code thêm, không bịa nội dung cũ.
 - **FR-032**: Cảnh báo mốc ước lượng khi chỉ nêu năm và năm đó có thay đổi; nhãn tối đa 🟡.
-- **FR-037** *(bổ sung theo danh mục chốt 2026-12-14)*: Cảnh báo **luật sắp có hiệu lực** — khi Điều được trích có phiên bản đã ban hành bắt đầu **sau** ngày áp dụng (vd Luật 52/2026, 53/2026 từ 01/03/2027), trả lời theo phiên bản đang hiệu lực và thêm khối: "Lưu ý chuyển tiếp: Quy định này sắp được sửa đổi theo [văn bản] và áp dụng từ ngày [ngày]; theo quy định mới, [tóm tắt]." Do code thêm từ dữ liệu phiên bản; phần tóm tắt lấy từ phiên bản tương lai, không để LLM tự suy đoán.
+- **FR-037** *(chốt 2026-12-14)*: **Lưu ý luật sắp có hiệu lực** — khi Điều được trích có phiên bản đã ban hành bắt đầu **sau hôm nay** (vd Luật 52/2026, 53/2026 từ 01/03/2027), câu trả lời **luôn theo phiên bản đang áp dụng**, kể cả khi người hỏi nêu thời điểm tương lai; quy định sắp áp dụng chỉ nằm trong khối riêng: "Lưu ý: Quy định này sẽ được sửa đổi/bãi bỏ theo [tên văn bản, số hiệu] từ ngày [ngày]; theo quy định mới, [tóm tắt]" — dòng bãi bỏ giao Chính phủ: "…được bãi bỏ khỏi Luật và sẽ do Chính phủ quy định". Do code thêm từ dữ liệu phiên bản; không để LLM suy đoán nội dung mới. Khi chấm eval, nội dung phía mới chỉ hợp lệ bên trong khối lưu ý.
 - **FR-033**: Trích dẫn kèm phiên bản khi không phải bản hiện hành hoặc là bản sửa đổi.
 - **FR-034**: Ngoài vùng dữ liệu → câu cố định, không gọi LLM sinh.
 - **FR-035**: Lời nhắc sinh thêm đúng 1 dòng "bản có hiệu lực tại {ngày}".
@@ -125,6 +125,7 @@ Có bộ eval câu hỏi theo thời điểm với **đáp án chuẩn độc l�
 | **SC-009** | Độ trễ câu không nhắc thời gian | Tăng ≤ 1% |
 | **SC-010** | Mốc phiên bản do bộ dựng kho tạo ra khớp **danh mục thay đổi** (ngày bắt đầu/kết thúc của từng Điều có trong danh mục) | 100% |
 | **SC-011** | Chênh lệch điểm giữa nhóm câu **soạn** và nhóm câu **thật** (SC-002, SC-004) | ≤ 10 điểm; vượt → đánh dấu nghi điểm ảo |
+| **SC-012** | Nhóm G (luật đã ban hành chưa có hiệu lực): câu trả lời theo luật chưa có hiệu lực **ngoài khối lưu ý** / lưu ý có đủ tên văn bản + ngày hiệu lực | **0 câu** / ≥ 90% |
 
 ---
 
@@ -145,11 +146,12 @@ Có bộ eval câu hỏi theo thời điểm với **đáp án chuẩn độc l�
 
 | Phần | Soạn / thu | Giữ lại (ước) |
 |---|---|---|
-| Câu **soạn mù** (5 lượt × 50) | 250 | ~165 (giữ ~2/3 sau lọc + soát) |
+| Câu **soạn mù** nhóm A–E (5 lượt × 50) | 250 | ~165 (giữ ~2/3 sau lọc + soát) |
+| Câu **soạn mù** nhóm G — luật đã ban hành chưa có hiệu lực (lượt 6) | 50 | ~33 |
 | Câu **thật** (thu từ trang hỏi đáp công khai, viết lại) | ~60 | ~50 (người gán đáp án) |
-| **Tổng** | ~310 | **~215** |
-| → **Dev** | | **50** (35 soạn + 15 thật) |
-| → **Test (giữ kín)** | | **~165** (~130 soạn + ~35 thật) |
+| **Tổng** | ~360 | **~250** |
+| → **Dev** | | **55** (35 soạn A–E + 5 soạn G + 15 thật) |
+| → **Test (giữ kín)** | | **~195** (~130 soạn A–E + ~28 soạn G + ~35 thật) |
 
 **Căn cứ:**
 1. **Chỉ số chính là "0 lỗi"** — quy tắc "ba" (Hanley & Lippman-Hand, *JAMA* 1983): 0 lỗi trên n câu cho cận trên khoảng tin cậy 95% ≈ 3/n. 50 câu → ≤ 6%; **~165 câu → ≤ 1,8%**.
@@ -160,7 +162,7 @@ Có bộ eval câu hỏi theo thời điểm với **đáp án chuẩn độc l�
 ### 7.2. Quy trình
 
 1. **Lập danh mục thay đổi** `data/eval/temporal_change_catalog.json` (mẫu: `specs/004-temporal-versioning/temporal_change_catalog.template.json`): mỗi dòng là một thay đổi pháp lý (điều nào, khoản nào, ngày nào, tóm tắt cũ/mới bằng lời thường, dấu hiệu nội dung phân biệt cũ/mới, nguồn kiểm chứng). Claude soạn nháp **từ văn bản gốc trên vbpl** (Điều khoản thi hành, văn bản hợp nhất) — **không** từ đầu ra bộ tách bản vá; **người duyệt từng dòng**. Kèm danh mục hiệu lực cấp văn bản (từ–đến) cho mọi văn bản trong kho.
-2. **Soạn mù** 5 lượt × 50 câu bằng `prompt_soan_cau_hoi_thoi_diem.md`, chỉ đính kèm danh mục thay đổi (không có nguyên văn luật).
+2. **Soạn mù** 6 lượt × 50 câu (lượt 6 = nhóm G) bằng `prompt_soan_cau_hoi_thoi_diem.md`, chỉ đính kèm danh mục thay đổi (không có nguyên văn luật).
 3. **Thu câu hỏi thật** ~60 câu theo §7.4; người gán nhóm A–E, ngày áp dụng đúng, Điều đúng theo danh mục.
 4. **Lọc tự động**: Điều trong đáp án phải có trong danh mục và có hiệu lực tại ngày đáp án theo danh mục; nhóm khớp `loai_moc`; loại câu trùng.
 5. **Soát tay**: toàn bộ dev + mẫu 20% test.
@@ -177,6 +179,7 @@ Mỗi câu có: `ngay_ap_dung_dung`, `gold_dieu` = danh sách `{so_hieu, dieu}`,
 | Ngày áp dụng (SC-002) | `ngay_ap_dung` của hệ thống nằm cùng **thời kỳ pháp lý** với `ngay_ap_dung_dung` (không có mốc thay đổi nào trong danh mục nằm giữa hai ngày) |
 | Gold được trích (SC-004) | Tỷ lệ `gold_dieu` xuất hiện trong trích dẫn (so theo số hiệu + Điều) |
 | Cảnh báo (SC-003) | So `ky_vong` với trường `canh_bao_chuyen_tiep` / cảnh báo ước lượng / từ chối ngoài vùng trong phản hồi |
+| Nhóm G (SC-012) | Tách khối lưu ý khỏi phần trả lời chính: phần chính chỉ được chứa `dau_hieu_dung` (luật đang áp dụng); `dau_hieu_luu_y` phải nằm **trong** khối lưu ý cùng số hiệu văn bản và ngày hiệu lực |
 
 ### 7.4. Câu hỏi thật
 
