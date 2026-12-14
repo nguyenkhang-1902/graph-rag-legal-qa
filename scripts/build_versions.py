@@ -109,6 +109,8 @@ def build_all_versions(raw_dir: Path, manifest: list[ManifestEntry]) -> BuildRes
                 continue
             if _AMENDING_HEAD.match(article.full_text.split("\n", 1)[0].strip()):
                 res.suspect_amending.append(article.article_id)
+            if entry.chi_nap_dieu_sua_doi:
+                continue
             snapshots[article.article_id] = snapshot_from_article(article, doc_id)
 
     # ban va nham vao chinh mot Dieu sua doi (53/2026 bai bo diem cua 41/2024 Dieu 139): khong co phien ban

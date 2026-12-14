@@ -64,6 +64,7 @@ def _wipe(client: Neo4jClient) -> None:
 
 def _ingest_from_disk(client: Neo4jClient) -> tuple[int, list[str]]:
     ok, missing = 0, []
+    chi_dieu_by_url = {e.url: set(e.sua_doi) for e in load_manifest() if e.chi_nap_dieu_sua_doi}
     for entry in BHXH_CORPUS_URLS:
         slug = _slug_from_url(entry["url"])
         txt = RAW_DIR / f"{slug}.txt"
@@ -79,6 +80,7 @@ def _ingest_from_disk(client: Neo4jClient) -> tuple[int, list[str]]:
             ngay_hieu_luc_override=entry.get("ngay_hieu_luc"),
             ngay_het_hieu_luc_override=entry.get("ngay_het_hieu_luc"),
             so_hieu_hint=so_hieu_from_slug(_slug_from_url(entry["url"])),
+            chi_dieu=chi_dieu_by_url.get(entry["url"]),
         )
         ok += 1
     return ok, missing

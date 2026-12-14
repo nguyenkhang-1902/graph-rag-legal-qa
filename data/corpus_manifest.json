@@ -203,6 +203,7 @@
   },
   {
     "url": "https://vbpl.vn/van-ban/chi-tiet/luat-dan-so-so-113-2025-qh15--6fa2fd20-597e-11f1-add2-7717d93a2118",
+    "chi_nap_dieu_sua_doi": true,
     "che_do": [
       "huu_tri",
       "mot_lan",
@@ -218,6 +219,7 @@
   },
   {
     "url": "https://vbpl.vn/van-ban/chi-tiet/luat-nha-giao-so-73-2025-qh15--477bf390-cec9-11f1-91b6-996025b40c83",
+    "chi_nap_dieu_sua_doi": true,
     "che_do": [
       "huu_tri",
       "mot_lan",
@@ -230,6 +232,7 @@
   },
   {
     "url": "https://vbpl.vn/van-ban/chi-tiet/luat-phuc-hoi-pha-san-so-142-2025-qh15--187584",
+    "chi_nap_dieu_sua_doi": true,
     "che_do": [
       "huu_tri",
       "mot_lan",
@@ -244,6 +247,7 @@
   },
   {
     "url": "https://vbpl.vn/van-ban/chi-tiet/luat-thanh-tra-so-84-2025-qh15--178964",
+    "chi_nap_dieu_sua_doi": true,
     "che_do": [
       "huu_tri",
       "mot_lan",

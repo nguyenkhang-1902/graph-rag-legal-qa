@@ -262,6 +262,7 @@ def ingest_vbpl_doc(
     ngay_hieu_luc_override: str | None = None,
     so_hieu_hint: tuple[str, str, str] | None = None,
     ngay_het_hieu_luc_override: str | None = None,
+    chi_dieu: set[str] | None = None,
 ) -> str:
     """Parse text da render cua trang chi tiet vbpl.vn (`noi_dung_text`,
     tuy chon `thuoc_tinh_text`) va ghi vao graph qua engine THAT (T2/T3):
@@ -288,6 +289,12 @@ def ingest_vbpl_doc(
     ham nay nhieu lan voi cung noi dung khong tao node/canh trung lap.
     """
     doc = parse_vbpl_content(noi_dung_text, thuoc_tinh_text, so_hieu_hint=so_hieu_hint)
+    if chi_dieu is not None:  # luat ngoai linh vuc: chi giu cac Dieu sua doi (Document van duoc ghi)
+        p = doc.parsed
+        p.articles = [a for a in p.articles if str(a.so_dieu) in chi_dieu]
+        for ch in p.chapters:
+            ch.articles = [a for a in ch.articles if str(a.so_dieu) in chi_dieu]
+        p.chapters = [ch for ch in p.chapters if ch.articles]
     ident = build_doc_identity(doc.so, doc.nam, doc.ma_hieu)
     # `ngay_hieu_luc_override`: dung khi nguon (Thuoc tinh + noi dung) khong
     # cho ngay hieu luc dung - vd trang VBHN co "Ngay co hieu luc: --" va

@@ -314,3 +314,10 @@ Nguồn: 51/2024 Điều 3 (Điều khoản thi hành) khoản 2 (các khoản 3
 chuyên môn kỹ thuật, đăng ký KCB ban đầu, chuyển tuyến, thủ tục KCB) và khoản 3 (phạm vi/mức hưởng tại khoản 16, 17 cho một số đối tượng).
 **Giới hạn đã biết:** mục 3 (Điều 6), 16 (Điều 21), 28 (Điều 36) KHÔNG khai: luật chỉ cho sớm một phần nội dung, còn catalog đã duyệt
 (BHYT-04) giữ Điều 21 ở 2025-07-01. Mục 17, 21, 22, 23 cũng chỉ sớm một phần theo văn bản nhưng catalog duyệt cả Điều → theo catalog.
+
+### Luật sửa đổi ngoài lĩnh vực chỉ nạp các Điều sửa đổi (N10)
+
+Manifest có khóa tùy chọn `chi_nap_dieu_sua_doi: true` cho 4 luật: 113/2025 (Dân số), 73/2025 (Nhà giáo), 142/2025 (Phá sản/Phục hồi), 84/2025 (Thanh tra). Các luật này chỉ vào kho vì vài Điều sửa Luật BHXH; toàn văn còn lại là hàng trăm Điều lạc đề, sẽ cạnh tranh với luật Lao động–BHXH khi truy hồi.
+Với mục có cờ: `build_all_versions` bỏ snapshot các Điều không sửa đổi (patch giữ nguyên); `ingest_vbpl_doc(chi_dieu=...)` chỉ ghi các Điều có số trong `sua_doi` (nút Document vẫn ghi để giữ số hiệu, ngày hiệu lực). `check_catalog_vs_versions` bỏ kiểm tra "hiệu lực cả văn bản" cho 4 luật này vì chúng không còn phiên bản toàn văn.
+Dry-run: 2250 → 2029 phiên bản (giảm 221 = số Điều không sửa đổi của 4 luật); 0 lỗi, 2 unparsed, SC-010 vẫn 1 lệch (293/2025).
+**Giới hạn:** câu hỏi về chính nội dung các luật ngoài lĩnh vực này nằm ngoài phạm vi chatbot. Luật sửa đổi cùng lĩnh vực (51/2024, 52/2026, 53/2026) giữ nguyên toàn văn.

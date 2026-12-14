@@ -17,6 +17,8 @@ import sys
 from collections import defaultdict
 from datetime import date, timedelta
 
+from app.temporal.manifest import chi_nap_dieu_sua_doi_ids
+
 from scripts.check_change_catalog import (
     DEFAULT_PATH, LOAI, NEEDS_CU, NEEDS_MOI, check_catalog, load_catalog, norm_so_hieu,
 )
@@ -104,7 +106,10 @@ def _check_doc(doc: dict, versions_by_article: dict[str, list[dict]]) -> list[st
 
 
 def compare(catalog: dict, versions_by_article: dict[str, list[dict]]) -> list[str]:
-    errors = [e for doc in catalog.get("hieu_luc_van_ban", []) for e in _check_doc(doc, versions_by_article)]
+    # luat ngoai linh vuc chi nap Dieu sua doi: khong co phien ban toan van de doi chieu hieu luc ca van ban
+    skip = chi_nap_dieu_sua_doi_ids()
+    errors = [e for doc in catalog.get("hieu_luc_van_ban", []) if norm_so_hieu(doc["so_hieu"]) not in skip
+              for e in _check_doc(doc, versions_by_article)]
     for row in catalog.get("thay_doi", []):
         errors += _check_row(row, versions_by_article)
     return errors

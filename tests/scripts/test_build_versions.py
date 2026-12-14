@@ -192,3 +192,18 @@ def test_ngay_hieu_luc_dieu_beats_document_date(raw_dir, tmp_path):
     r = build_all_versions(raw_dir, manifest(tmp_path, rs))
     assert [(v.tu, v.den) for v in r.versions if v.article_id == f"{BASE_ID}_dieu-2"] == [
         (20090701, 20250301), (20250301, OPEN_END)]
+
+
+def test_flagged_law_only_amending_articles_enter_versions(raw_dir, tmp_path):
+    (raw_dir / f"{AMEND_SLUG}.txt").write_text(
+        AMEND_TXT + "\nĐiều 2. Quy định không liên quan\n\nNội dung lạc đề A.\n\n"
+        "Điều 3. Quy định khác\n\nNội dung lạc đề B.\n", encoding="utf-8")
+    rs = rows()
+    rs[1]["chi_nap_dieu_sua_doi"] = True
+    r = build_all_versions(raw_dir, manifest(tmp_path, rs))
+    assert r.errors == []
+    assert not any(v.doc_id == AMEND_ID for v in r.versions)
+    assert len(r.versions) == 3
+    assert "tham chiếu" in [v for v in r.versions if v.article_id == f"{BASE_ID}_dieu-2"][-1].text
+    rs[1].pop("chi_nap_dieu_sua_doi")
+    assert len(build_all_versions(raw_dir, manifest(tmp_path, rs)).versions) == 5
