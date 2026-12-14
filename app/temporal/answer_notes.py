@@ -59,7 +59,7 @@ def estimate_notes(cited: dict[str, list[dict]], ad: ApplicableDate) -> list[str
     if ad.source != "uoc_luong":
         return []
     lo, hi = ad.year * 10000, ad.year * 10000 + 1231
-    changes = sorted({v["tu"] for vs in cited.values() for v in vs[1:] if lo <= v["tu"] <= hi})
+    changes = sorted({v["tu"] for vs in cited.values() for i, v in enumerate(vs) if (i or v["thay_cho"]) and lo <= v["tu"] <= hi})
     return [
         f"⚠️ Bạn chỉ nêu năm {ad.year}; quy định liên quan thay đổi ngày {fmt_vn(d)} "
         "nên kết quả có thể khác tuỳ sự việc xảy ra trước hay sau ngày đó."

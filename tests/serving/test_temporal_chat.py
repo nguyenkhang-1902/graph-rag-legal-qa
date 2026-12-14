@@ -192,3 +192,12 @@ def test_estimate_note_lowers_label_and_citation_carries_version(client, wired, 
     assert "— sửa đổi bởi 51-2024-qh15" in body["answer"]
     item = body["citation_path"][0]
     assert (item["version_id"], item["tu"], item["den"]) == ("art_1@20250701", 20250701, OPEN_END)
+
+
+def test_generated_suffix_not_flagged_but_prose_mention_is(client, wired, monkeypatch):
+    _versions(monkeypatch, _full("a", 20200101, 20250101), _full("b", 20250101, OPEN_END, sua_doi_boi="51-2024-qh15"))
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert "— sửa đổi bởi 51-2024-qh15" in body["answer"] and body["hallucinated_citations"] == []
+    wired["llm"].return_value = "ok [1] theo 51-2024-qh15"
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert body["hallucinated_citations"] == ["51-2024-qh15"]

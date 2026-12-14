@@ -851,9 +851,12 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str, ad: ApplicableD
     )
 
     picked = {a: v for p in parts for a, v in p.versions.items()}
-    context_doc_ids |= {v["sua_doi_boi"] for v in picked.values() if v.get("sua_doi_boi")}  # hau to trich dan
     # Guardrail: bat slug LLM lo go (ngoai [N]) ma khong co trong ngu canh.
-    answer, hallucinated = _guard_hallucinated_citations(answer, context_doc_ids)
+    plain = answer
+    for v in picked.values():  # hau to trich dan do he thong sinh -> khong dua vao guard
+        plain = plain.replace(version_suffix(v), "")
+    guarded, hallucinated = _guard_hallucinated_citations(plain, context_doc_ids)
+    answer += guarded[len(plain):]
     if ungrounded and not refused:
         answer += _UNGROUNDED_WARNING.format(nums=", ".join(ungrounded))
     if bogus_refs:

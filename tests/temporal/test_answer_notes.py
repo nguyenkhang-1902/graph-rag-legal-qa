@@ -34,3 +34,15 @@ def test_estimate_and_suffix():
     assert estimate_notes({"x_dieu-3": [OLD, NEW]}, ad) and not estimate_notes({"x_dieu-3": [NEW]}, ad)
     assert version_suffix(NEW, TODAY) == " — sửa đổi bởi 51-2024-qh15"
     assert version_suffix(OLD, ApplicableDate(20200101, "cau_hoi")) == " — bản hiệu lực đến 30/06/2025"
+
+
+def test_window_edge_and_first_version_without_replacement():
+    first = {**NEW, "sua_doi_boi": "", "thay_cho": ""}
+    assert transition_notes({"y_dieu-1": [first]}, TODAY, 24) == []
+    edge = ApplicableDate(20270701, "mac_dinh")
+    assert transition_notes({"x_dieu-3": [OLD, NEW]}, edge, 24) == []
+
+
+def test_estimate_counts_midyear_replacement():
+    ad = ApplicableDate(20251231, "uoc_luong", year=2025)
+    assert estimate_notes({"y_dieu-1": [{**NEW, "thay_cho": "58-2014-qh13"}]}, ad)
