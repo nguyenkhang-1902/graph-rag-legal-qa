@@ -152,7 +152,34 @@ def get_chroma_collection() -> Collection:
     return _collection_cache["instance"]
 
 
-def get_texts(article_ids: list[str]) -> dict[str, str]:
+def get_versions(article_ids: list[str]) -> dict[str, list[dict]]:
+    """article_id -> cac phien ban (sap theo `tu`), doc bang MOT loi goi Chroma."""
+    if not article_ids:
+        return {}
+    result = get_chroma_collection().get(
+        where={"article_id": {"$in": article_ids}}, include=["documents", "metadatas"]
+    )
+    grouped: dict[str, list[dict]] = {}
+    for vid, text, meta in zip(
+        result.get("ids") or [], result.get("documents") or [], result.get("metadatas") or []
+    ):
+        grouped.setdefault(meta["article_id"], []).append(
+            {"version_id": vid, "text": text, **{
+                k: meta.get(k) for k in
+                ("tu", "den", "nguon", "so_hieu", "sua_doi_boi", "thay_cho", "doc_id")
+            }}
+        )
+    for versions in grouped.values():
+        versions.sort(key=lambda v: v["tu"])
+    return grouped
+
+
+def pick_version(versions: list[dict], as_of: int) -> dict | None:
+    """Phien ban co `tu <= as_of < den` (bien trai dong, bien phai mo)."""
+    return next((v for v in versions if v["tu"] <= as_of < v["den"]), None)
+
+
+def get_texts(article_ids: list[str], as_of: int | None = None) -> dict[str, str]:
     """Tra ve dict `article_id -> full text` cho MOI id THUC SU co trong
     Chroma collection (`collection.get(ids=article_ids)`'s "documents"
     field) - id KHONG tim thay trong Chroma se KHONG xuat hien trong dict
@@ -166,6 +193,12 @@ def get_texts(article_ids: list[str]) -> dict[str, str]:
     `article_ids` rong -> tra ve dict rong, khong goi Chroma."""
     if not article_ids:
         return {}
+
+    if as_of is not None:
+        picked = {
+            aid: pick_version(vs, as_of) for aid, vs in get_versions(article_ids).items()
+        }
+        return {aid: v["text"] for aid, v in picked.items() if v}
 
     collection = get_chroma_collection()
     result = collection.get(ids=article_ids)

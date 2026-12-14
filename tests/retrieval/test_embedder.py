@@ -243,3 +243,66 @@ def test_release_model_does_not_touch_chroma_collection():
     emb.release_model()
     assert emb._collection_cache["instance"] is sentinel
     emb._collection_cache["instance"] = None
+
+
+def _versioned_collection(monkeypatch):
+    col = MagicMock()
+    col.get.return_value = {
+        "ids": ["a_dieu-1@20250701", "a_dieu-1@20200101"],
+        "documents": ["ban moi", "ban cu"],
+        "metadatas": [
+            {"article_id": "a_dieu-1", "doc_id": "a", "so_hieu": "01/2025", "tu": 20250701,
+             "den": 99991231, "nguon": "x", "sua_doi_boi": "01/2025", "thay_cho": ""},
+            {"article_id": "a_dieu-1", "doc_id": "a", "so_hieu": "01/2020", "tu": 20200101,
+             "den": 20250701, "nguon": "x", "sua_doi_boi": "", "thay_cho": ""},
+        ],
+    }
+    monkeypatch.setattr(embedder, "get_chroma_collection", lambda: col)
+    return col
+
+
+def test_get_versions_groups_and_sorts_by_tu(monkeypatch):
+    col = _versioned_collection(monkeypatch)
+    result = embedder.get_versions(["a_dieu-1"])
+    col.get.assert_called_once_with(
+        where={"article_id": {"$in": ["a_dieu-1"]}}, include=["documents", "metadatas"]
+    )
+    versions = result["a_dieu-1"]
+    assert [v["tu"] for v in versions] == [20200101, 20250701]
+    assert versions[0]["text"] == "ban cu"
+    assert versions[0]["version_id"] == "a_dieu-1@20200101"
+    assert versions[1]["sua_doi_boi"] == "01/2025"
+
+
+def test_get_versions_empty_input_skips_chroma(monkeypatch):
+    col = _versioned_collection(monkeypatch)
+    assert embedder.get_versions([]) == {}
+    col.get.assert_not_called()
+
+
+def test_get_texts_as_of_picks_valid_version(monkeypatch):
+    _versioned_collection(monkeypatch)
+    assert embedder.get_texts(["a_dieu-1"], as_of=20240101) == {"a_dieu-1": "ban cu"}
+    assert embedder.get_texts(["a_dieu-1"], as_of=20260101) == {"a_dieu-1": "ban moi"}
+
+
+def test_get_texts_as_of_boundaries_and_no_valid_version(monkeypatch):
+    _versioned_collection(monkeypatch)
+    assert embedder.get_texts(["a_dieu-1"], as_of=20250701) == {"a_dieu-1": "ban moi"}
+    assert embedder.get_texts(["a_dieu-1"], as_of=20250630) == {"a_dieu-1": "ban cu"}
+    assert embedder.get_texts(["a_dieu-1"], as_of=20190101) == {}
+
+
+def test_pick_version_half_open_interval():
+    vs = [{"tu": 20200101, "den": 20250701}, {"tu": 20250701, "den": 99991231}]
+    assert embedder.pick_version(vs, 20250701)["tu"] == 20250701
+    assert embedder.pick_version(vs, 20250630)["tu"] == 20200101
+    assert embedder.pick_version(vs, 20100101) is None
+
+
+def test_get_texts_as_of_none_keeps_old_path(monkeypatch):
+    col = MagicMock()
+    col.get.return_value = {"ids": ["art_1"], "documents": ["x"]}
+    monkeypatch.setattr(embedder, "get_chroma_collection", lambda: col)
+    assert embedder.get_texts(["art_1"], as_of=None) == {"art_1": "x"}
+    col.get.assert_called_once_with(ids=["art_1"])
