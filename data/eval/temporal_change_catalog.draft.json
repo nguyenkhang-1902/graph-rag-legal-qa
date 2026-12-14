@@ -7,7 +7,7 @@
  ],
  "hom_nay": "2026-12-14",
  "moc_du_lieu_som_nhat": "2016-01-01",
- "_moc_du_lieu_ghi_chu": "ĐỀ XUẤT (chờ duyệt): 01/01/2016 = ngày sớm nhất mà CẢ BA mảng chính (BHXH, lao động, việc làm) đều có văn bản trong kho. BLLĐ 2012 có từ 2013, nhưng trước 2016 thiếu Luật BHXH 2006.",
+ "_moc_du_lieu_ghi_chu": "ĐÃ CHỐT 2026-12-14: 01/01/2016 = ngày sớm nhất mà cả ba mảng chính (BHXH, lao động, việc làm) đều có văn bản trong kho.",
  "hieu_luc_van_ban": [
   {
    "so_hieu": "10/2012/QH13",
@@ -82,7 +82,7 @@
    "hieu_luc_den": null,
    "bi_thay_boi": null,
    "trang_thai_vbpl": "Hết hiệu lực một phần",
-   "ghi_chu": "⚠️ Kho đang có BẢN GỐC 2008, chưa gộp Luật 46/2014 và các sửa đổi trước 2024 → cần văn bản hợp nhất trước 2024",
+   "ghi_chu": "Kho có bản gốc 2008; vbpl KHÔNG có văn bản hợp nhất trước 2024 → phía 'cũ' các dòng BHYT lấy từ Luật 46/2014 (đã thêm vào kho). Ghép nội dung liền mạch theo từng Điều thuộc spec 004.",
    "nguon_kiem_chung": "vbpl — kết quả tra cứu 2026-12-14",
    "nguoi_duyet": ""
   },
@@ -134,10 +134,10 @@
    "so_hieu": "12/2022/NĐ-CP",
    "ten": "NĐ xử phạt vi phạm hành chính lĩnh vực lao động, BHXH",
    "hieu_luc_tu": "2022-01-17",
-   "hieu_luc_den": "CẦN TRA",
-   "bi_thay_boi": null,
+   "hieu_luc_den": "2026-09-09",
+   "bi_thay_boi": "283/2026/NĐ-CP",
    "trang_thai_vbpl": "Hết hiệu lực toàn bộ",
-   "ghi_chu": "❌ HẾT HIỆU LỰC TOÀN BỘ nhưng kho đang phục vụ như còn hiệu lực — cần tra ngày hết hiệu lực và văn bản thay thế",
+   "ghi_chu": "Hết hiệu lực từ 10/09/2026 theo khoản 4 điều khoản thi hành NĐ 283/2026. Kho đã ghi ngày hết hiệu lực (commit d04ff4a) — chờ dựng lại kho.",
    "nguon_kiem_chung": "vbpl — kết quả tra cứu 2026-12-14",
    "nguoi_duyet": ""
   },
@@ -222,10 +222,10 @@
    "so_hieu": "219/2025/NĐ-CP",
    "ten": "NĐ người lao động nước ngoài làm việc tại Việt Nam",
    "hieu_luc_tu": "2025-08-07",
-   "hieu_luc_den": "CẦN TRA",
-   "bi_thay_boi": null,
+   "hieu_luc_den": "2026-12-04",
+   "bi_thay_boi": "393/2026/NĐ-CP",
    "trang_thai_vbpl": "Hết hiệu lực toàn bộ",
-   "ghi_chu": "❌ HẾT HIỆU LỰC TOÀN BỘ nhưng kho đang phục vụ như còn hiệu lực — cần tra ngày hết hiệu lực và văn bản thay thế",
+   "ghi_chu": "Hết hiệu lực từ 05/12/2026 theo Điều 36 khoản 2 NĐ 393/2026. Kho đã ghi ngày hết hiệu lực (commit d04ff4a) — chờ dựng lại kho.",
    "nguon_kiem_chung": "vbpl — kết quả tra cứu 2026-12-14",
    "nguoi_duyet": ""
   },
@@ -304,6 +304,105 @@
    "trang_thai_vbpl": "Còn hiệu lực",
    "ghi_chu": "",
    "nguon_kiem_chung": "vbpl — tab Thuộc tính (file .tt.txt)",
+   "nguoi_duyet": ""
+  },
+  {
+   "so_hieu": "283/2026/NĐ-CP",
+   "ten": "NĐ xử phạt vi phạm hành chính lĩnh vực lao động, BHXH (thay NĐ 12/2022)",
+   "hieu_luc_tu": "2026-09-10",
+   "hieu_luc_den": null,
+   "bi_thay_boi": null,
+   "trang_thai_vbpl": "Còn hiệu lực",
+   "ghi_chu": "",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-283-2026-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-lao-dong-bao-hiem-xa-hoi-nguoi-lao-dong-viet-nam-di-lam-viec-o-nuoc-ngoai-theo-hop-dong--787d3780-866f-11f1-8511-612429c9d15e",
+   "nguoi_duyet": ""
+  },
+  {
+   "so_hieu": "393/2026/NĐ-CP",
+   "ten": "NĐ người lao động nước ngoài làm việc tại Việt Nam (thay NĐ 219/2025)",
+   "hieu_luc_tu": "2026-12-05",
+   "hieu_luc_den": null,
+   "bi_thay_boi": null,
+   "trang_thai_vbpl": "Còn hiệu lực",
+   "ghi_chu": "",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-393-2026-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam--c65f2050-d8b1-11f1-b668-93562429f484",
+   "nguoi_duyet": ""
+  },
+  {
+   "so_hieu": "46/2014/QH13",
+   "ten": "Luật sửa đổi Luật Bảo hiểm y tế 2014",
+   "hieu_luc_tu": "2015-01-01",
+   "hieu_luc_den": null,
+   "bi_thay_boi": null,
+   "trang_thai_vbpl": "Hết hiệu lực một phần",
+   "ghi_chu": "Có lộ trình áp dụng nhiều mốc (xem ghi chú các dòng BHYT).",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793",
+   "nguoi_duyet": ""
+  },
+  {
+   "so_hieu": "188/2025/NĐ-CP",
+   "ten": "NĐ hướng dẫn Luật Bảo hiểm y tế",
+   "hieu_luc_tu": "2025-08-15",
+   "hieu_luc_den": null,
+   "bi_thay_boi": null,
+   "trang_thai_vbpl": "Còn hiệu lực",
+   "ghi_chu": "Một số quy định có hiệu lực 01/07/2025 hoặc chỉ áp dụng đến hết 31/12/2025 — đọc điều khoản thi hành khi dùng.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-188-2025-nd-cp-huong-dan-luat-bao-hiem-y-te--179711",
+   "nguoi_duyet": ""
+  },
+  {
+   "so_hieu": "113/2025/QH15",
+   "ten": "Luật Dân số 2025 (sửa Điều 53 Luật BHXH 2024)",
+   "hieu_luc_tu": "2026-07-01",
+   "hieu_luc_den": null,
+   "bi_thay_boi": null,
+   "trang_thai_vbpl": "Còn hiệu lực",
+   "ghi_chu": "",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-dan-so-so-113-2025-qh15--6fa2fd20-597e-11f1-add2-7717d93a2118",
+   "nguoi_duyet": ""
+  },
+  {
+   "so_hieu": "73/2025/QH15",
+   "ten": "Luật Nhà giáo 2025 (bổ sung Điều 66 khoản 3a Luật BHXH 2024)",
+   "hieu_luc_tu": "2026-01-01",
+   "hieu_luc_den": null,
+   "bi_thay_boi": null,
+   "trang_thai_vbpl": "Còn hiệu lực",
+   "ghi_chu": "",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-nha-giao-so-73-2025-qh15--477bf390-cec9-11f1-91b6-996025b40c83",
+   "nguoi_duyet": ""
+  },
+  {
+   "so_hieu": "84/2025/QH15",
+   "ten": "Luật Thanh tra 2025 (bỏ cụm từ 'thanh tra' trong Luật BHXH 2024 — Điều 62 khoản 1 điểm s)",
+   "hieu_luc_tu": "2025-07-01",
+   "hieu_luc_den": null,
+   "bi_thay_boi": null,
+   "trang_thai_vbpl": "Còn hiệu lực",
+   "ghi_chu": "Chỉ sửa câu chữ, không tạo dòng thay đổi nội dung. Lưu ý: Luật Dân số 113/2025 ghi nhầm số hiệu Luật BHXH là '41/2024/QH14'.",
+   "nguon_kiem_chung": "vbpl — kết quả tra cứu 2026-12-14",
+   "nguoi_duyet": ""
+  },
+  {
+   "so_hieu": "52/2026/QH16",
+   "ten": "Luật sửa đổi BLLĐ, Luật Lưu trữ, Luật Bình đẳng giới…",
+   "hieu_luc_tu": "2027-03-01",
+   "hieu_luc_den": null,
+   "bi_thay_boi": null,
+   "trang_thai_vbpl": "Chưa có hiệu lực",
+   "ghi_chu": "Đã ban hành, CHƯA nạp vào kho — thêm cùng spec 004 (cần lọc theo ngày áp dụng).",
+   "nguon_kiem_chung": "vbpl — kết quả tra cứu 2026-12-14",
+   "nguoi_duyet": ""
+  },
+  {
+   "so_hieu": "53/2026/QH16",
+   "ten": "Luật sửa đổi Luật Bảo hiểm xã hội",
+   "hieu_luc_tu": "2027-03-01",
+   "hieu_luc_den": null,
+   "bi_thay_boi": null,
+   "trang_thai_vbpl": "Chưa có hiệu lực",
+   "ghi_chu": "Đã ban hành, CHƯA nạp vào kho — thêm cùng spec 004 (cần lọc theo ngày áp dụng).",
+   "nguon_kiem_chung": "vbpl — kết quả tra cứu 2026-12-14",
    "nguoi_duyet": ""
   }
  ],
@@ -398,7 +497,7 @@
    "trich_moi": "đã tham gia bảo hiểm xã hội trước ngày Luật này có hiệu lực thi hành mà có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 20 năm trở lên thì mức lương hưu hằng tháng thấp nhất bằng mức tham chiếu.",
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "trung_binh",
-   "ghi_chu": "Quy định mới nằm ở Điều 141 (Quy định chuyển tiếp) khoản 11, không nằm trong Điều 66. Điều 66 Luật 41/2024 không quy định mức sàn chung — 'bỏ mức sàn chung' là suy luận từ việc không thấy quy định tương ứng, cần người duyệt xác nhận (có thể có quy định ở Nghị định hướng dẫn). Mức tham chiếu: khoản 13 Điều 141 — khi chưa bãi bỏ lương cơ sở thì mức tham chiếu bằng mức lương cơ sở (số tiền thực tế chưa đổi).",
+   "ghi_chu": "[Hiệu đính 2026-12-14] Dẫn chiếu chuyển tiếp: Điều 141 khoản 11 Luật 41/2024 (mức lương hưu hằng tháng thấp nhất cho người đã tham gia BHXH trước 01/7/2025 có từ đủ 20 năm đóng bắt buộc) và Điều 141 khoản 13 (khi chưa bãi bỏ lương cơ sở thì mức tham chiếu bằng mức lương cơ sở). Quy định mới nằm ở Điều 141 (Quy định chuyển tiếp) khoản 11, không nằm trong Điều 66. Điều 66 Luật 41/2024 không quy định mức sàn chung — 'bỏ mức sàn chung' là suy luận từ việc không thấy quy định tương ứng, cần người duyệt xác nhận (có thể có quy định ở Nghị định hướng dẫn). Mức tham chiếu: khoản 13 Điều 141 — khi chưa bãi bỏ lương cơ sở thì mức tham chiếu bằng mức lương cơ sở (số tiền thực tế chưa đổi).",
    "nguoi_duyet": ""
   },
   {
@@ -491,7 +590,7 @@
    "trich_moi": "Hết thời hạn hưởng chế độ ốm đau quy định tại khoản 1 Điều này mà vẫn tiếp tục điều trị thì người lao động nghỉ việc do mắc bệnh thuộc danh mục bệnh cần chữa trị dài ngày do Bộ trưởng Bộ Y tế ban hành được hưởng tiếp chế độ ốm đau",
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-58-2014-qh13--46744 ; văn bản hợp nhất 19/VBHN-VPQH/2026",
    "do_tin_cay": "trung_binh",
-   "ghi_chu": "Diễn giải: luật mới không còn khối 180 ngày hưởng 75% riêng cho bệnh dài ngày; 75% chỉ áp cho thời gian theo khoản 1 Điều 43 (30/40/60 ngày...), sau đó hưởng 65/55/50% theo khoản 3 Điều 45 — đây là đọc hiểu từ đối chiếu văn bản, nên người duyệt kiểm lại. Chuyển tiếp: khoản 5 Điều 141 Luật 41/2024 — người đang nghỉ hưởng ốm đau dài ngày hoặc thai sản theo Luật 58/2014 tại 01/7/2025 tiếp tục hưởng đến hết thời hạn đã được giải quyết.",
+   "ghi_chu": "[Hiệu đính 2026-12-14] Mốc chuyển tiếp: Điều 141 khoản 5 Luật 41/2024 — người đang nghỉ hưởng ốm đau do bệnh cần chữa trị dài ngày theo Luật 58/2014 tại ngày 01/7/2025 tiếp tục hưởng theo quy định cũ đến hết thời gian. Diễn giải: luật mới không còn khối 180 ngày hưởng 75% riêng cho bệnh dài ngày; 75% chỉ áp cho thời gian theo khoản 1 Điều 43 (30/40/60 ngày...), sau đó hưởng 65/55/50% theo khoản 3 Điều 45 — đây là đọc hiểu từ đối chiếu văn bản, nên người duyệt kiểm lại. Chuyển tiếp: khoản 5 Điều 141 Luật 41/2024 — người đang nghỉ hưởng ốm đau dài ngày hoặc thai sản theo Luật 58/2014 tại 01/7/2025 tiếp tục hưởng đến hết thời hạn đã được giải quyết.",
    "nguoi_duyet": ""
   },
   {
@@ -746,6 +845,67 @@
    "nguoi_duyet": ""
   },
   {
+   "ma": "BHXH-15",
+   "chu_de": "Thời gian nghỉ thai sản của lao động nam khi vợ sinh đôi / sinh con thứ hai",
+   "loai": "sua_khoan",
+   "cu": {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 53,
+    "khoan": "2",
+    "diem": "c",
+    "hieu_luc_tu": "2025-07-01",
+    "hieu_luc_den": "2026-06-30"
+   },
+   "moi": {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 53,
+    "khoan": "2",
+    "diem": "c",
+    "hieu_luc_tu": "2026-07-01",
+    "sua_boi": "113/2025/QH15, Điều 29 khoản 2"
+   },
+   "tom_tat_cu": "Chồng được nghỉ 10 ngày làm việc chỉ khi vợ sinh đôi; sinh ba trở lên thêm 3 ngày mỗi con từ con thứ ba.",
+   "tom_tat_moi": "Chồng được nghỉ 10 ngày làm việc khi vợ sinh đôi hoặc sinh con thứ hai; sinh ba trở lên thêm 3 ngày mỗi con.",
+   "dau_hieu_cu": [
+    "Trường hợp vợ sinh đôi thì được nghỉ 10 ngày làm việc"
+   ],
+   "dau_hieu_moi": [
+    "vợ sinh đôi hoặc vợ sinh con thứ hai thì được nghỉ 10 ngày làm việc"
+   ],
+   "trich_cu": "c) Trường hợp vợ sinh đôi thì được nghỉ 10 ngày làm việc. Trường hợp sinh ba trở lên thì được nghỉ thêm 03 ngày làm việc cho mỗi con tính từ con thứ ba trở đi;",
+   "trich_moi": "Sửa đổi, bổ sung điểm c khoản 2 Điều 53 của Luật Bảo hiểm xã hội số 41/2024/QH14 đã được sửa đổi, bổ sung một số điều theo Luật số 73/2025/QH15 và Luật số 84/2025/QH15 như sau: “c) Trường hợp vợ sinh đôi hoặc vợ sinh con thứ hai thì được nghỉ 10 ngày làm việc.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-41-2024-qh15--175027 ; https://vbpl.vn/van-ban/chi-tiet/luat-dan-so-so-113-2025-qh15--6fa2fd20-597e-11f1-add2-7717d93a2118",
+   "do_tin_cay": "cao",
+   "ghi_chu": "Hiệu lực theo khoản 1 Điều 30 Luật 113/2025 (ngoại lệ khoản 2 chỉ áp cho Điều 14, không đụng Điều 29). VBHN 19/VBHN-VPQH/2026 chú thích [5] khớp. Nguyên văn 113/2025 ghi nhầm số hiệu '41/2024/QH14' (đúng là QH15).",
+   "nguoi_duyet": ""
+  },
+  {
+   "ma": "BHXH-16",
+   "chu_de": "Lương hưu của nhà giáo mầm non nghỉ hưu ở tuổi thấp hơn",
+   "loai": "bo_sung",
+   "cu": null,
+   "moi": {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 66,
+    "khoan": "3a",
+    "hieu_luc_tu": "2026-01-01",
+    "sua_boi": "73/2025/QH15, Điều 40"
+   },
+   "tom_tat_cu": "Chưa có khoản riêng cho nhà giáo; ai nghỉ hưu trước tuổi theo Điều 65 bị giảm 2% lương hưu mỗi năm nghỉ sớm.",
+   "tom_tat_moi": "Nhà giáo mầm non xin nghỉ hưu sớm (tối đa 5 tuổi) được tính lương hưu như thường, không bị giảm tỷ lệ.",
+   "dau_hieu_cu": [],
+   "dau_hieu_moi": [
+    "khoản 2 Điều 26 của Luật Nhà giáo",
+    "thời gian nghỉ hưu ở tuổi thấp hơn thì không giảm tỷ lệ phần trăm hưởng lương hưu"
+   ],
+   "trich_cu": "",
+   "trich_moi": "3a. Mức lương hưu hằng tháng của đối tượng quy định tại khoản 2 Điều 26 của Luật Nhà giáo được tính như quy định tại khoản 1 Điều này, thời gian nghỉ hưu ở tuổi thấp hơn thì không giảm tỷ lệ phần trăm hưởng lương hưu theo quy định tại khoản 3 Điều này.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-41-2024-qh15--175027 ; https://vbpl.vn/van-ban/chi-tiet/luat-nha-giao-so-73-2025-qh15--477bf390-cec9-11f1-91b6-996025b40c83",
+   "do_tin_cay": "cao",
+   "ghi_chu": "Điều 40 Luật 73/2025 không chia khoản. Hiệu lực theo khoản 1 Điều 41 Luật 73/2025. 'Đối tượng tại khoản 2 Điều 26 Luật Nhà giáo' = nhà giáo trong cơ sở giáo dục mầm non nghỉ hưu sớm tối đa 05 tuổi theo nguyện vọng. VBHN chú thích [6] khớp.",
+   "nguoi_duyet": ""
+  },
+  {
    "ma": "BHYT-01",
    "chu_de": "Đối tượng tham gia: người lao động theo hợp đồng ngắn hạn",
    "loai": "sua_khoan",
@@ -753,6 +913,8 @@
     "so_hieu": "25/2008/QH12",
     "dieu": 12,
     "khoan": "1",
+    "sua_boi": "46/2014/QH13, Điều 1 khoản 6",
+    "hieu_luc_tu": "2015-01-01",
     "hieu_luc_den": "2025-06-30"
    },
    "moi": {
@@ -770,11 +932,11 @@
    "dau_hieu_moi": [
     "từ đủ 01 tháng trở lên"
    ],
-   "trich_cu": "Người lao động làm việc theo hợp đồng lao động không xác định thời hạn, hợp đồng lao động có thời hạn từ đủ 3 tháng trở lên theo quy định của pháp luật về lao động",
+   "trich_cu": "a) Người lao động làm việc theo hợp đồng lao động không xác định thời hạn, hợp đồng lao động có thời hạn từ đủ 3 tháng trở lên; người lao động là người quản lý doanh nghiệp hưởng tiền lương; cán bộ, công chức, viên chức (sau đây gọi chung là người lao động);",
    "trich_moi": "a) Người lao động làm việc theo hợp đồng lao động không xác định thời hạn, hợp đồng lao động xác định thời hạn có thời hạn từ đủ 01 tháng trở lên",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923 ; https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793",
    "do_tin_cay": "cao",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Khoản mới là điểm a khoản 1 Điều 12 (Điều 12 được thay toàn bộ, chia 7 nhóm). Hiệu lực theo khoản 1 Điều 3 (khoản 10 Điều 1 không thuộc danh sách 01/01/2025).",
+   "ghi_chu": "Bản cũ: điểm a khoản 1 Điều 12 theo Luật 46/2014 (Điều 12 được thay toàn bộ, hiệu lực 01/01/2015); ngưỡng 3 tháng giữ như bản 2008. Khoản mới là điểm a khoản 1 Điều 12 (51/2024 thay toàn bộ Điều 12, chia 7 nhóm). Hiệu lực theo khoản 1 Điều 3 (khoản 10 Điều 1 không thuộc danh sách 01/01/2025). Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -785,6 +947,8 @@
     "so_hieu": "25/2008/QH12",
     "dieu": 13,
     "khoan": "2",
+    "sua_boi": "46/2014/QH13, Điều 1 khoản 7",
+    "hieu_luc_tu": "2015-01-01",
     "hieu_luc_den": "2025-06-30"
    },
    "moi": {
@@ -797,16 +961,16 @@
    "tom_tat_cu": "Người có nhiều hợp đồng lao động đóng BHYT theo hợp đồng có lương cao nhất.",
    "tom_tat_moi": "Người có nhiều hợp đồng lao động đóng BHYT theo hợp đồng đang làm căn cứ đóng BHXH bắt buộc.",
    "dau_hieu_cu": [
-    "mức tiền lương, tiền công cao nhất"
+    "có mức tiền lương cao nhất"
    ],
    "dau_hieu_moi": [
     "làm căn cứ tham gia bảo hiểm xã hội bắt buộc"
    ],
-   "trich_cu": "Trường hợp đối tượng quy định tại khoản 1 Điều 12 của Luật này có thêm một hoặc nhiều hợp đồng lao động không xác định thời hạn hoặc có thời hạn từ đủ 3 tháng trở lên thì đóng bảo hiểm y tế theo hợp đồng lao động có mức tiền lương, tiền công cao nhất.",
+   "trich_cu": "Trường hợp đối tượng quy định tại điểm a khoản 1 Điều 12 của Luật này có thêm một hoặc nhiều hợp đồng lao động không xác định thời hạn hoặc hợp đồng lao động có thời hạn từ đủ 3 tháng trở lên thì đóng bảo hiểm y tế theo hợp đồng lao động có mức tiền lương cao nhất.",
    "trich_moi": "b) Người thuộc đối tượng quy định tại các điểm a, c, d, đ và e khoản 1 Điều 12 của Luật này đồng thời có một hoặc nhiều hợp đồng lao động thì đóng bảo hiểm y tế theo hợp đồng lao động làm căn cứ tham gia bảo hiểm xã hội bắt buộc;",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923 ; https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793",
    "do_tin_cay": "cao",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Khoản mới là điểm b khoản 5 Điều 13 (Điều 13 được thay toàn bộ). Bản cũ là đoạn 2 khoản 2 Điều 13.",
+   "ghi_chu": "Bản cũ: đoạn 2 khoản 2 Điều 13 theo Luật 46/2014 (Điều 13 được thay toàn bộ, hiệu lực 01/01/2015); khác bản 2008 ở chữ 'mức tiền lương' (bỏ 'tiền công') và dẫn chiếu điểm a khoản 1 Điều 12. Khoản mới là điểm b khoản 5 Điều 13 (Điều 13 được thay toàn bộ). Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -817,6 +981,8 @@
     "so_hieu": "25/2008/QH12",
     "dieu": 16,
     "khoan": "3",
+    "sua_boi": "46/2014/QH13, Điều 1 khoản 10",
+    "hieu_luc_tu": "2015-01-01",
     "hieu_luc_den": "2025-06-30"
    },
    "moi": {
@@ -826,21 +992,21 @@
     "hieu_luc_tu": "2025-07-01",
     "sua_boi": "51/2024/QH15, Điều 1 khoản 14"
    },
-   "tom_tat_cu": "Đóng lần đầu hoặc không liên tục: thẻ có giá trị sau 30 ngày; dịch vụ kỹ thuật cao sau 180 ngày.",
+   "tom_tat_cu": "Nhóm hỗ trợ đóng/hộ gia đình tham gia mới hoặc gián đoạn từ 3 tháng/năm tài chính: thẻ có giá trị sau 30 ngày.",
    "tom_tat_moi": "Nhóm tự đóng/được hỗ trợ đóng, tham gia lần đầu hoặc gián đoạn từ 90 ngày: thẻ có giá trị sau 30 ngày.",
    "dau_hieu_cu": [
-    "sau 30 ngày, kể từ ngày đóng bảo hiểm y tế",
-    "sau 180 ngày"
+    "không liên tục từ 3 tháng trở lên trong năm tài chính",
+    "sau 30 ngày, kể từ ngày đóng bảo hiểm y tế"
    ],
    "dau_hieu_moi": [
     "không liên tục từ 90 ngày trở lên",
     "sau 30 ngày kể từ ngày đóng đủ bảo hiểm y tế"
    ],
-   "trich_cu": "b) Đối với người tham gia bảo hiểm y tế theo quy định tại khoản 3 Điều 50 của Luật này đóng bảo hiểm y tế lần đầu hoặc đóng bảo hiểm y tế không liên tục thì thẻ bảo hiểm y tế có giá trị sử dụng sau 30 ngày, kể từ ngày đóng bảo hiểm y tế",
+   "trich_cu": "c) Đối tượng quy định tại khoản 4 và khoản 5 Điều 12 của Luật này tham gia bảo hiểm y tế từ ngày Luật này có hiệu lực thi hành hoặc tham gia không liên tục từ 3 tháng trở lên trong năm tài chính thì thẻ bảo hiểm y tế có giá trị sử dụng sau 30 ngày, kể từ ngày đóng bảo hiểm y tế;",
    "trich_moi": "c) Người tham gia bảo hiểm y tế theo quy định tại khoản 4 và khoản 5 Điều 12 của Luật này mà lần đầu tiên tham gia bảo hiểm y tế hoặc đã tham gia bảo hiểm y tế theo một trong các đối tượng quy định tại Điều 12 của Luật này nhưng không liên tục từ 90 ngày trở lên",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
-   "do_tin_cay": "trung_binh",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Lệch điểm: bản gốc 2008 là điểm b khoản 3 (điểm c 2008 nói về trẻ em dưới 6 tuổi), còn 51/2024 sửa điểm c khoản 3 — vì bản hợp nhất trước 2024 (sau Luật 46/2014) đã sắp xếp lại khoản 3. Cần người duyệt đối chiếu văn bản hợp nhất.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923 ; https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793",
+   "do_tin_cay": "cao",
+   "ghi_chu": "Bản cũ: điểm c khoản 3 Điều 16 theo Luật 46/2014 (khoản 3 được thay toàn bộ, hiệu lực 01/01/2015), khớp đúng điểm c mà 51/2024 sửa — hết lệch điểm so với bản 2008 (điểm b, có mốc 180 ngày cho dịch vụ kỹ thuật cao, đã hết hiệu lực từ 2015). Thay đổi thật: ngưỡng gián đoạn '3 tháng trong năm tài chính' → '90 ngày'; '30 ngày kể từ ngày đóng' → 'kể từ ngày đóng đủ'. Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -863,7 +1029,7 @@
    "tom_tat_cu": "Quỹ BHYT chi trả khám chữa bệnh, phục hồi chức năng, khám thai định kỳ, sinh con.",
    "tom_tat_moi": "Bổ sung: quỹ chi trả cả khám chữa bệnh từ xa, y học gia đình và khám chữa bệnh tại nhà.",
    "dau_hieu_cu": [
-    "phục hồi chức năng, khám thai định kỳ, sinh con"
+    "Khám bệnh, chữa bệnh, phục hồi chức năng"
    ],
    "dau_hieu_moi": [
     "khám bệnh, chữa bệnh từ xa",
@@ -873,7 +1039,7 @@
    "trich_moi": "a) Khám bệnh, chữa bệnh, bao gồm cả khám bệnh, chữa bệnh từ xa, hỗ trợ khám bệnh, chữa bệnh từ xa, khám bệnh, chữa bệnh y học gia đình, khám bệnh, chữa bệnh tại nhà, phục hồi chức năng, khám thai định kỳ, sinh con;",
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
    "do_tin_cay": "cao",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Điểm a khoản 1 Điều 21. Khoản 3 Điều 3 Luật 51/2024 cho phần còn lại của khoản 16 hiệu lực 01/01/2025 nhưng LOẠI TRỪ riêng nội dung từ xa/y học gia đình/tại nhà, nên phần này hiệu lực 01/7/2025.",
+   "ghi_chu": "Đã kiểm: 46/2014 không sửa khoản này (khoản 14 Điều 1 chỉ bãi bỏ điểm b, sửa điểm c khoản 1 và khoản 2 Điều 21; điểm a khoản 1 giữ nguyên) → giữ bản gốc 2008. Điểm a khoản 1 Điều 21. Khoản 3 Điều 3 Luật 51/2024 cho phần còn lại của khoản 16 hiệu lực 01/01/2025 nhưng LOẠI TRỪ riêng nội dung từ xa/y học gia đình/tại nhà, nên phần này hiệu lực 01/7/2025. Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -884,6 +1050,8 @@
     "so_hieu": "25/2008/QH12",
     "dieu": 22,
     "khoan": "1",
+    "sua_boi": "46/2014/QH13, Điều 1 khoản 15",
+    "hieu_luc_tu": "2015-01-01",
     "hieu_luc_den": "2024-12-31"
    },
    "moi": {
@@ -904,9 +1072,9 @@
    ],
    "trich_cu": "b) 100% chi phí khám bệnh, chữa bệnh đối với trường hợp chi phí cho một lần khám bệnh, chữa bệnh thấp hơn mức do Chính phủ quy định và khám bệnh, chữa bệnh tại tuyến xã;",
    "trich_moi": "c) 100% chi phí khám bệnh, chữa bệnh tại cơ sở khám bệnh, chữa bệnh thuộc cấp khám bệnh, chữa bệnh ban đầu, bao gồm: trạm y tế; cơ sở khám bệnh, chữa bệnh y học gia đình; trạm y tế quân - dân y, phòng khám quân - dân y;",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923 ; https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793",
    "do_tin_cay": "cao",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Cũ: điểm b khoản 1 Điều 22 (2008); mới: điểm c khoản 1 Điều 22. Ngày 01/01/2025 theo khoản 2-3 Điều 3 (khoản 17 Điều 1, mức hưởng gắn cấp chuyên môn kỹ thuật). Lưu ý khoản 3 Điều 3: với đối tượng mới bổ sung (chưa có ở Điều 12 cũ) mức hưởng áp dụng từ 01/7/2025.",
+   "ghi_chu": "Bản cũ: điểm b khoản 1 Điều 22 theo Luật 46/2014 (Điều 22 được thay toàn bộ, hiệu lực 01/01/2015); chữ điểm b giữ nguyên như bản 2008. Liên quan trước 2025: khoản 4 Điều 22 (46/2014) cho thông tuyến xã/huyện trong tỉnh từ 01/01/2016. Mới: điểm c khoản 1 Điều 22. Ngày 01/01/2025 theo khoản 2-3 Điều 3 (khoản 17 Điều 1, mức hưởng gắn cấp chuyên môn kỹ thuật). Lưu ý khoản 3 Điều 3: với đối tượng mới bổ sung (chưa có ở Điều 12 cũ) mức hưởng áp dụng từ 01/7/2025. Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -917,6 +1085,8 @@
     "so_hieu": "25/2008/QH12",
     "dieu": 22,
     "khoan": "3",
+    "sua_boi": "46/2014/QH13, Điều 1 khoản 15",
+    "hieu_luc_tu": "2021-01-01",
     "hieu_luc_den": "2024-12-31"
    },
    "moi": {
@@ -926,20 +1096,21 @@
     "hieu_luc_tu": "2025-01-01",
     "sua_boi": "51/2024/QH15, Điều 1 khoản 17"
    },
-   "tom_tat_cu": "Mức thanh toán khi vượt tuyến chuyên môn kỹ thuật do Chính phủ quy định.",
+   "tom_tat_cu": "Trái tuyến bệnh viện tuyến tỉnh: nội trú hưởng đủ mức hưởng (từ 2021); ngoại trú không được chi trả.",
    "tom_tat_moi": "Tự đi khám tại bệnh viện vốn là tuyến tỉnh: nội trú hưởng 100%, ngoại trú hưởng 50% mức hưởng theo lộ trình Chính phủ.",
    "dau_hieu_cu": [
-    "vượt tuyến chuyên môn kỹ thuật"
+    "100% chi phí điều trị nội trú từ ngày 01 tháng 01 năm 2021",
+    "Tại bệnh viện tuyến tỉnh"
    ],
    "dau_hieu_moi": [
     "50% mức hưởng khi khám bệnh, chữa bệnh ngoại trú",
     "xác định là tuyến tỉnh"
    ],
-   "trich_cu": "3. Chính phủ quy định mức thanh toán chi phí khám bệnh, chữa bệnh đối với các trường hợp vượt tuyến chuyên môn kỹ thuật",
+   "trich_cu": "b) Tại bệnh viện tuyến tỉnh là 60% chi phí điều trị nội trú từ ngày Luật này có hiệu lực đến ngày 31 tháng 12 năm 2020; 100% chi phí điều trị nội trú từ ngày 01 tháng 01 năm 2021 trong phạm vi cả nước;",
    "trich_moi": "h) 50% mức hưởng khi khám bệnh, chữa bệnh ngoại trú theo lộ trình do Chính phủ quy định và 100% mức hưởng khi khám bệnh, chữa bệnh nội trú trong trường hợp khám bệnh, chữa bệnh tại cơ sở khám bệnh, chữa bệnh cấp chuyên sâu mà trước ngày 01 tháng 01 năm 2025 đã được cơ quan có thẩm quyền xác định",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
-   "do_tin_cay": "trung_binh",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Mới: điểm h khoản 4 Điều 22. Bản gốc 2008 không ghi tỷ lệ trái tuyến (giao Chính phủ); tỷ lệ cụ thể trước 2025 (vd tuyến tỉnh nội trú 60% rồi 100% từ 2021, ngoại trú không hưởng) nằm ở Luật 46/2014 — chưa có trong dữ liệu, cần kiểm chứng. Ngày 01/01/2025 theo khoản 2 Điều 3.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923 ; https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793",
+   "do_tin_cay": "cao",
+   "ghi_chu": "Bản cũ: điểm b khoản 3 Điều 22 theo Luật 46/2014 (khoản 15 Điều 1); dòng chính dùng mốc cuối trước 2025 là 01/01/2021. Lộ trình: 01/01/2015–31/12/2020 hưởng 60% chi phí điều trị nội trú; từ 01/01/2021 100% nội trú trong phạm vi cả nước (nhắc lại ở khoản 6 Điều 22). Tỷ lệ này nhân trên mức hưởng khoản 1 (80/95/100% theo đối tượng). Ngoại trú trái tuyến tỉnh không được quỹ thanh toán — suy luận vì khoản 3 chỉ nêu nội trú. Ngoại lệ trước 2025: khoản 5 Điều 22 (dân tộc thiểu số/hộ nghèo vùng khó khăn, xã đảo, huyện đảo). Mới: điểm h khoản 4 Điều 22; 01/01/2025 theo khoản 2 Điều 3. Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -950,6 +1121,8 @@
     "so_hieu": "25/2008/QH12",
     "dieu": 22,
     "khoan": "3",
+    "sua_boi": "46/2014/QH13, Điều 1 khoản 15",
+    "hieu_luc_tu": "2015-01-01",
     "hieu_luc_den": "2024-12-31"
    },
    "moi": {
@@ -959,19 +1132,19 @@
     "hieu_luc_tu": "2025-01-01",
     "sua_boi": "51/2024/QH15, Điều 1 khoản 17"
    },
-   "tom_tat_cu": "Mức thanh toán khi vượt tuyến chuyên môn kỹ thuật do Chính phủ quy định.",
+   "tom_tat_cu": "Tự đi điều trị nội trú trái tuyến tại bệnh viện tuyến trung ương được thanh toán 40% (nhân trên mức hưởng).",
    "tom_tat_moi": "Tự đi điều trị nội trú tại cơ sở cấp chuyên sâu (trừ ngoại lệ) được hưởng 40% mức hưởng.",
    "dau_hieu_cu": [
-    "vượt tuyến chuyên môn kỹ thuật"
+    "Tại bệnh viện tuyến trung ương là 40% chi phí điều trị nội trú"
    ],
    "dau_hieu_moi": [
     "40% mức hưởng khi khám bệnh, chữa bệnh nội trú"
    ],
-   "trich_cu": "3. Chính phủ quy định mức thanh toán chi phí khám bệnh, chữa bệnh đối với các trường hợp vượt tuyến chuyên môn kỹ thuật",
+   "trich_cu": "a) Tại bệnh viện tuyến trung ương là 40% chi phí điều trị nội trú;",
    "trich_moi": "g) 40% mức hưởng khi khám bệnh, chữa bệnh nội trú tại cơ sở khám bệnh, chữa bệnh cấp chuyên sâu, trừ trường hợp quy định tại các điểm a, b, đ và h khoản này;",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
-   "do_tin_cay": "trung_binh",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Mới: điểm g khoản 4 Điều 22. Con số 40% nội trú tuyến trung ương đã có từ Luật 46/2014 (không có trong dữ liệu); điểm thay đổi thật so với bản hợp nhất là chuyển khái niệm 'tuyến' sang 'cấp chuyên môn kỹ thuật' và thêm ngoại lệ điểm a, b, đ, h (bệnh hiếm/hiểm nghèo, vùng khó khăn, tuyến huyện/tỉnh cũ). Ngày 01/01/2025 theo khoản 2 Điều 3.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923 ; https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793",
+   "do_tin_cay": "cao",
+   "ghi_chu": "Bản cũ: điểm a khoản 3 Điều 22 theo Luật 46/2014 (khoản 15 Điều 1), không có lộ trình, áp dụng suốt 01/01/2015–31/12/2024. Tỷ lệ 40% giữ nguyên; thay đổi thật là chuyển 'tuyến trung ương' sang 'cấp chuyên sâu' và thêm ngoại lệ điểm a, b, đ, h (bệnh hiếm/hiểm nghèo, vùng khó khăn, tuyến huyện/tỉnh cũ). Trước 2025 ngoại lệ chỉ có khoản 5 Điều 22 (dân tộc thiểu số/hộ nghèo vùng khó khăn, xã đảo, huyện đảo). Mới: điểm g khoản 4 Điều 22; 01/01/2025 theo khoản 2 Điều 3. Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -994,7 +1167,7 @@
    "tom_tat_cu": "Cấp cứu được khám tại bất kỳ cơ sở nào, phải xuất trình thẻ và giấy tờ trước khi ra viện.",
    "tom_tat_moi": "Cấp cứu tại bất kỳ cơ sở nào được hưởng 100% mức hưởng theo đối tượng.",
    "dau_hieu_cu": [
-    "Trường hợp cấp cứu",
+    "phải xuất trình thẻ bảo hiểm y tế cùng với giấy tờ",
     "trước khi ra viện"
    ],
    "dau_hieu_moi": [
@@ -1005,7 +1178,7 @@
    "trich_moi": "5. Người tham gia bảo hiểm y tế được hưởng 100% mức hưởng quy định tại khoản 1 Điều này khi khám bệnh, chữa bệnh tại bất kỳ cơ sở khám bệnh, chữa bệnh nào trong trường hợp cấp cứu.",
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
    "do_tin_cay": "trung_binh",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Ánh xạ CHÉO điều: cũ khoản 2 Điều 28 -> mới khoản 5 Điều 22 (khoản 17 Điều 1). Phần thủ tục xuất trình khi cấp cứu chuyển sang khoản 1 Điều 28 mới ('trước khi kết thúc đợt điều trị', khoản 23 Điều 1). Cả khoản 17 và 23 đều hiệu lực 01/01/2025.",
+   "ghi_chu": "Đã kiểm: 46/2014 không sửa khoản này (Điều 1 không có khoản nào sửa Điều 28) → giữ bản gốc 2008. Ánh xạ CHÉO điều: cũ khoản 2 Điều 28 -> mới khoản 5 Điều 22 (khoản 17 Điều 1). Phần thủ tục xuất trình khi cấp cứu chuyển sang khoản 1 Điều 28 mới ('trước khi kết thúc đợt điều trị', khoản 23 Điều 1). Cả khoản 17 và 23 đều hiệu lực 01/01/2025. Còn suy luận: trước 2025, khoản 1 Điều 22 (bản 46/2014, khoản 15 Điều 1) đã cho mức hưởng đủ theo đối tượng khi khám 'theo quy định tại các điều 26, 27 và 28' — tức cấp cứu tại bất kỳ cơ sở nào vốn đã hưởng đủ mức; thay đổi 2025 chủ yếu là tách thành khoản riêng ghi rõ 100% mức hưởng. Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -1038,7 +1211,7 @@
    "trich_moi": "1. Người tham gia bảo hiểm y tế có quyền đăng ký khám bệnh, chữa bệnh bảo hiểm y tế ban đầu tại cơ sở khám bệnh, chữa bệnh cấp ban đầu hoặc cấp cơ bản; có quyền thay đổi cơ sở khám bệnh, chữa bệnh bảo hiểm y tế ban đầu trong 15 ngày đầu của mỗi quý.",
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
    "do_tin_cay": "cao",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Điều 26 được thay toàn bộ. Khoản 1 Điều 26 cũ (đăng ký tại tuyến xã, tuyến huyện) cũng bị thay bằng 'cấp ban đầu hoặc cấp cơ bản'. Ngày 01/01/2025 theo khoản 2 Điều 3 (khoản 21 Điều 1).",
+   "ghi_chu": "Đã kiểm: 46/2014 không sửa khoản này (Điều 1 không có khoản nào sửa Điều 26, 27, 28) → giữ bản gốc 2008. Điều 26 được thay toàn bộ. Khoản 1 Điều 26 cũ (đăng ký tại tuyến xã, tuyến huyện) cũng bị thay bằng 'cấp ban đầu hoặc cấp cơ bản'. Ngày 01/01/2025 theo khoản 2 Điều 3 (khoản 21 Điều 1). Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -1070,7 +1243,7 @@
    "trich_moi": "1. Việc chuyển người bệnh giữa các cơ sở khám bệnh, chữa bệnh được thực hiện theo yêu cầu chuyên môn và khả năng đáp ứng của cơ sở khám bệnh, chữa bệnh.",
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
    "do_tin_cay": "cao",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Điều 27 cũ (tên 'Chuyển tuyến điều trị') không chia khoản nên cu.khoan = null; Điều 27 mới đổi tên 'Chuyển người bệnh giữa các cơ sở khám bệnh, chữa bệnh bảo hiểm y tế'. Ngày 01/01/2025 theo khoản 2 Điều 3 (khoản 22 Điều 1).",
+   "ghi_chu": "Đã kiểm: 46/2014 không sửa khoản này (Điều 1 không có khoản nào sửa Điều 26, 27, 28) → giữ bản gốc 2008. Điều 27 cũ (tên 'Chuyển tuyến điều trị') không chia khoản nên cu.khoan = null; Điều 27 mới đổi tên 'Chuyển người bệnh giữa các cơ sở khám bệnh, chữa bệnh bảo hiểm y tế'. Ngày 01/01/2025 theo khoản 2 Điều 3 (khoản 22 Điều 1). Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -1102,7 +1275,7 @@
    "trich_moi": "1. Người tham gia bảo hiểm y tế khi khám bệnh, chữa bệnh phải xuất trình thông tin về thẻ bảo hiểm y tế, giấy tờ chứng minh nhân thân của người đó; trẻ em dưới 6 tuổi và người đã hiến bộ phận cơ thể người chưa được cấp thẻ bảo hiểm y tế thì xuất trình giấy tờ hợp pháp khác.",
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
    "do_tin_cay": "cao",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Ngày 01/01/2025 theo khoản 2 Điều 3 (khoản 23 Điều 1, thủ tục khám bệnh, chữa bệnh). Liên quan: khoản 1 Điều 16 mới cho phép thẻ BHYT bản điện tử có giá trị như bản giấy (hiệu lực 01/7/2025).",
+   "ghi_chu": "Đã kiểm: 46/2014 không sửa khoản này (Điều 1 không có khoản nào sửa Điều 26, 27, 28) → giữ bản gốc 2008. Ngày 01/01/2025 theo khoản 2 Điều 3 (khoản 23 Điều 1, thủ tục khám bệnh, chữa bệnh). Liên quan: khoản 1 Điều 16 mới cho phép thẻ BHYT bản điện tử có giá trị như bản giấy (hiệu lực 01/7/2025). Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -1113,6 +1286,8 @@
     "so_hieu": "25/2008/QH12",
     "dieu": 23,
     "khoan": "7",
+    "sua_boi": "46/2014/QH13, Điều 1 khoản 16",
+    "hieu_luc_tu": "2015-01-01",
     "hieu_luc_den": "2025-06-30"
    },
    "moi": {
@@ -1122,19 +1297,19 @@
     "hieu_luc_tu": "2025-07-01",
     "sua_boi": "51/2024/QH15, Điều 1 khoản 18"
    },
-   "tom_tat_cu": "Điều trị lác, cận thị và tật khúc xạ của mắt không được BHYT chi trả.",
+   "tom_tat_cu": "Điều trị lác, cận thị, tật khúc xạ không được BHYT chi trả, trừ trẻ em dưới 6 tuổi.",
    "tom_tat_moi": "Chỉ người từ đủ 18 tuổi trở lên không được chi trả điều trị lác, tật khúc xạ; dưới 18 tuổi được hưởng.",
    "dau_hieu_cu": [
-    "Điều trị lác, cận thị và tật khúc xạ của mắt"
+    "cận thị và tật khúc xạ của mắt, trừ trường hợp trẻ em dưới 6 tuổi"
    ],
    "dau_hieu_moi": [
     "từ đủ 18 tuổi trở lên"
    ],
-   "trich_cu": "7. Điều trị lác, cận thị và tật khúc xạ của mắt.",
+   "trich_cu": "7. Điều trị lác, cận thị và tật khúc xạ của mắt, trừ trường hợp trẻ em dưới 6 tuổi.",
    "trich_moi": "7. Điều trị lác và tật khúc xạ của mắt đối với người từ đủ 18 tuổi trở lên.",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923",
-   "do_tin_cay": "trung_binh",
-   "ghi_chu": "Bản cũ trích từ văn bản GỐC 2008 (file chưa hợp nhất 46/2014 và các luật sửa trước 2024). Theo hiểu biết (chưa có trong dữ liệu), Luật 46/2014 đã sửa khoản này thành loại trừ trừ trẻ em dưới 6 tuổi; nên so với bản hợp nhất, thay đổi thật là nâng ngưỡng từ dưới 6 tuổi lên dưới 18 tuổi. Khoản 18 Điều 1 không thuộc danh sách 01/01/2025 nên hiệu lực 01/7/2025.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-so-25-2008-qh12--12326 ; https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-y-te-sua-doi-2024-so-luat-so-51-2024-qh15--172923 ; https://vbpl.vn/van-ban/chi-tiet/luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-y-te-so-46-2014-qh13--36793",
+   "do_tin_cay": "cao",
+   "ghi_chu": "Bản cũ: khoản 7 Điều 23 theo Luật 46/2014 (khoản 16 Điều 1, hiệu lực 01/01/2015). Thay đổi thật: nâng ngưỡng được hưởng từ dưới 6 tuổi lên dưới 18 tuổi, bỏ chữ 'cận thị'. Khoản 18 Điều 1 không thuộc danh sách 01/01/2025 nên hiệu lực 01/7/2025. Chưa đối chiếu các luật khác có thể đã sửa Luật BHYT trong 2015–2024 (vd Luật 35/2018/QH14, Luật Cư trú 68/2020/QH14) vì không có dữ liệu.",
    "nguoi_duyet": ""
   },
   {
@@ -1489,37 +1664,6 @@
    "nguoi_duyet": ""
   },
   {
-   "ma": "BLLD-12",
-   "chu_de": "Giờ làm việc với công việc đặc biệt nặng nhọc, độc hại",
-   "loai": "thay_toan_bo",
-   "cu": {
-    "so_hieu": "10/2012/QH13",
-    "dieu": 104,
-    "khoan": "3",
-    "hieu_luc_den": "2020-12-31"
-   },
-   "moi": {
-    "so_hieu": "45/2019/QH14",
-    "dieu": 105,
-    "khoan": "3",
-    "hieu_luc_tu": "2021-01-01"
-   },
-   "tom_tat_cu": "Công việc đặc biệt nặng nhọc, độc hại, nguy hiểm (theo danh mục) làm không quá 6 giờ/ngày.",
-   "tom_tat_moi": "Bỏ mức cứng 6 giờ/ngày; NSDLĐ phải bảo đảm giới hạn thời gian tiếp xúc yếu tố nguy hiểm, có hại theo quy chuẩn.",
-   "dau_hieu_cu": [
-    "không quá 06 giờ trong 01 ngày"
-   ],
-   "dau_hieu_moi": [
-    "giới hạn thời gian làm việc tiếp xúc với yếu tố nguy hiểm"
-   ],
-   "trich_cu": "3. Thời giờ làm việc không quá 06 giờ trong 01 ngày đối với những người làm các công việc đặc biệt nặng nhọc, độc hại, nguy hiểm theo danh mục do Bộ Lao động - Thương binh và Xã hội chủ trì phối hợp với Bộ Y tế ban hành.",
-   "trich_moi": "3. Người sử dụng lao động có trách nhiệm bảo đảm giới hạn thời gian làm việc tiếp xúc với yếu tố nguy hiểm, yếu tố có hại đúng theo quy chuẩn kỹ thuật quốc gia và pháp luật có liên quan.",
-   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-10-2012-qh13--27615 ; https://vbpl.vn/van-ban/chi-tiet/bo-luat-lao-dong-so-45-2019-qh14--139264",
-   "do_tin_cay": "trung_binh",
-   "ghi_chu": "Thời giờ làm việc bình thường 08 giờ/ngày, 48 giờ/tuần KHÔNG đổi (khoản 1). Giới hạn cụ thể trong chế độ mới nằm ở quy chuẩn/văn bản hướng dẫn, chưa kiểm — câu trả lời 'mới' khó dẫn số cụ thể.",
-   "nguoi_duyet": ""
-  },
-  {
    "ma": "VL-01",
    "chu_de": "Đối tượng tham gia BHTN: hợp đồng lao động ngắn hạn",
    "loai": "thay_toan_bo",
@@ -1722,7 +1866,7 @@
     "hieu_luc_tu": "2026-01-01"
    },
    "tom_tat_cu": "Người lao động đóng 1% tiền lương tháng; người sử dụng lao động đóng 1% quỹ lương.",
-   "tom_tat_moi": "Luật chỉ đặt trần: người lao động và người sử dụng lao động đóng tối đa 1%; mức cụ thể do Chính phủ quy định.",
+   "tom_tat_moi": "Luật ghi mức đóng tối đa 1%; thực tế NĐ 374/2025 vẫn quy định mỗi bên đóng 1%",
    "dau_hieu_cu": [
     "Người lao động đóng bằng 1% tiền lương tháng"
    ],
@@ -1733,7 +1877,7 @@
    "trich_moi": "a) Người lao động đóng tối đa bằng 1% tiền lương tháng;\n\nb) Người sử dụng lao động đóng tối đa bằng 1% quỹ tiền lương tháng của những người lao động đang tham gia bảo hiểm thất nghiệp;",
    "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-viec-lam-so-38-2013-qh13--32912 ; vbpl Luật Việc làm 74/2025/QH15",
    "do_tin_cay": "trung_binh",
-   "ghi_chu": "Mức thực tế KHÔNG đổi: NĐ 374/2025/NĐ-CP Điều 4 (hiệu lực 01/01/2026) vẫn quy định người lao động đóng bằng 1%, người sử dụng lao động 1%. Chỉ khác ở câu chữ Luật (trần 'tối đa'); dễ gây hiểu nhầm là đã giảm. Mới thêm khoản 4 Điều 33: nghỉ không lương từ 14 ngày làm việc trong tháng thì không đóng.",
+   "ghi_chu": "[Hiệu đính 2026-12-14] Thêm cảnh báo cho người soạn câu hỏi: mức đóng THỰC TẾ không đổi (NĐ 374/2025/NĐ-CP Điều 4: người lao động 1%, người sử dụng lao động 1%) — không soạn câu hỏi ngụ ý mức đóng đã giảm. Mức thực tế KHÔNG đổi: NĐ 374/2025/NĐ-CP Điều 4 (hiệu lực 01/01/2026) vẫn quy định người lao động đóng bằng 1%, người sử dụng lao động 1%. Chỉ khác ở câu chữ Luật (trần 'tối đa'); dễ gây hiểu nhầm là đã giảm. Mới thêm khoản 4 Điều 33: nghỉ không lương từ 14 ngày làm việc trong tháng thì không đóng.",
    "nguoi_duyet": ""
   },
   {
@@ -1830,5 +1974,9 @@
    "ghi_chu": "Suy ra từ đối chiếu danh sách điểm: điểm n khoản 4 Điều 41 mới = 'Theo đề nghị của người lao động' (cũ điểm n khoản 3 Điều 53 = 'Bị tạm giam; chấp hành hình phạt tù'). Mới thêm điều kiện: không thông báo tình trạng thì mất bảo lưu. Cách tính thời gian bảo lưu do Chính phủ quy định (khoản 6 Điều 41).",
    "nguoi_duyet": ""
   }
+ ],
+ "_lich_su": [
+  "2026-12-14: bản nháp đầu (48 dòng).",
+  "2026-12-14: theo rà soát — chốt mốc 2016-01-01; BHYT-03/06/07/08/12 lấy phía cũ từ Luật 46/2014; thêm BHXH-15/16 (Luật Dân số, Luật Nhà giáo); hiệu đính BHXH-03/06, VL-07; loại BLLD-12; cập nhật hiệu lực văn bản."
  ]
 }
