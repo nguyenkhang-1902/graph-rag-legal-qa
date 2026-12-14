@@ -125,3 +125,21 @@ def test_missing_required_side_or_bad_loai():
     v = {"58-2014-qh13_dieu-54": [_v(20160101, 20250701)]}
     errs = compare(cat(_row("TD-04", "thay_toan_bo", cu=(54, "2025-06-30"))), v)
     assert any("TD-04" in e and "moi" in e for e in errs)
+
+
+def _tt(khoan):
+    row = _row("TD-01", "thay_toan_bo", cu=(54, "2025-06-30"), moi=(64, "2025-07-01"))
+    row["cu"]["khoan"] = khoan
+    return row
+
+
+_CONTINUING = {"58-2014-qh13_dieu-54": [_v(20160101, 20250701), _v(20250701, OPEN)],
+               "41-2024-qh15_dieu-64": [_v(20250701, OPEN)]}
+
+
+def test_thay_toan_bo_cu_with_khoan_allows_continuing_article():
+    assert compare(cat(_tt("1")), _CONTINUING) == []
+
+
+def test_thay_toan_bo_cu_without_khoan_requires_last_version_boundary():
+    assert len(compare(cat(_tt("")), _CONTINUING)) == 1

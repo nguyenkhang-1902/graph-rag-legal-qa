@@ -33,6 +33,12 @@ def _article_id(part: dict) -> str:
     return f"{norm_so_hieu(part['so_hieu'])}_dieu-{part['dieu']}"
 
 
+def _whole_article(row: dict, side: str) -> bool:
+    """Ben khong co khoan = ca Dieu doi (kiem phien ban cuoi/dau); co khoan hoac sua_khoan =
+    Dieu van tiep tuc nen chi can MOT phien ban co moc dung."""
+    return row.get("loai") != "sua_khoan" and not (row.get(side) or {}).get("khoan")
+
+
 def _check_row(row: dict, versions_by_article: dict[str, list[dict]]) -> list[str]:
     errors = []
     ma, loai = row.get("ma"), row.get("loai")
@@ -41,10 +47,7 @@ def _check_row(row: dict, versions_by_article: dict[str, list[dict]]) -> list[st
     for side, needed in (("cu", NEEDS_CU), ("moi", NEEDS_MOI)):
         if loai in needed and not row.get(side):
             errors.append(f"{ma}: loai {loai} bắt buộc có '{side}' nhưng danh mục thiếu")
-    # Ca Dieu bi bai bo / thay toan bo: phien ban CUOI phai dung moc. Dieu van ton tai
-    # (sua_khoan, bo_sung them khoan) thi chi can MOT phien ban co moc dung.
-    strict_cu = loai in ("thay_toan_bo", "bai_bo")
-    strict_moi = loai in ("thay_toan_bo", "bo_sung") and not (row.get("moi") or {}).get("khoan")
+    strict_cu, strict_moi = _whole_article(row, "cu"), _whole_article(row, "moi")
     if cu := row.get("cu"):
         aid = _article_id(cu)
         expected = _int(_iso(cu["hieu_luc_den"]) + timedelta(days=1))
