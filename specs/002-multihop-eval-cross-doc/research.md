@@ -498,3 +498,21 @@ Prompt v2: **không nhắc câu từ chối** trong đề (v1 "mồi" judge đ�
 - 💡 Judge yếu kéo đa số xuống → **ít mà tốt > nhiều mà nhiễu**. Cấu hình chọn: **cặp gemma3:4b + Vi-Qwen2-7B-RAG, chỉ tin khi cả 2 cùng kết luận; bất đồng → "không rõ", để người soát** (agreement-gated).
 - ⚠️ Mẫu nhỏ (23 câu, ±~15 điểm) và nhãn tham chiếu do Claude gán, **chưa người duyệt** → cần duyệt nhãn + mở rộng ≥50 câu trước khi dùng con số này để ra quyết định.
 - ❌ NLI so với đa số mới: precision ~60% → vẫn KHÔNG bật lúc chạy thật.
+
+### 🔄 Thử Vi-Qwen2-7B-RAG làm mô hình SINH câu trả lời (2026-12-14) — ❌ KHÔNG THAY
+Giả thuyết: mô hình chuyên RAG tiếng Việt nâng thừa số *tận dụng ngữ cảnh* (mô hình hai trần). Chỉ đổi mô hình ở bước sinh; viết lại câu hỏi, truy hồi, rerank, bộ tính vẫn dùng qwen2.5:7b. Cùng 94 lượt longconv + 15 câu multipart, cờ tách câu tắt; đối chứng = số đo qwen2.5 ngày 2026-12-13.
+
+| Chỉ số | qwen2.5:7b | Vi-Qwen2-7B-RAG |
+|---|---|---|
+| Retrieval (gold vào ngữ cảnh) | 123/155 | 123/155 (cùng truy hồi) |
+| Gold được trích — chấm chuẩn `[N]` | **100/155** | 49/155 |
+| Gold được nhắc — chấm nới (`[N]` **hoặc** "Điều X" + văn bản viết bằng chữ) | **101/155 (65%)** | 74/155 (47%) |
+| Trích ĐỦ — chấm chuẩn / chấm nới | **45 / 46** /86 | 25 / 32 /86 |
+| Câu không dùng `[N]` | 4/86 | **48/86** (39 vẫn nhắc "Điều X" bằng chữ) |
+| Câu có cụm từ chối | 23 | 4 |
+| Ngoài phạm vi | 8/8 | 8/8 |
+| Multipart — ý được trả lời | **23/32** | 17/32 |
+
+- ❌ Vi-Qwen2 **không tuân quy ước trích theo số khối `[N]`** (mở đầu bằng chuỗi trích dẫn rồi diễn giải tự do, ghi "Điều 143 — 45-2019-qh14") → mất cơ chế chống bịa số hiệu và nhãn căn cứ. Ngay cả khi chấm nới vẫn kém 18 điểm phần trăm.
+- ⚠️ Từ chối giảm mạnh (23 → 4) nhưng không đi kèm tăng trích đúng → trả lời nhiều hơn mà ít căn cứ hơn, không phải ưu điểm.
+- 💡 Mô hình fine-tune cho RAG theo định dạng riêng không tự động hợp với giao thức trích dẫn của hệ thống; muốn dùng phải viết lại lời nhắc theo định dạng huấn luyện của nó (đánh đổi: phải làm lại hậu xử lý). **Giữ qwen2.5:7b-instruct.** Vi-Qwen2 vẫn hữu ích làm **giám khảo** (khớp 83% ở bài toán từ chối mâu thuẫn).
