@@ -7,8 +7,9 @@ from itertools import groupby
 from app.temporal.amendments import Patch
 from app.temporal.dates import OPEN_END
 
-_VBPL_NOISE = "Điều khoản được sửa đổi, bổ sung"
+_VBPL_NOISE = "Điều khoản được"
 _NUM_PREFIX = re.compile(r"^\s*\d+[a-z]?\.\s*")
+_CLAUSE_LINE = re.compile(r"^(\d+[a-z]?)\.\s")
 _ARTICLE_HEAD = re.compile(r"^\s*Điều\s+\d+[a-z]?\.\s*(.*)$")
 
 
@@ -51,14 +52,26 @@ class Version:
 
 
 def _clean(text: str) -> str:
-    return "\n".join(l for l in text.replace(_VBPL_NOISE, "").splitlines() if l.strip()).strip()
+    return "\n".join(l for l in text.splitlines() if l.strip() and not l.strip().startswith(_VBPL_NOISE)).strip()
 
 
 def snapshot_from_article(article, doc_id: str) -> ArticleSnapshot:
-    heading = article.full_text.split("\n", 1)[0].strip()
-    clauses = {str(c.so_khoan): _clean(c.noi_dung) for c in article.clauses}
-    intro = "" if clauses else _clean(article.full_text.split("\n", 1)[1] if "\n" in article.full_text else "")
-    return ArticleSnapshot(article.article_id, doc_id, str(article.so_dieu), heading, clauses, intro)
+    head, _, body = article.full_text.partition("\n")
+    heading, body = head.strip(), _clean(body)
+    if article.clauses:
+        clauses = {str(c.so_khoan): _clean(c.noi_dung) for c in article.clauses}
+        return ArticleSnapshot(article.article_id, doc_id, str(article.so_dieu), heading, clauses)
+    intro, clauses, key = [], {}, None
+    for line in body.splitlines():
+        m = _CLAUSE_LINE.match(line)
+        if m:
+            key = m.group(1)
+            clauses[key] = line[m.end():]
+        elif key:
+            clauses[key] += "\n" + line
+        else:
+            intro.append(line)
+    return ArticleSnapshot(article.article_id, doc_id, str(article.so_dieu), heading, clauses, "\n".join(intro))
 
 
 def _replace_point(text: str, diem: str, new: str | None) -> str:
@@ -129,6 +142,15 @@ def _version(aid: str, doc_id: str, snap: ArticleSnapshot, tu: int, den: int, sr
                    snap.render(), src.split("_dieu-")[0] if src else "", src or "")
 
 
+def _target_missing(cur: ArticleSnapshot, p: Patch) -> str | None:
+    need = {"replace_clause", "repeal_clause", "replace_point", "repeal_point", "insert_point"}
+    if p.action in need and p.so_khoan not in cur.clauses:
+        return p.so_khoan
+    if p.action == "insert_clause" and p.after and p.after not in cur.clauses:
+        return p.after
+    return None
+
+
 def build_versions(snapshots, spans, patches, article_start=None):
     article_start = article_start or {}
     by_id = {s.article_id: s for s in snapshots.values()}
@@ -143,6 +165,10 @@ def build_versions(snapshots, spans, patches, article_start=None):
     versions: list[Version] = []
     for aid in sorted(set(by_id) | inserted):
         doc_id = aid.split("_dieu-")[0]
+        if doc_id not in spans:
+            if (msg := f"thieu DocSpan cho van ban: {doc_id}") not in errors:
+                errors.append(msg)
+            continue
         span = spans[doc_id]
         ps = plist.get(aid, [])
         if aid in by_id:
@@ -155,11 +181,21 @@ def build_versions(snapshots, spans, patches, article_start=None):
             group = list(group)
             if cur is None or eff >= span.den:
                 break
+            before, nxt, applied = cur.render(), cur, False
+            for p in group:
+                if nxt is None:
+                    break
+                if (k := _target_missing(nxt, p)) is not None:
+                    errors.append(f"ban va tro toi khoan khong ton tai: {aid} khoan {k} ({p.source_article_id})")
+                    continue
+                nxt, applied = apply_patch(nxt, p), True
+            if nxt is not None and nxt.render() == before:
+                if applied:
+                    errors.append(f"ban va khong thay doi noi dung: {aid} ({group[0].source_article_id})")
+                continue
             if eff > tu:
                 versions.append(_version(aid, doc_id, cur, tu, eff, src))
-            for p in group:
-                cur = apply_patch(cur, p) if cur is not None else None
-            tu, src = eff, group[0].source_article_id
+            cur, tu, src = nxt, eff, group[0].source_article_id
         if cur is not None and tu < span.den:
             versions.append(_version(aid, doc_id, cur, tu, span.den, src))
     return versions, errors

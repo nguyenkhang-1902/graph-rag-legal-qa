@@ -1,6 +1,11 @@
-from app.temporal.amendments import Patch
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from app.temporal.amendments import Patch, parse_amendment_article
 from app.temporal.dates import OPEN_END
-from app.temporal.versions import ArticleSnapshot, DocSpan, apply_patch, build_versions
+from app.temporal.versions import ArticleSnapshot, DocSpan, apply_patch, build_versions, snapshot_from_article
 
 
 def snap(so="3", clauses=None):
@@ -81,3 +86,56 @@ def test_insert_article_starts_at_effective_and_missing_target_is_error():
 def test_article_start_override():
     versions, _ = build_versions({"a": snap()}, SPANS, [], article_start={"25-2008-qh12_dieu-3": 20100101})
     assert versions[0].tu == 20100101
+
+
+def test_snapshot_resplits_clauses_when_parser_found_none():
+    art = SimpleNamespace(article_id="x_dieu-2", so_dieu=2, clauses=[],
+                          full_text="Tên\n1. Một.\n\nĐiều khoản được sửa đổi, bổ sung\n\n2. Hai.\nĐiều khoản được bổ sung\n3. Ba.")
+    s = snapshot_from_article(art, "x")
+    assert s.clauses == {"1": "Một.", "2": "Hai.", "3": "Ba."} and s.intro == ""
+    assert "Điều khoản được" not in s.render()
+
+
+def test_patch_on_missing_clause_is_error_not_silent():
+    versions, errors = build_versions({"a": snap()}, SPANS,
+                                      [patch("replace_clause", so_khoan="9", new_text="9. X.")])
+    assert errors == ["ban va tro toi khoan khong ton tai: 25-2008-qh12_dieu-3 khoan 9 (51-2024-qh15_dieu-1)"]
+    assert [(v.tu, v.den) for v in versions] == [(20090701, OPEN_END)]
+
+
+def test_noop_patch_is_error_and_emits_no_version():
+    versions, errors = build_versions({"a": snap()}, SPANS,
+                                      [patch("replace_phrase", so_khoan="1", old="khong co", new_text="Y")])
+    assert errors == ["ban va khong thay doi noi dung: 25-2008-qh12_dieu-3 (51-2024-qh15_dieu-1)"]
+    assert [(v.tu, v.den) for v in versions] == [(20090701, OPEN_END)]
+
+
+def test_missing_docspan_is_error():
+    versions, errors = build_versions({"a": snap()}, {}, [])
+    assert versions == [] and errors == ["thieu DocSpan cho van ban: 25-2008-qh12"]
+
+
+_RAW = Path("data/raw/bhxh/luat-bao-hiem-y-te-so-25-2008-qh12.txt")
+
+
+@pytest.mark.skipif(not _RAW.exists(), reason="real corpus absent")
+def test_real_data_luat_bhyt_regression():
+    from app.extraction.vbpl_parser import parse_vbpl_content
+    from app.ingest import _all_articles
+    doc = parse_vbpl_content(_RAW.read_text(encoding="utf-8"), _RAW.with_suffix(".tt.txt").read_text(encoding="utf-8"))
+    snaps = {a.article_id: snapshot_from_article(a, "25-2008-qh12") for a in _all_articles(doc.parsed)}
+    res = parse_amendment_article(Path("tests/fixtures/bhxh/luat-51-2024-dieu-1.txt").read_text(encoding="utf-8"),
+                                  source_article_id="51-2024-qh15_dieu-1", target_doc_id="25-2008-qh12",
+                                  effective=20250701)
+    versions, errors = build_versions(snaps, SPANS, res.patches)
+    print(len(versions), errors)
+    assert not any("Điều khoản được" in v.text for v in versions)
+    new6 = next(v for v in versions if v.version_id == "25-2008-qh12_dieu-6@20250701")
+    new1 = next(p for p in res.patches if p.so_dieu == "6" and p.so_khoan == "1").new_text
+    new1 = new1.split(". ", 1)[1] if new1[:1].isdigit() else new1
+    old6 = next(v for v in versions if v.version_id == "25-2008-qh12_dieu-6@20090701")
+    old1 = next(l for l in old6.text.split("\n") if l.startswith("1. ")).split(". ", 1)[1]
+    assert new6.text.count(new1) == 1 and old1 not in new6.text
+    assert all("khong ton tai" in e or "khong thay doi" in e for e in errors)
+    assert {e.split(": ")[1].split(" ")[0] for e in errors if "Dieu khong ton tai" in e} == {
+        "25-2008-qh12_dieu-7a", "25-2008-qh12_dieu-7c"}
