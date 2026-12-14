@@ -7,6 +7,8 @@
 
 **Goal:** Mỗi Điều luật có nhiều phiên bản kèm khoảng hiệu lực; truy hồi chỉ lấy phiên bản có hiệu lực tại ngày áp dụng của câu hỏi; câu trả lời ghi rõ ngày áp dụng và cảnh báo chuyển tiếp.
 
+**Eval:** đáp án lấy từ **danh mục thay đổi độc lập** do người duyệt theo văn bản chính thức — không từ dữ liệu hệ thống dựng ra (spec §7.0) — nên bộ eval soạn được ngay và kiểm được chính bộ dựng kho (SC-010).
+
 **Architecture:** Logic thời gian thuần (ngày, tách bản vá, ghép phiên bản, kiểm toàn vẹn, xác định ngày áp dụng, chú thích câu trả lời) nằm trong gói mới `app/temporal/` — hàm thuần, test không cần Neo4j/Chroma/Ollama. Pipeline dựng kho (`scripts/build_corpus.py`) gọi các hàm đó rồi ghi `ArticleVersion` vào Neo4j và **1 vector/phiên bản** vào Chroma (metadata ngày dạng số). Serving (`app/serving/api.py`) chỉ nối dây: xác định ngày → truyền `as_of` vào truy hồi → thêm chú thích.
 
 **Tech Stack:** Python 3.11, Neo4j 5 (Docker), ChromaDB (persistent, cosine), bge-m3, bge-reranker-v2-m3, Ollama `qwen2.5:7b-instruct`, pytest. **Không thêm thư viện mới** (dùng `re`, `difflib`, `dataclasses`, `datetime` của stdlib).
@@ -53,7 +55,9 @@ specs/004-temporal-versioning/   spec.md · plan.md · tasks.md · prompt_soan_c
 
 data/corpus_manifest.json        ✚ danh mục nguồn (thay BHXH_CORPUS_URLS trong code)
 data/build_report.json           ✚ báo cáo dựng kho (bản vá, xử lý tay, VBHN) — gitignore
-data/eval/temporal/              ✚ bang_phien_ban.json · danh_muc_van_ban.json · temporal_dev.json · temporal_test.json
+data/eval/temporal_change_catalog.json ✚ danh mục thay đổi độc lập (người duyệt) — nguồn đáp án eval + SC-010
+data/eval/temporal_questions_{soan,that}.json ✚ câu soạn mù / câu hỏi thật
+data/eval/temporal/              ✚ temporal_dev.json · temporal_test.json · temporal_test.sha256 (đóng băng)
 
 app/temporal/__init__.py         ✚
 app/temporal/dates.py            ✚ to_int / to_iso / fmt_vn / add_months / OPEN_END
@@ -75,9 +79,10 @@ scripts/fetch_bhxh_corpus.py     ✎ BHXH_CORPUS_URLS đọc từ manifest
 scripts/build_versions.py        ✚ dựng phiên bản từ file thô + manifest → (versions, report)
 scripts/embed_versions.py        ✚ embed 1 vector/phiên bản
 scripts/build_corpus.py          ✎ chèn bước phiên bản, reconcile theo số phiên bản
-scripts/export_version_tables.py ✚ xuất bảng cho prompt soạn câu hỏi
-scripts/split_temporal_eval.py   ✚ lọc + chia dev/test
-scripts/eval_temporal.py         ✚ chấm bộ câu hỏi theo thời điểm
+scripts/check_change_catalog.py  ✚ kiểm danh mục + in_force/period_key/norm_so_hieu (dùng lại ở eval)
+scripts/check_catalog_vs_versions.py ✚ SC-010: mốc phiên bản của hệ thống khớp danh mục
+scripts/split_temporal_eval.py   ✚ lọc (gồm chống rò từ ngữ) + chia dev/test theo nhóm & nguồn + đóng băng
+scripts/eval_temporal.py         ✚ chấm theo danh mục độc lập, tách soạn/thật (SC-011)
 docker-compose.yml               ✎ service neo4j-v2 (profile v2, cổng 7688)
 .env.v2.example                  ✚
 ```
@@ -88,10 +93,11 @@ docker-compose.yml               ✎ service neo4j-v2 (profile v2, cổng 7688)
 |---|---|---|
 | 0. Setup | T001 | Nhánh + kho v2 chạy được |
 | 1. Lõi thời gian (thuần) | T002–T006 | Unit test xanh: ngày, manifest, bản vá, phiên bản, toàn vẹn |
-| 2. Dựng kho | T007–T012 | Kho v2 dựng xong, SC-006/007/008 đạt, xuất được bảng cho prompt |
+| 2. Dựng kho | T007–T011 | Kho v2 dựng xong, SC-006/007/008/010 đạt |
+| E. Bộ eval độc lập (**song song, bắt đầu ngay**) | T012, T018 | Danh mục thay đổi đã duyệt; tập dev 50 (35 soạn + 15 thật); tập test ~165 đã đóng băng |
 | 3. Truy hồi theo ngày | T013–T016 | `/chat` lọc đúng phiên bản theo `as_of` |
 | 4. Câu trả lời | T017 | Dòng ngày, cảnh báo, trích dẫn phiên bản, trường API |
-| 5. Đánh giá & chuyển kho | T018–T021 | SC-001…009 trên dev rồi test; chuyển cấu hình sang v2 |
+| 5. Đánh giá & chuyển kho | T019–T021 | SC-001…011 trên dev rồi test (tách soạn/thật); chuyển cấu hình sang v2 |
 
 ## ⚠️ Complexity Tracking
 

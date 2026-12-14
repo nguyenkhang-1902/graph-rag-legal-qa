@@ -4,6 +4,8 @@
 > Đọc kèm [spec.md](spec.md) và [plan.md](plan.md) (mục **Global Constraints** áp dụng cho mọi task).
 > Lệnh test chuẩn: `python -m pytest <đường dẫn> -q` (chạy tại gốc repo). Mỗi task kết thúc bằng 1 commit.
 
+> 🧪 **Hai luồng song song:** luồng **eval** (T012 → T018, chỉ cần văn bản chính thức + người duyệt) **bắt đầu ngay**, không chờ dựng kho — đáp án độc lập với hệ thống (spec §7.0). Luồng **code** đi T001 → T011, T013 → T017. Hai luồng gặp nhau ở T011 (SC-010) và T019–T020.
+
 Định dạng: `[ID] [P?] [Story]` — `[P]` = làm song song được (khác file, không phụ thuộc).
 
 ---
@@ -976,17 +978,29 @@ python -m scripts.check_vbhn
   - SC-006: `errors == []` (nếu không, build đã dừng).
   - SC-007: `unparsed == []` và `suspect_amending == []`, **hoặc** từng mục có giải thích được người duyệt (ghi research.md).
   - SC-008: `ti_le ≥ 0.95` cho từng luật có VBHN; mỗi điều lệch có giải thích.
+  - **SC-010** (cần T012 xong): `python -m scripts.check_catalog_vs_versions` — với **mọi** dòng đã duyệt của danh mục thay đổi: phiên bản của Điều `cu` có `den == to_int(cu.hieu_luc_den) + 1 ngày` và Điều `moi` có phiên bản bắt đầu `tu == to_int(moi.hieu_luc_tu)`; mọi văn bản trong `hieu_luc_van_ban` có khoảng phiên bản khớp (lưu ý danh mục ghi ngày **cuối còn hiệu lực** — bao gồm; hệ thống dùng `den` **loại trừ**). Ngưỡng **100%**; lệch nào cũng phải sửa bộ dựng kho **hoặc** sửa danh mục (kèm nguồn), không bỏ qua. Script: hàm thuần `compare(catalog: dict, versions_by_article: dict[str, list[dict]]) -> list[str]` + test (1 dòng khớp, 1 dòng lệch ngày, 1 Điều không có trong kho → 2 lỗi).
   - Soát tay: chọn ngẫu nhiên 20 phiên bản (seed 42) → xuất `data/eval/temporal/soat_tay_20.md` (văn bản, Điều, khoảng, nội dung) → **người dùng duyệt**, ghi kết quả.
 - [ ] **Step 5:** Commit: `feat(build): add VBHN cross-check and record v2 data quality gates`
 
-### T012 Xuất bảng cho prompt soạn câu hỏi
+### T012 [P] Danh mục thay đổi độc lập (nguồn sự thật cho eval + SC-010) — **làm ngay, song song**
 
-**Files:** Create `scripts/export_version_tables.py` · Test `tests/scripts/test_export_version_tables.py`
+**Files:** Create `data/eval/temporal_change_catalog.json` (theo mẫu `specs/004-temporal-versioning/temporal_change_catalog.template.json`), `scripts/check_change_catalog.py` · Test `tests/scripts/test_check_change_catalog.py`
 
-**Produces:** `data/eval/temporal/bang_phien_ban.json` (mọi Điều có ≥ 2 phiên bản, hoặc thuộc văn bản bị thay / văn bản thay thế; mỗi Điều: `article_id`, `van_ban`, `so_dieu`, `tieu_de`, `phien_ban[]` với `version_id`, `tu`, `den` (ISO, `den` rỗng nếu `OPEN_END`), `nguon`, `noi_dung`) và `danh_muc_van_ban.json` (`doc_id`, `so_hieu`, `ngay_hieu_luc`, `ngay_het_hieu_luc`, `thay_the_boi`).
+> ⚠️ **Điều kiện chống điểm ảo:** danh mục lập **từ văn bản chính thức trên vbpl** (Điều khoản thi hành, văn bản hợp nhất), **không** từ đầu ra bộ tách bản vá (T004) hay bảng phiên bản (T005/T009). Người lập danh mục không chạy/không xem kết quả bộ dựng kho trước khi danh mục được duyệt.
 
-- [ ] **Step 1–4:** Test lọc đúng (Điều 1 phiên bản của văn bản không liên quan bị loại) → implement (đọc từ Chroma v2 qua `get_chroma_collection().get(include=["documents","metadatas"])`) → PASS.
-- [ ] **Step 5:** Chạy với `.env.v2`, kiểm kích thước file (< 2 MB để dán được; nếu lớn hơn, chia theo nhóm luật và ghi chú trong prompt). Commit: `feat(eval): export version tables for temporal question authoring`
+**Interfaces — Produces:** `load_catalog(path) -> dict` (chỉ giữ dòng có `nguoi_duyet` khác rỗng) · `check_catalog(catalog: dict) -> list[str]` · hàm tiện ích dùng lại ở T018/T019:
+```python
+def norm_so_hieu(s: str) -> str          # "145/2020/NĐ-CP" -> "145-2020-nd-cp" (khớp doc_id; cùng quy tắc scripts/check_corpus_freshness._so_hieu_norm)
+def in_force(catalog: dict, so_hieu: str, dieu: int, iso_date: str) -> bool
+    # theo hieu_luc_van_ban (+ ngoai_le_dieu) và các dòng thay_doi (bai_bo/thay_toan_bo/sua_khoan); hieu_luc_den BAO GỒM
+def period_key(catalog: dict, ma: str, iso_date: str) -> str   # "cu" | "moi" — bên có hiệu lực tại ngày
+```
+
+- [ ] **Step 1: Test** `check_catalog`: thiếu trường bắt buộc (`ma`, `loai`, `cu`/`moi` theo `loai`, `dau_hieu_*`, `nguon_kiem_chung`) → lỗi; ngày sai định dạng ISO → lỗi; `cu.hieu_luc_den` phải là **ngày liền trước** `moi.hieu_luc_tu` (với `sua_khoan`/`thay_toan_bo`) → lỗi nếu không; `ma` trùng → lỗi. `in_force`: văn bản bị thay `58/2014/QH13` đến `2025-06-30` → `in_force(..., "2025-06-30") is True`, `"2025-07-01"` → `False`. `period_key("TD-C01", "2025-03-15") == "cu"`.
+- [ ] **Step 2–4:** FAIL → implement (≤ 150 dòng, stdlib) → PASS.
+- [ ] **Step 3b (Claude soạn nháp):** với từng văn bản trong manifest (gồm thế hệ cũ ở T010): đọc **Điều khoản thi hành** + điều sửa đổi trên vbpl; lập `hieu_luc_van_ban` (mọi văn bản) và `thay_doi` cho mọi thay đổi người lao động hay hỏi (ước ~30–50 dòng: điều kiện lương hưu, tỷ lệ hưởng, BHXH một lần, thai sản, ốm đau, trợ cấp thất nghiệp, BHYT mức đóng/hưởng, tuổi nghỉ hưu, trợ cấp thôi việc, giờ làm thêm…). Mỗi dòng có `nguon_kiem_chung` (URL + vị trí điều khoản). `moc_du_lieu_som_nhat` = `TEMPORAL_COVERAGE_START` (T010). `nguoi_duyet` để trống.
+- [ ] **Step 3c (người dùng duyệt):** duyệt **từng dòng** (điền `nguoi_duyet`); dòng chưa duyệt không được dùng. `python -m scripts.check_change_catalog` → 0 lỗi.
+- [ ] **Step 5:** Commit: `data(eval): add reviewed independent legal change catalog for temporal eval`
 
 ---
 
@@ -1197,43 +1211,46 @@ def test_estimate_and_suffix():
 
 ## Phase 5 — Đánh giá & chuyển kho
 
-### T018 Soạn + lọc + chia bộ câu hỏi theo thời điểm
+### T018 [P] Soạn mù + câu hỏi thật + lọc/chia + **đóng băng tập test** — **làm ngay sau T012**
 
-**Files:** Create `scripts/split_temporal_eval.py` · Test `tests/scripts/test_split_temporal_eval.py` · Data `data/eval/temporal/temporal_questions_raw.json`, `temporal_dev.json`, `temporal_test.json`
+**Files:** Create `scripts/split_temporal_eval.py` · Test `tests/scripts/test_split_temporal_eval.py` · Data `data/eval/temporal_questions_soan.json`, `data/eval/temporal_questions_that.json`, `data/eval/temporal/temporal_dev.json`, `data/eval/temporal/temporal_test.json`, `data/eval/temporal/temporal_test.sha256`
 
-- [ ] **Step 1 (người dùng):** chạy prompt `prompt_soan_cau_hoi_thoi_diem.md` 6 lượt với 2 file từ T012, `{MOC_DU_LIEU_SOM_NHAT}` = `TEMPORAL_COVERAGE_START` (định dạng dd/mm/yyyy) → gộp thành `temporal_questions_raw.json`.
-- [ ] **Step 2: Test + implement** `split_temporal_eval.py`:
-  - `validate_item(item, versions_by_id, coverage_start, today) -> list[str]`: gold tồn tại; gold hiệu lực tại ngày đáp án (`"hom_nay"` → today; `"YYYY"` → có giao với năm); `nhom` khớp `loai_moc`; nhóm A: phiên bản gold bắt đầu trong 24 tháng trước today; nhóm D: trong năm có phiên bản bắt đầu/kết thúc; nhóm E: ngày < coverage_start.
-  - `dedupe(items) -> list` theo câu hỏi chuẩn hoá (lowercase, bỏ dấu câu) + cùng `gold_article_ids` + cùng nhóm.
-  - `split(items, seed=42) -> (dev, test)`: phân tầng, dev = A10 · B15 · C11 · D9 · E5, đảm bảo ≥ 10 câu `co_F` trong dev.
-  - Test: câu gold sai ngày bị loại; câu trùng bị gộp; dev đúng phân bổ và ổn định với seed.
-- [ ] **Step 3:** Chạy → xuất `temporal_dev.json`, `temporal_test.json` + báo cáo số câu bị loại theo lý do.
-- [ ] **Step 4 (người dùng):** soát tay toàn bộ dev + 20% test (danh sách xuất ra `data/eval/temporal/soat_tay_eval.md`); ghi tỷ lệ lỗi nhãn vào research.md.
-- [ ] **Step 5:** Commit: `feat(eval): validate, dedupe and split temporal question set`
+**Interfaces:** Consumes `load_catalog`, `in_force`, `period_key`, `norm_so_hieu` (T012). Định dạng câu: đúng như `prompt_soan_cau_hoi_thoi_diem.md` (`id`, `nguon` ∈ soan|that, `ma_thay_doi`, `nhom`, `co_F`, `cau_hoi`, `loai_moc`, `ngay_ap_dung_dung`, `su_kien`, `gold_dieu[{so_hieu, dieu}]`, `dau_hieu_dung`, `dau_hieu_sai`, `ky_vong`, `giai_thich`, câu thật thêm `url_nguon`).
 
-### T019 Bộ chấm `eval_temporal`
+- [ ] **Step 1 (người dùng):** chạy prompt **5 lượt × 50 câu**, chỉ đính kèm danh mục đã duyệt (không nguyên văn luật, không dữ liệu hệ thống) → gộp `temporal_questions_soan.json`.
+- [ ] **Step 2 (Claude soạn nháp, người dùng gán/duyệt):** thu **~60 câu hỏi thật** từ mục hỏi đáp công khai (cơ quan BHXH, cổng hỏi đáp chính sách, trang tư vấn pháp luật) — ưu tiên câu có mốc thời gian hoặc hỏi quy định vừa đổi; **viết lại bỏ thông tin cá nhân**, giữ cách diễn đạt và mốc; **chỉ lưu câu hỏi**, không chép câu trả lời nguồn; ghi `url_nguon`. Người dùng gán `nhom`, `ngay_ap_dung_dung`, `gold_dieu`, `dau_hieu_*` theo danh mục → `temporal_questions_that.json`.
+- [ ] **Step 3: Test + implement** `split_temporal_eval.py`:
+  - `validate_item(item, catalog) -> list[str]`: `ma_thay_doi` có trong danh mục (trừ nhóm E); mọi `gold_dieu` `in_force` tại ngày đáp án (`"hom_nay"` → `catalog.hom_nay`; `"YYYY"` → có hiệu lực tại một ngày nào đó trong năm); `nhom` khớp `loai_moc`; nhóm A: ngày đổi trong 24 tháng trước `hom_nay`; nhóm D: ngày đổi nằm trong năm nêu; nhóm E: ngày < `moc_du_lieu_som_nhat`; **chống rò từ ngữ**: câu hỏi không chứa cụm **4 từ liên tiếp** trùng với `tom_tat_cu/tom_tat_moi/chu_de` của dòng `ma` (chuẩn hoá: lowercase, bỏ dấu câu).
+  - `dedupe(items)`: trùng câu hỏi chuẩn hoá, hoặc cùng `ma` + `nhom` + `ngay_ap_dung_dung`.
+  - `split(items, seed=42) -> (dev, test)`: phân tầng theo **nhóm và nguồn**; dev = **50 = 35 soạn + 15 thật**, nhóm theo tỷ lệ A10 · B15 · C11 · D9 · E5; ≥ 10 câu `co_F` trong dev.
+  - Test: câu rò từ ngữ bị loại; gold sai thời kỳ bị loại; câu trùng bị gộp; dev đúng phân bổ, ổn định với seed.
+- [ ] **Step 4:** Chạy → `temporal_dev.json`, `temporal_test.json` + báo cáo số câu loại theo lý do. **Người dùng soát tay** toàn bộ dev + 20% test (`data/eval/temporal/soat_tay_eval.md`); ghi tỷ lệ lỗi nhãn vào research.md.
+- [ ] **Step 5: Đóng băng test:** `sha256sum data/eval/temporal/temporal_test.json > data/eval/temporal/temporal_test.sha256`; commit. Từ đây **không ai chạy hệ thống trên tập test** cho tới T020 Step 2; `eval_temporal --set test` phải kiểm hash khớp trước khi chạy. Phát hiện thay đổi luật bị danh mục bỏ sót → thêm vào danh mục + soạn câu bổ sung thành `temporal_test_b.json` riêng, **không sửa** tập test đã đóng băng.
+- [ ] **Step 6:** Commit: `feat(eval): validate, split and freeze blind-authored and real temporal question sets`
+
+### T019 Bộ chấm `eval_temporal` — chấm theo danh mục, **không** theo bảng phiên bản của hệ thống
 
 **Files:** Create `scripts/eval_temporal.py` · Test `tests/scripts/test_eval_temporal.py`
 
-**Produces:** `score(item, response) -> dict` và CLI `python -m scripts.eval_temporal --set dev|test [--resume]` (checkpoint theo câu như `eval_answer_quality.py`).
+**Interfaces:** Consumes `load_catalog`, `in_force`, `period_key`, `norm_so_hieu` (T012); phản hồi `/chat` (T017: `ngay_ap_dung`, `canh_bao_chuyen_tiep`, `citation_path`, `answer`). Produces `score(item, response, catalog) -> dict` và CLI `python -m scripts.eval_temporal --set dev|test [--resume]` (checkpoint theo câu như `eval_answer_quality.py`; `--set test` **từ chối chạy** nếu sha256 không khớp `temporal_test.sha256`).
 
-Chỉ số (spec SC-001…004):
-1. `sai_phien_ban`: số trích dẫn có `version_id` mà khoảng `[tu, den)` **không chứa** ngày đáp án (nhóm D: không giao với năm) — **SC-001 = 0**.
-2. `dung_ngay`: ngày hệ thống chọn (`ngay_ap_dung`) cho ra **cùng phiên bản** với ngày đáp án cho mọi `gold_article_ids` — SC-002.
-3. `canh_bao`: nhóm A có `canh_bao_chuyen_tiep` ≠ rỗng (recall); các nhóm khác có cảnh báo chuyển tiếp = bật thừa — SC-003.
-4. `gold_duoc_trich`: như eval cũ, trên nhóm B, C — SC-004.
-5. Nhóm E: câu trả lời bắt đầu bằng `"Hệ thống chỉ có dữ liệu pháp luật từ ngày"`.
-6. Cận trên 95% của tỷ lệ sai phiên bản theo quy tắc "ba" khi 0 lỗi: `3 / n_trich_dan`.
+Cách chấm (spec §7.3):
+1. **Trích sai thời điểm (SC-001):** mỗi trích dẫn → `(so_hieu, dieu)` (từ `article_id`: `doc_id` so với `norm_so_hieu`, `so_dieu`); **sai** nếu `not in_force(catalog, so_hieu, dieu, ngay_ap_dung_dung)` **hoặc** câu trả lời chứa một `dau_hieu_sai` mà không chứa `dau_hieu_dung` nào. Nhóm D: dùng mọi ngày trong năm (sai nếu không có hiệu lực ngày nào). Báo cáo số lỗi + cận trên 95% quy tắc "ba" = `3 / n_trich_dan` khi 0 lỗi.
+2. **Ngày áp dụng (SC-002):** đúng nếu `period_key(catalog, ma, ngay_he_thong) == period_key(catalog, ma, ngay_dung)` (không có mốc thay đổi nào nằm giữa hai ngày).
+3. **Gold được trích (SC-004):** tỷ lệ `gold_dieu` xuất hiện trong trích dẫn (so `norm_so_hieu` + `dieu`), nhóm B, C.
+4. **Cảnh báo (SC-003):** so `ky_vong.canh_bao_chuyen_tiep` với `len(canh_bao_chuyen_tiep) > 0`; `ky_vong.canh_bao_uoc_luong` với nhãn/cảnh báo ước lượng; nhóm E: câu trả lời bắt đầu bằng `"Hệ thống chỉ có dữ liệu pháp luật từ ngày"`.
+5. **Tách nguồn (SC-011):** mọi chỉ số báo cáo **riêng** `soan` / `that` / tổng; |SC-002 soạn − thật| hoặc |SC-004 soạn − thật| > 10 điểm → in **"NGHI ĐIỂM ẢO"**.
 
-- [ ] **Step 1–4:** test `score()` trên 4 response giả (đúng / sai phiên bản / thiếu cảnh báo / nhóm E) → implement → PASS.
-- [ ] **Step 5:** Commit: `feat(eval): add temporal answer evaluation with wrong-version metric`
+- [ ] **Step 1: Test** `score()` trên 6 response giả: trích đúng thời điểm; trích văn bản hết hiệu lực (sai); đúng Điều nhưng chứa `dau_hieu_sai` (sai); ngày khác thời kỳ (SC-002 sai); nhóm A thiếu cảnh báo; nhóm E từ chối đúng. Test hàm tổng hợp: chênh soạn/thật 12 điểm → cờ nghi điểm ảo.
+- [ ] **Step 2–4:** FAIL → implement → PASS.
+- [ ] **Step 5:** Commit: `feat(eval): score temporal answers against the independent change catalog`
 
 ### T020 Chạy dev → sửa → chạy toàn bộ test + hồi quy
 
 **Files:** Modify `specs/004-temporal-versioning/research.md`, `tasks.md` (tick)
 
 - [ ] **Step 1:** Với `.env.v2`: `python -m scripts.eval_temporal --set dev` → ghi số. Chưa đạt SC → sửa (thường ở prompt xác định ngày T015 hoặc mẫu bản vá T004), **thêm ca test tái hiện trước khi sửa**, chạy lại dev. Không chỉnh theo tập test.
-- [ ] **Step 2:** Dev đạt SC-001…004 → chạy **toàn bộ** tập test **một lần**: `python -m scripts.eval_temporal --set test` → ghi số + cận trên quy tắc "ba".
+- [ ] **Step 2:** Dev đạt SC-001…004 → chạy **toàn bộ** tập test **một lần** (hash phải khớp): `python -m scripts.eval_temporal --set test` → ghi số + cận trên quy tắc "ba", **tách soạn/thật** (SC-011; có cờ "NGHI ĐIỂM ẢO" thì phân tích nguyên nhân trước khi kết luận). Nếu có `temporal_test_b.json` → chạy và báo cáo riêng.
 - [ ] **Step 3: Hồi quy (SC-005)** với `.env.v2` và `TEMPORAL_TODAY` = ngày chạy: `python -m scripts.eval_answer_quality --sets big` (bộ 20 + QA), `--sets longconv --ids <94 id>`, `--sets multipart`; so với số đã lưu trong `specs/002…/research.md` và `specs/003…/research.md` — trong biên ~5 điểm, ngoài phạm vi 8/8.
 - [ ] **Step 4: SC-009:** đo 20 câu không nhắc thời gian, so tổng thời gian với kho cũ (≤ +1%).
 - [ ] **Step 5:** Ghi toàn bộ vào `research.md` (bảng SC đạt/không, bài học, sổ bẫy). Commit: `docs: record temporal versioning evaluation results`
@@ -1266,4 +1283,6 @@ Chỉ số (spec SC-001…004):
 | SC-001…004 | T019, T020 |
 | SC-005, SC-009 | T020 |
 | SC-006/007/008 | T011 |
-| US4 bộ eval | T012, T018, T019 |
+| SC-010 | T012 (danh mục) + T011 (so khớp) |
+| SC-011 | T018 (trộn câu thật) + T019 (tách nguồn) + T020 |
+| US4 bộ eval (chống điểm ảo §7.0) | T012, T018, T019 |
