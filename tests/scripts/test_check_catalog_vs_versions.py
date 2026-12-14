@@ -221,3 +221,17 @@ def test_dong_bi_loai_and_unapproved_rows_never_checked(tmp_path):
     path.write_text(json.dumps(raw), encoding="utf-8")
     errors = compare(load_catalog(path), {})
     assert errors and all("L53-01" in e for e in errors)  # chi dong da duyet duoc kiem
+
+
+def test_bai_bo_moi_different_article_is_still_checked():
+    row = _sap("bai_bo", moi={"so_hieu": "41/2024/QH15", "dieu": 92, "hieu_luc_tu": "2027-03-01"})
+    ok = {A41: [_v(20250701, 20270301)], "41-2024-qh15_dieu-92": [_v(20270301, OPEN)]}
+    assert compare(cat(row), ok) == []
+    bad = {A41: [_v(20250701, 20270301)], "41-2024-qh15_dieu-92": [_v(20270401, OPEN)]}
+    assert any("dieu-92" in e and "20270301" in e for e in compare(cat(row), bad))
+
+
+def test_phien_ban_ke_tiep_without_moi_hieu_luc_den_reports_error():
+    row = _nxt()
+    del row["moi"]["hieu_luc_den"]
+    assert any("hieu_luc_den" in e for e in compare(cat(row), _NXT_OK))

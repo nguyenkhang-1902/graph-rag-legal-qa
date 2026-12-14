@@ -48,11 +48,6 @@ def split_warning(answer: str) -> tuple[str, str]:
     return (answer[:m.start()].rstrip(), answer[m.start():]) if m else (answer, "")
 
 
-def _in_text(parsed: tuple[str, int], text: str) -> bool:
-    laws = {norm_so_hieu(x) for x in re.findall(r"\d+/\d{4}/[\w-]+", text)}
-    return parsed[0] in laws and parsed[1] in {int(n) for n in re.findall(r"Điều (\d+)", text)}
-
-
 def _luu_y_du(item: dict, response: dict, row: dict | None, block: str) -> bool:
     """Khoi luu y phai co so hieu van ban sua doi + ngay hieu luc dd/mm/yyyy cua phien ban sap ap dung."""
     if not (item.get("ky_vong") or {}).get("canh_bao_sap_hieu_luc"):
@@ -84,15 +79,14 @@ def score(item: dict, response: dict, catalog: dict) -> dict:
     main, block = split_warning(answer)
     row = next((r for r in catalog["thay_doi"] if r["ma"] == item.get("ma_thay_doi")), None)
     parsed = {a: _parse_citation(a) for a in response.get("cited_article_ids") or []}
-    if is_g:  # trich dan chi nam trong khoi luu y thi khong tinh vao SC-001
-        parsed = {a: p for a, p in parsed.items() if not (p and _in_text(p, block) and not _in_text(p, main))}
     malformed = sum(p is None for p in parsed.values())
     cited = {p for p in parsed.values() if p}
     out_of_force = malformed + sum(
         not any(in_force(catalog, doc_id, dieu, d) for d in dates)  # norm_so_hieu(slug) == slug
         for doc_id, dieu in cited
     )
-    bad_marker = any(m in answer for m in item["dau_hieu_sai"]) and not any(m in answer for m in item["dau_hieu_dung"])
+    judged = main if is_g else answer  # nhom G: khoi luu y duoc phep nhac ban moi
+    bad_marker = any(m in judged for m in item["dau_hieu_sai"]) and not any(m in judged for m in item["dau_hieu_dung"])
     sc002 = None
     if len(dates) == 1 and item.get("ma_thay_doi"):
         try:

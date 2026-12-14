@@ -222,13 +222,17 @@ def test_non_g_rows_have_no_g_metrics():
     assert (r["g_sai_ngoai_luu_y"], r["g_luu_y_du"]) == (0, None)
 
 
-def test_citation_inside_warning_block_not_counted_in_sc001():
+def test_citation_of_future_article_counts_even_if_warning_mentions_it():
     block = "⚠️ Lưu ý: theo 53/2026/QH16 từ ngày 01/03/2027, Điều 12 Luật 41/2024/QH15 thay đổi."
     cited = ("41-2024-qh15_dieu-10", "41-2024-qh15_dieu-12")
     r = score(gitem(), gresp(f"Cũ.\n\n{block}", cited=cited), CAT)
-    assert (r["n_trich_dan"], r["sai_trich"]) == (1, 0)
-    r = score(gitem(), gresp(f"Cũ, xem Điều 12 Luật 41/2024/QH15.\n\n{WARN}", cited=cited), CAT)
-    assert (r["n_trich_dan"], r["sai_trich"]) == (2, 1)  # nằm ở phần chính thì vẫn tính
+    assert (r["n_trich_dan"], r["sai_trich"]) == (2, 1)
+
+
+def test_group_g_wrong_marker_only_in_warning_block_not_counted():
+    it = gitem(dau_hieu_sai=["gamma"])
+    assert score(it, gresp(f"Cũ.\n\n{WARN}"), CAT)["sai_dau_hieu"] == 0
+    assert score(it, gresp(f"Giờ gamma.\n\n{WARN}"), CAT)["sai_dau_hieu"] == 1
 
 
 def test_aggregate_sc012():

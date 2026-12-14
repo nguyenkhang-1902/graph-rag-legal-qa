@@ -3,7 +3,7 @@
 Danh muc ghi ngay CUOI con hieu luc (BAO GOM); kho dung `den` LOAI TRU (open-ended = 99991231):
   - Dieu `cu`  : co phien ban voi den == hieu_luc_den + 1 ngay
   - Dieu `moi` : co phien ban voi tu  == hieu_luc_tu
-  - Dieu `moi` cua dong bai_bo: khong kiem (Dieu chi bi dong); cu/moi cung Dieu: chi can mot moc dung
+  - Dieu `moi` cua dong bai_bo CUNG Dieu voi cu: khong kiem (Dieu chi bi dong); cu/moi cung Dieu: chi can mot moc dung
   - phien_ban_ke_tiep: ban `moi` dong tai moi.hieu_luc_den + 1 ngay, ban ke tiep bat dau tai hieu_luc_tu
   - dieu_phu: moi Dieu phu cua cu/moi duoc kiem cung moc voi ben cua no
   - van ban (hieu_luc_van_ban): min(tu) == ngay bat dau (hoac ngoai_le_dieu som hon),
@@ -68,13 +68,16 @@ def _check_row(row: dict, versions_by_article: dict[str, list[dict]]) -> list[st
     if cu:
         expected = _int(_iso(cu["hieu_luc_den"]) + timedelta(days=1))
         errors += _check_point(ma, "cũ", _article_id(cu), versions_by_article, "den", expected, strict_cu)
-    if moi and loai != "bai_bo":  # bai bo: Dieu chi bi dong, khong co ban moi bat dau
+    skip_moi = loai == "bai_bo" and same_article  # bai bo: Dieu chi bi dong, khong co ban moi bat dau
+    if moi and not skip_moi:
         errors += _check_point(ma, "mới", _article_id(moi), versions_by_article, "tu", _int(_iso(moi["hieu_luc_tu"])), strict_moi)
-    if moi and nxt:
+    if moi and nxt and not moi.get("hieu_luc_den"):
+        errors.append(f"{ma}: phien_ban_ke_tiep cần moi.hieu_luc_den nhưng danh mục thiếu")
+    elif moi and nxt:
         expected = _int(_iso(moi["hieu_luc_den"]) + timedelta(days=1))
         errors += _check_point(ma, "mới", _article_id(moi), versions_by_article, "den", expected, False)
         errors += _check_point(ma, "kế tiếp", _article_id(nxt), versions_by_article, "tu", _int(_iso(nxt["hieu_luc_tu"])), False)
-    for side, field, part in (("cu", "den", cu), ("moi", "tu", moi if loai != "bai_bo" else None)):
+    for side, field, part in (("cu", "den", cu), ("moi", "tu", None if skip_moi else moi)):
         for extra in (part or {}).get("dieu_phu") or []:
             date_key = "hieu_luc_den" if side == "cu" else "hieu_luc_tu"
             expected = _int(_iso(part[date_key]) + (timedelta(days=1) if side == "cu" else timedelta(0)))
