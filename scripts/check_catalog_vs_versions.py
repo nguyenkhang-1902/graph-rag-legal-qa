@@ -14,7 +14,9 @@ import sys
 from collections import defaultdict
 from datetime import date, timedelta
 
-from scripts.check_change_catalog import DEFAULT_PATH, load_catalog, norm_so_hieu
+from scripts.check_change_catalog import (
+    DEFAULT_PATH, LOAI, NEEDS_CU, NEEDS_MOI, check_catalog, load_catalog, norm_so_hieu,
+)
 
 OPEN_ENDED = 99991231
 
@@ -33,14 +35,23 @@ def _article_id(part: dict) -> str:
 
 def _check_row(row: dict, versions_by_article: dict[str, list[dict]]) -> list[str]:
     errors = []
-    ma = row.get("ma")
+    ma, loai = row.get("ma"), row.get("loai")
+    if loai not in LOAI:
+        return [f"{ma}: loai không hợp lệ: {loai!r}"]
+    for side, needed in (("cu", NEEDS_CU), ("moi", NEEDS_MOI)):
+        if loai in needed and not row.get(side):
+            errors.append(f"{ma}: loai {loai} bắt buộc có '{side}' nhưng danh mục thiếu")
+    # Ca Dieu bi bai bo / thay toan bo: phien ban CUOI phai dung moc. Dieu van ton tai
+    # (sua_khoan, bo_sung them khoan) thi chi can MOT phien ban co moc dung.
+    strict_cu = loai in ("thay_toan_bo", "bai_bo")
+    strict_moi = loai in ("thay_toan_bo", "bo_sung") and not (row.get("moi") or {}).get("khoan")
     if cu := row.get("cu"):
         aid = _article_id(cu)
         expected = _int(_iso(cu["hieu_luc_den"]) + timedelta(days=1))
         found = sorted(v["den"] for v in versions_by_article.get(aid, []))
         if aid not in versions_by_article:
             errors.append(f"{ma}: Điều cũ {aid} không có trong kho (kỳ vọng phiên bản kết thúc den={expected})")
-        elif expected not in found:
+        elif (found[-1] != expected) if strict_cu else (expected not in found):
             errors.append(f"{ma}: Điều cũ {aid} kỳ vọng den={expected} "
                           f"(hieu_luc_den {cu['hieu_luc_den']} + 1 ngày), kho có den={found}")
     if moi := row.get("moi"):
@@ -49,7 +60,7 @@ def _check_row(row: dict, versions_by_article: dict[str, list[dict]]) -> list[st
         found = sorted(v["tu"] for v in versions_by_article.get(aid, []))
         if aid not in versions_by_article:
             errors.append(f"{ma}: Điều mới {aid} không có trong kho (kỳ vọng phiên bản bắt đầu tu={expected})")
-        elif expected not in found:
+        elif (found[0] != expected) if strict_moi else (expected not in found):
             errors.append(f"{ma}: Điều mới {aid} kỳ vọng tu={expected} "
                           f"(hieu_luc_tu {moi['hieu_luc_tu']}), kho có tu={found}")
     return errors
@@ -96,6 +107,11 @@ def main(argv: list[str]) -> int:
     total = len(catalog["hieu_luc_van_ban"]) + len(catalog["thay_doi"])
     if total == 0:
         print("LỖI  Danh mục chưa có dòng nào đã duyệt (nguoi_duyet) - không có gì để kiểm, KHÔNG tính là đạt.")
+        return 1
+    errors = [f"cấu trúc danh mục: {e}" for e in check_catalog(catalog)]
+    if errors:
+        for e in errors:
+            print(f"LỖI  {e}")
         return 1
     errors = compare(catalog, _load_versions())
     for e in errors:

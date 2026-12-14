@@ -95,3 +95,33 @@ def test_document_span():
     bad = dict(good, **{"58-2014-qh13_dieu-1": [_v(20160101, 20250630)]})
     assert len(compare(catalog, bad)) == 1
     assert len(compare(catalog, {})) == 2  # ca hai van ban khong co phien ban
+
+
+def test_bai_bo_extra_open_ended_version_fails():
+    catalog = cat(_row("TD-01", "bai_bo", cu=(54, "2025-06-30")))
+    v = {"58-2014-qh13_dieu-54": [_v(20160101, 20250701), _v(20250701, OPEN)]}
+    assert len(compare(catalog, v)) == 1
+
+
+def test_thay_toan_bo_extra_earlier_moi_version_fails():
+    catalog = cat(_row("TD-01", "thay_toan_bo", cu=(54, "2025-06-30"), moi=(64, "2025-07-01")))
+    v = {"58-2014-qh13_dieu-54": [_v(20160101, 20250701)],
+         "41-2024-qh15_dieu-64": [_v(20200101, 20250701), _v(20250701, OPEN)]}
+    assert len(compare(catalog, v)) == 1
+
+
+def test_bo_sung_khoan_on_existing_article_uses_any_version():
+    row = _row("TD-36", "bo_sung", moi=(154, "2026-01-01"))
+    row["moi"]["khoan"] = "8a"
+    v = {"41-2024-qh15_dieu-154": [_v(20210101, 20260101), _v(20260101, OPEN)]}
+    assert compare(cat(row), v) == []
+
+
+def test_missing_required_side_or_bad_loai():
+    assert len(compare(cat(_row("TD-01", "thay_toan_bo", cu=(54, "2025-06-30"))), {})) >= 1
+    assert len(compare(cat(_row("TD-02", "bai_bo")), {})) >= 1
+    errs = compare(cat(_row("TD-03", "la_hoac")), {})
+    assert len(errs) == 1 and "TD-03" in errs[0]
+    v = {"58-2014-qh13_dieu-54": [_v(20160101, 20250701)]}
+    errs = compare(cat(_row("TD-04", "thay_toan_bo", cu=(54, "2025-06-30"))), v)
+    assert any("TD-04" in e and "moi" in e for e in errs)
