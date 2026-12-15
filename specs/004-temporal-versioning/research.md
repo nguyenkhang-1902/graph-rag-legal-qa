@@ -297,7 +297,7 @@ Không xác minh được văn bản thay thế (chưa có trong kho).
 | 113/2025/QH15 (Dân số) | 2026-07-01 | Điều 29: mục 1 → `45-2019-qh14` (Đ139 k1), mục 2 → `41-2024-qh15` (Đ53 k2 điểm c); mục 3–6 đích ngoài kho (skipped) | Điều 29 sửa nhiều luật nên khai theo mục chứ không cả Điều → 41/2024 |
 | 73/2025/QH15 (Nhà giáo) | 2026-01-01 | Điều 40 → `41-2024-qh15` (bổ sung Đ66 k3a) | |
 | 142/2025/QH15 (Phục hồi, phá sản) | 2026-03-01 | Điều 86 mục 2 → `41-2024-qh15` (Đ37 k1 điểm a); mục 1,3,4,5 đích ngoài kho | Thêm mới vào kho; **không có** trong danh mục đã duyệt (thay đổi có nội dung: cho tạm dừng đóng quỹ hưu trí khi áp dụng thủ tục phục hồi) |
-| 84/2025/QH15 (Thanh tra) | 2025-07-01 | **không khai** | Điều 62 khoản 1 điểm s liệt kê ~20 luật ở cấp điểm → `sua_doi` (cấp mục 1) không biểu diễn được. Hệ quả: chỉ **câu chữ** (bỏ cụm "thanh tra," ở Đ136 k5, Đ137 k2/k6; bỏ cụm "thanh tra chuyên ngành về đóng BHXH…" ở Đ16 k1, Đ17 k5) — hiệu lực trùng ngày với 41/2024 nên không có giai đoạn nào sai nội dung. Vẫn nạp vào manifest vì danh mục duyệt có dòng `hieu_luc_van_ban` cho 84/2025 |
+| 84/2025/QH15 (Thanh tra) | 2025-07-01 | Điều 62 → `{"1": {"s": "41-2024-qh15"}}` (N12): chỉ khoản 1 điểm s nhắm 41/2024, các điểm khác nhắm luật ngoài kho → `skipped_targets` (lý do "diem khong khai bao dich") | Bỏ cụm "thanh tra," ở Đ136 k5, Đ137 k2/k6; bỏ cụm "thanh tra chuyên ngành về đóng BHXH…" ở Đ16 k1, Đ17 k5. Hiệu lực trùng ngày bắt đầu 41/2024 nên bản vá áp thẳng vào phiên bản đầu (không tạo phiên bản rỗng/chồng lấn). Vẫn nạp vào manifest vì danh mục duyệt có dòng `hieu_luc_van_ban` cho 84/2025 |
 | 52/2026/QH16 | 2027-03-01 | Điều 1 → `45-2019-qh14`, Điều 5 → `74-2025-qh15` | Điều 2–4 sửa luật ngoài kho |
 
 Tên file raw của 52/2026 bị cắt ở 100 ký tự nên mất "so-52-2026" trong slug (`so_hieu_from_slug` trả None, doc_id vẫn đúng nhờ đọc từ nội dung).
@@ -333,12 +333,19 @@ Dry-run: 2250 → 2029 phiên bản (giảm 221 = số Điều không sửa đ�
 **Lỗi dữ liệu nguồn vbpl (Luật 41/2024):** HTML `prov-clause` cụt câu quanh cụm "Thủ tướng Chính phủ" (Điều 19 k.1, k.3; 20 k.7; 82 k.1; 115 k.2a), gõ sai ở Điều 20 k.6, và 4 Điều (38, 55, 71, 74) dòng tiêu đề chứa cả câu dẫn (mất tên Điều) rồi lặp lại câu dẫn.
 **Cơ chế ghi đè có kiểm soát:** `data/raw_overrides/<slug>.json` = danh sách `{tim, thay, nguon, ly_do}`; `app/temporal/raw_overrides.read_raw_text` áp khi đọc `{slug}.txt` ở dựng phiên bản, ingest Neo4j, trích tham chiếu và thuật ngữ. Mỗi `tim` phải khớp đúng 1 lần, sai → `ValueError`. Nguồn vá: VBHN 19/VBHN-VPQH/2026, chỉ đoạn không có chú thích sửa đổi (không đọc được bản gốc chính thức qua tab "Văn bản gốc").
 
-**Còn lệch sau N11 (7 Điều, đều có giải thích; 134/141 = 0.950):**
+**Còn lệch sau N11 (7 Điều, đều có giải thích; 134/141 = 0.950). N12 đã đóng 4 Điều 16, 17, 136, 137 (Luật Thanh tra 84/2025 Điều 62.1.s) → còn 3 Điều, 138/141 = 0.979:**
 | Điều | Lý do |
 |---|---|
-| 16, 17, 136, 137 | Luật Thanh tra 84/2025 Điều 62.1.s bỏ cụm từ; chờ N12 (bản vá bỏ/thay thế cụm từ) |
 | 80 | Tiêu đề: vbpl "đối với các trường hợp" vs VBHN "trong trường hợp" (không chú thích) — chưa xác định bản đúng |
 | 115 | k.3: vbpl "các Điều 75" vs VBHN "các điều 75" (hoa/thường) |
 | 139 | Điều sửa đổi luật khác, kho coi là amending article nên không có phiên bản nội dung |
 
 Câu cụt tương tự ở văn bản khác: `python -m scripts.scan_truncated_clauses` (chỉ báo cáo; không có bản hợp nhất để đối chiếu).
+
+### Bản vá "bãi bỏ / thay thế cụm từ" (N12)
+
+- **Cú pháp** (`app/temporal/amendment_phrases.py`): `(Thay thế|Bãi bỏ|Bỏ) cụm từ “A” [bằng cụm từ “B”] tại <đích>`, nhiều đoạn nối `;` (tách theo `;` **ngoài** ngoặc kép vì cụm từ có thể kết thúc bằng `;`); động từ kế thừa từ đầu câu. Bãi bỏ = `replace_phrase` với `new_text=""` (ít code nhất; `_sub_phrase` dọn khoảng trắng thừa). Đích dùng lại `parse_targets` (kể cả `các khoản 1, 3 và 4 Điều M`, `điểm a khoản 2 và điểm b khoản 3 Điều M`, `Điều M` = cả Điều).
+- **Cụm từ không có ở đích (FR-015):** `build_versions` báo lỗi cứng `ban va cum tu khong tim thay` (vào `errors`), mỗi khoản được nêu phải chứa cụm từ. Dry-run thật vẫn `errors: []`.
+- **Đích là tên Chương (SC-007):** mô hình phiên bản là cấp Điều, không có phiên bản Chương → 52/2026 Điều 1 khoản 16 điểm d (`“THANH TRA LAO ĐỘNG” → “THANH TRA, KIỂM TRA”` tại tên Chương XVI) vào `unparsed` kèm lý do `dich la ten Chuong - ngoai mo hinh phien ban Dieu`. Đây là mục `unparsed` duy nhất còn lại và là **giới hạn có chủ đích**, không phải sót; người duyệt xác nhận.
+- **Chọn điểm trong khoản (manifest):** `sua_doi: {"62": {"1": {"s": "41-2024-qh15"}}}` — giá trị cấp mục có thể là `{chữ điểm: doc_id}`; điểm không khai vào `skipped_targets`. Khoá lạ vẫn raise.
+- **Giới hạn:** đích cấp điểm (`điểm a khoản 2`) áp cụm từ lên cả khoản (không khoanh vùng theo điểm); nếu cụm từ không có trong khoản → lỗi như trên.
