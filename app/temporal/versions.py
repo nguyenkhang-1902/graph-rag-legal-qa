@@ -96,11 +96,30 @@ def _insert_after(d: dict[str, str], after: str | None, key: str, value: str) ->
     return dict(items[:idx] + [(key, value)] + items[idx:])
 
 
-def _sub_phrase(text: str, p: Patch) -> str:
-    """Cum tu trong lenh viet thuong; nguon viet hoa khi dung dau cau (25/2008 Dieu 29 khoan 3)."""
+def _phrase_pattern(p: Patch) -> str:
     cap = lambda x: x[:1].upper() + x[1:]
-    pattern = "|".join(map(re.escape, {p.old_phrase, cap(p.old_phrase)}))
-    return re.sub(pattern, lambda m: p.new_text if m.group() == p.old_phrase else cap(p.new_text), text)
+    return "|".join(map(re.escape, {p.old_phrase, cap(p.old_phrase)}))
+
+
+def _sub_phrase(text: str, p: Patch) -> str:
+    """Cum tu trong lenh viet thuong; nguon viet hoa khi dung dau cau (25/2008 Dieu 29 khoan 3).
+    Bai bo (new_text rong): don khoang trang thua de khong de lai '  ' o cho cum tu bi xoa."""
+    cap = lambda x: x[:1].upper() + x[1:]
+    out = re.sub(_phrase_pattern(p), lambda m: p.new_text if m.group() == p.old_phrase else cap(p.new_text), text)
+    return out if p.new_text else re.sub(r"[ \t]+$", "", re.sub(r"(?<=\S)[ \t]{2,}", " ", out), flags=re.M)
+
+
+def _phrase_missing(snap: ArticleSnapshot, p: Patch) -> bool:
+    """FR-015: cum tu can thay/bai bo phai co o dich, khong duoc im lang bo qua."""
+    if p.action not in ("replace_phrase", "replace_phrase_heading"):
+        return False
+    if p.action == "replace_phrase_heading":
+        haystack = [snap.heading]
+    elif p.so_khoan:
+        haystack = [snap.clauses.get(p.so_khoan, "")]
+    else:
+        haystack = [snap.heading, snap.intro, *snap.clauses.values()]
+    return not any(re.search(_phrase_pattern(p), t) for t in haystack)
 
 
 def apply_patch(snap: ArticleSnapshot, p: Patch) -> ArticleSnapshot | None:
@@ -211,6 +230,10 @@ def build_versions(snapshots, spans, patches, article_start=None):
                     continue
                 if p.action == "insert_clause" and p.so_khoan in nxt.clauses:
                     errors.append(f"ban va bo sung khoan da ton tai: {aid} khoan {p.so_khoan} ({p.source_article_id})")
+                    continue
+                if _phrase_missing(nxt, p):
+                    errors.append(f"ban va cum tu khong tim thay: {aid} khoan {p.so_khoan} '{p.old_phrase}'"
+                                  f" ({p.source_article_id})")
                     continue
                 nxt, applied = apply_patch(nxt, p), True
             if nxt is not None and nxt.render() == before:

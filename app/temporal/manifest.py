@@ -19,8 +19,9 @@ class ManifestEntry:
     ngay_hieu_luc_dieu: dict[str, str] = field(default_factory=dict)
     # so Dieu sua doi -> {so muc cap 1 (khoan) cua Dieu do -> ngay hieu luc rieng}; uu tien: khoan > Dieu > ca van ban
     ngay_hieu_luc_khoan: dict[str, dict[str, str]] = field(default_factory=dict)
-    # so Dieu sua doi -> doc_id dich, hoac {so muc cap 1: doc_id} khi Dieu sua nhieu van ban
-    sua_doi: dict[str, str | dict[str, str]] = field(default_factory=dict)
+    # so Dieu sua doi -> doc_id dich, hoac {so muc cap 1: doc_id} khi Dieu sua nhieu van ban,
+    # hoac {so muc cap 1: {chu diem: doc_id}} khi cac diem cua mot muc nham nhieu van ban
+    sua_doi: dict[str, str | dict[str, str | dict[str, str]]] = field(default_factory=dict)
     kiem_cho: str | None = None
     chi_nap_dieu_sua_doi: bool = False  # luat ngoai linh vuc: chi nap cac Dieu sua doi, bo toan van con lai
     bai_bo_giao_chinh_phu: bool = False  # van ban bai bo Dieu va giao Chinh phu quy dinh (FR-037)
@@ -37,9 +38,10 @@ def load_manifest(path: Path = MANIFEST_PATH) -> list[ManifestEntry]:
         if unknown:
             raise ValueError(f"manifest: khoa khong hop le {sorted(unknown)} tai {row.get('url')}")
         for target in row.get("sua_doi", {}).values():
-            if not isinstance(target, str) and not (
-                    isinstance(target, dict) and all(isinstance(v, str) for v in target.values())):
-                raise ValueError(f"manifest: sua_doi phai la doc_id hoac {{so muc: doc_id}} tai {row.get('url')}")
+            leaf = lambda v: isinstance(v, str) or (isinstance(v, dict) and all(isinstance(x, str) for x in v.values()))
+            if not leaf(target) and not (isinstance(target, dict) and all(leaf(v) for v in target.values())):
+                raise ValueError(f"manifest: sua_doi phai la doc_id, {{so muc: doc_id}} hoac "
+                                 f"{{so muc: {{chu diem: doc_id}}}} tai {row.get('url')}")
         out.append(ManifestEntry(**row))
     return out
 

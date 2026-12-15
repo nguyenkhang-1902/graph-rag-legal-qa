@@ -106,8 +106,14 @@ def test_patch_on_missing_clause_is_error_not_silent():
 def test_noop_patch_is_error_and_emits_no_version():
     versions, errors = build_versions({"a": snap()}, SPANS,
                                       [patch("replace_phrase", so_khoan="1", old="khong co", new_text="Y")])
-    assert errors == ["ban va khong thay doi noi dung: 25-2008-qh12_dieu-3 (51-2024-qh15_dieu-1)"]
+    assert errors == ["ban va cum tu khong tim thay: 25-2008-qh12_dieu-3 khoan 1 'khong co' (51-2024-qh15_dieu-1)"]
     assert [(v.tu, v.den) for v in versions] == [(20090701, OPEN_END)]
+
+
+def test_noop_replacement_with_same_text_is_error():
+    versions, errors = build_versions({"a": snap()}, SPANS,
+                                      [patch("replace_phrase", so_khoan="1", old="Cũ", new_text="Cũ")])
+    assert errors == ["ban va khong thay doi noi dung: 25-2008-qh12_dieu-3 (51-2024-qh15_dieu-1)"]
 
 
 def test_missing_docspan_is_error():
@@ -138,7 +144,11 @@ def test_real_data_luat_bhyt_regression():
     assert new6.text.count(new1) == 1 and old1 not in new6.text
     # T010b: case-aware phrase replace removed the "khong thay doi" errors (Dieu 29, 48). This test skips
     # 46/2014 (which rewrites Dieu 15 to 6 khoan), so inserting khoan 7 now fails loudly instead of overwriting.
-    assert all("khong ton tai" in e for e in errors if "da ton tai" not in e)
+    # Dieu 34 renamed by 46/2014 (skipped here) -> phrase of 51/2024 not found: reported, never silent (N12)
+    assert [e for e in errors if "cum tu khong tim thay" in e] == [
+        "ban va cum tu khong tim thay: 25-2008-qh12_dieu-34 khoan 1 'Hội đồng quản lý bảo hiểm xã hội Việt Nam'"
+        " (51-2024-qh15_dieu-1)"]
+    assert all("khong ton tai" in e for e in errors if "da ton tai" not in e and "cum tu khong tim thay" not in e)
     assert [e for e in errors if "da ton tai" in e] == [
         "ban va bo sung khoan da ton tai: 25-2008-qh12_dieu-15 khoan 7 (51-2024-qh15_dieu-1)"]
     assert {e.split(": ")[1].split(" ")[0] for e in errors if "Dieu khong ton tai" in e} == {

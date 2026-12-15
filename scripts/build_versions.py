@@ -39,6 +39,18 @@ def _to_int(value, doc_id, errors):
     return to_int(value)
 
 
+def _in_scope(target: dict, spans: dict) -> dict:
+    """Giu muc (hoac diem trong muc) co van ban dich nam trong kho."""
+    out = {}
+    for n, t in target.items():
+        if isinstance(t, dict):
+            if kept := {k: v for k, v in t.items() if v in spans}:
+                out[n] = kept
+        elif t in spans:
+            out[n] = t
+    return out
+
+
 def _read_doc(raw_dir: Path, entry: ManifestEntry, errors):
     slug = _slug_from_url(entry.url)
     txt, tt = raw_dir / f"{slug}.txt", raw_dir / f"{slug}.tt.txt"
@@ -92,7 +104,7 @@ def build_all_versions(raw_dir: Path, manifest: list[ManifestEntry]) -> BuildRes
             if so_dieu in entry.sua_doi:
                 eff = _to_int(entry.ngay_hieu_luc_dieu.get(so_dieu), doc_id, []) or tu
                 target = entry.sua_doi[so_dieu]
-                by_item = {n: t for n, t in target.items() if t in res.spans} if isinstance(target, dict) else None
+                by_item = _in_scope(target, res.spans) if isinstance(target, dict) else None
                 eff_items = {k: v for k, d in entry.ngay_hieu_luc_khoan.get(so_dieu, {}).items()
                              if (v := _to_int(d, doc_id, res.errors)) is not None}
                 parsed = parse_amendment_article(
@@ -101,10 +113,11 @@ def build_all_versions(raw_dir: Path, manifest: list[ManifestEntry]) -> BuildRes
                     effective_by_item=eff_items)
                 patches += parsed.patches
                 for item, header in parsed.skipped:
-                    t = target.get(item)
+                    t = target.get(item) if "." not in item else None
                     res.skipped_targets.append({
                         "source_article_id": article.article_id, "item": item, "target": t, "header": header,
-                        "reason": "dich khong co trong kho" if t else "muc khong khai bao dich"})
+                        "reason": "dich khong co trong kho" if t else
+                        ("diem khong khai bao dich" if "." in item else "muc khong khai bao dich")})
                 res.unparsed += [{"source_article_id": article.article_id, "text": t} for t in parsed.unparsed]
                 res.amending_article_ids.append(article.article_id)
                 continue

@@ -4,6 +4,7 @@ Moi dong huong dan trong nguon deu phai co patch hoac nam trong unparsed (khong 
 import re
 from dataclasses import dataclass, field
 
+from app.temporal.amendment_phrases import chapter_target_reason, is_phrase_command, parse_phrase_command
 from app.temporal.amendment_targets import Target, parse_targets
 
 _VERB = r"(?:Sửa đổi|Bổ sung|Bãi bỏ|Thay|Bỏ)"
@@ -15,7 +16,6 @@ _CONTAINER_RE = re.compile(r"một số|sau đây:?\s*$")
 _DIEU_RE = re.compile(r"[Đđ]iều (\d+[a-z]?)")
 _KHOAN_CTX_RE = re.compile(r"khoản (\d+[a-z]?)\s+Điều")
 _INLINE_RE = re.compile(r'như sau:\s*(?=["“])')  # noi dung trich dan nam cung dong lenh
-_PHRASE_RE = re.compile(r'^(?:Thay thế|Thay) cụm từ ["“](.+?)["”] bằng cụm từ ["“](.+?)["”] (?:tại|ở) (.+)')
 _SEG_RE = re.compile(r"^(Bãi bỏ|Bỏ|Sửa đổi, bổ sung|Sửa đổi|Bổ sung) (.+)$")
 _QUOTED_RE = re.compile(r'["“](.*)', re.S)
 _CLOSE_RE = re.compile(r'["”]\s*[.;,]*\s*$')
@@ -96,13 +96,6 @@ def _has_extra(chunk: list[str], kind: str) -> bool:
     return any(re.match(_SIBLING[kind], line.lstrip('“"')) for line in chunk[1:])
 
 
-def _phrase(m: re.Match, ctx: str | None, khoan: str | None) -> list[dict] | None:
-    targets = parse_targets(m.group(3), ctx, khoan)
-    return targets and [dict(action="replace_phrase_heading" if t.kind == "h" else "replace_phrase",
-                             so_dieu=t.dieu, so_khoan=t.khoan, diem=t.diem,
-                             old_phrase=m.group(1), new_text=m.group(2)) for t in targets]
-
-
 def _segment(verb: str, text: str, dieu: str | None, khoan: str | None) -> list[tuple] | None:
     """Mot ve cua tieu de ghep bang ';' -> [(action, dich, after)]."""
     if verb != "Bổ sung":
@@ -128,8 +121,8 @@ def _segment(verb: str, text: str, dieu: str | None, khoan: str | None) -> list[
 
 
 def _patches_for(h: str, body: str, ctx: str | None, khoan: str | None) -> list[dict] | None:
-    if m := _PHRASE_RE.match(h):
-        return _phrase(m, ctx, khoan)
+    if is_phrase_command(h):
+        return parse_phrase_command(h, ctx, khoan)
     segs = []
     for seg in (s.strip() for s in h.split(";")):
         m = _SEG_RE.match(seg[:1].upper() + seg[1:])
@@ -166,6 +159,9 @@ def _parse_one(header: str, body: str, ctx: str | None, base: dict, out: ParseRe
     if m := _INLINE_RE.search(head):
         head, body = head[:m.end()].rstrip(), head[m.end():] + "\n" + body
     h = head.removesuffix(":").removesuffix(" như sau").strip(" .;")
+    if reason := chapter_target_reason(h):
+        out.unparsed.append(f"{header} [{reason}]")
+        return
     found = _patches_for(h, body, ctx, khoan)
     if not found:
         out.unparsed.append(header)
@@ -202,9 +198,10 @@ def _unquoted_verb_lines(lines: list[str]) -> list[int]:
 
 
 def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id: str, effective: int,
-                            target_by_item: dict[str, str] | None = None,
+                            target_by_item: dict[str, str | dict[str, str]] | None = None,
                             effective_by_item: dict[str, int] | None = None) -> ParseResult:
     """target_by_item: Dieu sua nhieu van ban - so muc cap 1 -> doc_id dich; muc khong co -> skipped.
+    Gia tri la dict {chu diem -> doc_id} khi cac diem cua muc nham nhieu van ban (84/2025 Dieu 62 khoan 1).
     effective_by_item: so muc cap 1 -> ngay hieu luc rieng (uu tien hon `effective`)."""
     base = {"target_doc_id": target_doc_id, "source_article_id": source_article_id, "effective": effective}
     out = ParseResult()
@@ -225,14 +222,21 @@ def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id:
                 out.skipped.append((n, _norm(lines[a])))
                 handled.update(range(a, b))
                 continue
-            item_base = {**item_base, "target_doc_id": target_by_item[n]}
+            if isinstance(target_by_item[n], str):
+                item_base = {**item_base, "target_doc_id": target_by_item[n]}
         subs = [i for i in range(a + 1, b) if _SUB_RE.match(lines[i])]
         if subs and _CONTAINER_RE.search(lines[a]):
             ctx = (_DIEU_RE.search(lines[a]) or [None, None])[1]
             khoan = (_KHOAN_CTX_RE.search(lines[a]) or [None, None])[1]
             for s, e in zip(subs, subs[1:] + [b]):
                 handled.add(s)
-                _parse_one(_norm(lines[s]), "\n".join(lines[s + 1:e]), ctx, item_base, out, khoan)
+                sub_base = item_base
+                if target_by_item is not None and isinstance(by_point := target_by_item[m_top.group(1)], dict):
+                    if lines[s][0] not in by_point:
+                        out.skipped.append((f"{m_top.group(1)}.{lines[s][0]}", _norm(lines[s])))
+                        continue
+                    sub_base = {**item_base, "target_doc_id": by_point[lines[s][0]]}
+                _parse_one(_norm(lines[s]), "\n".join(lines[s + 1:e]), ctx, sub_base, out, khoan)
         else:
             _parse_one(_norm(lines[a]), "\n".join(lines[a + 1:b]), None, item_base, out)
     for i, line in enumerate(lines):
