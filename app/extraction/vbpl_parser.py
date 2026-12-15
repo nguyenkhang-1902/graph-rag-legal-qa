@@ -66,6 +66,21 @@ def _strip_page_chrome(body_text: str) -> str:
         return body_text
     return body_text[matches[-1].end() :]
 
+
+# Phan duoi van ban (cau thong qua + chu ky, "Noi nhan", footer trang + muc luc)
+# khong thuoc Dieu nao. Khong cat thi no dinh vao Dieu cuoi, va phu luc mau hop
+# dong ("Điều 5. Cam kết...", NĐ 188/2025) de len Dieu that cung so. Marker phai
+# dung dau dong; \s+ vi vbpl co NBSP giua chu (74/2025 "Luật này\xa0được").
+_DOCUMENT_END_RE = re.compile(
+    r"(?m)^[^\S\n]*(?:Nơi\s+nhận:|(?:Bộ\s+)?[Ll]uật\s+này\s+(?:đã\s+)?được\s+Quốc\s+hội|TM\.\s+CHÍNH\s+PHỦ"
+    r"|KT\.\s+BỘ\s+TRƯỞNG|BỘ\s+TRƯỞNG[^\S\n]*$|CƠ\s+SỞ\s+DỮ\s+LIỆU\s+QUỐC\s+GIA\s+VỀ\s+PHÁP\s+LUẬT)"
+)
+
+
+def _strip_document_end(body_text: str) -> str:
+    match = _DOCUMENT_END_RE.search(body_text)
+    return body_text[: match.start()] if match else body_text
+
 # Cac nhan metadata KHAC co the xuat hien tren bang "Thuoc tinh"
 # (vbpl-source-notes.md) - dung de CHAN cua so quet cua mot nhan lai
 # gia tri cua nhan KE TIEP. Khong day du 100% (dinh dang that chua duoc
@@ -209,7 +224,7 @@ def parse_vbpl_content(
     # Cat chrome truoc moi buoc parse: dam bao _parse_so_hieu khong vo nham
     # so hieu tu banner cookie, va ca ingest LAN embed (deu goi ham nay) cho
     # cung doc_id. Idempotent: text da sach -> khong tim thay marker -> no-op.
-    noi_dung_text = _strip_page_chrome(noi_dung_text)
+    noi_dung_text = _strip_document_end(_strip_page_chrome(noi_dung_text))
     noi_dung_text = re.sub(r"(?m)^(\s*)Điêu(?=\s+\d)", r"\1Điều", noi_dung_text)  # loi go vbpl (41/2024 Đ38)
     if so_hieu_hint is not None:
         so, nam, ma_hieu = so_hieu_hint

@@ -96,3 +96,33 @@ def test_typo_dieu_heading_does_not_merge_articles():
     doc = parse_vbpl_content(text, so_hieu_hint=("1", "2024", "QH15"))
     from app.ingest import _all_articles
     assert [str(a.so_dieu) for a in _all_articles(doc.parsed)] == ["1", "2", "3"]
+
+
+def _articles(text: str) -> dict[str, str]:
+    from app.ingest import _all_articles
+    doc = parse_vbpl_content(text, so_hieu_hint=("1", "2025", "ND-CP"))
+    return {str(a.so_dieu): a.full_text for a in _all_articles(doc.parsed)}
+
+
+def test_decree_trailer_and_appendix_do_not_leak_into_articles():
+    # NĐ 188/2025: phu luc mau hop dong co "Điều 5." -> truoc day de len Dieu 5 that
+    text = ("Điều 5. Đối tượng tham gia\n\n1. Thật.\n\nĐiều 6. Hiệu lực\n\n1. Có hiệu lực.\n\n"
+            "Nơi nhận:\n- Ban Bí thư;\nTM. CHÍNH PHỦ\n\nPHỤ LỤC\n\nĐiều 5. Cam kết của các bên\n\n- Mẫu.\n\n"
+            "CƠ SỞ DỮ LIỆU QUỐC GIA VỀ PHÁP LUẬT\nMục lục\nĐiều 5\n")
+    arts = _articles(text)
+    assert list(arts) == ["5", "6"]
+    assert "Thật" in arts["5"] and "Mẫu" not in arts["5"]
+    assert "Nơi nhận" not in arts["6"] and "CƠ SỞ DỮ LIỆU" not in arts["6"]
+
+
+def test_law_passed_line_with_nbsp_is_cut():
+    # 74/2025: "Luật này\xa0được Quốc hội" (NBSP giua chu)
+    text = ("Điều 1. A\n\n1. Một.\n\nĐiều 2. B\n\n1. Hai./.\n\n"
+            "Luật này\xa0được Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam thông qua.\n\nCHỦ TỊCH QUỐC HỘI\n")
+    arts = _articles(text)
+    assert "Quốc hội" not in arts["2"] and "Hai" in arts["2"]
+
+
+def test_text_without_trailer_is_unchanged():
+    text = "Điều 1. A\n\n1. Nơi nhận hồ sơ là cơ quan bảo hiểm xã hội.\n"
+    assert "Nơi nhận hồ sơ" in _articles(text)["1"]
