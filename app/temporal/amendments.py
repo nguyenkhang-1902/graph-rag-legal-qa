@@ -237,6 +237,8 @@ def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id:
                         continue
                     sub_base = {**item_base, "target_doc_id": by_point[lines[s][0]]}
                 _parse_one(_norm(lines[s]), "\n".join(lines[s + 1:e]), ctx, sub_base, out, khoan)
+        elif target_by_item is not None and isinstance(target_by_item[m_top.group(1)], dict):
+            out.unparsed.append(f"{_norm(lines[a])} [muc khai bao dich theo diem nhung khong co diem de chon]")
         else:
             _parse_one(_norm(lines[a]), "\n".join(lines[a + 1:b]), None, item_base, out)
     for i, line in enumerate(lines):

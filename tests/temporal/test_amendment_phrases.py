@@ -114,3 +114,30 @@ def test_real_corpus_84_2025_and_52_2026_phrase_patches_apply():
     assert len(d136) == 1 and "thanh tra," not in d136[0].text
     d12 = [v for v in res.versions if v.article_id == "45-2019-qh14_dieu-12" and v.tu == 20270301]
     assert d12 and "cơ quan chuyên môn tham mưu, giúp Ủy ban nhân dân cấp tỉnh" in d12[0].text
+
+
+def _point_snap():
+    body = "Mức X:\na) có mức X.\nb) cũng mức X."
+    spans = {"25-2008-qh12": DocSpan("25-2008-qh12", 20090701, OPEN_END)}
+    return ArticleSnapshot("25-2008-qh12_dieu-3", "25-2008-qh12", "3", "H", {"2": body}), spans
+
+
+def test_phrase_aimed_at_a_point_changes_only_that_point():
+    s, _ = _point_snap()
+    out = apply_patch(s, patch("replace_phrase", so_khoan="2", diem="a", old="mức X", new_text="mức Y"))
+    assert out.clauses["2"] == "Mức X:\na) có mức Y.\nb) cũng mức X."
+
+
+def test_phrase_missing_from_named_point_but_in_sibling_is_error():
+    s, spans = _point_snap()
+    s.clauses["2"] = "Giới thiệu.\na) không có.\nb) cũng mức X."
+    _, errors = build_versions({"a": s}, spans, [patch("replace_phrase", so_khoan="2", diem="a", old="mức X",
+                                                       new_text="mức Y")])
+    assert len(errors) == 1 and "cum tu khong tim thay" in errors[0]
+
+
+def test_point_map_on_item_without_points_is_unparsed_never_empty_target():
+    text = "Điều 62. Sửa đổi\n1. Bãi bỏ cụm từ \"A\" tại khoản 1 Điều 5 của Luật Khác.\n2. Hiệu lực."
+    r = parse_amendment_article(text, source_article_id="x_dieu-62", target_doc_id="", effective=20250701,
+                                target_by_item={"1": {"s": "41-2024-qh15"}})
+    assert r.patches == [] and len(r.unparsed) == 1 and "khong co diem de chon" in r.unparsed[0]

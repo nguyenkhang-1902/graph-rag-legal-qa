@@ -90,6 +90,14 @@ def _replace_point(text: str, diem: str, new: str | None) -> str:
     return "\n".join(out)
 
 
+def _point_block(text: str, diem: str) -> tuple[list[str], int, int]:
+    """Dong cua mot diem trong khoan: [start, end) (cung quy tac voi _replace_point)."""
+    lines = text.split("\n")
+    start = next((i for i, l in enumerate(lines) if re.match(rf"^{diem}\)\s", l)), len(lines))
+    end = next((i for i in range(start + 1, len(lines)) if re.match(r"^[a-zđ]\)\s", lines[i])), len(lines))
+    return lines, start, end
+
+
 def _insert_after(d: dict[str, str], after: str | None, key: str, value: str) -> dict[str, str]:
     items = list(d.items())
     idx = next((i + 1 for i, (k, _) in enumerate(items) if k == after), len(items))
@@ -115,6 +123,9 @@ def _phrase_missing(snap: ArticleSnapshot, p: Patch) -> bool:
         return False
     if p.action == "replace_phrase_heading":
         haystack = [snap.heading]
+    elif p.so_khoan and p.diem:
+        lines, a, b = _point_block(snap.clauses.get(p.so_khoan, ""), p.diem)
+        haystack = ["\n".join(lines[a:b])]
     elif p.so_khoan:
         haystack = [snap.clauses.get(p.so_khoan, "")]
     else:
@@ -156,7 +167,10 @@ def apply_patch(snap: ArticleSnapshot, p: Patch) -> ArticleSnapshot | None:
     elif p.action == "replace_phrase":
         keys = [p.so_khoan] if p.so_khoan else list(c)
         for k in keys:
-            if k in c:
+            if k in c and p.diem:
+                lines, a, b = _point_block(c[k], p.diem)
+                c[k] = "\n".join(lines[:a] + _sub_phrase("\n".join(lines[a:b]), p).split("\n") + lines[b:])
+            elif k in c:
                 c[k] = _sub_phrase(c[k], p)
         if not p.so_khoan:
             snap = replace(snap, heading=_sub_phrase(snap.heading, p), intro=_sub_phrase(snap.intro, p))
