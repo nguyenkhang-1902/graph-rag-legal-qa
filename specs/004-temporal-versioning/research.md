@@ -321,3 +321,24 @@ Manifest có khóa tùy chọn `chi_nap_dieu_sua_doi: true` cho 4 luật: 113/20
 Với mục có cờ: `build_all_versions` bỏ snapshot các Điều không sửa đổi (patch giữ nguyên); `ingest_vbpl_doc(chi_dieu=...)` chỉ ghi các Điều có số trong `sua_doi` (nút Document vẫn ghi để giữ số hiệu, ngày hiệu lực). `check_catalog_vs_versions` bỏ kiểm tra "hiệu lực cả văn bản" cho 4 luật này vì chúng không còn phiên bản toàn văn.
 Dry-run: 2250 → 2029 phiên bản (giảm 221 = số Điều không sửa đổi của 4 luật); 0 lỗi, 2 unparsed, SC-010 vẫn 1 lệch (293/2025).
 **Giới hạn:** câu hỏi về chính nội dung các luật ngoài lĩnh vực này nằm ngoài phạm vi chatbot. Luật sửa đổi cùng lĩnh vực (51/2024, 52/2026, 53/2026) giữ nguyên toàn văn.
+
+### Cổng SC-008 đo được và vá nguyên văn bị cụt (N11)
+
+**Đo thật trên kho v2 trước N11: 0.411 (58/141).** Nguyên nhân (không phải lỗi nội dung luật):
+- `check_vbhn` so phiên bản `den == OPEN_END` (nay là bản tương lai của Luật 53/2026, hiệu lực 2027-03-01) với VBHN phản ánh luật hôm nay; và không chuẩn hoá Unicode NFC.
+- VBHN: dấu chú thích `[n]` dính chữ; `Mục 2.` / `Mục 2`; Điều cuối bị dính khối "VĂN PHÒNG QUỐC HỘI" + chú thích (có cả một "Điều 141" trích từ luật khác) và `./.` kết văn bản; kho: Điều cuối còn đuôi "Luật này được Quốc hội…/CƠ SỞ DỮ LIỆU…".
+
+**Công cụ (`scripts/check_vbhn.py`):** NFC hai phía; bỏ `[n]`, dấu chấm sau `Mục/Chương N`, đuôi chữ ký/footer, `./.` cuối; lấy phiên bản `tu <= ngày_đối_chiếu < den` (mặc định hôm nay, `--ngay` để đổi); cắt VBHN tại khối xác thực. `--offline` dựng phiên bản trong bộ nhớ từ `data/raw` (không cần Chroma). Lệch phải có giải thích trong `data/eval/vbhn_lech_giai_thich.json`; mã thoát != 0 khi `ti_le < 0.95` hoặc còn lệch chưa giải thích. Kết quả ghi `build_report.json` mục `vbhn` kèm `ngay_doi_chieu`.
+
+**Lỗi dữ liệu nguồn vbpl (Luật 41/2024):** HTML `prov-clause` cụt câu quanh cụm "Thủ tướng Chính phủ" (Điều 19 k.1, k.3; 20 k.7; 82 k.1; 115 k.2a), gõ sai ở Điều 20 k.6, và 4 Điều (38, 55, 71, 74) dòng tiêu đề chứa cả câu dẫn (mất tên Điều) rồi lặp lại câu dẫn.
+**Cơ chế ghi đè có kiểm soát:** `data/raw_overrides/<slug>.json` = danh sách `{tim, thay, nguon, ly_do}`; `app/temporal/raw_overrides.read_raw_text` áp khi đọc `{slug}.txt` ở dựng phiên bản, ingest Neo4j, trích tham chiếu và thuật ngữ. Mỗi `tim` phải khớp đúng 1 lần, sai → `ValueError`. Nguồn vá: VBHN 19/VBHN-VPQH/2026, chỉ đoạn không có chú thích sửa đổi (không đọc được bản gốc chính thức qua tab "Văn bản gốc").
+
+**Còn lệch sau N11 (7 Điều, đều có giải thích; 134/141 = 0.950):**
+| Điều | Lý do |
+|---|---|
+| 16, 17, 136, 137 | Luật Thanh tra 84/2025 Điều 62.1.s bỏ cụm từ; chờ N12 (bản vá bỏ/thay thế cụm từ) |
+| 80 | Tiêu đề: vbpl "đối với các trường hợp" vs VBHN "trong trường hợp" (không chú thích) — chưa xác định bản đúng |
+| 115 | k.3: vbpl "các Điều 75" vs VBHN "các điều 75" (hoa/thường) |
+| 139 | Điều sửa đổi luật khác, kho coi là amending article nên không có phiên bản nội dung |
+
+Câu cụt tương tự ở văn bản khác: `python -m scripts.scan_truncated_clauses` (chỉ báo cáo; không có bản hợp nhất để đối chiếu).
