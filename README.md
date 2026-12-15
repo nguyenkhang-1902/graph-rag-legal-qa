@@ -54,7 +54,7 @@ flowchart LR
 | Knowledge graph | Neo4j: Văn bản → Chương → Điều → Khoản; cạnh `REFERENCES`, `DEFINES`/`USES_TERM`, `SUPERSEDES`, quan hệ sửa đổi giữa phiên bản |
 | Reranker | `BAAI/bge-reranker-v2-m3` (cross-encoder, CPU) |
 | LLM | `qwen2.5:7b-instruct` qua Ollama (ctx 8.192, temperature 0,2) |
-| Serving | FastAPI `POST /chat` (Bearer token, *fail-closed* khi chưa cấu hình) · giao diện Next.js 15 gọi qua proxy phía server |
+| Serving | FastAPI `POST /chat` (Bearer token, *fail-closed* khi chưa cấu hình) |
 | Crawler | Playwright (vbpl.vn render bằng JavaScript) |
 
 ---
@@ -128,7 +128,7 @@ curl -X POST http://localhost:8000/chat \
   -d '{"question": "Đóng BHXH 16 năm thì có được hưởng lương hưu hằng tháng không?", "history": []}'
 ```
 
-Giao diện web: xem [`web/README.md`](web/README.md) (`npm run dev`, cổng 3100).
+Giao diện web đang ở dạng khung thử nghiệm, chưa hoàn thiện: xem [`web/README.md`](web/README.md).
 
 Kiểm thử và công cụ kiểm dữ liệu theo thời gian:
 
@@ -154,7 +154,7 @@ app/
 scripts/        crawl, dựng kho, eval, công cụ kiểm danh mục
 data/eval/      bộ đánh giá + danh mục thay đổi pháp lý đã duyệt
 specs/          spec → plan → tasks cho từng tính năng (spec-driven)
-web/            giao diện Next.js
+web/            khung giao diện Next.js (đang phát triển)
 docs/           báo cáo tổng kết, giao thức đánh giá, sơ đồ
 ```
 
@@ -166,9 +166,10 @@ docs/           báo cáo tổng kết, giao thức đánh giá, sơ đồ
 
 ## 🚧 Trạng thái
 
-- ✅ Pipeline Graph RAG, guardrail, bộ tính, hội thoại nhiều lượt, giao diện web
+- ✅ Pipeline Graph RAG, guardrail, bộ tính, hội thoại nhiều lượt, API `/chat`
 - ✅ Spec 004: code xong và qua review, đang dựng kho v2
 - 🔜 Soạn và đóng băng tập test theo thời gian, đo eval, chuyển kho phục vụ sang v2
+- 🔜 Giao diện web: đã có khung Next.js + proxy giữ token phía server, chưa hoàn thiện
 - 🔜 Thử LLM chuyên cho RAG tiếng Việt ở khâu sinh để nâng trần tận dụng ngữ cảnh
 
 ---
