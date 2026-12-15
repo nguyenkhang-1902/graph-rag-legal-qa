@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -25,3 +26,18 @@ def test_read_raw_text_applies_rule_file(tmp_path):
     (ov / "doc.json").write_text(json.dumps([RULE]), encoding="utf-8")
     assert "chỉ đạo" in read_raw_text(tmp_path / "doc.txt", ov)
     assert read_raw_text(tmp_path / "doc.txt", tmp_path / "none") == CUT
+
+
+REAL_DIR = Path(__file__).resolve().parents[2] / "data" / "raw_overrides"
+RAW_DIR = Path(__file__).resolve().parents[2] / "data" / "raw" / "bhxh"
+
+
+@pytest.mark.parametrize("rule_file", sorted(REAL_DIR.glob("*.json")), ids=lambda p: p.stem[:40])
+def test_committed_rules_match_cached_raw(rule_file):
+    rules = json.loads(rule_file.read_text(encoding="utf-8"))
+    assert all({"tim", "thay", "nguon", "ly_do"} <= set(r) for r in rules)
+    raw = RAW_DIR / f"{rule_file.stem}.txt"
+    if not raw.exists():
+        pytest.skip("raw vbpl chua tai (data/raw bi gitignore)")
+    patched = read_raw_text(raw, REAL_DIR)
+    assert all(r["thay"] in patched for r in rules)
