@@ -32,7 +32,7 @@ def test_site_trailer_on_last_article_is_ignored():
 
 
 def test_marker_mid_article_does_not_hide_later_differences():
-    ours = "Điều 5. X\n1. Luật này được Quốc hội thông qua.\n2. Nội dung A"
+    ours = "Điều 5. X\nLuật này được Quốc hội thông qua.\n2. Nội dung A"
     vbhn = ours.replace("A", "B")
     assert compare({"5": ours}, {"5": vbhn})["lech"] == ["5"]
 
