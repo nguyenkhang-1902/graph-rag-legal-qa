@@ -35,6 +35,7 @@ from app.extraction.vbpl_parser import parse_vbpl_content
 from app.graph_store.neo4j_client import Neo4jClient
 from app.graph_store.upsert import upsert_references
 from app.ingest import _all_articles
+from app.temporal.raw_overrides import read_raw_text
 from scripts.fetch_bhxh_corpus import so_hieu_from_slug
 
 DEFAULT_DATA_DIR = Path("data/raw/bhxh")
@@ -76,7 +77,7 @@ def extract_bhxh_references(paths: list[Path], client: Neo4jClient) -> int:
     so dem tho de bao cao/smoke check)."""
     total_references = 0
     for noi_dung_path in paths:
-        noi_dung_text = noi_dung_path.read_text(encoding="utf-8")
+        noi_dung_text = read_raw_text(noi_dung_path)
         thuoc_tinh_path = noi_dung_path.with_name(noi_dung_path.stem + ".tt.txt")
         thuoc_tinh_text = (
             thuoc_tinh_path.read_text(encoding="utf-8")

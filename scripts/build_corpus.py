@@ -31,6 +31,7 @@ from app import config
 from app.graph_store.neo4j_client import Neo4jClient
 from app.graph_store.upsert import mark_amending_articles, upsert_version_amends, upsert_versions
 from app.temporal.manifest import load_manifest
+from app.temporal.raw_overrides import read_raw_text
 from scripts.build_versions import build_all_versions
 from scripts.embed_versions import embed_versions
 from scripts.extract_bhxh_references import _noidung_files, extract_bhxh_references
@@ -74,7 +75,7 @@ def _ingest_from_disk(client: Neo4jClient) -> tuple[int, list[str]]:
         tt = RAW_DIR / f"{slug}.tt.txt"
         ingest_vbpl_doc(
             client,
-            txt.read_text(encoding="utf-8"),
+            read_raw_text(txt),
             entry["che_do"],
             tt.read_text(encoding="utf-8") if tt.exists() else "",
             ngay_hieu_luc_override=entry.get("ngay_hieu_luc"),

@@ -9,6 +9,7 @@ from app.ingest import _all_articles
 from app.temporal.amendments import parse_amendment_article
 from app.temporal.dates import OPEN_END, to_int
 from app.temporal.manifest import ManifestEntry
+from app.temporal.raw_overrides import read_raw_text
 from app.temporal.validate import validate_versions
 from app.temporal.versions import DocSpan, build_versions, snapshot_from_article
 from scripts.fetch_bhxh_corpus import _slug_from_url, so_hieu_from_slug
@@ -45,7 +46,7 @@ def _read_doc(raw_dir: Path, entry: ManifestEntry, errors):
         errors.append(f"{slug}: thieu file raw")
         return None
     return parse_vbpl_content(
-        txt.read_text(encoding="utf-8"),
+        read_raw_text(txt),
         tt.read_text(encoding="utf-8") if tt.exists() else "",
         so_hieu_hint=so_hieu_from_slug(slug),
     )
