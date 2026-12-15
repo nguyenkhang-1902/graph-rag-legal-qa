@@ -126,3 +126,21 @@ def test_law_passed_line_with_nbsp_is_cut():
 def test_text_without_trailer_is_unchanged():
     text = "Điều 1. A\n\n1. Nơi nhận hồ sơ là cơ quan bảo hiểm xã hội.\n"
     assert "Nơi nhận hồ sơ" in _articles(text)["1"]
+
+
+def test_early_cut_that_drops_later_articles_logs_warning(caplog):
+    # Dong than dieu bat dau bang "Nơi nhận:" -> cat som, mat Dieu 3: phai co canh bao
+    text = ("Điều 2. A\n\nNơi nhận: hồ sơ nộp tại cơ quan bảo hiểm.\n\n"
+            "Điều 3. B\n\n1. Ba.\n")
+    with caplog.at_level("WARNING", logger="app.extraction.vbpl_parser"):
+        _articles(text)
+    assert any("Điều 3" in r.getMessage() for r in caplog.records)
+
+
+def test_normal_trailer_with_toc_and_appendix_does_not_warn(caplog):
+    text = ("Điều 5. A\n\n1. Thật.\n\nĐiều 6. B\n\n1. Sáu.\n\nTM. CHÍNH PHỦ\n\n"
+            "PHỤ LỤC\n\nĐiều 5. Cam kết\n\nCƠ SỞ DỮ LIỆU QUỐC GIA VỀ PHÁP LUẬT\nMục lục\n"
+            "Điều 5. A\nĐiều 6. B\n")
+    with caplog.at_level("WARNING", logger="app.extraction.vbpl_parser"):
+        _articles(text)
+    assert not caplog.records
