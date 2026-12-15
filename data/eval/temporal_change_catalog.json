@@ -3984,6 +3984,113 @@
    "do_tin_cay": "cao",
    "ghi_chu": "Sau 01/03/2027 Luật không còn quy định nội dung này; Chính phủ quy định hồ sơ, trình tự, thủ tục (Điều 135 khoản 3 sửa đổi). Điều 11 khoản 3 và Điều 13 khoản 2a mới vẫn yêu cầu nộp hồ sơ 'đúng thời hạn theo quy định' nhưng thời hạn cụ thể nằm ở văn bản dưới luật chưa có trong kho — KHÔNG suy ra thời hạn mới. Chuyển tiếp (Điều 2 khoản 2 Luật 53/2026): hồ sơ đề nghị hưởng chế độ đã được cơ quan BHXH tiếp nhận nhưng chưa giải quyết trước 01/03/2027 tiếp tục giải quyết theo Luật 41/2024 (đã sửa bởi 73/2025, 84/2025, 113/2025, 142/2025), trừ quy định khác có lợi hơn cho người thụ hưởng. Liên quan BHXH-12.",
    "nguoi_duyet": "Người dùng — duyệt nhóm C (bãi bỏ, Luật 53/2026) ngày 2026-12-14; dùng soạn câu hỏi nhóm G"
+  },
+  {
+   "ma": "LTT-01",
+   "chu_de": "Mức lương tối thiểu tháng và giờ theo vùng",
+   "loai": "thay_toan_bo",
+   "sap_hieu_luc": true,
+   "cu": {
+    "so_hieu": "293/2025/NĐ-CP",
+    "dieu": 3,
+    "khoan": "1",
+    "hieu_luc_tu": "2026-01-01",
+    "hieu_luc_den": "2026-12-31"
+   },
+   "moi": {
+    "so_hieu": "399/2026/NĐ-CP",
+    "dieu": 3,
+    "khoan": "1",
+    "hieu_luc_tu": "2027-01-01"
+   },
+   "tom_tat_cu": "Lương tối thiểu tháng: vùng I 5.310.000, vùng II 4.730.000, vùng III 4.140.000, vùng IV 3.700.000 đồng; lương tối thiểu giờ: 25.500 / 22.700 / 20.000 / 17.800 đồng.",
+   "tom_tat_moi": "Lương tối thiểu tháng: vùng I 5.700.000, vùng II 5.080.000, vùng III 4.450.000, vùng IV 4.040.000 đồng; lương tối thiểu giờ: 27.400 / 24.400 / 21.400 / 19.400 đồng.",
+   "dau_hieu_cu": [
+    "5.310.000",
+    "3.700.000",
+    "25.500"
+   ],
+   "dau_hieu_moi": [
+    "5.700.000",
+    "4.040.000",
+    "27.400"
+   ],
+   "trich_cu": "5.310.000",
+   "trich_moi": "5.700.000",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939 ; https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--2c7794b0-f54c-11f1-b65c-ab10af4be466",
+   "do_tin_cay": "cao",
+   "ghi_chu": "Bảng mức lương nằm trong Điều 3 khoản 1, mỗi số một dòng nên trich_* chỉ lấy số vùng I. NĐ 293/2025 Điều 5 khoản 5 (giữ mức tại 31/12/2025 cho người tuyển trước đó khi địa bàn bị hạ vùng) KHÔNG được NĐ 399/2026 nhắc lại. Phụ lục danh mục địa bàn chưa đối chiếu.",
+   "nguoi_duyet": "Người dùng — duyệt trong phiên 2026-12-15 ('ok duyệt 3 dòng, gộp vào danh mục')"
+  },
+  {
+   "ma": "LTT-02",
+   "chu_de": "Khu đặc thù nằm trên nhiều vùng áp dụng mức lương tối thiểu cao nhất",
+   "loai": "thay_toan_bo",
+   "sap_hieu_luc": true,
+   "cu": {
+    "so_hieu": "293/2025/NĐ-CP",
+    "dieu": 3,
+    "khoan": "3",
+    "diem": "c",
+    "hieu_luc_tu": "2026-01-01",
+    "hieu_luc_den": "2026-12-31"
+   },
+   "moi": {
+    "so_hieu": "399/2026/NĐ-CP",
+    "dieu": 3,
+    "khoan": "3",
+    "diem": "c",
+    "hieu_luc_tu": "2027-01-01"
+   },
+   "tom_tat_cu": "Khu công nghiệp, khu chế xuất, khu công nghệ cao, khu công nghệ số tập trung nằm trên nhiều vùng thì áp dụng vùng có mức lương tối thiểu cao nhất.",
+   "tom_tat_moi": "Thêm khu kinh tế đặc biệt, khu thương mại tự do, khu nông nghiệp ứng dụng công nghệ cao vào danh sách áp dụng vùng có mức cao nhất.",
+   "dau_hieu_cu": [
+    "khu công nghệ số tập trung nằm trên các địa bàn"
+   ],
+   "dau_hieu_moi": [
+    "khu kinh tế đặc biệt, khu thương mại tự do, khu nông nghiệp ứng dụng công nghệ cao"
+   ],
+   "trich_cu": "c) Người sử dụng lao động hoạt động trong khu công nghiệp, khu chế xuất, khu công nghệ cao, khu công nghệ số tập trung nằm trên các địa bàn có mức lương tối thiểu khác nhau thì áp dụng theo địa bàn có mức lương tối thiểu cao nhất.",
+   "trich_moi": "c) Người sử dụng lao động hoạt động trong khu công nghiệp, khu chế xuất, khu công nghệ cao, khu công nghệ số tập trung, khu kinh tế đặc biệt, khu thương mại tự do, khu nông nghiệp ứng dụng công nghệ cao nằm trên các địa bàn có mức lương tối thiểu khác nhau thì áp dụng theo địa bàn có mức lương tối thiểu cao nhất.",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--183939 ; https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--2c7794b0-f54c-11f1-b65c-ab10af4be466",
+   "do_tin_cay": "cao",
+   "ghi_chu": "",
+   "nguoi_duyet": "Người dùng — duyệt trong phiên 2026-12-15 ('ok duyệt 3 dòng, gộp vào danh mục')"
+  },
+  {
+   "ma": "BHXH-142",
+   "chu_de": "Tạm dừng đóng quỹ hưu trí và tử tuất: thêm trường hợp doanh nghiệp được áp dụng thủ tục phục hồi",
+   "loai": "sua_khoan",
+   "cu": {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 37,
+    "khoan": "1",
+    "diem": "a",
+    "hieu_luc_tu": "2025-07-01",
+    "hieu_luc_den": "2026-02-28"
+   },
+   "moi": {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 37,
+    "khoan": "1",
+    "diem": "a",
+    "hieu_luc_tu": "2026-03-01",
+    "sua_boi": "142/2025/QH15, Điều 86 khoản 2"
+   },
+   "tom_tat_cu": "Chỉ được tạm dừng đóng vào quỹ hưu trí và tử tuất (tối đa 12 tháng) khi người sử dụng lao động gặp khó khăn phải tạm dừng sản xuất, kinh doanh.",
+   "tom_tat_moi": "Thêm trường hợp người sử dụng lao động được áp dụng thủ tục phục hồi theo pháp luật về phục hồi, phá sản; thời hạn tối đa vẫn 12 tháng.",
+   "dau_hieu_cu": [
+    "không có khả năng đóng bảo hiểm xã hội thì được tạm dừng đóng"
+   ],
+   "dau_hieu_moi": [
+    "được áp dụng thủ tục phục hồi theo quy định của pháp luật về phục hồi, phá sản"
+   ],
+   "trich_cu": "a) Trong trường hợp người sử dụng lao động gặp khó khăn phải tạm dừng sản xuất, kinh doanh dẫn đến việc người lao động và người sử dụng lao động không có khả năng đóng bảo hiểm xã hội thì được tạm dừng đóng vào quỹ hưu trí và tử tuất trong thời gian tối đa 12 tháng;",
+   "trich_moi": "a) Trong trường hợp người sử dụng lao động gặp khó khăn phải tạm dừng sản xuất, kinh doanh dẫn đến việc người lao động và người sử dụng lao động không có khả năng đóng bảo hiểm xã hội hoặc người sử dụng lao động được áp dụng thủ tục phục hồi theo quy định của pháp luật về phục hồi, phá sản thì được tạm dừng đóng vào quỹ hưu trí và tử tuất trong thời gian tối đa 12 tháng;",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/luat-bao-hiem-xa-hoi-so-41-2024-qh15--175027 ; https://vbpl.vn/van-ban/chi-tiet/luat-phuc-hoi-pha-san-so-142-2025-qh15--187584",
+   "do_tin_cay": "cao",
+   "ghi_chu": "Luật Phục hồi, phá sản 142/2025/QH15 có hiệu lực 01/03/2026 (vbpl). Khớp chú thích [4] của VBHN 19/VBHN-VPQH/2026.",
+   "nguoi_duyet": "Người dùng — duyệt trong phiên 2026-12-15 ('ok duyệt 3 dòng, gộp vào danh mục')"
   }
  ],
  "_lich_su": [
