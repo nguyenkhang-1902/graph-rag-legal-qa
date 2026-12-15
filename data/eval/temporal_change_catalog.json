@@ -244,12 +244,23 @@
    "so_hieu": "293/2025/NĐ-CP",
    "ten": "NĐ lương tối thiểu",
    "hieu_luc_tu": "2026-01-01",
+   "hieu_luc_den": "2026-12-31",
+   "bi_thay_boi": "399/2026/NĐ-CP",
+   "trang_thai_vbpl": "Còn hiệu lực",
+   "ghi_chu": "Hết hiệu lực từ 01/01/2027 theo Điều 5 khoản 2 NĐ 399/2026 (nguyên văn vbpl, tra 2026-12-15).",
+   "nguon_kiem_chung": "vbpl — kết quả tra cứu 2026-12-14 ; https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--2c7794b0-f54c-11f1-b65c-ab10af4be466",
+   "nguoi_duyet": "Người dùng — duyệt trong phiên 2026-12-15 (thêm NĐ 399/2026 thay NĐ 293/2025)"
+  },
+  {
+   "so_hieu": "399/2026/NĐ-CP",
+   "ten": "NĐ lương tối thiểu (thay NĐ 293/2025)",
+   "hieu_luc_tu": "2027-01-01",
    "hieu_luc_den": null,
    "bi_thay_boi": null,
-   "trang_thai_vbpl": "Còn hiệu lực",
-   "ghi_chu": "",
-   "nguon_kiem_chung": "vbpl — kết quả tra cứu 2026-12-14",
-   "nguoi_duyet": "Người dùng — duyệt qua bản chốt 'Danh mục thay đổi pháp lý đã chốt (Final)' ngày 2026-12-14"
+   "trang_thai_vbpl": "Chưa có hiệu lực",
+   "ghi_chu": "Ban hành 02/11/2026; văn bản sắp có hiệu lực (nhóm G).",
+   "nguon_kiem_chung": "https://vbpl.vn/van-ban/chi-tiet/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong--2c7794b0-f54c-11f1-b65c-ab10af4be466",
+   "nguoi_duyet": "Người dùng — duyệt trong phiên 2026-12-15 (thêm NĐ 399/2026 thay NĐ 293/2025)"
   },
   {
    "so_hieu": "374/2025/NĐ-CP",
