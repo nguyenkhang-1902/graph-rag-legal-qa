@@ -26,8 +26,15 @@ def test_real_wording_difference_is_not_masked():
 
 
 def test_site_trailer_on_last_article_is_ignored():
-    ours = "Điều 141. X\n15. Chính phủ quy định./.\nLuật này được Quốc hội thông qua ngày 29 tháng 6 năm 2024.\nCHỦ TỊCH QUỐC HỘI"
+    trailer = "Luật này được Quốc hội thông qua ngày 29 tháng 6 năm 2024.\nCHỦ TỊCH QUỐC HỘI\nTrần Thanh Mẫn\nCƠ SỞ DỮ LIỆU QUỐC GIA VỀ PHÁP LUẬT"
+    ours = "Điều 141. X\n15. Chính phủ quy định./.\n" + trailer
     assert compare({"141": ours}, {"141": "Điều 141. X\n15. Chính phủ quy định."})["lech"] == []
+
+
+def test_marker_mid_article_does_not_hide_later_differences():
+    ours = "Điều 5. X\n1. Luật này được Quốc hội thông qua.\n2. Nội dung A"
+    vbhn = ours.replace("A", "B")
+    assert compare({"5": ours}, {"5": vbhn})["lech"] == ["5"]
 
 
 def test_unexplained_mismatches_are_reported_separately():

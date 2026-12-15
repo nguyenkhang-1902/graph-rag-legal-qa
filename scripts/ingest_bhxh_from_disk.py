@@ -4,6 +4,7 @@ from pathlib import Path
 
 from app.graph_store.neo4j_client import Neo4jClient
 from scripts.fetch_bhxh_corpus import BHXH_CORPUS_URLS, _slug_from_url, ingest_vbpl_doc
+from app.temporal.raw_overrides import read_raw_text
 
 RAW = Path("data/raw/bhxh")
 
@@ -20,7 +21,7 @@ def main() -> None:
                 print(f"!! thieu file {txt.name} -> bo qua")
                 fail.append(slug)
                 continue
-            noi_dung = txt.read_text(encoding="utf-8")
+            noi_dung = read_raw_text(txt)
             thuoc_tinh = tt.read_text(encoding="utf-8") if tt.exists() else ""
             try:
                 doc_id = ingest_vbpl_doc(

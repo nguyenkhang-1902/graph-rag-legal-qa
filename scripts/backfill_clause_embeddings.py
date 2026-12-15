@@ -30,6 +30,7 @@ from app.extraction.vbpl_parser import parse_vbpl_content
 from app.ingest import _all_articles
 from app.retrieval import embedder
 from scripts.fetch_bhxh_corpus import so_hieu_from_slug
+from app.temporal.raw_overrides import read_raw_text
 
 logger = logging.getLogger(__name__)
 
@@ -44,7 +45,7 @@ def collect_clauses() -> dict[str, tuple[str, dict]]:
     paths = sorted(p for p in _BHXH_RAW_DIR.glob("*.txt") if not p.name.endswith(".tt.txt"))
     by_id: dict[str, tuple[str, dict]] = {}
     for path in paths:
-        text = path.read_text(encoding="utf-8")
+        text = read_raw_text(path)
         tt_path = path.with_name(path.name[: -len(".txt")] + ".tt.txt")
         thuoc_tinh = tt_path.read_text(encoding="utf-8") if tt_path.exists() else ""
         hint = so_hieu_from_slug(path.name[: -len(".txt")])

@@ -26,19 +26,28 @@ MIN_RATIO = 0.95
 _QUOTES = str.maketrans("", "", '"“”„‟')
 _FOOTNOTE_MARK = re.compile(r"\[\d+\]")
 _SECTION_DOT = re.compile(r"\b(Mục|Chương) (\d+|[IVXL]+)\.")
-_TRAILER = ("Luật này được Quốc hội", "VĂN PHÒNG QUỐC HỘI", "CƠ SỞ DỮ LIỆU QUỐC GIA")
+_PASSED_MARKER = "Luật này được Quốc hội"
+_SITE_FOOTER = "CƠ SỞ DỮ LIỆU QUỐC GIA"
+_MAX_SIGNATURE_LINES = 6
 _END_MARK = re.compile(r"\./\.$")
 _VBHN_CERTIFICATION = re.compile(r"(?m)^\s*VĂN PHÒNG QUỐC HỘI\s*$")
 
 
+def _strip_site_trailer(lines: list[str]) -> list[str]:
+    """Chi cat khoi duoi (cau 'Luat nay duoc Quoc hoi...' + chu ky + footer trang) khi footer nam sat ngay sau;
+    marker giua Dieu khong co footer di kem thi giu nguyen de van bi so sanh."""
+    stripped = [l.strip() for l in lines]
+    for i, line in enumerate(stripped):
+        if line.startswith(_PASSED_MARKER):
+            footer = next((j for j in range(i + 1, len(stripped)) if stripped[j].startswith(_SITE_FOOTER)), None)
+            if footer is not None and footer - i <= _MAX_SIGNATURE_LINES:
+                return lines[:i]
+    return lines
+
+
 def _normalise(text: str) -> str:
-    kept = []
-    for line in unicodedata.normalize("NFC", text).splitlines():
-        stripped = line.strip()
-        if stripped.startswith(_TRAILER):
-            break
-        if not stripped.startswith(_VBPL_NOISE):
-            kept.append(line)
+    lines = _strip_site_trailer(unicodedata.normalize("NFC", text).splitlines())
+    kept = [l for l in lines if not l.strip().startswith(_VBPL_NOISE)]
     flat = _FOOTNOTE_MARK.sub("", "\n".join(kept).translate(_QUOTES))
     return _END_MARK.sub(".", re.sub(r"\s+", " ", _SECTION_DOT.sub(r"\1 \2", flat)).strip())
 
