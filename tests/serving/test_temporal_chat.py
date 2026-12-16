@@ -22,6 +22,7 @@ def _version(text, tu, den):
 def client(monkeypatch):
     monkeypatch.setattr(api.config, "RAG_API_TOKEN", "tok")
     monkeypatch.setattr(api.config, "RERANK_ENABLED", False)
+    monkeypatch.setattr(api.config, "TEMPORAL_ENABLED", True)
     return TestClient(api.app, headers={"Authorization": "Bearer tok"})
 
 
@@ -241,3 +242,50 @@ def test_no_upcoming_warning_without_future_version(client, wired, monkeypatch):
     _versions(monkeypatch, _full("a", 20200101, OPEN_END))
     body = client.post("/chat", json={"question": "q"}).json()
     assert body["canh_bao_sap_hieu_luc"] == [] and "Câu hỏi nêu thời điểm 15/05/2027:" not in body["answer"]
+
+
+def test_temporal_off_serves_like_before_spec_004(client, wired, monkeypatch):  # I1: kho v1 khong co tu/den
+    monkeypatch.setattr(api.config, "TEMPORAL_ENABLED", False)
+    resolve = MagicMock()
+    monkeypatch.setattr(api, "resolve_applicable_date", resolve)
+    monkeypatch.setattr(api.embedder, "get_texts", MagicMock(return_value={"art_1": "Điều 1. nội dung"}))
+    body = client.post("/chat", json={"question": "năm 2010 tôi nghỉ việc"}).json()
+    resolve.assert_not_called()
+    assert wired["fep"].call_args.kwargs["as_of"] is None
+    api.embedder.get_versions.assert_not_called()
+    assert not body["answer"].startswith("📅") and "ngay_ap_dung" not in body
+    assert "Điều 1. nội dung" in wired["llm"].call_args.args[0]
+
+
+def _doc_rows(monkeypatch, rows):
+    class _Client:
+        def run(self, query, **kw):
+            return rows if query == api._DOC_TEMPORAL_QUERY else []
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return None
+
+    monkeypatch.setattr(api, "Neo4jClient", lambda *a, **kw: _Client())
+
+
+def test_document_expired_today_but_in_force_at_question_date_gets_no_warning(client, wired, monkeypatch):  # I5
+    monkeypatch.setattr(api.config, "TEMPORAL_TODAY", "2026-12-14")
+    _doc_rows(monkeypatch, [{"doc_id": "art", "so_hieu": "58/2014/QH13", "hieu_luc": "2016-01-01",
+                             "het_hieu_luc": "2025-07-01", "trang_thai": "active"}])
+    _versions(monkeypatch, _full("Điều 1. bản 58/2014", 20160101, 20250701))
+    monkeypatch.setattr(api, "resolve_applicable_date", lambda q, c, t: ApplicableDate(20230601, "cau_hoi"))
+    body = client.post("/chat", json={"question": "tháng 6/2023 tôi nghỉ việc"}).json()
+    assert body["temporal_warnings"] == [] and "hết hiệu lực" not in body["answer"]
+    assert body["evidence_label"] == api.CO_CAN_CU
+
+
+def test_document_expired_at_question_date_still_warned(monkeypatch):  # I5
+    _doc_rows(monkeypatch, [{"doc_id": "d", "so_hieu": "58/2014/QH13", "hieu_luc": "2016-01-01",
+                             "het_hieu_luc": "2025-07-01", "trang_thai": "active"}])
+    client = api.Neo4jClient()
+    assert [w["kind"] for w in api._temporal_warnings(client, {"d"}, "2026-12-14")] == ["expired"]
+    assert [w["kind"] for w in api._temporal_warnings(client, {"d"}, "2026-12-14", "2025-07-01")] == ["expired"]
+    assert api._temporal_warnings(client, {"d"}, "2026-12-14", "2025-06-30") == []

@@ -511,14 +511,16 @@ def _today() -> str:
 
 
 def _temporal_warnings(
-    client: Neo4jClient, doc_ids: set[str], today: str
+    client: Neo4jClient, doc_ids: set[str], today: str, as_of: str | None = None
 ) -> list[dict]:
     """Soat metadata hieu luc cua `doc_ids` (van ban trong ngu canh) so voi
     `today` (ISO). Tra ve danh sach canh bao: van ban CHUA hieu luc (ngay
     hieu luc tuong lai), DA het hieu luc (qua ngay het), hoac bi thay the.
 
     So sanh chuoi ISO YYYY-MM-DD = so sanh thoi gian dung (khong can parse).
-    `kind` in {not_yet, expired, superseded}."""
+    `kind` in {not_yet, expired, superseded}. `as_of` (ISO, ngay ap dung cua cau hoi): het hieu luc
+    so voi `as_of` - van ban dung o thoi diem do khong bi coi la het han; CHUA hieu luc van so voi hom nay."""
+    ref = as_of or today
     if not doc_ids:
         return []
     warnings: list[dict] = []
@@ -531,10 +533,10 @@ def _temporal_warnings(
         if hl and hl > today:
             warnings.append({"doc_id": doc_id, "so_hieu": so, "kind": "not_yet",
                              "message": f"{so}: có hiệu lực từ {hl} — CHƯA áp dụng tại {today}."})
-        elif het and het <= today:
+        elif het and het <= ref:
             warnings.append({"doc_id": doc_id, "so_hieu": so, "kind": "expired",
                              "message": f"{so}: đã quá ngày hết hiệu lực {het} — cần kiểm tra văn bản thay thế."})
-        elif tt and tt != "active":
+        elif tt and tt != "active" and ref == today:
             warnings.append({"doc_id": doc_id, "so_hieu": so, "kind": "superseded",
                              "message": f"{so}: trạng thái '{tt}' — có thể đã bị thay thế."})
     return sorted(warnings, key=lambda w: w["so_hieu"])
@@ -771,9 +773,10 @@ def _answer_part(
         if as_of is not None:
             ranked_pool, versions = filter_valid_versions(ranked_pool, as_of)
             ranked_pool = ranked_pool[:_pool_limit]
-        texts = embedder.get_texts(ranked_pool)
         if as_of is not None:
-            texts = {**texts, **{i: v["text"] for i, v in versions.items()}}
+            texts = {i: v["text"] for i, v in versions.items()}
+        else:
+            texts = embedder.get_texts(ranked_pool)
         if config.RERANK_ENABLED:
             # Nhieu y: xep hang rieng theo cau goc + tung y roi XEN KE -> moi y
             # chac chan co dieu tot nhat cua no trong ngu canh (FR-003).
@@ -789,14 +792,17 @@ def _answer_part(
             if as_of is not None:
                 sources, source_versions = filter_valid_versions(sources, as_of)
                 versions = {**versions, **source_versions}
+                texts = {**texts, **{i: v["text"] for i, v in source_versions.items()}}
+            else:
+                texts = {**texts, **embedder.get_texts([i for i in sources if i not in texts])}
             ranked_ids = (sources + [i for i in ranked_ids if i not in sources])[:max_articles]
-            texts = {**texts, **embedder.get_texts([i for i in sources if i not in texts])}
-            texts = {**texts, **{i: v["text"] for i, v in versions.items() if i in sources}}
         contexts = _classify_articles(client, set(ranked_ids), texts)
         # Temporal Resolver (GD2): soat hieu luc cac van ban trong ngu canh -
         # PHAI goi trong block `with` vi client dong sau day.
         context_doc_ids = {aid.split("_dieu-")[0] for aid in ranked_ids}
-        temporal_warnings = _temporal_warnings(client, context_doc_ids, _today())
+        temporal_warnings = _temporal_warnings(
+            client, context_doc_ids, _today(), to_iso(as_of) if as_of is not None else None
+        )
 
     calc_text = calc.text if calc else None
     prompt_question = question
@@ -1006,20 +1012,23 @@ def chat(request: ChatRequest) -> dict:
     thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
     gi de traverse/tra loi tu)."""
     asked, explain_simply = _condense_question(request.question, request.history)
-    applicable = _applicable_date(asked)
-    try:
-        coverage_start = to_int(config.TEMPORAL_COVERAGE_START)
-    except Exception:
-        logger.exception("invalid TEMPORAL_COVERAGE_START; skipping coverage check")
-        coverage_start = 0
-    if applicable.value < coverage_start:
-        out = _not_found_response(asked)
-        out["answer"] = _OUT_OF_COVERAGE.format(ngay=fmt_vn(coverage_start))
-        out.update(_date_fields(applicable, []))
-        return out
+    # Tat phien ban (kho v1): khong ngay ap dung, khong loc tu/den, khong ghi chu phien ban.
+    applicable = _applicable_date(asked) if config.TEMPORAL_ENABLED else None
+    if applicable is not None:
+        try:
+            coverage_start = to_int(config.TEMPORAL_COVERAGE_START)
+        except Exception:
+            logger.exception("invalid TEMPORAL_COVERAGE_START; skipping coverage check")
+            coverage_start = 0
+        if applicable.value < coverage_start:
+            out = _not_found_response(asked)
+            out["answer"] = _OUT_OF_COVERAGE.format(ngay=fmt_vn(coverage_start))
+            out.update(_date_fields(applicable, []))
+            return out
     analysis = _analyze_question(asked)
     part = _answer_part(
-        asked, explain_simply, analysis.parts if analysis else (), as_of=applicable.value
+        asked, explain_simply, analysis.parts if analysis else (),
+        as_of=applicable.value if applicable else None,
     )
     if part is None:
         return _not_found_response(asked)

@@ -119,6 +119,8 @@ docker-compose.yml               ✎ service neo4j-v2 (profile v2, cổng 7688)
 | 3 | Danh mục có trường mới: `dieu_phu` (đáp án nhiều Điều, vd BHYT-08), `quy_tac_rieng`, `phien_ban_ke_tiep` (BHXH-03 → Điều 141 k11 sửa bởi 53/2026), `sap_hieu_luc`, `dong_bi_loai` | T012 (loader), T018, T019, T011 (SC-010) |
 | 4 | Nguồn phiên bản Luật BHXH 2024 = **bản gốc** (`…--175027`) + luật sửa đổi (113/2025 Điều 29, 73/2025 Điều 40, 84/2025, 142/2025, 53/2026); văn bản hợp nhất 19/VBHN-VPQH/2026 chỉ dùng để **kiểm** (SC-008) | T010, T004, T011 |
 | 5 | Luật BHYT trước 2025: vbpl **không có** văn bản hợp nhất → ghép từ 25/2008 + **46/2014** (có lộ trình 2015/2016/2021) | T004, T005, T010 |
+| 6 | Kho v2 **không có vector cấp Khoản** (`#khoan-`): mỗi phiên bản Điều đúng 1 vector (FR-003). Lý do: vector Khoản cũ không mang `tu`/`den` nên bộ lọc ngày của Chroma (`tu ≤ ngày < den`) loại hết; dựng vector Khoản theo phiên bản là việc riêng, chưa có số đo trên kho v2 chứng minh đáng làm. **Vector Khoản thêm sau này PHẢI mang `tu`/`den`** (id `…#khoan-n@tu`), nếu không sẽ bị lọc bỏ âm thầm. Không chạy `backfill_clause_embeddings` trên kho v2. Đo ảnh hưởng ở T020 (SC-005) | T008, T020 |
+| 7 | Cờ `TEMPORAL_ENABLED` (mặc định `false`, `true` trong `.env.v2`): tắt = phục vụ như trước spec 004 trên kho v1 → quay lại chỉ cần đổi `.env`; `build_corpus` từ chối chạy khi cờ tắt | T016, T021 |
 
 ### ✅ Đã làm ngoài plan (không làm lại)
 - Danh mục thay đổi **đã lập và duyệt** (T012 phần dữ liệu) — còn phần code `check_change_catalog.py`.

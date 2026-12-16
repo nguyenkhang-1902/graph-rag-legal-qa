@@ -47,6 +47,7 @@ from chromadb.api.models.Collection import Collection
 from sentence_transformers import SentenceTransformer
 
 from app import config
+from app.temporal.dates import today_int
 
 logger = logging.getLogger(__name__)
 
@@ -166,7 +167,7 @@ def get_versions(article_ids: list[str]) -> dict[str, list[dict]]:
         grouped.setdefault(meta["article_id"], []).append(
             {"version_id": vid, "text": text, **{
                 k: meta.get(k) for k in
-                ("tu", "den", "nguon", "so_hieu", "sua_doi_boi", "thay_cho", "doc_id", "dong_boi")
+                ("tu", "den", "nguon", "so_hieu", "sua_doi_boi", "thay_cho", "thay_boi", "doc_id", "dong_boi")
             }}
         )
     for versions in grouped.values():
@@ -190,9 +191,13 @@ def get_texts(article_ids: list[str], as_of: int | None = None) -> dict[str, str
     `get_chroma_collection()` da cache, khong tao Chroma client moi (giu
     toan bo truy cap Chroma sau module nay, constitution Dieu 5).
 
-    `article_ids` rong -> tra ve dict rong, khong goi Chroma."""
+    `article_ids` rong -> tra ve dict rong, khong goi Chroma.
+
+    Kho v2 (TEMPORAL_ENABLED) id vector la `article_id@ngay` -> khong co `as_of` thi lay phien ban hom nay."""
     if not article_ids:
         return {}
+    if as_of is None and config.TEMPORAL_ENABLED:
+        as_of = today_int(config.TEMPORAL_TODAY)
 
     if as_of is not None:
         picked = {

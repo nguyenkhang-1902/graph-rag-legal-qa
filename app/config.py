@@ -68,6 +68,11 @@ OLLAMA_TIMEOUT_SECONDS: float = float(os.getenv("OLLAMA_TIMEOUT_SECONDS", "120")
 # goi ham chat() truc tiep (khong qua HTTP) nen khong bi chan.
 RAG_API_TOKEN: str = os.getenv("RAG_API_TOKEN", "")
 
+# --- Phien ban theo thoi gian (spec 004) ---
+# true = kho v2 (moi Dieu nhieu phien ban tu/den): loc Chroma theo ngay ap dung + ghi chu chuyen tiep.
+# false = hanh vi truoc spec 004 (kho v1 khong co tu/den) -> quay lai v1 chi can doi .env.
+TEMPORAL_ENABLED: bool = os.getenv("TEMPORAL_ENABLED", "false").lower() == "true"
+
 # --- Temporal Resolver (GĐ2) ---
 # Ngay "hom nay" de so voi ngay_hieu_luc/ngay_het_hieu_luc cua van ban khi
 # canh bao phap ly. Rong = dung ngay thuc (date.today()). Dat ISO YYYY-MM-DD

@@ -4,20 +4,21 @@ Bien quy trinh 5 script roi (chay tay, phu thuoc thu tu, don tay) thanh MOT
 lenh tin cay. Moi lan chay cho ra CUNG mot trang thai sach.
 
 Cac buoc (tu dong, dung thu tu):
-  1. WIPE   - xoa sach graph (Document/Chapter/Article/Clause/Term + moi canh)
-              + Chroma collection. (Corpus la lao dong-BHXH, khong con Zalo.)
-  2. CRAWL  - neu --refresh HOAC data/raw/bhxh trong: fetch_bhxh_corpus persist
+  0. GUARD  - chi chay khi TEMPORAL_ENABLED=true (kho v2, `.env.v2`) - khong bao gio xoa kho v1.
+  1. CRAWL  - neu --refresh HOAC data/raw/bhxh trong: fetch_bhxh_corpus persist
               .txt + sidecar tu vbpl.vn. Nguoc lai dung .txt da co (offline, nhanh).
-  3. INGEST - doc .txt + sidecar -> ingest_vbpl_doc -> Neo4j (doc_id/hieu luc dung).
-  4. VERSIONS - build_all_versions -> kiem toan ven -> Version + embed Chroma.
+  2. VERSIONS (thuan) - build_all_versions tu .txt -> kiem toan ven. Loi -> dung, kho cu NGUYEN VEN.
+  3. WIPE   - xoa sach graph (Document/Chapter/Article/Clause/Term + moi canh)
+              + Chroma collection. (Corpus la lao dong-BHXH, khong con Zalo.)
+  4. INGEST - doc .txt + sidecar -> ingest_vbpl_doc -> Neo4j; ghi Version + embed Chroma.
   5. REFS   - extract_bhxh_references (alias cross-doc) -> canh REFERENCES.
   6. TERMS  - extract_bhxh_terms (rule-based) -> Term + DEFINES + USES_TERM
               (WIPE xoa chung, buoc nay tao lai; traversal dung REFERENCES|DEFINES).
-  7. RECONCILE - Chroma count PHAI == so Article that (is_external=false). Lech -> loi.
+  7. RECONCILE - Chroma count PHAI == so phien ban. Lech -> loi.
 
-CACH DUNG:
-    python -m scripts.build_corpus            # rebuild tu .txt da co
-    python -m scripts.build_corpus --refresh  # crawl lai tu vbpl.vn (~10 phut)
+CACH DUNG (kho v2):
+    set -a; source .env.v2; set +a; python -m scripts.build_corpus            # rebuild tu .txt da co
+    set -a; source .env.v2; set +a; python -m scripts.build_corpus --refresh  # crawl lai tu vbpl.vn (~10 phut)
 """
 from __future__ import annotations
 
@@ -87,22 +88,36 @@ def _ingest_from_disk(client: Neo4jClient) -> tuple[int, list[str]]:
     return ok, missing
 
 
-def _build_versions_step(client: Neo4jClient):
+_NOT_V2 = ("build_corpus XOA SACH kho dang tro toi -> chi chay voi kho v2: "
+           "set -a; source .env.v2; set +a; python -m scripts.build_corpus (can TEMPORAL_ENABLED=true).")
+
+
+def _require_temporal_store() -> None:
+    if not config.TEMPORAL_ENABLED:
+        raise SystemExit(_NOT_V2)
+
+
+def _compute_versions():
+    """Dung + kiem toan ven phien ban tu .txt (thuan, khong dung kho). Loi -> SystemExit truoc khi WIPE."""
     result = build_all_versions(RAW_DIR, load_manifest())
     BUILD_REPORT.write_text(json.dumps({
         "versions": len(result.versions), "errors": result.errors, "unparsed": result.unparsed,
         "suspect_amending": result.suspect_amending, "skipped_targets": result.skipped_targets},
         ensure_ascii=False, indent=2), encoding="utf-8")
     if result.errors:
-        raise SystemExit(f"TOAN VEN LOI ({len(result.errors)}) - xem {BUILD_REPORT}")
+        raise SystemExit(f"TOAN VEN LOI ({len(result.errors)}) - xem {BUILD_REPORT}; kho cu KHONG bi dong toi.")
+    return result
+
+
+def _write_versions(client: Neo4jClient, result) -> None:
     upsert_versions(client, result.versions)
     upsert_version_amends(client, result.versions)
     mark_amending_articles(client, result.amending_article_ids)
     embed_versions(result.versions, result.doc_meta)
-    return result
 
 
 def main() -> None:
+    _require_temporal_store()
     parser = argparse.ArgumentParser(description="Xay lai corpus (idempotent).")
     parser.add_argument(
         "--refresh", action="store_true",
@@ -115,26 +130,28 @@ def main() -> None:
         p for p in RAW_DIR.glob("*.txt") if not p.name.endswith(".tt.txt")
     )
 
+    if args.refresh or not have_txt:
+        print(f"[build] 1/7 CRAWL {len(BHXH_CORPUS_URLS)} van ban -> {RAW_DIR}...")
+        fetch_bhxh_corpus([e["url"] for e in BHXH_CORPUS_URLS], RAW_DIR)
+    else:
+        print("[build] 1/7 CRAWL bo qua (dung .txt da co; --refresh de crawl lai).")
+
+    print("[build] 2/7 VERSIONS dung phien ban + kiem toan ven (chua dong toi kho)...")
+    result = _compute_versions()
+    n_vec = len(result.versions)
+
     with Neo4jClient() as client:
         client.ensure_constraints_and_indexes()
 
-        print("[build] 1/7 WIPE graph + Chroma...")
+        print("[build] 3/7 WIPE graph + Chroma...")
         _wipe(client)
 
-        if args.refresh or not have_txt:
-            print(f"[build] 2/7 CRAWL {len(BHXH_CORPUS_URLS)} van ban -> {RAW_DIR}...")
-            fetch_bhxh_corpus([e["url"] for e in BHXH_CORPUS_URLS], RAW_DIR)
-        else:
-            print("[build] 2/7 CRAWL bo qua (dung .txt da co; --refresh de crawl lai).")
-
-        print("[build] 3/7 INGEST tu dia -> Neo4j...")
+        print("[build] 4/7 INGEST tu dia -> Neo4j + ghi phien ban/embed Chroma...")
         ok, missing = _ingest_from_disk(client)
         print(f"        {ok} van ban ingested; {len(missing)} thieu file: {missing}")
+        _write_versions(client, result)
 
         paths = _noidung_files(RAW_DIR)
-        print("[build] 4/7 VERSIONS dung phien ban + embed -> Neo4j/Chroma...")
-        result = _build_versions_step(client)
-        n_vec = len(result.versions)
 
         print("[build] 5/7 REFERENCES (alias cross-doc)...")
         n_ref = extract_bhxh_references(paths, client)

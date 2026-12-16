@@ -114,6 +114,8 @@ def test_thay_the_boi_closes_span_and_sets_thay_cho(raw_dir, tmp_path):
     r = build_all_versions(raw_dir, manifest(tmp_path, rs))
     assert r.spans[BASE_ID].den == 20250101
     assert r.doc_meta[AMEND_ID]["thay_cho"] == BASE_ID
+    assert r.doc_meta[BASE_ID]["thay_boi"] == r.doc_meta[AMEND_ID]["so_hieu"]  # I4
+    assert r.doc_meta[AMEND_ID]["thay_boi"] == ""
 
 
 def test_build_corpus_version_step_raises_on_errors(monkeypatch, tmp_path):
@@ -124,7 +126,7 @@ def test_build_corpus_version_step_raises_on_errors(monkeypatch, tmp_path):
     monkeypatch.setattr(bc, "load_manifest", lambda: [])
     monkeypatch.setattr(bc, "BUILD_REPORT", tmp_path / "report.json")
     with pytest.raises(SystemExit):
-        bc._build_versions_step(object())
+        bc._compute_versions()
     assert json.loads((tmp_path / "report.json").read_text(encoding="utf-8"))["errors"] == bad.errors
 
 

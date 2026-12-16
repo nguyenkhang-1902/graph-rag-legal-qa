@@ -254,7 +254,7 @@ def _versioned_collection(monkeypatch):
             {"article_id": "a_dieu-1", "doc_id": "a", "so_hieu": "01/2025", "tu": 20250701,
              "den": 99991231, "nguon": "x", "sua_doi_boi": "01/2025", "thay_cho": ""},
             {"article_id": "a_dieu-1", "doc_id": "a", "so_hieu": "01/2020", "tu": 20200101,
-             "den": 20250701, "nguon": "x", "sua_doi_boi": "", "thay_cho": ""},
+             "den": 20250701, "nguon": "x", "sua_doi_boi": "", "thay_cho": "", "thay_boi": "02/2025"},
         ],
     }
     monkeypatch.setattr(embedder, "get_chroma_collection", lambda: col)
@@ -272,6 +272,7 @@ def test_get_versions_groups_and_sorts_by_tu(monkeypatch):
     assert versions[0]["text"] == "ban cu"
     assert versions[0]["version_id"] == "a_dieu-1@20200101"
     assert versions[1]["sua_doi_boi"] == "01/2025"
+    assert (versions[0]["thay_boi"], versions[1]["thay_boi"]) == ("02/2025", None)
 
 
 def test_get_versions_empty_input_skips_chroma(monkeypatch):
@@ -305,6 +306,25 @@ def test_get_texts_as_of_none_keeps_old_path(monkeypatch):
     col.get.return_value = {"ids": ["art_1"], "documents": ["x"]}
     monkeypatch.setattr(embedder, "get_chroma_collection", lambda: col)
     assert embedder.get_texts(["art_1"], as_of=None) == {"art_1": "x"}
+    col.get.assert_called_once_with(ids=["art_1"])
+
+
+def test_get_texts_without_as_of_uses_today_when_temporal_on(monkeypatch):
+    # I6: eval_bhxh_retrieval/qa/ablation, export_replay_trace goi get_texts(pool) khong as_of; kho v2 id co @ngay
+    _versioned_collection(monkeypatch)
+    monkeypatch.setattr(embedder.config, "TEMPORAL_ENABLED", True)
+    monkeypatch.setattr(embedder.config, "TEMPORAL_TODAY", "2026-01-01")
+    assert embedder.get_texts(["a_dieu-1"]) == {"a_dieu-1": "ban moi"}
+    monkeypatch.setattr(embedder.config, "TEMPORAL_TODAY", "2024-01-01")
+    assert embedder.get_texts(["a_dieu-1"]) == {"a_dieu-1": "ban cu"}
+
+
+def test_get_texts_without_as_of_temporal_off_queries_bare_ids(monkeypatch):
+    col = MagicMock()
+    col.get.return_value = {"ids": ["art_1"], "documents": ["x"]}
+    monkeypatch.setattr(embedder, "get_chroma_collection", lambda: col)
+    monkeypatch.setattr(embedder.config, "TEMPORAL_ENABLED", False)
+    assert embedder.get_texts(["art_1"]) == {"art_1": "x"}
     col.get.assert_called_once_with(ids=["art_1"])
 
 

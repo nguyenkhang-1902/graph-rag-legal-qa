@@ -111,14 +111,18 @@ Tóm tắt 19 thí nghiệm. Đầy đủ trong [báo cáo lịch sử phát tri
 ```bash
 pip install -r requirements/base.txt
 playwright install chromium            # chỉ cần khi crawl lại vbpl.vn
-cp .env.example .env                    # điền mật khẩu Neo4j, RAG_API_TOKEN
-docker compose up -d neo4j
+cp .env.example .env                    # BẮT BUỘC đặt NEO4J_PASSWORD (compose từ chối chạy nếu trống), RAG_API_TOKEN
+cp .env.v2.example .env.v2              # kho v2: Neo4j cổng 7688, ./chroma_db_v2, TEMPORAL_ENABLED=true
+docker compose --profile v2 up -d neo4j-v2
 
-python -m scripts.build_corpus          # dựng kho từ file nguyên văn đã có (idempotent, tự kiểm Chroma == Neo4j)
+set -a; source .env.v2; set +a          # mọi lệnh dưới đây chạy trên kho v2
+python -m scripts.build_corpus          # dựng kho từ file nguyên văn đã có (idempotent, tự kiểm Chroma == số phiên bản)
 python -m scripts.build_corpus --refresh  # crawl lại từ vbpl.vn trước khi dựng
 
 uvicorn app.serving.api:app --port 8000
 ```
+
+`build_corpus` **xoá sạch** kho mà biến môi trường đang trỏ tới rồi dựng lại, nên nó **từ chối chạy** nếu chưa nạp `.env.v2` (`TEMPORAL_ENABLED=true`): lỡ chạy với `.env` mặc định sẽ xoá mất kho v1 đang phục vụ. Bộ kiểm toàn vẹn phiên bản chạy **trước** bước xoá, nên dựng lỗi thì kho cũ vẫn nguyên. Quay lại kho v1 chỉ cần chạy server với `.env` (`TEMPORAL_ENABLED=false`): bỏ lọc theo ngày và ghi chú phiên bản, phục vụ như trước spec 004.
 
 Gọi API:
 
