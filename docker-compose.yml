@@ -15,7 +15,7 @@ services:
       # constitution — không bao giờ NEO4J_AUTH=none, kể cả local demo).
       # NEO4J_USER is fixed to "neo4j" (the only user Community Edition
       # supports); password comes from .env, never hardcoded here.
-      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD}
       # Giới hạn RAM Neo4j (corpus ~1k Điều rất nhỏ nên 1G heap + 512m
       # pagecache dư sức) — tránh Neo4j phình làm WSL2 bất ổn. Tên biến theo
       # quy ước Neo4j 5: dấu "." -> "_", "_" -> "__".
@@ -25,8 +25,9 @@ services:
     # Chặn cứng RAM container (defense-in-depth, phòng khi Neo4j vượt heap).
     mem_limit: 2g
     ports:
-      - "7474:7474" # Neo4j Browser (HTTP)
-      - "7687:7687" # Bolt protocol
+      # Chi mo cho may local, khong lo ra LAN/Internet.
+      - "127.0.0.1:7474:7474" # Neo4j Browser (HTTP)
+      - "127.0.0.1:7687:7687" # Bolt protocol
     volumes:
       - neo4j_data:/data
       - neo4j_logs:/logs
@@ -42,11 +43,12 @@ services:
     image: neo4j:5
     container_name: graph-rag-legal-qa-neo4j-v2
     profiles: ["v2"]
-    ports: ["7475:7474", "7688:7687"]
+    ports: ["127.0.0.1:7475:7474", "127.0.0.1:7688:7687"]
     environment:
-      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-changeme}
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD}
       NEO4J_server_memory_heap_max__size: 1G
       NEO4J_server_memory_pagecache_size: 512m
+    mem_limit: 2g
     volumes:
       - neo4j_v2_data:/data
 
