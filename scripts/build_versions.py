@@ -79,7 +79,7 @@ def build_all_versions(raw_dir: Path, manifest: list[ManifestEntry]) -> BuildRes
             continue
         res.spans[doc_id] = DocSpan(doc_id, tu, OPEN_END)
         so_hieu = build_doc_identity(doc.so, doc.nam, doc.ma_hieu).so_hieu or doc_id
-        res.doc_meta[doc_id] = {"so_hieu": so_hieu, "thay_cho": ""}
+        res.doc_meta[doc_id] = {"so_hieu": so_hieu, "thay_cho": "", "thay_boi": ""}
         docs.append((entry, doc, doc_id, tu))
 
     for entry, doc, doc_id, tu in docs:
@@ -90,6 +90,7 @@ def build_all_versions(raw_dir: Path, manifest: list[ManifestEntry]) -> BuildRes
                 continue
             den = repl.tu
             res.doc_meta[entry.thay_the_boi]["thay_cho"] = doc_id
+            res.doc_meta[doc_id]["thay_boi"] = res.doc_meta[entry.thay_the_boi]["so_hieu"]
         else:
             den = _to_int(entry.ngay_het_hieu_luc or doc.ngay_het_hieu_luc, doc_id, res.errors) or OPEN_END
         res.spans[doc_id] = DocSpan(doc_id, tu, den)

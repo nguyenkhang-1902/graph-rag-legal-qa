@@ -105,6 +105,10 @@ def upcoming_notes(cited: dict[str, list[dict]], today: int, repeal_to_gov: set[
                          f"theo quy định mới: «{_added_lines(cur['text'], nxt['text'])}».")
             continue
         closer = cur.get("dong_boi", "")
+        if not closer and cur.get("thay_boi"):
+            notes.append(f"⚠️ Lưu ý: Từ ngày {fmt_vn(cur['den'])}, {cur['so_hieu']} hết hiệu lực; "
+                         f"quy định này sẽ được thay thế bởi {cur['thay_boi']}.")
+            continue
         by = f" theo {_so_hieu_of(closer)}" if closer else ""
         tail = " và sẽ do Chính phủ quy định." if closer in repeal_to_gov else "."
         notes.append(f"⚠️ Lưu ý: Từ ngày {fmt_vn(cur['den'])}, quy định này được bãi bỏ khỏi Luật{by}{tail}")

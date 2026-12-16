@@ -86,3 +86,15 @@ def test_no_upcoming_note_when_no_future_change():
 def test_upcoming_repeal_with_legacy_version_without_dong_boi():
     note = upcoming_notes({"x_dieu-3": [OLD, CUR]}, 20261214, {"53-2026-qh16"})[0]
     assert "bãi bỏ" in note and "01/03/2027" in note and "Chính phủ" not in note
+
+
+def test_upcoming_document_replacement_says_replaced_not_repealed():  # I4: ND 293/2025 -> ND 399/2026 tu 01/01/2027
+    cur = {**OLD, "tu": 20260101, "den": 20270101, "so_hieu": "293/2025/NĐ-CP", "dong_boi": "", "thay_boi": "399/2026/NĐ-CP"}
+    note = upcoming_notes({"x_dieu-3": [cur]}, 20261214, set())[0]
+    assert "thay thế bởi 399/2026/NĐ-CP" in note and "01/01/2027" in note and "293/2025/NĐ-CP" in note
+    assert "bãi bỏ" not in note and "Luật" not in note
+
+
+def test_upcoming_real_repeal_still_bai_bo_even_if_document_replaced_later():  # I4
+    rep = {**OLD, "tu": 20260101, "den": 20270101, "dong_boi": "53-2026-qh16", "thay_boi": "399/2026/NĐ-CP"}
+    assert "bãi bỏ" in upcoming_notes({"x_dieu-3": [rep]}, 20261214, set())[0]
