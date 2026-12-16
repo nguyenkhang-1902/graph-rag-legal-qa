@@ -123,3 +123,17 @@ def test_stray_instruction_line_is_never_silently_dropped():
     text = '1. Sửa đổi, bổ sung Điều 5 như sau:\n"Điều 5. A\na) Bổ sung gì đó\nHết."\n'
     r = parse_amendment_article(text, **KW)
     assert [p.so_dieu for p in r.patches] == ["5"] and r.unparsed == ["Bổ sung gì đó"]
+
+
+def test_patches_record_their_item_position_for_later_repeal():
+    # shape of 41/2024 Dieu 139: khoan 1 holds points amending another law; 53/2026 later repeals "diem d khoan 1"
+    text = ("Điều 139. Sửa đổi, bổ sung một số luật có liên quan\n\n"
+            "1. Sửa đổi, bổ sung một số điều của Luật An toàn, vệ sinh lao động số 84/2015/QH13 như sau:\n\n"
+            "a) Sửa đổi, bổ sung khoản 7 Điều 42 như sau:\n\n\"7. Chi tổ chức.\";\n\n"
+            "đ) Sửa đổi, bổ sung khoản 5 Điều 49 như sau:\n\n\"5. Trợ cấp một lần.\";\n\n"
+            "2. Sửa đổi, bổ sung khoản 2 Điều 57 như sau:\n\n\"2. Chi bảo hiểm thất nghiệp.\".\n")
+    r = parse_amendment_article(text, source_article_id="41-2024-qh15_dieu-139", target_doc_id="",
+                                effective=20250701, target_by_item={"1": "84-2015-qh13", "2": "38-2013-qh13"})
+    assert r.unparsed == []
+    assert [(p.muc, p.target_doc_id, p.so_dieu, p.so_khoan) for p in r.patches] == [
+        ("1.a", "84-2015-qh13", "42", "7"), ("1.đ", "84-2015-qh13", "49", "5"), ("2", "38-2013-qh13", "57", "2")]

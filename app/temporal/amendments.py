@@ -38,6 +38,7 @@ class Patch:
     old_phrase: str | None
     source_article_id: str
     effective: int
+    muc: str = field(default="", compare=False)  # vi tri lenh trong Dieu sua doi: "1" hoac "1.d"
 
 
 @dataclass
@@ -213,7 +214,7 @@ def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id:
     for a, b in zip(tops, tops[1:] + [len(lines)]):
         handled.add(a)
         m_top = _TOP_RE.match(lines[a])
-        item_base = base
+        item_base = {**base, "muc": m_top.group(1) if m_top else ""}
         if effective_by_item and m_top and m_top.group(1) in effective_by_item:
             item_base = {**base, "effective": effective_by_item[m_top.group(1)]}
         if target_by_item is not None:
@@ -230,12 +231,12 @@ def parse_amendment_article(text: str, *, source_article_id: str, target_doc_id:
             khoan = (_KHOAN_CTX_RE.search(lines[a]) or [None, None])[1]
             for s, e in zip(subs, subs[1:] + [b]):
                 handled.add(s)
-                sub_base = item_base
+                sub_base = {**item_base, "muc": f"{item_base['muc']}.{lines[s][0]}"}
                 if target_by_item is not None and isinstance(by_point := target_by_item[m_top.group(1)], dict):
                     if lines[s][0] not in by_point:
                         out.skipped.append((f"{m_top.group(1)}.{lines[s][0]}", _norm(lines[s])))
                         continue
-                    sub_base = {**item_base, "target_doc_id": by_point[lines[s][0]]}
+                    sub_base = {**sub_base, "target_doc_id": by_point[lines[s][0]]}
                 _parse_one(_norm(lines[s]), "\n".join(lines[s + 1:e]), ctx, sub_base, out, khoan)
         elif target_by_item is not None and isinstance(target_by_item[m_top.group(1)], dict):
             out.unparsed.append(f"{_norm(lines[a])} [muc khai bao dich theo diem nhung khong co diem de chon]")

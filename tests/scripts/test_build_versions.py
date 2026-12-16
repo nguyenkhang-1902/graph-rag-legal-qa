@@ -165,14 +165,28 @@ def test_manifest_rejects_malformed_sua_doi(tmp_path):
         manifest(tmp_path, [{"url": url(AMEND_SLUG), "che_do": ["y_te"], "sua_doi": {"1": ["x"]}}])
 
 
-def test_patch_on_an_amending_article_is_recorded_not_applied(raw_dir, tmp_path):
-    # real case: 53/2026 "Bai bo cac diem d, d va e khoan 1 Dieu 139" hits 41/2024 Dieu 139 (amends other laws)
+def _repeal_amending(raw_dir, tmp_path, instruction):
     slug = "luat-sua-doi-so-99-2026-qh16"
     (raw_dir / f"{slug}.txt").write_text(
         "Luật sửa đổi\nNội dung\nQUỐC HỘI\nLuật số: 99/2026/QH16\n\n"
-        "Điều 1. Sửa đổi, bổ sung một số điều\n\n1. Bãi bỏ khoản 1 Điều 1.\n", encoding="utf-8")
+        f"Điều 1. Sửa đổi, bổ sung một số điều\n\n1. {instruction}\n", encoding="utf-8")
     rs = rows() + [{"url": url(slug), "che_do": ["y_te"], "ngay_hieu_luc": "2026-01-01", "sua_doi": {"1": AMEND_ID}}]
-    r = build_all_versions(raw_dir, manifest(tmp_path, rs))
+    return build_all_versions(raw_dir, manifest(tmp_path, rs))
+
+
+def test_repealing_an_amending_item_repeals_what_it_amended(raw_dir, tmp_path):
+    # real case: 53/2026 "Bai bo cac diem d, d va e khoan 1 Dieu 139" hits 41/2024 Dieu 139 (amends 84/2015);
+    # chot cach hieu C: noi dung muc do dua vao het hieu luc, khong khoi phuc ban goc
+    r = _repeal_amending(raw_dir, tmp_path, "Bãi bỏ khoản 1 Điều 1.")
+    assert r.errors == [] and r.unparsed == [] and r.skipped_targets == []
+    vs = [v for v in r.versions if v.article_id == f"{BASE_ID}_dieu-2"]
+    assert [(v.tu, v.den) for v in vs] == [(20090701, 20250101), (20250101, 20260101), (20260101, OPEN_END)]
+    assert "tham chiếu" in vs[1].text
+    assert "Mức đóng" not in vs[2].text and "hình thức bảo hiểm bắt buộc" in vs[2].text
+
+
+def test_repeal_of_amending_item_without_matching_instruction_is_recorded(raw_dir, tmp_path):
+    r = _repeal_amending(raw_dir, tmp_path, "Bãi bỏ khoản 5 Điều 1.")
     assert r.errors == [] and r.unparsed == []
     assert [(s["source_article_id"], s["target"], s["reason"]) for s in r.skipped_targets] == [
         ("99-2026-qh16_dieu-1", f"{AMEND_ID}_dieu-1", "dich la Dieu sua doi")]
@@ -209,3 +223,40 @@ def test_flagged_law_only_amending_articles_enter_versions(raw_dir, tmp_path):
     assert "tham chiếu" in [v for v in r.versions if v.article_id == f"{BASE_ID}_dieu-2"][-1].text
     rs[1].pop("chi_nap_dieu_sua_doi")
     assert len(build_all_versions(raw_dir, manifest(tmp_path, rs)).versions) == 5
+
+
+def test_repealing_one_point_of_an_amending_item_repeals_only_that_point(raw_dir, tmp_path):
+    (raw_dir / f"{AMEND_SLUG}.txt").write_text(
+        "Luật sửa đổi\nNội dung\nQUỐC HỘI\nLuật số: 51/2024/QH15\n\n"
+        "Điều 1. Sửa đổi, bổ sung một số điều\n\n1. Sửa đổi một số điều như sau:\n\n"
+        "a) Sửa đổi, bổ sung khoản 1 Điều 2 như sau:\n\n\"1. Bảo hiểm y tế mới.\";\n\n"
+        "b) Sửa đổi, bổ sung khoản 2 Điều 2 như sau:\n\n\"2. Mức đóng theo mức tham chiếu.\".\n", encoding="utf-8")
+    r = _repeal_amending(raw_dir, tmp_path, "Bãi bỏ điểm b khoản 1 Điều 1.")
+    assert r.errors == [] and r.skipped_targets == []
+    vs = [v for v in r.versions if v.article_id == f"{BASE_ID}_dieu-2"]
+    assert [(v.tu, v.den) for v in vs] == [(20090701, 20250101), (20250101, 20260101), (20260101, OPEN_END)]
+    assert "tham chiếu" in vs[1].text and "tham chiếu" not in vs[2].text
+
+
+def test_repeal_of_amending_item_with_phrase_command_is_recorded_not_applied(raw_dir, tmp_path):
+    (raw_dir / f"{AMEND_SLUG}.txt").write_text(
+        "Luật sửa đổi\nNội dung\nQUỐC HỘI\nLuật số: 51/2024/QH15\n\n"
+        "Điều 1. Sửa đổi, bổ sung một số điều\n\n"
+        "1. Thay cụm từ \"tiền lương cơ sở\" bằng cụm từ \"mức tham chiếu\" tại khoản 2 Điều 2.\n", encoding="utf-8")
+    r = _repeal_amending(raw_dir, tmp_path, "Bãi bỏ khoản 1 Điều 1.")
+    assert [s["reason"] for s in r.skipped_targets] == ["dich la Dieu sua doi"]
+    assert [(v.tu, v.den) for v in r.versions if v.article_id == f"{BASE_ID}_dieu-2"] == [
+        (20090701, 20250101), (20250101, OPEN_END)]
+
+
+def test_amending_item_repealed_before_it_takes_effect_never_applies(raw_dir, tmp_path):
+    slug = "luat-sua-doi-so-99-2026-qh16"
+    (raw_dir / f"{slug}.txt").write_text(
+        "Luật sửa đổi\nNội dung\nQUỐC HỘI\nLuật số: 99/2026/QH16\n\n"
+        "Điều 1. Sửa đổi, bổ sung một số điều\n\n1. Bãi bỏ khoản 1 Điều 1.\n", encoding="utf-8")
+    rs = rows(amend_date="2027-01-01") + [
+        {"url": url(slug), "che_do": ["y_te"], "ngay_hieu_luc": "2026-01-01", "sua_doi": {"1": AMEND_ID}}]
+    r = build_all_versions(raw_dir, manifest(tmp_path, rs))
+    assert r.errors == [] and r.skipped_targets == []
+    vs = [v for v in r.versions if v.article_id == f"{BASE_ID}_dieu-2"]
+    assert len(vs) == 1 and "tiền lương cơ sở" in vs[0].text and vs[0].den == OPEN_END

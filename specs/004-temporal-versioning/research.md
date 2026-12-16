@@ -336,9 +336,13 @@ Dry-run: 2250 → 2029 phiên bản (giảm 221 = số Điều không sửa đ�
 **Còn lệch sau N11 (7 Điều, đều có giải thích; 134/141 = 0.950). N12 đã đóng 4 Điều 16, 17, 136, 137 (Luật Thanh tra 84/2025 Điều 62.1.s) → còn 3 Điều, 138/141 = 0.979:**
 | Điều | Lý do |
 |---|---|
-| 80 | Tiêu đề: vbpl "đối với các trường hợp" vs VBHN "trong trường hợp" (không chú thích) — chưa xác định bản đúng |
-| 115 | k.3: vbpl "các Điều 75" vs VBHN "các điều 75" (hoa/thường) |
+| ~~80~~ | ✅ Đã vá (2026-12-16): tiêu đề vbpl "đối với các trường hợp" → "trong trường hợp" |
+| ~~115~~ | ✅ Đã vá (2026-12-16): k.3 vbpl "các Điều 75" → "các điều 75" |
 | 139 | Điều sửa đổi luật khác, kho coi là amending article nên không có phiên bản nội dung |
+
+Điều 80, 115: đối chiếu bản Word của văn bản gốc do cổng giao dịch điện tử BHXH đăng (`ebh.vn/Download/vanbanphapquy/luat-BHXH-so-41-2024-qh15.pdf`, có tiêu đề, ngày 29/6/2024 và khối chữ ký, tạo 31/7/2024 trước mọi lần sửa đổi) — trùng VBHN ở cả hai chỗ, chỉ HTML vbpl khác → vbpl là bản lệch. Đây là bản sao gần gốc, chưa phải bản quét có chữ ký hay Công báo. Sau vá: 140/141 = 0.993.
+
+**💡 Bãi bỏ một mục của Điều sửa đổi (chốt cách hiểu C, 2026-12-16):** Luật 53/2026 bãi bỏ điểm d, đ, e khoản 1 Điều 139 Luật 41/2024 (các điểm đã sửa Luật ATVSLĐ 84/2015 Điều 49 k.3, k.5 và Điều 53 k.3). Cách hiểu: phần nội dung mà mục đó đưa vào **hết hiệu lực** từ 01/03/2027, **không** khôi phục câu chữ năm 2015 (bãi bỏ một quy định sửa đổi không làm văn bản cũ có hiệu lực trở lại). `scripts/build_versions._repeal_amendments` đổi lệnh của mục bị bãi bỏ thành `repeal_*` cùng đích, ngày hiệu lực của luật bãi bỏ; vị trí lệnh lấy từ `Patch.muc` ("1.d"). Mục không tìm thấy lệnh, hoặc lệnh không đảo ngược được (sửa cụm từ), vẫn ghi `skipped_targets` lý do "dich la Dieu sua doi". Khi có VBHN chính thức của Luật ATVSLĐ sau 2027 → đối chiếu lại.
 
 Câu cụt tương tự ở văn bản khác: `python -m scripts.scan_truncated_clauses` (chỉ báo cáo; không có bản hợp nhất để đối chiếu).
 

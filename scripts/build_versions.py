@@ -1,6 +1,6 @@
 """Dung phien ban Dieu (spec 004) tu raw corpus + manifest. Khong dung Neo4j/Chroma/mang."""
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from app.extraction.doc_identity import build_doc_identity
@@ -62,6 +62,36 @@ def _read_doc(raw_dir: Path, entry: ManifestEntry, errors):
         tt.read_text(encoding="utf-8") if tt.exists() else "",
         so_hieu_hint=so_hieu_from_slug(slug),
     )
+
+
+_REPEAL_OF = {"replace_clause": "repeal_clause", "insert_clause": "repeal_clause",
+              "replace_point": "repeal_point", "insert_point": "repeal_point",
+              "replace_article": "repeal_article", "insert_article": "repeal_article"}
+
+
+def _repeal_amendments(hits: list, patches: list, res: BuildResult) -> dict:
+    """Lenh bai bo nham vao mot Dieu sua doi (53/2026 bai bo diem d khoan 1 Dieu 139 Luat 41/2024): phan van
+    ban ma muc do da dua vao het hieu luc tu ngay bai bo, KHONG khoi phuc ban cu (cach hieu C, chot 2026-12-16).
+    Muc chua lenh khong the dao nguoc (sua cum tu...) -> giu ghi vao skipped_targets nhu truoc.
+    Tra ve {id(lenh goc) -> lenh bai bo}."""
+    out = {}
+    for h in hits:
+        aid = f"{h.target_doc_id}_dieu-{h.so_dieu}"
+        prefix = {"repeal_article": "", "repeal_clause": h.so_khoan,
+                  "repeal_point": f"{h.so_khoan}.{h.diem}"}.get(h.action)
+        src = [] if prefix is None else [
+            p for p in patches if p.source_article_id == aid
+            and (prefix == "" or p.muc == prefix or p.muc.startswith(prefix + "."))]
+        if not src or any(p.action not in _REPEAL_OF for p in src):
+            res.skipped_targets.append({
+                "source_article_id": h.source_article_id, "item": None, "target": aid,
+                "header": f"{h.action} khoan {h.so_khoan} diem {h.diem}", "reason": "dich la Dieu sua doi"})
+            continue
+        for p in src:  # nhieu lenh bai bo cung trung mot lenh goc -> chi giu ngay som nhat
+            if id(p) not in out or h.effective < out[id(p)].effective:
+                out[id(p)] = replace(p, action=_REPEAL_OF[p.action], new_text="", after=None, old_phrase=None,
+                                     source_article_id=h.source_article_id, effective=h.effective, muc=h.muc)
+    return out
 
 
 def build_all_versions(raw_dir: Path, manifest: list[ManifestEntry]) -> BuildResult:
@@ -128,14 +158,14 @@ def build_all_versions(raw_dir: Path, manifest: list[ManifestEntry]) -> BuildRes
                 continue
             snapshots[article.article_id] = snapshot_from_article(article, doc_id)
 
-    # ban va nham vao chinh mot Dieu sua doi (53/2026 bai bo diem cua 41/2024 Dieu 139): khong co phien ban
-    # de va; ghi lai thay vi loi/mat tham - hieu luc phap ly (co khoi phuc van ban cu?) can quyet dinh rieng
     amending = set(res.amending_article_ids)
-    for p in (p for p in patches if f"{p.target_doc_id}_dieu-{p.so_dieu}" in amending):
-        res.skipped_targets.append({
-            "source_article_id": p.source_article_id, "item": None, "target": f"{p.target_doc_id}_dieu-{p.so_dieu}",
-            "header": f"{p.action} khoan {p.so_khoan} diem {p.diem}", "reason": "dich la Dieu sua doi"})
-    patches = [p for p in patches if f"{p.target_doc_id}_dieu-{p.so_dieu}" not in amending]
+    hits = [p for p in patches if f"{p.target_doc_id}_dieu-{p.so_dieu}" in amending]
+    hit_ids = {id(p) for p in hits}
+    repeals = _repeal_amendments(hits, patches, res)
+    # bai bo truoc/cung ngay lenh goc co hieu luc -> lenh goc khong bao gio ap dung
+    by_id = {id(p): p for p in patches}
+    void = {i for i, r in repeals.items() if r.effective <= by_id[i].effective}
+    patches = [p for p in patches if id(p) not in hit_ids | void] + [r for i, r in repeals.items() if i not in void]
     res.versions, errs = build_versions(snapshots, res.spans, patches, article_start)
     res.errors += errs + validate_versions(res.versions, res.spans)
     return res
