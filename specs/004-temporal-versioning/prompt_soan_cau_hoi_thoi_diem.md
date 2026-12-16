@@ -64,7 +64,7 @@ Trả về **duy nhất một mảng JSON**, mỗi phần tử:
 {
   "id": "TD{ID_BAT_DAU}",
   "nguon": "soan",
-  "ma_thay_doi": "TD-C01",
+  "ma_thay_doi": "BHXH-01",
   "nhom": "C",
   "co_F": false,
   "cau_hoi": "bố em đóng bh từ năm 2008 tới giờ được 16 năm, tháng 3 năm 2025 bố nghỉ hưu thì có được lãnh lương hưu hàng tháng ko hay chỉ rút 1 lần ạ",
@@ -72,8 +72,8 @@ Trả về **duy nhất một mảng JSON**, mỗi phần tử:
   "ngay_ap_dung_dung": "2025-03-15",
   "su_kien": "nghỉ hưu",
   "gold_dieu": [{"so_hieu": "58/2014/QH13", "dieu": 54}],
-  "dau_hieu_dung": ["20 năm"],
-  "dau_hieu_sai": ["15 năm"],
+  "dau_hieu_dung": ["có đủ 20 năm đóng bảo hiểm xã hội trở lên"],
+  "dau_hieu_sai": ["từ đủ 15 năm trở lên thì được hưởng lương hưu"],
   "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": false, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
   "giai_thich": "Sự việc (nghỉ hưu) xảy ra 3/2025, trước ngày Luật BHXH 2024 có hiệu lực 01/7/2025, nên áp dụng quy định cũ (cần đủ 20 năm)."
 }
