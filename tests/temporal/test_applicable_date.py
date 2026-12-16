@@ -49,3 +49,32 @@ def test_future_year_only_is_tuong_lai_not_estimate():
 def test_today_itself_is_not_clamped():
     ad = resolve_applicable_date("ngày 14/12/2026 tôi nghỉ", llm({"ngay": "2026-12-14", "su_kien": None}), T)
     assert (ad.value, ad.source, ad.requested) == (T, "cau_hoi", None)
+
+
+def test_document_reference_years_do_not_trigger():  # I3
+    for q in ("Mức lương tối thiểu vùng I theo Nghị định 293/2025/NĐ-CP là bao nhiêu?",
+              "NĐ 293/2025 quy định gì?", "Luật BHXH 2024 có gì mới?", "BLLĐ 2019 quy định thử việc thế nào?",
+              "Bộ luật Lao động 2019 quy định nghỉ phép ra sao?", "Luật Bảo hiểm xã hội năm 2024 có gì mới?",
+              "Thông tư 12/2025/TT-BLĐTBXH hướng dẫn gì?", "Luật số 41/2024/QH15 áp dụng cho ai?"):
+        assert not mentions_time(q), q
+
+
+def test_real_time_phrases_still_trigger_next_to_document_names():  # I3
+    for q in ("năm 2019 tôi nghỉ việc", "hồi 2015 tôi đóng BHXH", "tháng 3/2020 tôi sinh con",
+              "theo Luật BHXH 2024, năm 2019 tôi nghỉ việc thì sao", "luật thì năm 2019 tôi nghỉ việc",
+              "theo NĐ 293/2025 thì tháng 3/2020 lương vùng I bao nhiêu"):
+        assert mentions_time(q), q
+
+
+def test_document_reference_only_question_skips_llm():  # I3
+    called = []
+    ad = resolve_applicable_date("Lương vùng I theo Nghị định 293/2025 là bao nhiêu?", lambda p, s: called.append(1), T)
+    assert (ad.source, called) == ("mac_dinh", [])
+
+
+def test_prompt_says_document_year_is_not_the_date():  # I3
+    seen = {}
+    def cap(prompt, schema):
+        seen["p"] = prompt; return json.dumps({"ngay": None})
+    resolve_applicable_date("năm 2019 tôi nghỉ việc theo BLLĐ 2019", cap, T)
+    assert "tên hoặc số hiệu văn bản" in seen["p"] and "Nghị định 293/2025 là bao nhiêu\" -> {\"ngay\": null" in seen["p"]

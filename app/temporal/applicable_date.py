@@ -12,17 +12,29 @@ _TIME_RE = re.compile(
     r"|hồi (đó|trước|năm)|lúc (đó|ấy)|trước đây|(từ|kể từ) năm",
     re.IGNORECASE,
 )
+# Ten/so hieu van ban ("Nghi dinh 293/2025/ND-CP", "Luat BHXH 2024", "BLLD 2019") chua nam nhung KHONG phai
+# thoi diem su viec -> bo truoc khi loc. Tu giua loai van ban va nam phai la chu, khong phai tu chi thoi gian/hanh dong.
+_DOC_KIND = r"(?:bộ luật|luật|nghị định|nghị quyết|thông tư|quyết định|BLLĐ|NĐ|TT|QĐ|NQ)"
+_NAME_WORD = r"(?!(?:năm|tháng|ngày|hồi|lúc|từ|kể|vào|trước|sau|khi|thì|mà|tôi|em|mình|có|được|là|và|đến|nghỉ)\b)[^\W\d_]+"
+_DOC_REF_RE = re.compile(
+    r"\b\d+/(?:19|20)\d{2}/[^\W_][\w-]*"
+    rf"|\b{_DOC_KIND}\s+(?:số\s+)?\d+/(?:19|20)\d{{2}}\b"
+    rf"|\b{_DOC_KIND}(?:\s+{_NAME_WORD}){{0,5}}\s+(?:năm\s+)?(?:19|20)\d{{2}}\b",
+    re.IGNORECASE,
+)
 _STR_OR_NULL = {"type": ["string", "null"]}
 SCHEMA = {"type": "object", "properties": {"ngay": _STR_OR_NULL, "su_kien": _STR_OR_NULL},
           "required": ["ngay", "su_kien"]}
 
 _PROMPT = """Hôm nay là {today}. Tìm thời điểm mà câu hỏi pháp luật dưới đây cần áp dụng.
 Quy tắc: lấy thời điểm phát sinh quyền lợi hoặc nghĩa vụ (nghỉ hưu, nghỉ việc, sinh con, tai nạn, ký/chấm dứt hợp đồng) — KHÔNG phải năm bắt đầu đóng hay năm sinh.
+Năm nằm trong tên hoặc số hiệu văn bản (Nghị định 293/2025/NĐ-CP, Luật BHXH 2024, Bộ luật Lao động 2019) KHÔNG phải thời điểm áp dụng.
 Trả JSON {{"ngay": ..., "su_kien": ...}}. "ngay" là "YYYY-MM-DD", "YYYY-MM", "YYYY" (tùy độ chính xác câu hỏi nêu) hoặc null nếu không xác định được. "su_kien" là tên sự kiện ngắn hoặc null.
 Ví dụ:
 - "đóng từ 2010, nghỉ hưu 6/2025" -> {{"ngay": "2025-06", "su_kien": "nghỉ hưu"}}
 - "ngày 2/7/2025 tôi sinh con" -> {{"ngay": "2025-07-02", "su_kien": "sinh con"}}
 - "năm 2023 công ty chấm dứt hợp đồng với tôi" -> {{"ngay": "2023", "su_kien": "chấm dứt hợp đồng"}}
+- "mức lương tối thiểu vùng I theo Nghị định 293/2025 là bao nhiêu" -> {{"ngay": null, "su_kien": null}}
 Câu hỏi: {question}"""
 
 
@@ -36,7 +48,7 @@ class ApplicableDate:
 
 
 def mentions_time(question: str) -> bool:
-    return bool(_TIME_RE.search(question))
+    return bool(_TIME_RE.search(_DOC_REF_RE.sub(" ", question)))
 
 
 def _parse(raw: str, today: int) -> tuple[int, str, int | None]:
