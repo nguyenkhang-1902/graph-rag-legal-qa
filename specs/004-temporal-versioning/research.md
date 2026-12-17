@@ -367,3 +367,17 @@ Câu cụt tương tự ở văn bản khác: `python -m scripts.scan_truncated_
 Cách chuyển D → B (khi gộp `soan_raw/luot1–6.json` thành `temporal_questions_soan.json`): `nhom` = B, `loai_moc` = `ro_rang`; bỏ khỏi `gold_dieu` Điều không có hiệu lực ngày nào trong năm nêu; bỏ khoá `ky_vong.canh_bao_uoc_luong` (hệ thống chỉ biết năm nên cảnh báo ước lượng hay không đều chấp nhận); ghi chú cuối `giai_thich`. Câu bị chuyển: TD041–043, TD045, TD091–095, TD139–143, TD145, TD187–192, TD194, TD195, TD243–245.
 
 **Lượt bổ sung nhóm D (2026-12-17):** 28 câu TD301–TD328 trên 14 thay đổi giữa năm (`prompt_soan_bo_sung_nhom_d.md`) → sau lọc giữ 14 (1 câu/mã; 1 câu rò chữ, còn lại trùng khoá). Nhóm D tổng 23 → dev 9, test 14. Bộ cuối: 391 câu đầu vào, giữ 269 (loại 34 rò chữ, 88 trùng) → dev 55, test 214. Câu thật trong dev A3 · B7 · C4 · E1 (không có câu D thật).
+
+### Soát tay đợt 1 (2026-12-17) — `data/eval/temporal/soat_tay_eval.md`
+
+| Phần | Câu soạn mù | Câu thật (nhãn Claude gán nháp) |
+|---|---|---|
+| Dev (55) | 0/40 lỗi nhãn | **8/15** lỗi |
+| Mẫu 20% test (43) | 0/33 lỗi nhãn | **6/10** lỗi (TT061 chỉ lưu ý, giữ) |
+
+> [!WARNING]
+> 🐛 Nguyên nhân chính ở câu thật: script gán nhãn chọn phía luật bằng `in_force` của Điều phía mới. Với dòng `sua_khoan`, cũ và mới là **cùng một Điều** nên luôn "có hiệu lực" → dấu hiệu đúng/sai bị đảo cho sự việc trước ngày đổi (TT009, TT010, TT016, TT018, TT022). Sửa: chọn phía theo ngày đổi của dòng.
+
+- Bỏ 7 câu thật gán sai dòng danh mục (TT005, TT014, TT015, TT017, TT037, TT044, TT059). TT031: bỏ dấu hiệu sai (cả luật cũ và mới đều cho cha nhận khi chỉ cha tham gia BHXH).
+- 6 câu D→B (TD042, TD095, TD140, TD189, TD243 và cùng loại) còn sót câu "cảnh báo mốc ước lượng" trong `giai_thich` → đã xoá.
+- Bộ chia đổi từ xáo bằng một dãy ngẫu nhiên chung sang **thứ tự cố định theo hash(seed, id)** trong từng nhóm × nguồn: bớt một câu chỉ làm một câu kế tiếp vào thay, dev không trôi khi sửa nhãn. Lần đổi này chia lại dev một lần → 36 câu dev chưa soát, cùng 21 câu thật còn lại của test, đưa vào đợt 2 (`soat_tay_eval_dot2.md`).

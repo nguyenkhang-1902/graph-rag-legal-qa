@@ -121,6 +121,13 @@ def test_split_allocation_and_seed_stable():
     assert split(pool(), seed=1)[0] != dev
 
 
+def test_removing_an_item_changes_at_most_one_dev_slot():
+    dev_ids = {i["id"] for i in split(pool())[0]}
+    for gone in ("Bthat0", sorted(dev_ids)[0]):
+        after = {i["id"] for i in split([i for i in pool() if i["id"] != gone])[0]}
+        assert len(dev_ids - after - {gone}) == 0 and len(after - dev_ids) <= 1
+
+
 def test_split_fixes_co_f_shortage_and_raises_on_short_stratum():
     items = [{**i, "co_F": i["nhom"] == "B" and int(i["id"].lstrip("Bsoanth")) % 2 == 0} for i in pool()]
     assert sum(i["co_F"] for i in split(items)[0]) >= 10

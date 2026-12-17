@@ -5,8 +5,8 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
-import random
 import re
 import sys
 import unicodedata
@@ -155,14 +155,14 @@ def split(items: list[dict], seed: int = 42) -> tuple[list[dict], list[dict]]:
     dup = sorted(i for i, n in Counter(it["id"] for it in items).items() if n > 1)
     if dup:
         raise ValueError(f"Trùng id câu hỏi: {', '.join(dup)}")
-    rng = random.Random(seed)
     dev: list[dict] = []
     for g in LOAI_MOC:
         for src, n in (("that", DEV_THAT[g]), ("soan", DEV_GROUP[g] - DEV_THAT[g])):
-            pool = sorted((i for i in items if i["nhom"] == g and i["nguon"] == src), key=lambda i: i["id"])
+            # thu tu co dinh theo id: bo 1 cau chi lam 1 cau ke tiep vao thay, khong xao lai ca dev
+            pool = sorted((i for i in items if i["nhom"] == g and i["nguon"] == src),
+                          key=lambda i: hashlib.sha256(f"{seed}:{i['id']}".encode()).hexdigest())
             if len(pool) < n:
                 raise ValueError(f"Không đủ câu cho dev: nhóm {g} nguồn {src} cần {n}, chỉ có {len(pool)}")
-            rng.shuffle(pool)
             dev += pool[:n]
     ids = {i["id"] for i in dev}
     rest = sorted((i for i in items if i["id"] not in ids), key=lambda i: i["id"])

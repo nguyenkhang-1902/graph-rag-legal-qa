@@ -1,6 +1,6 @@
 # 🔍 Soát tay bộ câu hỏi thời điểm (T018)
 
-Trạng thái: ⏸️ CHƯA DUYỆT. Gồm **toàn bộ dev (55 câu)** + **43/214 câu test (20%, `random.Random(42).sample`)**.
+Trạng thái: ✅ ĐÃ SOÁT 2026-12-17 (đợt 1 — kết quả ở research.md T018; dev sau đó được chia lại, phần chưa soát ở [soat_tay_eval_dot2.md](soat_tay_eval_dot2.md)). Gồm **toàn bộ dev lúc đó (55 câu)** + **43/214 câu test (20%, `random.Random(42).sample`)**.
 
 > [!IMPORTANT]
 > Soát 3 điểm mỗi câu: (1) câu hỏi có đúng là thuộc nhóm đã gán không (A không nêu mốc · B một mốc · C nhiều mốc · D chỉ nêu năm · E trước 2016 · G luật chưa hiệu lực); (2) ngày áp dụng đúng có khớp sự việc quyết định không; (3) gold/dấu hiệu có đúng phía luật (cũ/mới) tại ngày đó không. Câu thật có nhãn do Claude gán nháp — soát kỹ hơn.

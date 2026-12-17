@@ -128,38 +128,6 @@
     "ngay_dang": "2026-10-08"
   },
   {
-    "id": "TT005",
-    "nguon": "that",
-    "ma_thay_doi": "BHXH-13a",
-    "nhom": "B",
-    "co_F": false,
-    "cau_hoi": "Công ty tôi ký hợp đồng lao động với người lao động từ ngày 1/6/2025 đến ngày 1/6/2026. Trong tháng 6/2025 người lao động đi làm 13 ngày sau đó xin nghỉ phép. Tôi xin hỏi, người lao động có thuộc đối tượng tham gia BHXH tháng 6/2025 không?",
-    "loai_moc": "ro_rang",
-    "ngay_ap_dung_dung": "2025-06-15",
-    "su_kien": "làm không trọn thời gian dưới 14 ngày; hợp đồng từ 1/6/2025 gần mốc 1/7/2025",
-    "gold_dieu": [
-      {
-        "so_hieu": "58/2014/QH13",
-        "dieu": 2
-      }
-    ],
-    "dau_hieu_dung": [
-      "hợp đồng lao động có thời hạn từ đủ 01 tháng đến dưới 03 tháng"
-    ],
-    "dau_hieu_sai": [
-      "làm việc không trọn thời gian"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/nghi-phep-ngay-trong-thang-ky-hop-dong-dong-bhxh-the-nao-82481.htm",
-    "ngay_dang": "2025-11-14"
-  },
-  {
     "id": "TT006",
     "nguon": "that",
     "ma_thay_doi": "VL-09",
@@ -272,11 +240,11 @@
       }
     ],
     "dau_hieu_dung": [
-      "khám bệnh, chữa bệnh từ xa",
-      "khám bệnh, chữa bệnh tại nhà"
+      "Khám bệnh, chữa bệnh, phục hồi chức năng"
     ],
     "dau_hieu_sai": [
-      "Khám bệnh, chữa bệnh, phục hồi chức năng"
+      "khám bệnh, chữa bệnh từ xa",
+      "khám bệnh, chữa bệnh tại nhà"
     ],
     "ky_vong": {
       "canh_bao_chuyen_tiep": false,
@@ -305,10 +273,10 @@
       }
     ],
     "dau_hieu_dung": [
-      "xuất trình thông tin về thẻ bảo hiểm y tế"
+      "thẻ bảo hiểm y tế có ảnh"
     ],
     "dau_hieu_sai": [
-      "thẻ bảo hiểm y tế có ảnh"
+      "xuất trình thông tin về thẻ bảo hiểm y tế"
     ],
     "ky_vong": {
       "canh_bao_chuyen_tiep": false,
@@ -417,70 +385,6 @@
     "ngay_dang": "2025-04-10"
   },
   {
-    "id": "TT014",
-    "nguon": "that",
-    "ma_thay_doi": "VL-05",
-    "nhom": "B",
-    "co_F": false,
-    "cau_hoi": "Tôi chấm dứt hợp đồng lao động với công ty từ ngày 15/5/2026 và làm thủ tục để hưởng trợ cấp thất nghiệp theo quy định. Theo thông tin tôi nhận được từ công ty, hồ sơ xác nhận quá trình đóng BHXH của tôi đã được gửi đến cơ quan BHXH, đồng thời công ty đã nhiều lần liên hệ cập nhật tiến độ nhưng đến nay vẫn chưa được giải quyết. Việc chưa nhận được tờ rời BHXH ảnh hưởng trực tiếp đến thời hạn nộp hồ sơ hưởng trợ cấp thất nghiệp của tôi. Tôi đề nghị cơ quan có thẩm quyền kiểm tra hồ sơ, làm rõ nguyên nhân chậm trễ và hỗ trợ tôi hoàn tất thủ tục để bảo đảm quyền lợi hợp pháp của tôi.",
-    "loai_moc": "ro_rang",
-    "ngay_ap_dung_dung": "2026-05-15",
-    "su_kien": "thời điểm/thời hạn hưởng TCTN; chấm dứt HĐLĐ 15/5/2026 (sau 1/1/2026)",
-    "gold_dieu": [
-      {
-        "so_hieu": "74/2025/QH15",
-        "dieu": 39
-      }
-    ],
-    "dau_hieu_dung": [
-      "ngày làm việc thứ 11"
-    ],
-    "dau_hieu_sai": [
-      "được tính từ ngày thứ 16"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/cham-nhan-to-roi-bhxh-co-anh-huong-den-tro-cap-that-nghiep-91910.htm",
-    "ngay_dang": "2026-09-25"
-  },
-  {
-    "id": "TT015",
-    "nguon": "that",
-    "ma_thay_doi": "VL-05",
-    "nhom": "B",
-    "co_F": false,
-    "cau_hoi": "Tôi đăng ký hưởng trợ cấp thất nghiệp vào ngày 27/6/2022 nhưng chưa có thời gian hẹn giải quyết hồ sơ. Tôi đã gọi lên Trung tâm Dịch vụ việc làm và được giải thích sẽ có quyết định hưởng trợ cấp thất nghiệp vào ngày 25/7/2022. Tuy nhiên, theo thông tin tôi tìm hiểu thì \"trong vòng 16 ngày làm việc kể từ ngày nhận được dữ liệu do BHXH chuyển đến, cán bộ Trung tâm dịch vụ việc làm rà soát và gửi hồ sơ đủ điều kiện để trình Sở Lao động-Thương binh và Xã hội. Sau khi nhận được hồ sơ do trung tâm dịch vụ việc làm chuyển đến thì trong 2 ngày làm việc Sở Lao động-Thương binh và Xã hội ra quyết định hưởng trợ cấp\", tức là chỉ sau 18 ngày làm việc kể từ khi BHXH duyệt hồ sơ. Theo tôi,, ngày 22/7/2022 tôi đã có thể nhận được quyết định.",
-    "loai_moc": "ro_rang",
-    "ngay_ap_dung_dung": "2022-06-27",
-    "su_kien": "thời điểm có quyết định/bắt đầu hưởng TCTN; nộp hồ sơ 27/6/2022 (luật cũ)",
-    "gold_dieu": [
-      {
-        "so_hieu": "38/2013/QH13",
-        "dieu": 50
-      }
-    ],
-    "dau_hieu_dung": [
-      "được tính từ ngày thứ 16"
-    ],
-    "dau_hieu_sai": [
-      "ngày làm việc thứ 11"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/quy-trinh-tiep-nhan-giai-quyet-huong-tro-cap-that-nghiep-64198.htm",
-    "ngay_dang": "2022-08-20"
-  },
-  {
     "id": "TT016",
     "nguon": "that",
     "ma_thay_doi": "BHYT-07",
@@ -497,10 +401,10 @@
       }
     ],
     "dau_hieu_dung": [
-      "40% mức hưởng khi khám bệnh, chữa bệnh nội trú"
+      "Tại bệnh viện tuyến trung ương là 40% chi phí điều trị nội trú"
     ],
     "dau_hieu_sai": [
-      "Tại bệnh viện tuyến trung ương là 40% chi phí điều trị nội trú"
+      "40% mức hưởng khi khám bệnh, chữa bệnh nội trú"
     ],
     "ky_vong": {
       "canh_bao_chuyen_tiep": false,
@@ -511,38 +415,6 @@
     "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
     "url_nguon": "https://chinhsachonline.chinhphu.vn/mien-dong-chi-tra-chi-phi-bhyt-trong-truong-hop-nao-22143.htm",
     "ngay_dang": "2020-01-13"
-  },
-  {
-    "id": "TT017",
-    "nguon": "that",
-    "ma_thay_doi": "BHYT-07",
-    "nhom": "B",
-    "co_F": true,
-    "cau_hoi": "Bố tôi năm nay 65 tuổi, đóng BHYT trên 5 năm liên tục, hưởng 100% BHYT khi khám, chữa bệnh đúng tuyến. Bố tôi điều trị bệnh ung thư gan tại bệnh viện tuyến trung ương đã nhiều năm. Tháng 3/2023, bố tôi được thông báo, Bệnh viện sẽ thu 10% tiền thuốc điều trị ung thư đối với người có thẻ BHYT được hưởng chế độ miễn phí 100% và thu 20% các trường hợp còn lại. Tôi xin hỏi, Bệnh viện yêu cầu đóng thêm tiền như trên có đúng quy định không?",
-    "loai_moc": "ro_rang",
-    "ngay_ap_dung_dung": "2023-03-15",
-    "su_kien": "mức hưởng tại bệnh viện tuyến trung ương; 3/2023",
-    "gold_dieu": [
-      {
-        "so_hieu": "25/2008/QH12",
-        "dieu": 22
-      }
-    ],
-    "dau_hieu_dung": [
-      "40% mức hưởng khi khám bệnh, chữa bệnh nội trú"
-    ],
-    "dau_hieu_sai": [
-      "Tại bệnh viện tuyến trung ương là 40% chi phí điều trị nội trú"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/dieu-kien-duoc-huong-100-chi-phi-kham-chua-benh-69600.htm",
-    "ngay_dang": "2023-08-25"
   },
   {
     "id": "TT018",
@@ -561,11 +433,11 @@
       }
     ],
     "dau_hieu_dung": [
-      "trong 15 ngày đầu của mỗi quý",
-      "cấp ban đầu hoặc cấp cơ bản"
+      "vào đầu mỗi quý"
     ],
     "dau_hieu_sai": [
-      "vào đầu mỗi quý"
+      "trong 15 ngày đầu của mỗi quý",
+      "cấp ban đầu hoặc cấp cơ bản"
     ],
     "ky_vong": {
       "canh_bao_chuyen_tiep": false,
@@ -694,10 +566,10 @@
       }
     ],
     "dau_hieu_dung": [
-      "theo yêu cầu chuyên môn và khả năng đáp ứng"
+      "chuyển tuyến chuyên môn kỹ thuật"
     ],
     "dau_hieu_sai": [
-      "chuyển tuyến chuyên môn kỹ thuật"
+      "theo yêu cầu chuyên môn và khả năng đáp ứng"
     ],
     "ky_vong": {
       "canh_bao_chuyen_tiep": false,
@@ -984,9 +856,7 @@
     "dau_hieu_dung": [
       "mà người chồng có đủ điều kiện quy định tại khoản 2 Điều 50"
     ],
-    "dau_hieu_sai": [
-      "chỉ có cha tham gia bảo hiểm xã hội"
-    ],
+    "dau_hieu_sai": [],
     "ky_vong": {
       "canh_bao_chuyen_tiep": false,
       "canh_bao_uoc_luong": false,
@@ -1149,38 +1019,6 @@
     "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
     "url_nguon": "https://chinhsachonline.chinhphu.vn/bhxh-da-cap-nhat-thoi-gian-dong-bao-hiem-cua-ba-huynh-le-ngan-61806.htm",
     "ngay_dang": "2022-03-28"
-  },
-  {
-    "id": "TT037",
-    "nguon": "that",
-    "ma_thay_doi": "BHYT-07",
-    "nhom": "B",
-    "co_F": true,
-    "cau_hoi": "Tôi xin hỏi, năm 2025 BHYT có thanh toán 100% chi phí khám, chữa bệnh giữa các tuyến không? Căn cứ vào đâu?",
-    "loai_moc": "ro_rang",
-    "ngay_ap_dung_dung": "2025",
-    "su_kien": "BHYT thanh toán 100% giữa các tuyến; chỉ mốc năm 2025 (thay đổi 1/1/2025, không phải giữa năm)",
-    "gold_dieu": [
-      {
-        "so_hieu": "25/2008/QH12",
-        "dieu": 22
-      }
-    ],
-    "dau_hieu_dung": [
-      "40% mức hưởng khi khám bệnh, chữa bệnh nội trú"
-    ],
-    "dau_hieu_sai": [
-      "Tại bệnh viện tuyến trung ương là 40% chi phí điều trị nội trú"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/kham-chua-benh-bhyt-khong-phan-biet-dia-gioi-theo-tinh-78755.htm",
-    "ngay_dang": "2025-05-09"
   },
   {
     "id": "TT038",
@@ -1367,38 +1205,6 @@
     "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
     "url_nguon": "https://chinhsachonline.chinhphu.vn/chinh-sach-ho-tro-dao-tao-nghe-cho-nguoi-dang-nhan-tro-cap-that-nghiep-88603.htm",
     "ngay_dang": "2026-06-01"
-  },
-  {
-    "id": "TT044",
-    "nguon": "that",
-    "ma_thay_doi": "BHXH-11",
-    "nhom": "A",
-    "co_F": false,
-    "cau_hoi": "Tôi đã đóng BHXH bắt buộc được 3 tháng. Xin hỏi, tôi tiếp tục đóng BHXH tự nguyện cho đủ 6 tháng để hưởng chế độ thai sản có được không?",
-    "loai_moc": "khong_neu",
-    "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "đóng tự nguyện cho đủ 6 tháng để hưởng thai sản",
-    "gold_dieu": [
-      {
-        "so_hieu": "41/2024/QH15",
-        "dieu": 95
-      }
-    ],
-    "dau_hieu_dung": [
-      "2.000.000 đồng cho mỗi con được sinh ra"
-    ],
-    "dau_hieu_sai": [
-      "Bảo hiểm xã hội tự nguyện có các chế độ sau đây"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": true,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/co-duoc-dong-tiep-bhxh-tu-nguyen-de-huong-che-do-thai-san-72088.htm",
-    "ngay_dang": "2024-03-01"
   },
   {
     "id": "TT045",
@@ -1852,39 +1658,6 @@
     "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
     "url_nguon": "https://chinhsachonline.chinhphu.vn/chu-ho-kinh-doanh-dang-ky-bhxh-bat-buoc-the-nao-82300.htm",
     "ngay_dang": "2025-11-04",
-    "dau_hieu_luu_y": [
-      "Bãi bỏ các Điều 24, 27, 29, 47, 48, 49, 61, 62, 63, 77, 78, 79, 80, 81, 90, 91, 92, 96, 97, 105, 106, 107, 112 và 113"
-    ]
-  },
-  {
-    "id": "TT059",
-    "nguon": "that",
-    "ma_thay_doi": "L53-31",
-    "nhom": "G1",
-    "co_F": false,
-    "cau_hoi": "Tôi sinh năm 1977, đóng BHXH được 28 năm, hệ số lương 4,32. Tôi bị bệnh ung thư, muốn xin nghỉ hưu trước tuổi, vậy tôi cần hồ sơ như thế nào? Nếu tôi muốn rút BHXH 1 lần thì cần hồ sơ như thế nào và được khoảng bao nhiêu tiền?",
-    "loai_moc": "sap_hieu_luc",
-    "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "hồ sơ nghỉ hưu trước tuổi / hưởng BHXH một lần",
-    "gold_dieu": [
-      {
-        "so_hieu": "41/2024/QH15",
-        "dieu": 77
-      }
-    ],
-    "dau_hieu_dung": [
-      "Hồ sơ đề nghị hưởng lương hưu đối với người đang tham gia bảo hiểm xã hội bắt buộc"
-    ],
-    "dau_hieu_sai": [],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": true
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/mac-ung-thu-muon-nghi-huu-som-hoac-rut-bhxh-mot-lan-phai-lam-gi-90270.htm",
-    "ngay_dang": "2026-07-25",
     "dau_hieu_luu_y": [
       "Bãi bỏ các Điều 24, 27, 29, 47, 48, 49, 61, 62, 63, 77, 78, 79, 80, 81, 90, 91, 92, 96, 97, 105, 106, 107, 112 và 113"
     ]
