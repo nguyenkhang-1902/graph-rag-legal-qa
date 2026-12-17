@@ -54,7 +54,19 @@ def test_valid_item():
 
 
 def test_leaked_phrase_dropped():
-    assert validate_item(item(cau_hoi="Tôi muốn biết phải đóng đủ 20 năm hay không"), CATALOG)
+    assert validate_item(item(cau_hoi="Tôi muốn biết phải đóng đủ 20 năm trở lên không"), CATALOG)
+
+
+def test_short_everyday_term_shared_with_catalog_is_allowed():
+    assert validate_item(item(cau_hoi="mẹ em năm 2025 thì khi nào được hưởng lương hưu ạ"), CATALOG) == []
+
+
+def test_group_d_rejects_change_on_new_year_day():
+    row = {**CATALOG["thay_doi"][0], "cu": {**OLD, "hieu_luc_den": "2024-12-31"},
+           "moi": {**NEW, "hieu_luc_tu": "2025-01-01"}}
+    catalog = {**CATALOG, "thay_doi": [row]}
+    d = item(nhom="D", loai_moc="chi_nam", ngay_ap_dung_dung="2025", gold_dieu=[])
+    assert "nhom_d_dau_nam" in [e.split(":")[0] for e in validate_item(d, catalog)]
 
 
 def test_wrong_period_gold_dropped():
@@ -130,7 +142,7 @@ def test_malformed_items_become_errors():
 
 
 def test_nfd_question_still_leaks():
-    q = unicodedata.normalize("NFD", "Tôi muốn biết phải đóng đủ 20 năm hay không")
+    q = unicodedata.normalize("NFD", "Tôi muốn biết phải đóng đủ 20 năm trở lên không")
     assert "ro_tu_ngu" in codes(item(cau_hoi=q))
 
 

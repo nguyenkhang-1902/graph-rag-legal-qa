@@ -353,3 +353,15 @@ Câu cụt tương tự ở văn bản khác: `python -m scripts.scan_truncated_
 - **Đích là tên Chương (SC-007):** mô hình phiên bản là cấp Điều, không có phiên bản Chương → 52/2026 Điều 1 khoản 16 điểm d (`“THANH TRA LAO ĐỘNG” → “THANH TRA, KIỂM TRA”` tại tên Chương XVI) vào `unparsed` kèm lý do `dich la ten Chuong - ngoai mo hinh phien ban Dieu`. Đây là mục `unparsed` duy nhất còn lại và là **giới hạn có chủ đích**, không phải sót; người duyệt xác nhận.
 - **Chọn điểm trong khoản (manifest):** `sua_doi: {"62": {"1": {"s": "41-2024-qh15"}}}` — giá trị cấp mục có thể là `{chữ điểm: doc_id}`; điểm không khai vào `skipped_targets`. Khoá lạ vẫn raise.
 - **Đích cấp điểm:** cụm từ chỉ được thay/kiểm tra trong đúng các dòng của điểm đó; không có trong điểm nêu (dù có ở điểm anh em) → lỗi. Mục khai báo theo điểm mà không có điểm để chọn → `unparsed` có lý do, không bao giờ sinh bản vá với đích rỗng.
+
+## T018 — lọc bộ câu soạn mù (2026-12-17)
+
+> [!IMPORTANT]
+> 💡 Hai quyết định người dùng đã duyệt trước khi chia dev/test. Cả hai nới/siết luật lọc của T018, nên ghi lại để người đọc tập test biết vì sao khác chữ ban đầu.
+
+| # | Quyết định | Vì sao | Số liệu |
+|---|---|---|---|
+| 1 | Chống rò từ ngữ: **6 âm tiết** liên tiếp thay vì 4 | Tiếng Việt tách theo âm tiết, 4 âm tiết chỉ ≈ 2 từ ghép. Cụm bị bắt nhiều nhất là thuật ngữ thường ngày không né được ("trợ cấp thất nghiệp", "hợp đồng lao động", "đủ tuổi nghỉ hưu"). 6 âm tiết ≈ 3 từ vẫn bắt được câu chép nguyên tóm tắt. | Sau lọc + khử trùng: 4 âm tiết còn 120 câu, 6 âm tiết còn 201, 8 âm tiết còn 219 |
+| 2 | Nhóm D không dùng thay đổi có hiệu lực **01/01** | Nhóm D đo mơ hồ khi chỉ nêu năm. Đổi đúng đầu năm thì cả năm thuộc luật mới, không mơ hồ; 4 câu (TD091–TD094) còn ghi luật cũ vào gold dù luật cũ hết hiệu lực cả năm. | 26/45 câu D → chuyển sang B khi gộp |
+
+Cách chuyển D → B (khi gộp `soan_raw/luot1–6.json` thành `temporal_questions_soan.json`): `nhom` = B, `loai_moc` = `ro_rang`; bỏ khỏi `gold_dieu` Điều không có hiệu lực ngày nào trong năm nêu; bỏ khoá `ky_vong.canh_bao_uoc_luong` (hệ thống chỉ biết năm nên cảnh báo ước lượng hay không đều chấp nhận); ghi chú cuối `giai_thich`. Câu bị chuyển: TD041–043, TD045, TD091–095, TD139–143, TD145, TD187–192, TD194, TD195, TD243–245.

@@ -22,7 +22,8 @@ OUT_DIR = DATA / "temporal"
 LOAI_MOC = {"A": "khong_neu", "B": "ro_rang", "C": "nhieu_moc", "D": "chi_nam", "E": "ngoai_vung",
             "G1": "sap_hieu_luc", "G2": "sap_hieu_luc"}
 WINDOW_MONTHS = 24
-NGRAM = 4
+# 6 am tiet ~ 3 tu tieng Viet: 4 am tiet bat ca thuat ngu thuong ngay (research.md, T018)
+NGRAM = 6
 # dev = 55: 35 soan A-E + 5 soan G + 15 that A-E; nhom A10 B15 C11 D9 E5 G1 3 G2 2
 DEV_THAT = {"A": 3, "B": 5, "C": 3, "D": 3, "E": 1, "G1": 0, "G2": 0}
 DEV_GROUP = {"A": 10, "B": 15, "C": 11, "D": 9, "E": 5, "G1": 3, "G2": 2}
@@ -127,8 +128,10 @@ def validate_item(item: dict, catalog: dict) -> list[str]:
             errors.append(f"nhom_a_cua_so: ngày đổi {changed} ngoài {WINDOW_MONTHS} tháng trước hom_nay")
         if nhom == "D" and str(changed.year) != item["ngay_ap_dung_dung"]:
             errors.append(f"nhom_d_nam: ngày đổi {changed} không nằm trong năm {item['ngay_ap_dung_dung']}")
+        if nhom == "D" and (changed.month, changed.day) == (1, 1):
+            errors.append(f"nhom_d_dau_nam: ngày đổi {changed} là đầu năm nên chỉ nêu năm không gây mơ hồ")
     if row:
-        # tung truong rieng de cum 4 tu khong bac qua ranh gioi
+        # tung truong rieng de cum n-gram khong bac qua ranh gioi
         source = {g for part in (row.get("tom_tat_cu"), row.get("tom_tat_moi"), row.get("chu_de")) for g in _ngrams(part)}
         if source & _ngrams(item["cau_hoi"]):
             errors.append(f"ro_tu_ngu: câu hỏi chứa cụm {NGRAM} từ trùng danh mục")

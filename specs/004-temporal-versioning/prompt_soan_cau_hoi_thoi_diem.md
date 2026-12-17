@@ -95,5 +95,5 @@ Trả về **duy nhất một mảng JSON**, mỗi phần tử:
 
 ## 🔧 Sau khi soạn (việc của mình, không gửi cho bên soạn)
 1. Gộp 6 lượt → `data/eval/temporal_questions_soan.json`; câu hỏi thật (§7.4) → `data/eval/temporal_questions_that.json` (cùng định dạng, `"nguon": "that"`, thêm `"url_nguon"`).
-2. Kiểm tra tự động: `gold_dieu` khớp danh mục và có hiệu lực tại ngày đáp án; nhóm khớp `loai_moc`; nhóm A thật sự trong cửa sổ 24 tháng; nhóm D thật sự có ngày đổi trong năm; **câu hỏi không chứa cụm 4 từ liên tiếp nào trùng với `tom_tat_*`/`chu_de`** (chống rò từ ngữ); loại câu trùng.
+2. Kiểm tra tự động: `gold_dieu` khớp danh mục và có hiệu lực tại ngày đáp án; nhóm khớp `loai_moc`; nhóm A thật sự trong cửa sổ 24 tháng; nhóm D thật sự có ngày đổi trong năm; **câu hỏi không chứa cụm 6 âm tiết liên tiếp nào trùng với `tom_tat_*`/`chu_de`** (chống rò từ ngữ); loại câu trùng.
 3. Soát tay toàn bộ dev + 20% test; chia phân tầng theo nhóm và nguồn, seed cố định → `temporal_dev.json` (55 = 35 soạn A–E + 5 soạn G + 15 thật) / `temporal_test.json`.
