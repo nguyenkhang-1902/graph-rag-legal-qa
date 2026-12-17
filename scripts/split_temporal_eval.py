@@ -58,6 +58,10 @@ def _check_format(item: dict) -> list[str]:
             errs.append(f"dinh_dang: thiếu hoặc sai trường {key}")
     if not isinstance(item.get("co_F"), bool):
         errs.append("dinh_dang: thiếu hoặc sai trường co_F")
+    if item.get("nguon") not in ("soan", "that"):
+        errs.append(f"dinh_dang: nguon phải là soan hoặc that, không phải {item.get('nguon')!r}")
+    elif item["nguon"] == "that" and not item.get("url_nguon"):
+        errs.append("dinh_dang: câu thật phải có url_nguon")
     gold = item.get("gold_dieu")
     if not isinstance(gold, list) or not all(
             isinstance(g, dict) and isinstance(g.get("so_hieu"), str) and isinstance(g.get("dieu"), int) for g in gold):
@@ -136,7 +140,7 @@ def validate_item(item: dict, catalog: dict) -> list[str]:
         # tung truong rieng de cum n-gram khong bac qua ranh gioi
         source = {g for part in (row.get("tom_tat_cu"), row.get("tom_tat_moi"), row.get("chu_de")) for g in _ngrams(part)}
         if source & _ngrams(item["cau_hoi"]):
-            errors.append(f"ro_tu_ngu: câu hỏi chứa cụm {NGRAM} từ trùng danh mục")
+            errors.append(f"ro_tu_ngu: câu hỏi chứa cụm {NGRAM} âm tiết trùng danh mục")
     return errors
 
 
@@ -155,12 +159,14 @@ def split(items: list[dict], seed: int = 42) -> tuple[list[dict], list[dict]]:
     dup = sorted(i for i, n in Counter(it["id"] for it in items).items() if n > 1)
     if dup:
         raise ValueError(f"Trùng id câu hỏi: {', '.join(dup)}")
+    # thu tu co dinh theo id: bo 1 cau chi lam 1 cau ke tiep vao thay, khong xao lai ca dev
+    def rank(i: dict) -> str:
+        return hashlib.sha256(f"{seed}:{i['id']}".encode()).hexdigest()
+
     dev: list[dict] = []
     for g in LOAI_MOC:
         for src, n in (("that", DEV_THAT[g]), ("soan", DEV_GROUP[g] - DEV_THAT[g])):
-            # thu tu co dinh theo id: bo 1 cau chi lam 1 cau ke tiep vao thay, khong xao lai ca dev
-            pool = sorted((i for i in items if i["nhom"] == g and i["nguon"] == src),
-                          key=lambda i: hashlib.sha256(f"{seed}:{i['id']}".encode()).hexdigest())
+            pool = sorted((i for i in items if i["nhom"] == g and i["nguon"] == src), key=rank)
             if len(pool) < n:
                 raise ValueError(f"Không đủ câu cho dev: nhóm {g} nguồn {src} cần {n}, chỉ có {len(pool)}")
             dev += pool[:n]

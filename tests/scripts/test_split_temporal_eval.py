@@ -46,7 +46,10 @@ def item(**kw):
     base = {"id": "TD001", "nguon": "soan", "ma_thay_doi": "TD-01", "nhom": "B", "co_F": False,
             "cau_hoi": "bố em nghỉ hưu hồi tháng 3 năm 2025 thì lãnh được không ạ", "loai_moc": "ro_rang",
             "ngay_ap_dung_dung": "2025-03-15", "gold_dieu": [OLD]}
-    return {**base, **kw}
+    out = {**base, **kw}
+    if out["nguon"] == "that":
+        out.setdefault("url_nguon", "https://example.org/hoi-dap")
+    return out
 
 
 def test_valid_item():
@@ -274,3 +277,16 @@ def test_dedupe_key_does_not_collapse_real_into_authored():
     soan = item(id="TD001")
     that = item(id="TT001", nguon="that", cau_hoi="hồi tháng 3 năm 2025 bố em nghỉ hưu có lãnh không")
     assert [i["id"] for i in dedupe([soan, that])] == ["TD001", "TT001"]
+
+
+def test_co_f_top_up_stays_stable_when_an_item_drops():
+    scarce = [{**i, "co_F": i["co_F"] and i["nhom"] in ("B", "C") and i["nguon"] == "soan"} for i in pool()]
+    dev_ids = {i["id"] for i in split(scarce)[0]}
+    for gone in [i["id"] for i in scarce if i["id"] not in dev_ids][:40]:
+        after = {i["id"] for i in split([i for i in scarce if i["id"] != gone])[0]}
+        assert len(after - dev_ids) <= 1, gone
+
+
+def test_nguon_must_be_known_and_real_needs_url():
+    assert "dinh_dang" in codes(item(nguon="thật"))
+    assert "dinh_dang" in codes(item(nguon="that", url_nguon=""))
