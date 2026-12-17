@@ -25,7 +25,8 @@ WINDOW_MONTHS = 24
 # 6 am tiet ~ 3 tu tieng Viet: 4 am tiet bat ca thuat ngu thuong ngay (research.md, T018)
 NGRAM = 6
 # dev = 55: 35 soan A-E + 5 soan G + 15 that A-E; nhom A10 B15 C11 D9 E5 G1 3 G2 2
-DEV_THAT = {"A": 3, "B": 5, "C": 3, "D": 3, "E": 1, "G1": 0, "G2": 0}
+# that D = 0: nguoi hoi that hau nhu luon neu thang (T018, 2026-12-17); 3 suat chuyen sang B2 + C1
+DEV_THAT = {"A": 3, "B": 7, "C": 4, "D": 0, "E": 1, "G1": 0, "G2": 0}
 DEV_GROUP = {"A": 10, "B": 15, "C": 11, "D": 9, "E": 5, "G1": 3, "G2": 2}
 MIN_CO_F = 10
 

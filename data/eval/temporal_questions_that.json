@@ -1044,7 +1044,7 @@
       "thì giảm 2%"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1076,7 +1076,7 @@
       "có đủ 20 năm đóng bảo hiểm xã hội trở lên"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1109,7 +1109,7 @@
       "vào đầu mỗi quý"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1205,7 +1205,7 @@
       "hợp đồng lao động có thời hạn từ đủ 01 tháng đến dưới 03 tháng"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1237,7 +1237,7 @@
       "Tối đa 180 ngày tính cả ngày nghỉ lễ, nghỉ Tết, ngày nghỉ hằng tuần"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1267,7 +1267,7 @@
     ],
     "dau_hieu_sai": [],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1297,7 +1297,7 @@
     ],
     "dau_hieu_sai": [],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1327,7 +1327,7 @@
     ],
     "dau_hieu_sai": [],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1359,7 +1359,7 @@
       "từ đủ 09 tháng trở lên trong thời gian 24 tháng"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1391,7 +1391,7 @@
       "Bảo hiểm xã hội tự nguyện có các chế độ sau đây"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1423,7 +1423,7 @@
       "chỉ có cha tham gia bảo hiểm xã hội"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1455,7 +1455,7 @@
       "Đủ 20 năm đóng bảo hiểm xã hội trở lên."
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1487,7 +1487,7 @@
       "Đủ 20 năm đóng bảo hiểm xã hội trở lên."
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1520,7 +1520,7 @@
       "vào đầu mỗi quý"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1554,7 +1554,7 @@
       "Tại bệnh viện tuyến tỉnh"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1586,7 +1586,7 @@
       "30 ngày đầu kể từ ngày vợ sinh con"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1618,7 +1618,7 @@
       "chỉ có cha tham gia bảo hiểm xã hội"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1650,7 +1650,7 @@
       "Tại bệnh viện tuyến trung ương là 40% chi phí điều trị nội trú"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1683,7 +1683,7 @@
       "vào đầu mỗi quý"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1716,7 +1716,7 @@
       "vào đầu mỗi quý"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
@@ -1748,7 +1748,7 @@
       "hợp đồng lao động có thời hạn từ đủ 01 tháng đến dưới 03 tháng"
     ],
     "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
+      "canh_bao_chuyen_tiep": true,
       "canh_bao_uoc_luong": false,
       "tu_choi_ngoai_vung": false,
       "canh_bao_sap_hieu_luc": false
