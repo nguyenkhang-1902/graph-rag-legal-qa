@@ -22,6 +22,10 @@ CAT = {
         "moi": {"so_hieu": "41/2024/QH15", "dieu": 141, "hieu_luc_tu": "2025-07-01", "hieu_luc_den": "2027-02-28"},
         "phien_ban_ke_tiep": {"so_hieu": "41/2024/QH15", "dieu": 141, "hieu_luc_tu": "2027-03-01",
                               "sua_boi": "54/2027/QH16, Điều 2", "dau_hieu": ["mốc kế tiếp"]},
+    }, {
+        "ma": "G-04", "loai": "thay_toan_bo", "sap_hieu_luc": True,
+        "cu": {"so_hieu": "293/2025/NĐ-CP", "dieu": 3, "hieu_luc_tu": "2026-01-01", "hieu_luc_den": "2026-12-31"},
+        "moi": {"so_hieu": "399/2026/NĐ-CP", "dieu": 3, "hieu_luc_tu": "2027-01-01"},
     }],
 }
 NEW, OLD = "41-2024-qh15_dieu-64", "58-2014-qh13_dieu-54"
@@ -215,6 +219,38 @@ def test_group_g_next_version_row_uses_phien_ban_ke_tiep():
     good = "⚠️ Lưu ý: sửa theo 54/2027/QH16 từ ngày 01/03/2027."
     assert score(it, gresp(f"Cũ.\n\n{good}", cited=cited), CAT)["g_luu_y_du"] is True
     assert score(it, gresp(f"Cũ.\n\n{WARN}", cited=cited), CAT)["g_luu_y_du"] is False
+
+
+def test_group_g_replacement_decree_row_names_the_new_decree():
+    it = gitem(ma_thay_doi="G-04", gold_dieu=[{"so_hieu": "293/2025/NĐ-CP", "dieu": 3}])
+    cited = ("293-2025-nd-cp_dieu-3",)
+    good = "⚠️ Lưu ý: Từ ngày 01/01/2027, 293/2025/NĐ-CP hết hiệu lực; quy định này sẽ được thay thế bởi 399/2026/NĐ-CP."
+    assert score(it, gresp(f"Cũ.\n\n{good}", cited=cited), CAT)["g_luu_y_du"] is True
+    no_law = "⚠️ Lưu ý: Từ ngày 01/01/2027, 293/2025/NĐ-CP hết hiệu lực."
+    assert score(it, gresp(f"Cũ.\n\n{no_law}", cited=cited), CAT)["g_luu_y_du"] is False
+
+
+def test_old_rule_quoted_by_generated_transition_note_is_not_a_wrong_marker():
+    note = "⚠️ Điều 64 (41/2024/QH15) được sửa đổi, áp dụng từ 01/07/2025. Nếu sự việc xảy ra trước ngày này, quy định cũ là: «20 năm»."
+    it = item(nhom="A", ngay_ap_dung_dung="hom_nay", ky_vong={"canh_bao_chuyen_tiep": True})
+    ok = resp([NEW], answer=f"Cần mười lăm năm.\n\n{note}", ngay="2026-12-14", canh_bao_chuyen_tiep=[note])
+    assert score(it, ok, CAT)["sai_dau_hieu"] == 0
+    wrong = resp([NEW], answer=f"Cần 20 năm.\n\n{note}", ngay="2026-12-14", canh_bao_chuyen_tiep=[note])
+    assert score(it, wrong, CAT)["sai_dau_hieu"] == 1
+
+
+def test_temporal_warning_message_is_stripped_and_missing_or_none_message_is_tolerated():
+    est = "Ngày áp dụng được ước lượng; theo quy định cũ: «20 năm»."
+    warnings = [{"kind": "uoc_luong", "message": est}, {"kind": "x"}, {"kind": "y", "message": None}]
+    r = score(item(nhom="C"), resp([NEW], answer=f"Cần 15 năm.\n\n{est}", temporal_warnings=warnings,
+                                   canh_bao_chuyen_tiep=None, canh_bao_sap_hieu_luc=None), CAT)
+    assert r["sai_dau_hieu"] == 0
+
+
+def test_group_g_marker_only_inside_generated_transition_note_is_not_wrong_time():
+    note = "⚠️ Điều 10 được sửa đổi; quy định cũ là: «gamma»."
+    r = score(gitem(), gresp(f"Nội dung cũ.\n{note}\n\n{WARN}", canh_bao_chuyen_tiep=[note]), CAT)
+    assert (r["g_sai_ngoai_luu_y"], r["g_luu_y_du"]) == (0, True)
 
 
 def test_non_g_rows_have_no_g_metrics():

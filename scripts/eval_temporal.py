@@ -48,12 +48,26 @@ def split_warning(answer: str) -> tuple[str, str]:
     return (answer[:m.start()].rstrip(), answer[m.start():]) if m else (answer, "")
 
 
+def _model_text(answer: str, response: dict) -> str:
+    """Bo cac ghi chu do code gan vao (chuyen tiep trich nguyen van quy dinh cu, uoc luong, sap hieu luc):
+    chung khong phai loi khang dinh cua mo hinh nen khong duoc tinh dau hieu sai."""
+    generated = [*(response.get("canh_bao_chuyen_tiep") or []), *(response.get("canh_bao_sap_hieu_luc") or []),
+                 *(w.get("message", "") for w in response.get("temporal_warnings") or [])]
+    for note in generated:
+        if note:
+            answer = answer.replace(note, "")
+    return answer
+
+
 def _luu_y_du(item: dict, response: dict, row: dict | None, block: str) -> bool:
     """Khoi luu y phai co so hieu van ban sua doi + ngay hieu luc dd/mm/yyyy cua phien ban sap ap dung."""
     if not (item.get("ky_vong") or {}).get("canh_bao_sap_hieu_luc"):
         return True
     part = (row or {}).get("phien_ban_ke_tiep") or (row or {}).get("moi") or {}
+    # thay_toan_bo: van ban moi tu thay the, khong co sua_boi -> so hieu cua chinh no
     law = part.get("sua_boi", "").split(",")[0].strip()
+    if not law and (row or {}).get("loai") == "thay_toan_bo":
+        law = part.get("so_hieu", "")
     day = "/".join(reversed(part.get("hieu_luc_tu", "").split("-")))
     return bool(response.get("canh_bao_sap_hieu_luc")) and bool(law) and law in block and bool(day) and day in block
 
@@ -76,7 +90,7 @@ def score(item: dict, response: dict, catalog: dict) -> dict:
     dates = _target_dates(item, catalog)
     is_g = item["nhom"] in ("G1", "G2")
     answer = response.get("answer") or ""
-    main, block = split_warning(answer)
+    block = split_warning(answer)[1]
     row = next((r for r in catalog["thay_doi"] if r["ma"] == item.get("ma_thay_doi")), None)
     parsed = {a: _parse_citation(a) for a in response.get("cited_article_ids") or []}
     malformed = sum(p is None for p in parsed.values())
@@ -85,7 +99,8 @@ def score(item: dict, response: dict, catalog: dict) -> dict:
         not any(in_force(catalog, doc_id, dieu, d) for d in dates)  # norm_so_hieu(slug) == slug
         for doc_id, dieu in cited
     )
-    judged = main if is_g else answer  # nhom G: khoi luu y duoc phep nhac ban moi
+    body = _model_text(answer, response)
+    judged = split_warning(body)[0] if is_g else body  # nhom G: khoi luu y duoc phep nhac ban moi
     bad_marker = any(m in judged for m in item["dau_hieu_sai"]) and not any(m in judged for m in item["dau_hieu_dung"])
     sc002 = None
     if len(dates) == 1 and item.get("ma_thay_doi"):
@@ -111,7 +126,7 @@ def score(item: dict, response: dict, catalog: dict) -> dict:
         "gold_hit": sum(_is_cited(g, cited) for g in gold) if item["nhom"] in ("B", "C") else 0,
         "gold_total": len(gold) if item["nhom"] in ("B", "C") else 0,
         "canh_bao_ok": all(checks) if checks else None,
-        "g_sai_ngoai_luu_y": int(is_g and any(m in main for m in item.get("dau_hieu_luu_y") or [])),
+        "g_sai_ngoai_luu_y": int(is_g and any(m in judged for m in item.get("dau_hieu_luu_y") or [])),
         "g_luu_y_du": _luu_y_du(item, response, row, block) if is_g else None,
     }
 

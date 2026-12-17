@@ -1274,7 +1274,7 @@ Mẫu chuỗi: sửa đổi `"⚠️ Lưu ý: Quy định này sẽ được s�
 - [x] **Step 5: Đóng băng test:** `sha256sum data/eval/temporal/temporal_test.json > data/eval/temporal/temporal_test.sha256`; commit. Từ đây **không ai chạy hệ thống trên tập test** cho tới T020 Step 2; `eval_temporal --set test` phải kiểm hash khớp trước khi chạy. Phát hiện thay đổi luật bị danh mục bỏ sót → thêm vào danh mục + soạn câu bổ sung thành `temporal_test_b.json` riêng, **không sửa** tập test đã đóng băng.
 - [x] **Step 6:** Commit: `feat(eval): validate, split and freeze blind-authored and real temporal question sets`
 
-### T019 Bộ chấm `eval_temporal` — chấm theo danh mục, **không** theo bảng phiên bản của hệ thống
+### ✅ T019 Bộ chấm `eval_temporal` — chấm theo danh mục, **không** theo bảng phiên bản của hệ thống
 
 **Files:** Create `scripts/eval_temporal.py` · Test `tests/scripts/test_eval_temporal.py`
 
@@ -1289,9 +1289,10 @@ Cách chấm (spec §7.3):
 6. 🔄 `gold_dieu` gồm cả Điều phụ (`dieu_phu`) — SC-004 tính đủ mọi Điều.
 7. **Tách nguồn (SC-011):** mọi chỉ số báo cáo **riêng** `soan` / `that` / tổng; |SC-002 soạn − thật| hoặc |SC-004 soạn − thật| > 10 điểm → in **"NGHI ĐIỂM ẢO"**.
 
-- [ ] **Step 1: Test** `score()` trên 6 response giả (🔄 + 3 ca nhóm G: lưu ý đúng; phần chính trả lời theo luật mới → sai; thiếu khối lưu ý → thiếu): trích đúng thời điểm; trích văn bản hết hiệu lực (sai); đúng Điều nhưng chứa `dau_hieu_sai` (sai); ngày khác thời kỳ (SC-002 sai); nhóm A thiếu cảnh báo; nhóm E từ chối đúng. Test hàm tổng hợp: chênh soạn/thật 12 điểm → cờ nghi điểm ảo.
-- [ ] **Step 2–4:** FAIL → implement → PASS.
-- [ ] **Step 5:** Commit: `feat(eval): score temporal answers against the independent change catalog`
+- [x] **Step 1: Test** `score()` trên 6 response giả (🔄 + 3 ca nhóm G: lưu ý đúng; phần chính trả lời theo luật mới → sai; thiếu khối lưu ý → thiếu): trích đúng thời điểm; trích văn bản hết hiệu lực (sai); đúng Điều nhưng chứa `dau_hieu_sai` (sai); ngày khác thời kỳ (SC-002 sai); nhóm A thiếu cảnh báo; nhóm E từ chối đúng. Test hàm tổng hợp: chênh soạn/thật 12 điểm → cờ nghi điểm ảo.
+- [x] **Step 2–4:** FAIL → implement → PASS.
+- [x] 🔄 **Step 4b (2026-12-17):** chạy thử bộ chấm trên dữ liệu thật (dev 55 + test 200, response "lý tưởng" dựng từ đáp án) → sửa 2 lỗi chấm oan, xem research.md T019.
+- [x] **Step 5:** Commit: `feat(eval): score temporal answers against the independent change catalog`
 
 ### T020 Chạy dev → sửa → chạy toàn bộ test + hồi quy
 

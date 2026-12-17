@@ -397,3 +397,19 @@ Cách chuyển D → B (khi gộp `soan_raw/luot1–6.json` thành `temporal_que
 
 > [!NOTE]
 > 💡 Bài học: câu hỏi thật ngoài đời thường hỏi thủ tục hoặc nhiều ý cùng lúc, ít khi đúng trọng tâm một thay đổi luật. Gán câu thật vào danh mục cần người soát, không tự động hoá được bằng khớp chủ đề.
+
+## ✅ T019 — chạy thử bộ chấm trên dữ liệu thật (2026-12-17)
+
+Bộ chấm `scripts/eval_temporal.py` đã viết và review từ đợt trước, khi chưa có câu hỏi thật. Khi có dev 55 + test 200, chạy thử: mỗi câu dựng một response **lý tưởng** từ chính đáp án (trích đúng `gold_dieu`, câu trả lời chứa `dau_hieu_dung`, đúng ngày, đủ cảnh báo) → phải được điểm tuyệt đối. Không gọi hệ thống, nên không vi phạm khoá tập test.
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Định dạng 255 câu khớp bộ chấm (khoá, `ky_vong`, ngày `hom_nay`/`YYYY`) | ✅ không câu nào lỗi/crash |
+| Response lý tưởng được điểm tuyệt đối | ❌ 1 câu (TD279) → sửa → ✅ 255/255 |
+
+🐛 **Lỗi 1 — dòng thay cả nghị định chấm oan "thiếu lưu ý" (nhóm G).** Bộ chấm tìm số hiệu luật sửa đổi trong `sua_boi`, nhưng dòng `thay_toan_bo` (LTT-01, LTT-02, BHXH-03) không có `sua_boi` — văn bản mới tự thay thế. Sửa: thiếu `sua_boi` thì dùng `so_hieu` của văn bản mới (khớp với ghi chú hệ thống "sẽ được thay thế bởi 399/2026/NĐ-CP").
+
+🐛 **Lỗi 2 — ghi chú chuyển tiếp bị chấm là "trả lời sai thời điểm".** Với câu không nêu ngày (nhóm A), hệ thống gắn ghi chú *"Nếu sự việc xảy ra trước ngày này, quy định cũ là: «…»"* — trích nguyên văn quy định cũ, tức chứa `dau_hieu_sai`. Đây là tính năng spec bắt buộc (SC-003), không phải lỗi; nhưng bộ chấm quét cả câu trả lời nên câu nào diễn đạt khác `dau_hieu_dung` một chút sẽ bị tính sai oan. Sửa: trước khi so dấu hiệu, bỏ đúng các chuỗi ghi chú do code gắn (`canh_bao_chuyen_tiep`, `canh_bao_sap_hieu_luc`, `temporal_warnings[].message` — hệ thống trả kèm nguyên văn trong response). Chỉ phần do mô hình viết mới bị chấm.
+
+> [!NOTE]
+> 💡 Bài học: bộ chấm viết trước khi có dữ liệu phải được "chạy khô" bằng response lý tưởng trên dữ liệu thật trước khi chạy hệ thống. Response hoàn hảo mà không được điểm tuyệt đối thì lỗi nằm ở bộ chấm, không phải hệ thống.
