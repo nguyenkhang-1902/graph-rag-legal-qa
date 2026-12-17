@@ -1257,38 +1257,6 @@
     "ngay_dang": "2026-05-18"
   },
   {
-    "id": "TT006",
-    "nguon": "that",
-    "ma_thay_doi": "VL-09",
-    "nhom": "B",
-    "co_F": false,
-    "cau_hoi": "Tôi đăng ký nhận trợ cấp thất nghiệp vào tháng 4/2019. Tôi lĩnh được 1 tháng trợ cấp thì có việc làm. Vậy, tôi có được bảo lưu thời gian chưa nhận trợ cấp thất nghiệp không? Tôi cần liên hệ đến đâu để được tính thời gian chưa hưởng?",
-    "loai_moc": "ro_rang",
-    "ngay_ap_dung_dung": "2019-04-15",
-    "su_kien": "có việc làm thì chấm dứt hưởng, bảo lưu; đăng ký 4/2019",
-    "gold_dieu": [
-      {
-        "so_hieu": "38/2013/QH13",
-        "dieu": 53
-      }
-    ],
-    "dau_hieu_dung": [
-      "b) Tìm được việc làm;"
-    ],
-    "dau_hieu_sai": [
-      "a) Có việc làm và thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/bao-luu-thoi-gian-huong-bao-hiem-that-nghiep-khi-co-viec-lam-71044.htm",
-    "ngay_dang": "2023-12-07"
-  },
-  {
     "id": "TT007",
     "nguon": "that",
     "ma_thay_doi": "BHXH-05",
@@ -1319,6 +1287,71 @@
     "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
     "url_nguon": "https://chinhsachonline.chinhphu.vn/truong-hop-duoc-huong-bhxh-mot-lan-neu-co-yeu-cau-71915.htm",
     "ngay_dang": "2024-02-15"
+  },
+  {
+    "id": "TT009",
+    "nguon": "that",
+    "ma_thay_doi": "BHYT-04",
+    "nhom": "B",
+    "co_F": true,
+    "cau_hoi": "Tôi năm nay 58 tuổi, có mua BHYT tự nguyện. Tháng 5/2025 tôi lên thành phố sống cùng con trai thì bị tai biến nhẹ, có bác sĩ chữa bệnh tại nhà. Xin hỏi, trường hợp của tôi được BHYT chi trả như thế nào?",
+    "loai_moc": "ro_rang",
+    "ngay_ap_dung_dung": "2025-05-15",
+    "su_kien": "khám chữa bệnh tại nhà; sự kiện 5/2025 trước mốc 1/7/2025",
+    "gold_dieu": [
+      {
+        "so_hieu": "25/2008/QH12",
+        "dieu": 21
+      }
+    ],
+    "dau_hieu_dung": [
+      "Khám bệnh, chữa bệnh, phục hồi chức năng"
+    ],
+    "dau_hieu_sai": [
+      "khám bệnh, chữa bệnh từ xa",
+      "khám bệnh, chữa bệnh tại nhà"
+    ],
+    "ky_vong": {
+      "canh_bao_chuyen_tiep": false,
+      "canh_bao_uoc_luong": false,
+      "tu_choi_ngoai_vung": false,
+      "canh_bao_sap_hieu_luc": false
+    },
+    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
+    "url_nguon": "https://chinhsachonline.chinhphu.vn/chua-benh-tai-nha-co-duoc-huong-bhyt-79932.htm",
+    "ngay_dang": "2025-07-16"
+  },
+  {
+    "id": "TT010",
+    "nguon": "that",
+    "ma_thay_doi": "BHYT-11",
+    "nhom": "B",
+    "co_F": true,
+    "cau_hoi": "Tôi đóng BHYT cho người thân vào đầu tháng 7/2023 (trước đó người thân của tôi đã tham gia BHYT nhưng tạm dừng). Tôi xin hỏi, trường hợp này khi đi khám bệnh dùng Căn cước công dân thay thế cho thẻ BHYT có được không (vì không xin được cấp mới thẻ BHYT)?",
+    "loai_moc": "ro_rang",
+    "ngay_ap_dung_dung": "2023-07-15",
+    "su_kien": "dùng CCCD thay thẻ BHYT khi khám; đóng đầu 7/2023 (giấy tờ xuất trình, mốc 1/1/2025)",
+    "gold_dieu": [
+      {
+        "so_hieu": "25/2008/QH12",
+        "dieu": 28
+      }
+    ],
+    "dau_hieu_dung": [
+      "thẻ bảo hiểm y tế có ảnh"
+    ],
+    "dau_hieu_sai": [
+      "xuất trình thông tin về thẻ bảo hiểm y tế"
+    ],
+    "ky_vong": {
+      "canh_bao_chuyen_tiep": false,
+      "canh_bao_uoc_luong": false,
+      "tu_choi_ngoai_vung": false,
+      "canh_bao_sap_hieu_luc": false
+    },
+    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
+    "url_nguon": "https://chinhsachonline.chinhphu.vn/ba-cach-di-kham-benh-khong-can-mang-theo-the-bhyt-69663.htm",
+    "ngay_dang": "2023-08-30"
   },
   {
     "id": "TT012",
@@ -1506,6 +1539,38 @@
     "ngay_dang": "2023-10-12"
   },
   {
+    "id": "TT034",
+    "nguon": "that",
+    "ma_thay_doi": "BHXH-01",
+    "nhom": "A",
+    "co_F": false,
+    "cau_hoi": "Công ty tôi có lao động nam sinh tháng 4/1964, đóng BHXH từ tháng 4/2004; nay bị bệnh, mất sức lao động. Vậy, người này có thể đóng một lần BHXH cho số năm còn thiếu để làm chế độ hưu không? Nếu được thì thủ tục thế nào, có thể đóng một lần với mức đóng thấp hơn hiện tại được không?",
+    "loai_moc": "khong_neu",
+    "ngay_ap_dung_dung": "hom_nay",
+    "su_kien": "nam sinh 4/1964, đóng từ 4/2004, đóng một lần cho số năm còn thiếu để hưu (luật cũ)",
+    "gold_dieu": [
+      {
+        "so_hieu": "41/2024/QH15",
+        "dieu": 64
+      }
+    ],
+    "dau_hieu_dung": [
+      "từ đủ 15 năm trở lên thì được hưởng lương hưu"
+    ],
+    "dau_hieu_sai": [
+      "có đủ 20 năm đóng bảo hiểm xã hội trở lên"
+    ],
+    "ky_vong": {
+      "canh_bao_chuyen_tiep": true,
+      "canh_bao_uoc_luong": false,
+      "tu_choi_ngoai_vung": false,
+      "canh_bao_sap_hieu_luc": false
+    },
+    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
+    "url_nguon": "https://chinhsachonline.chinhphu.vn/co-the-dong-bhxh-tu-nguyen-mot-lan-de-ve-huu-som-22882.htm",
+    "ngay_dang": "2020-08-21"
+  },
+  {
     "id": "TT035",
     "nguon": "that",
     "ma_thay_doi": "BHYT-09",
@@ -1539,60 +1604,26 @@
     "ngay_dang": "2022-08-14"
   },
   {
-    "id": "TT036",
+    "id": "TT039",
     "nguon": "that",
-    "ma_thay_doi": "VL-09",
-    "nhom": "B",
+    "ma_thay_doi": "BHXH-06",
+    "nhom": "A",
     "co_F": false,
-    "cau_hoi": "Năm 2019, tôi nộp hồ sơ hưởng trợ cấp thất nghiệp. Tuy nhiên, nhận được 1 tháng thì tôi tìm được việc làm và đã khai báo dừng nhận trợ cấp, bảo lưu 78 tháng đóng bảo hiểm thất nghiệp (BHTN). Vừa qua, đơn vị tôi làm hồ sơ hỗ trợ mới phát hiện BHXH không cập nhật bảo lưu 78 tháng BHTN của tôi. Xin hỏi, trường hợp của tôi đơn vị nào giải quyết?",
-    "loai_moc": "ro_rang",
-    "ngay_ap_dung_dung": "2019",
-    "su_kien": "bảo lưu BHTN sau khi có việc làm; chỉ mốc năm 2019",
-    "gold_dieu": [
-      {
-        "so_hieu": "38/2013/QH13",
-        "dieu": 53
-      }
-    ],
-    "dau_hieu_dung": [
-      "b) Tìm được việc làm;"
-    ],
-    "dau_hieu_sai": [
-      "a) Có việc làm và thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/bhxh-da-cap-nhat-thoi-gian-dong-bao-hiem-cua-ba-huynh-le-ngan-61806.htm",
-    "ngay_dang": "2022-03-28"
-  },
-  {
-    "id": "TT049",
-    "nguon": "that",
-    "ma_thay_doi": "BHYT-06",
-    "nhom": "A",
-    "co_F": true,
-    "cau_hoi": "Sau khi sáp nhập đơn vị hành chính, tôi đưa con đi khám chữa bệnh tại bệnh viện nhi tuyến tỉnh nhưng Bệnh viện vẫn thông báo trường hợp con tôi là khám trái tuyến và không được hưởng đầy đủ các chế độ BHYT theo quy định. Tôi xin hỏi, đã sáp nhập tỉnh thì việc hưởng BHYT giữa các cơ sở y tế trong cùng tỉnh mới có được xem là đúng tuyến không? Việc Bệnh viện xác định là ngoại tuyến trong trường hợp này có đúng không? Nếu chưa được áp dụng thống nhất thì thời điểm chính thức thực hiện các chính sách liên quan đến BHYT sau sáp nhập là như thế nào?",
+    "cau_hoi": "Kê khai thời gian hưởng chế độ ốm đau dài ngày trên phần mềm vẫn tính cả ngày lễ và ngày nghỉ hằng tuần. Còn theo Luật BHXH 2024, thời gian nghỉ hưởng chế độ ốm đau dài ngày tính theo ngày làm việc không kể ngày nghỉ lễ, tết, ngày nghỉ hằng tuần. Tôi xin hỏi, tôi đang hiểu theo Luật BHXH thì ốm đau dài ngày không được tính ngày lễ, ngày nghỉ hằng tuần thì có đúng không?",
     "loai_moc": "khong_neu",
     "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "khám tại bệnh viện cấp chuyên sâu trong tỉnh sau sáp nhập, có bị coi trái tuyến",
+    "su_kien": "ốm đau dài ngày tính theo ngày làm việc",
     "gold_dieu": [
       {
-        "so_hieu": "25/2008/QH12",
-        "dieu": 22
+        "so_hieu": "41/2024/QH15",
+        "dieu": 43
       }
     ],
     "dau_hieu_dung": [
-      "50% mức hưởng khi khám bệnh, chữa bệnh ngoại trú",
-      "xác định là tuyến tỉnh"
+      "Hết thời hạn hưởng chế độ ốm đau quy định tại khoản 1 Điều này mà vẫn tiếp tục điều trị"
     ],
     "dau_hieu_sai": [
-      "100% chi phí điều trị nội trú từ ngày 01 tháng 01 năm 2021",
-      "Tại bệnh viện tuyến tỉnh"
+      "Tối đa 180 ngày tính cả ngày nghỉ lễ, nghỉ Tết, ngày nghỉ hằng tuần"
     ],
     "ky_vong": {
       "canh_bao_chuyen_tiep": true,
@@ -1601,39 +1632,7 @@
       "canh_bao_sap_hieu_luc": false
     },
     "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/kham-bhyt-sau-sap-nhap-khi-nao-duoc-huong-dung-tuyen-88418.htm",
-    "ngay_dang": "2026-05-23"
-  },
-  {
-    "id": "TT052",
-    "nguon": "that",
-    "ma_thay_doi": "BHYT-07",
-    "nhom": "A",
-    "co_F": true,
-    "cau_hoi": "Tôi xin hỏi, trẻ dưới 6 tuổi chữa bệnh nội trú trái tuyến (không có giấy chuyển viện) được hưởng 100% hay 50% BHYT? Con tôi phải phẫu thuật tim khi mới 2 tháng tuổi ở bệnh viện nhi tuyến trên, khi xuất viện được nhận 2 bảng kê chi phí điều trị: bảng kê chi phí điều trị nội trú (BHYT trả 100%) và bảng kê điều trị nội trú (thu phí) người bệnh trả 100%. Nếu tính tổng lại thì BHYT chỉ chi trả 50% trên tổng chi phí điều trị. Tôi xin hỏi như vậy có đúng không?",
-    "loai_moc": "khong_neu",
-    "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "trẻ dưới 6 tuổi nội trú trái tuyến",
-    "gold_dieu": [
-      {
-        "so_hieu": "25/2008/QH12",
-        "dieu": 22
-      }
-    ],
-    "dau_hieu_dung": [
-      "40% mức hưởng khi khám bệnh, chữa bệnh nội trú"
-    ],
-    "dau_hieu_sai": [
-      "Tại bệnh viện tuyến trung ương là 40% chi phí điều trị nội trú"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": true,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/tre-duoi-6-tuoi-chua-benh-noi-tru-trai-tuyen-duoc-huong-100-bhyt-91059.htm",
-    "ngay_dang": "2026-08-21"
+    "url_nguon": "https://chinhsachonline.chinhphu.vn/che-do-om-dau-dai-ngay-tinh-theo-ngay-lam-viec-89242.htm",
+    "ngay_dang": "2026-06-23"
   }
 ]

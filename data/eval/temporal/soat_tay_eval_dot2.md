@@ -1,6 +1,6 @@
 # 🔍 Soát tay bộ câu hỏi thời điểm — đợt 2 (T018)
 
-Trạng thái: ⏸️ CHƯA DUYỆT. Gồm **36 câu dev chưa soát** (dev được chia lại sau đợt 1) + **21 câu thật còn lại trong test** (đợt 1 cho thấy nhãn câu thật hay sai).
+Trạng thái: ✅ ĐÃ SOÁT 2026-12-17 (kết quả ở research.md T018). Gồm **36 câu dev chưa soát** (dev được chia lại sau đợt 1) + **21 câu thật còn lại trong test** (đợt 1 cho thấy nhãn câu thật hay sai).
 
 > [!NOTE]
 > Đợt 1 ([soat_tay_eval.md](soat_tay_eval.md)): câu soạn mù 0 lỗi nhãn, câu thật nhiều lỗi. Đã sửa: chọn phía luật theo ngày đổi (trước đây đảo dấu hiệu ở dòng sửa khoản), bỏ 7 câu thật gán sai dòng danh mục, xoá câu "cảnh báo mốc ước lượng" còn sót trong giải thích câu D→B.

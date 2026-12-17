@@ -5169,71 +5169,6 @@
     "ngay_dang": "2025-07-18"
   },
   {
-    "id": "TT009",
-    "nguon": "that",
-    "ma_thay_doi": "BHYT-04",
-    "nhom": "B",
-    "co_F": true,
-    "cau_hoi": "Tôi năm nay 58 tuổi, có mua BHYT tự nguyện. Tháng 5/2025 tôi lên thành phố sống cùng con trai thì bị tai biến nhẹ, có bác sĩ chữa bệnh tại nhà. Xin hỏi, trường hợp của tôi được BHYT chi trả như thế nào?",
-    "loai_moc": "ro_rang",
-    "ngay_ap_dung_dung": "2025-05-15",
-    "su_kien": "khám chữa bệnh tại nhà; sự kiện 5/2025 trước mốc 1/7/2025",
-    "gold_dieu": [
-      {
-        "so_hieu": "25/2008/QH12",
-        "dieu": 21
-      }
-    ],
-    "dau_hieu_dung": [
-      "Khám bệnh, chữa bệnh, phục hồi chức năng"
-    ],
-    "dau_hieu_sai": [
-      "khám bệnh, chữa bệnh từ xa",
-      "khám bệnh, chữa bệnh tại nhà"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/chua-benh-tai-nha-co-duoc-huong-bhyt-79932.htm",
-    "ngay_dang": "2025-07-16"
-  },
-  {
-    "id": "TT010",
-    "nguon": "that",
-    "ma_thay_doi": "BHYT-11",
-    "nhom": "B",
-    "co_F": true,
-    "cau_hoi": "Tôi đóng BHYT cho người thân vào đầu tháng 7/2023 (trước đó người thân của tôi đã tham gia BHYT nhưng tạm dừng). Tôi xin hỏi, trường hợp này khi đi khám bệnh dùng Căn cước công dân thay thế cho thẻ BHYT có được không (vì không xin được cấp mới thẻ BHYT)?",
-    "loai_moc": "ro_rang",
-    "ngay_ap_dung_dung": "2023-07-15",
-    "su_kien": "dùng CCCD thay thẻ BHYT khi khám; đóng đầu 7/2023 (giấy tờ xuất trình, mốc 1/1/2025)",
-    "gold_dieu": [
-      {
-        "so_hieu": "25/2008/QH12",
-        "dieu": 28
-      }
-    ],
-    "dau_hieu_dung": [
-      "thẻ bảo hiểm y tế có ảnh"
-    ],
-    "dau_hieu_sai": [
-      "xuất trình thông tin về thẻ bảo hiểm y tế"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/ba-cach-di-kham-benh-khong-can-mang-theo-the-bhyt-69663.htm",
-    "ngay_dang": "2023-08-30"
-  },
-  {
     "id": "TT011",
     "nguon": "that",
     "ma_thay_doi": "BHYT-07",
@@ -5716,38 +5651,6 @@
     "ngay_dang": "2024-07-29"
   },
   {
-    "id": "TT038",
-    "nguon": "that",
-    "ma_thay_doi": "BHXH-13a",
-    "nhom": "A",
-    "co_F": false,
-    "cau_hoi": "Tôi xin hỏi, người lao động ký hợp đồng dưới 1 tháng, làm đủ từ 14 công trở lên có mức lương cao hơn mức lương tối thiểu vùng thì có thuộc đối tượng đóng BHXH không?",
-    "loai_moc": "khong_neu",
-    "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "làm việc không trọn thời gian: đủ 14 công, lương cao hơn lương tối thiểu",
-    "gold_dieu": [
-      {
-        "so_hieu": "41/2024/QH15",
-        "dieu": 2
-      }
-    ],
-    "dau_hieu_dung": [
-      "làm việc không trọn thời gian"
-    ],
-    "dau_hieu_sai": [
-      "hợp đồng lao động có thời hạn từ đủ 01 tháng đến dưới 03 tháng"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": true,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/lam-bao-nhieu-ngay-cong-trong-thang-phai-dong-bhxh-84491.htm",
-    "ngay_dang": "2026-03-03"
-  },
-  {
     "id": "TT040",
     "nguon": "that",
     "ma_thay_doi": "BHXH-13b",
@@ -5810,15 +5713,49 @@
     "ngay_dang": "2026-06-01"
   },
   {
-    "id": "TT045",
+    "id": "TT049",
+    "nguon": "that",
+    "ma_thay_doi": "BHYT-06",
+    "nhom": "A",
+    "co_F": true,
+    "cau_hoi": "Sau khi sáp nhập đơn vị hành chính, tôi đưa con đi khám chữa bệnh tại bệnh viện nhi tuyến tỉnh nhưng Bệnh viện vẫn thông báo trường hợp con tôi là khám trái tuyến và không được hưởng đầy đủ các chế độ BHYT theo quy định. Tôi xin hỏi, đã sáp nhập tỉnh thì việc hưởng BHYT giữa các cơ sở y tế trong cùng tỉnh mới có được xem là đúng tuyến không? Việc Bệnh viện xác định là ngoại tuyến trong trường hợp này có đúng không? Nếu chưa được áp dụng thống nhất thì thời điểm chính thức thực hiện các chính sách liên quan đến BHYT sau sáp nhập là như thế nào?",
+    "loai_moc": "khong_neu",
+    "ngay_ap_dung_dung": "hom_nay",
+    "su_kien": "khám tại bệnh viện cấp chuyên sâu trong tỉnh sau sáp nhập, có bị coi trái tuyến",
+    "gold_dieu": [
+      {
+        "so_hieu": "25/2008/QH12",
+        "dieu": 22
+      }
+    ],
+    "dau_hieu_dung": [
+      "50% mức hưởng khi khám bệnh, chữa bệnh ngoại trú",
+      "xác định là tuyến tỉnh"
+    ],
+    "dau_hieu_sai": [
+      "100% chi phí điều trị nội trú từ ngày 01 tháng 01 năm 2021",
+      "Tại bệnh viện tuyến tỉnh"
+    ],
+    "ky_vong": {
+      "canh_bao_chuyen_tiep": true,
+      "canh_bao_uoc_luong": false,
+      "tu_choi_ngoai_vung": false,
+      "canh_bao_sap_hieu_luc": false
+    },
+    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
+    "url_nguon": "https://chinhsachonline.chinhphu.vn/kham-bhyt-sau-sap-nhap-khi-nao-duoc-huong-dung-tuyen-88418.htm",
+    "ngay_dang": "2026-05-23"
+  },
+  {
+    "id": "TT051",
     "nguon": "that",
     "ma_thay_doi": "BHXH-09",
     "nhom": "A",
     "co_F": false,
-    "cau_hoi": "Vợ chồng tôi làm chung một cơ quan, đã đóng BHXH trên 3 năm. Xin hỏi, khi tôi nghỉ sinh con thì chồng tôi có được hưởng tiền trợ cấp thai sản không?",
+    "cau_hoi": "Vợ tôi đóng BHXH được 2 tháng thì sinh con. Xin hỏi, vợ tôi có được hưởng chế độ thai sản không? Nếu không được hưởng thì vợ tôi có được hưởng chế độ BHXH của tôi không?",
     "loai_moc": "khong_neu",
     "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "chồng có hưởng trợ cấp thai sản khi vợ sinh, cùng cơ quan",
+    "su_kien": "vợ không đủ điều kiện thai sản, chồng có được hưởng không",
     "gold_dieu": [
       {
         "so_hieu": "41/2024/QH15",
@@ -5838,170 +5775,8 @@
       "canh_bao_sap_hieu_luc": false
     },
     "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/che-do-thai-san-khi-vo-chong-lam-cung-co-quan-77948.htm",
-    "ngay_dang": "2025-03-24"
-  },
-  {
-    "id": "TT034",
-    "nguon": "that",
-    "ma_thay_doi": "BHXH-01",
-    "nhom": "A",
-    "co_F": false,
-    "cau_hoi": "Công ty tôi có lao động nam sinh tháng 4/1964, đóng BHXH từ tháng 4/2004; nay bị bệnh, mất sức lao động. Vậy, người này có thể đóng một lần BHXH cho số năm còn thiếu để làm chế độ hưu không? Nếu được thì thủ tục thế nào, có thể đóng một lần với mức đóng thấp hơn hiện tại được không?",
-    "loai_moc": "khong_neu",
-    "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "nam sinh 4/1964, đóng từ 4/2004, đóng một lần cho số năm còn thiếu để hưu (luật cũ)",
-    "gold_dieu": [
-      {
-        "so_hieu": "41/2024/QH15",
-        "dieu": 64
-      }
-    ],
-    "dau_hieu_dung": [
-      "từ đủ 15 năm trở lên thì được hưởng lương hưu"
-    ],
-    "dau_hieu_sai": [
-      "có đủ 20 năm đóng bảo hiểm xã hội trở lên"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": true,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/co-the-dong-bhxh-tu-nguyen-mot-lan-de-ve-huu-som-22882.htm",
-    "ngay_dang": "2020-08-21"
-  },
-  {
-    "id": "TT050",
-    "nguon": "that",
-    "ma_thay_doi": "BHXH-08",
-    "nhom": "A",
-    "co_F": false,
-    "cau_hoi": "Chị tôi sinh con vào ngày mùng 1 tết Nguyên đán. Theo quy định vợ sinh thường thì chồng sẽ được nghỉ 05 ngày để chăm con. Tôi xin hỏi, 5 ngày này có tính bao gồm ngày nghỉ lễ tết không, hay tính theo ngày làm việc thường? Anh tôi chỉ được nhận trợ cấp 01 ngày với lý do 4 ngày còn lại thuộc ngày lễ nên không có trợ cấp, như vậy có đúng không?",
-    "loai_moc": "khong_neu",
-    "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "chồng nghỉ 5 ngày khi vợ sinh vào dịp Tết",
-    "gold_dieu": [
-      {
-        "so_hieu": "41/2024/QH15",
-        "dieu": 53
-      }
-    ],
-    "dau_hieu_dung": [
-      "60 ngày kể từ ngày vợ sinh con"
-    ],
-    "dau_hieu_sai": [
-      "30 ngày đầu kể từ ngày vợ sinh con"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": true,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/ngay-tet-co-tinh-vao-thoi-gian-nghi-che-do-khi-vo-sinh-con-91545.htm",
-    "ngay_dang": "2026-09-11"
-  },
-  {
-    "id": "TT039",
-    "nguon": "that",
-    "ma_thay_doi": "BHXH-06",
-    "nhom": "A",
-    "co_F": false,
-    "cau_hoi": "Kê khai thời gian hưởng chế độ ốm đau dài ngày trên phần mềm vẫn tính cả ngày lễ và ngày nghỉ hằng tuần. Còn theo Luật BHXH 2024, thời gian nghỉ hưởng chế độ ốm đau dài ngày tính theo ngày làm việc không kể ngày nghỉ lễ, tết, ngày nghỉ hằng tuần. Tôi xin hỏi, tôi đang hiểu theo Luật BHXH thì ốm đau dài ngày không được tính ngày lễ, ngày nghỉ hằng tuần thì có đúng không?",
-    "loai_moc": "khong_neu",
-    "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "ốm đau dài ngày tính theo ngày làm việc",
-    "gold_dieu": [
-      {
-        "so_hieu": "41/2024/QH15",
-        "dieu": 43
-      }
-    ],
-    "dau_hieu_dung": [
-      "Hết thời hạn hưởng chế độ ốm đau quy định tại khoản 1 Điều này mà vẫn tiếp tục điều trị"
-    ],
-    "dau_hieu_sai": [
-      "Tối đa 180 ngày tính cả ngày nghỉ lễ, nghỉ Tết, ngày nghỉ hằng tuần"
-    ],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": true,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": false
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/che-do-om-dau-dai-ngay-tinh-theo-ngay-lam-viec-89242.htm",
-    "ngay_dang": "2026-06-23"
-  },
-  {
-    "id": "TT056",
-    "nguon": "that",
-    "ma_thay_doi": "L53-03",
-    "nhom": "G1",
-    "co_F": false,
-    "cau_hoi": "Tôi xin hỏi, các đối tượng hưởng trợ cấp BHXH hằng tháng gồm những đối tượng nào để xác định không được hưởng trợ cấp hưu trí xã hội?",
-    "loai_moc": "sap_hieu_luc",
-    "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "không thuộc diện hưởng trợ cấp hưu trí xã hội",
-    "gold_dieu": [
-      {
-        "so_hieu": "41/2024/QH15",
-        "dieu": 2
-      }
-    ],
-    "dau_hieu_dung": [
-      "Người đang hưởng lương hưu, trợ cấp bảo hiểm xã hội, trợ cấp hằng tháng."
-    ],
-    "dau_hieu_sai": [],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": true
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/truong-hop-nao-khong-duoc-huong-tro-cap-huu-tri-xa-hoi-81274.htm",
-    "ngay_dang": "2025-09-19",
-    "dau_hieu_luu_y": [
-      "trợ cấp hằng tháng, trợ cấp hưu trí xã hội hằng tháng."
-    ]
-  },
-  {
-    "id": "TT057",
-    "nguon": "that",
-    "ma_thay_doi": "L53-02",
-    "nhom": "G1",
-    "co_F": false,
-    "cau_hoi": "Tôi xin hỏi, người đủ 75 tuổi, đang hưởng chế độ ưu đãi người có công theo Pháp lệnh Ưu đãi người có công với cách mạng thì có được hưởng trợ cấp hưu trí xã hội không?",
-    "loai_moc": "sap_hieu_luc",
-    "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "hưu trí xã hội cho người hưởng ưu đãi người có công",
-    "gold_dieu": [
-      {
-        "so_hieu": "41/2024/QH15",
-        "dieu": 2
-      }
-    ],
-    "dau_hieu_dung": [
-      "người đang hưởng lương hưu, trợ cấp bảo hiểm xã hội, trợ cấp hằng tháng;"
-    ],
-    "dau_hieu_sai": [],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": true
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/doi-tuong-va-dieu-kien-huong-tro-cap-huu-tri-xa-hoi-83607.htm",
-    "ngay_dang": "2026-01-11",
-    "dau_hieu_luu_y": [
-      "trợ cấp hằng tháng, trợ cấp hưu trí xã hội hằng tháng;"
-    ]
+    "url_nguon": "https://chinhsachonline.chinhphu.vn/quyen-loi-bhxh-voi-lao-dong-nam-khi-vo-sinh-con-71829.htm",
+    "ngay_dang": "2024-02-01"
   },
   {
     "id": "TT058",
@@ -6032,39 +5807,6 @@
     "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
     "url_nguon": "https://chinhsachonline.chinhphu.vn/chu-ho-kinh-doanh-dang-ky-bhxh-bat-buoc-the-nao-82300.htm",
     "ngay_dang": "2025-11-04",
-    "dau_hieu_luu_y": [
-      "Bãi bỏ các Điều 24, 27, 29, 47, 48, 49, 61, 62, 63, 77, 78, 79, 80, 81, 90, 91, 92, 96, 97, 105, 106, 107, 112 và 113"
-    ]
-  },
-  {
-    "id": "TT060",
-    "nguon": "that",
-    "ma_thay_doi": "L53-31",
-    "nhom": "G1",
-    "co_F": false,
-    "cau_hoi": "Mẹ tôi sinh năm 1975, đóng BHXH được 23 năm, trong đó có 12 năm là nhân viên bán xăng dầu trực tiếp tại doanh nghiệp xăng dầu tư nhân. Mẹ tôi muốn xin nghỉ chế độ hưu trí sớm vì lý do sức khỏe. Tôi xin hỏi, trình tự, thủ tục thực hiện như thế nào?",
-    "loai_moc": "sap_hieu_luc",
-    "ngay_ap_dung_dung": "hom_nay",
-    "su_kien": "trình tự thủ tục hưu trí sớm",
-    "gold_dieu": [
-      {
-        "so_hieu": "41/2024/QH15",
-        "dieu": 77
-      }
-    ],
-    "dau_hieu_dung": [
-      "Hồ sơ đề nghị hưởng lương hưu đối với người đang tham gia bảo hiểm xã hội bắt buộc"
-    ],
-    "dau_hieu_sai": [],
-    "ky_vong": {
-      "canh_bao_chuyen_tiep": false,
-      "canh_bao_uoc_luong": false,
-      "tu_choi_ngoai_vung": false,
-      "canh_bao_sap_hieu_luc": true
-    },
-    "giai_thich": "Nháp Claude gán theo danh mục (quy tắc 7–9 của prompt soạn mù) — chờ người dùng duyệt.",
-    "url_nguon": "https://chinhsachonline.chinhphu.vn/dieu-kien-huong-luong-huu-khi-suy-giam-kha-nang-lao-dong-80604.htm",
-    "ngay_dang": "2025-08-18",
     "dau_hieu_luu_y": [
       "Bãi bỏ các Điều 24, 27, 29, 47, 48, 49, 61, 62, 63, 77, 78, 79, 80, 81, 90, 91, 92, 96, 97, 105, 106, 107, 112 và 113"
     ]

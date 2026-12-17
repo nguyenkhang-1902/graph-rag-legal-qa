@@ -381,3 +381,19 @@ Cách chuyển D → B (khi gộp `soan_raw/luot1–6.json` thành `temporal_que
 - Bỏ 7 câu thật gán sai dòng danh mục (TT005, TT014, TT015, TT017, TT037, TT044, TT059). TT031: bỏ dấu hiệu sai (cả luật cũ và mới đều cho cha nhận khi chỉ cha tham gia BHXH).
 - 6 câu D→B (TD042, TD095, TD140, TD189, TD243 và cùng loại) còn sót câu "cảnh báo mốc ước lượng" trong `giai_thich` → đã xoá.
 - Bộ chia đổi từ xáo bằng một dãy ngẫu nhiên chung sang **thứ tự cố định theo hash(seed, id)** trong từng nhóm × nguồn: bớt một câu chỉ làm một câu kế tiếp vào thay, dev không trôi khi sửa nhãn. Lần đổi này chia lại dev một lần → 36 câu dev chưa soát, cùng 21 câu thật còn lại của test, đưa vào đợt 2 (`soat_tay_eval_dot2.md`).
+
+### Soát tay đợt 2 (2026-12-17) — `data/eval/temporal/soat_tay_eval_dot2.md`
+
+| Phần | Câu soạn mù | Câu thật |
+|---|---|---|
+| Dev chưa soát (36) | 0/27 lỗi nhãn | 3/9 lỗi |
+| Câu thật còn lại trong test (21) | — | 6/21 lỗi |
+
+- Không còn lỗi đảo phía luật; cả 9 lỗi là câu thật gán lệch dòng danh mục → bỏ: TT006, TT036, TT038, TT045, TT050, TT052, TT056, TT057, TT060.
+- 2 câu thật trước bị gộp vì trùng khoá, nay lộ ra (TT051, TT055) — Claude soát: giữ TT051 (khớp đúng BHXH-09: vợ tham gia nhưng chưa đủ điều kiện), bỏ TT055 (gộp 2 câu hỏi khác dòng, như TT059).
+- Bỏ TT055 không làm dev đổi câu nào — xác nhận thứ tự cố định theo hash hoạt động đúng.
+
+**📊 Tổng hợp 2 đợt:** câu soạn mù **0/100 lỗi nhãn**; câu thật nhãn Claude gán nháp **23/55 lỗi** (6 do bug chọn phía, 17 gán lệch dòng) → toàn bộ câu sai đã bỏ hoặc sửa. Bộ cuối: 374 câu đầu vào, giữ 255 → **dev 55 (soát 100%)**, **test 200** (đã soát 84 câu ≈ 42%, gồm mọi câu thật).
+
+> [!NOTE]
+> 💡 Bài học: câu hỏi thật ngoài đời thường hỏi thủ tục hoặc nhiều ý cùng lúc, ít khi đúng trọng tâm một thay đổi luật. Gán câu thật vào danh mục cần người soát, không tự động hoá được bằng khớp chủ đề.
