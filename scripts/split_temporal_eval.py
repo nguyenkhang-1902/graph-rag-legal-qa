@@ -130,7 +130,8 @@ def validate_item(item: dict, catalog: dict) -> list[str]:
             errors.append(f"nhom_d_nam: ngày đổi {changed} không nằm trong năm {item['ngay_ap_dung_dung']}")
         if nhom == "D" and (changed.month, changed.day) == (1, 1):
             errors.append(f"nhom_d_dau_nam: ngày đổi {changed} là đầu năm nên chỉ nêu năm không gây mơ hồ")
-    if row:
+    # cau that viet truoc khi co danh muc nen khong the chep tu danh muc
+    if row and item["nguon"] != "that":
         # tung truong rieng de cum n-gram khong bac qua ranh gioi
         source = {g for part in (row.get("tom_tat_cu"), row.get("tom_tat_moi"), row.get("chu_de")) for g in _ngrams(part)}
         if source & _ngrams(item["cau_hoi"]):
@@ -142,7 +143,7 @@ def dedupe(items: list[dict]) -> list[dict]:
     seen_q, seen_k, kept = set(), set(), []
     for it in items:
         q = " ".join(_words(it["cau_hoi"]))
-        k = (it.get("ma_thay_doi"), it["nhom"], it["ngay_ap_dung_dung"])
+        k = (it["nguon"], it.get("ma_thay_doi"), it["nhom"], it["ngay_ap_dung_dung"])
         if q in seen_q or (it.get("ma_thay_doi") and k in seen_k):
             continue
         seen_q.add(q), seen_k.add(k), kept.append(it)

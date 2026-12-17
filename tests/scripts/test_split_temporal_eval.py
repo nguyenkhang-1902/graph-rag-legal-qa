@@ -256,3 +256,14 @@ def test_real_catalog_bhxh03_group_g_item():
     g = gitem(ma_thay_doi="BHXH-03", gold_dieu=[{"so_hieu": row["moi"]["so_hieu"], "dieu": row["moi"]["dieu"]}],
               dau_hieu_luu_y=row["phien_ban_ke_tiep"]["dau_hieu"], cau_hoi="bác em lương hưu thấp thì nhận bao nhiêu")
     assert validate_item(g, catalog) == []
+
+
+def test_real_question_is_not_checked_for_catalog_leakage():
+    q = "Tôi muốn biết phải đóng đủ 20 năm trở lên không"
+    assert validate_item(item(nguon="that", url_nguon="https://x", cau_hoi=q), CATALOG) == []
+
+
+def test_dedupe_key_does_not_collapse_real_into_authored():
+    soan = item(id="TD001")
+    that = item(id="TT001", nguon="that", cau_hoi="hồi tháng 3 năm 2025 bố em nghỉ hưu có lãnh không")
+    assert [i["id"] for i in dedupe([soan, that])] == ["TD001", "TT001"]
