@@ -1257,22 +1257,22 @@ Mẫu chuỗi: sửa đổi `"⚠️ Lưu ý: Quy định này sẽ được s�
 
 ## Phase 5 — Đánh giá & chuyển kho
 
-### T018 [P] Soạn mù + câu hỏi thật + lọc/chia + **đóng băng tập test** — **làm ngay sau T012**
+### ✅ T018 [P] Soạn mù + câu hỏi thật + lọc/chia + **đóng băng tập test** — **làm ngay sau T012**
 
 **Files:** Create `scripts/split_temporal_eval.py` · Test `tests/scripts/test_split_temporal_eval.py` · Data `data/eval/temporal_questions_soan.json`, `data/eval/temporal_questions_that.json`, `data/eval/temporal/temporal_dev.json`, `data/eval/temporal/temporal_test.json`, `data/eval/temporal/temporal_test.sha256`
 
 **Interfaces:** Consumes `load_catalog`, `in_force`, `period_key`, `norm_so_hieu` (T012). Định dạng câu: đúng như `prompt_soan_cau_hoi_thoi_diem.md` (`id`, `nguon` ∈ soan|that, `ma_thay_doi`, `nhom`, `co_F`, `cau_hoi`, `loai_moc`, `ngay_ap_dung_dung`, `su_kien`, `gold_dieu[{so_hieu, dieu}]`, `dau_hieu_dung`, `dau_hieu_sai`, `ky_vong`, `giai_thich`, câu thật thêm `url_nguon`).
 
-- [ ] **Step 1 (người dùng):** chạy prompt 🔄 **6 lượt × 50 câu** (lượt 6 = nhóm G: 30 G1 + 20 G2), chỉ đính kèm danh mục đã duyệt (không nguyên văn luật, không dữ liệu hệ thống) → gộp `temporal_questions_soan.json`.
-- [ ] **Step 2 (Claude soạn nháp, người dùng gán/duyệt):** thu **~60 câu hỏi thật** từ mục hỏi đáp công khai (cơ quan BHXH, cổng hỏi đáp chính sách, trang tư vấn pháp luật) — ưu tiên câu có mốc thời gian hoặc hỏi quy định vừa đổi; **viết lại bỏ thông tin cá nhân**, giữ cách diễn đạt và mốc; **chỉ lưu câu hỏi**, không chép câu trả lời nguồn; ghi `url_nguon`. Người dùng gán `nhom`, `ngay_ap_dung_dung`, `gold_dieu`, `dau_hieu_*` theo danh mục → `temporal_questions_that.json`.
-- [ ] **Step 3: Test + implement** `split_temporal_eval.py`:
+- [x] **Step 1 (người dùng):** chạy prompt 🔄 **6 lượt × 50 câu** (lượt 6 = nhóm G: 30 G1 + 20 G2), chỉ đính kèm danh mục đã duyệt (không nguyên văn luật, không dữ liệu hệ thống) → gộp `temporal_questions_soan.json`.
+- [x] **Step 2 (Claude soạn nháp, người dùng gán/duyệt):** thu **~60 câu hỏi thật** từ mục hỏi đáp công khai (cơ quan BHXH, cổng hỏi đáp chính sách, trang tư vấn pháp luật) — ưu tiên câu có mốc thời gian hoặc hỏi quy định vừa đổi; **viết lại bỏ thông tin cá nhân**, giữ cách diễn đạt và mốc; **chỉ lưu câu hỏi**, không chép câu trả lời nguồn; ghi `url_nguon`. Người dùng gán `nhom`, `ngay_ap_dung_dung`, `gold_dieu`, `dau_hieu_*` theo danh mục → `temporal_questions_that.json`.
+- [x] **Step 3: Test + implement** `split_temporal_eval.py`:
   - `validate_item(item, catalog) -> list[str]`: `ma_thay_doi` có trong danh mục (trừ nhóm E); mọi `gold_dieu` `in_force` tại ngày đáp án (`"hom_nay"` → `catalog.hom_nay`; `"YYYY"` → có hiệu lực tại một ngày nào đó trong năm); `nhom` khớp `loai_moc`; nhóm A: ngày đổi trong 24 tháng trước `hom_nay`; nhóm D: ngày đổi nằm trong năm nêu và 🔄 không phải ngày 01/01 (đổi đầu năm thì chỉ nêu năm không mơ hồ); nhóm E: ngày < `moc_du_lieu_som_nhat`; 🔄 nhóm G: dòng `ma` có `sap_hieu_luc` hoặc `phien_ban_ke_tiep`, `ngay_ap_dung_dung == "hom_nay"`, `gold_dieu` theo phía đang áp dụng, `ky_vong.canh_bao_sap_hieu_luc` true, `dau_hieu_luu_y` khác rỗng (trừ dòng `bai_bo`); dòng trong `dong_bi_loai` → loại; `gold_dieu` được phép gồm Điều trong `dieu_phu`; **chống rò từ ngữ**: câu hỏi không chứa cụm **6 âm tiết liên tiếp** (🔄 2026-12-17, xem research.md T018) trùng với `tom_tat_cu/tom_tat_moi/chu_de` của dòng `ma` (chuẩn hoá: lowercase, bỏ dấu câu).
   - `dedupe(items)`: trùng câu hỏi chuẩn hoá, hoặc cùng `ma` + `nhom` + `ngay_ap_dung_dung`.
   - `split(items, seed=42) -> (dev, test)`: phân tầng theo **nhóm và nguồn**; dev = 🔄 **55 = 35 soạn A–E + 5 soạn G + 15 thật**, 🔄 câu thật trong dev: A3 · B7 · C4 · D0 · E1 (không có câu D thật — xem prompt_soan_bo_sung_nhom_d.md), nhóm A–E theo tỷ lệ A10 · B15 · C11 · D9 · E5; ≥ 10 câu `co_F` trong dev; nhóm G dev 3 G1 + 2 G2.
   - Test: câu rò từ ngữ bị loại; gold sai thời kỳ bị loại; câu trùng bị gộp; dev đúng phân bổ, ổn định với seed.
-- [ ] **Step 4:** Chạy → `temporal_dev.json`, `temporal_test.json` + báo cáo số câu loại theo lý do. **Người dùng soát tay** toàn bộ dev + 20% test (`data/eval/temporal/soat_tay_eval.md`); ghi tỷ lệ lỗi nhãn vào research.md.
-- [ ] **Step 5: Đóng băng test:** `sha256sum data/eval/temporal/temporal_test.json > data/eval/temporal/temporal_test.sha256`; commit. Từ đây **không ai chạy hệ thống trên tập test** cho tới T020 Step 2; `eval_temporal --set test` phải kiểm hash khớp trước khi chạy. Phát hiện thay đổi luật bị danh mục bỏ sót → thêm vào danh mục + soạn câu bổ sung thành `temporal_test_b.json` riêng, **không sửa** tập test đã đóng băng.
-- [ ] **Step 6:** Commit: `feat(eval): validate, split and freeze blind-authored and real temporal question sets`
+- [x] **Step 4:** Chạy → `temporal_dev.json`, `temporal_test.json` + báo cáo số câu loại theo lý do. **Người dùng soát tay** toàn bộ dev + 20% test (`data/eval/temporal/soat_tay_eval.md`); ghi tỷ lệ lỗi nhãn vào research.md.
+- [x] **Step 5: Đóng băng test:** `sha256sum data/eval/temporal/temporal_test.json > data/eval/temporal/temporal_test.sha256`; commit. Từ đây **không ai chạy hệ thống trên tập test** cho tới T020 Step 2; `eval_temporal --set test` phải kiểm hash khớp trước khi chạy. Phát hiện thay đổi luật bị danh mục bỏ sót → thêm vào danh mục + soạn câu bổ sung thành `temporal_test_b.json` riêng, **không sửa** tập test đã đóng băng.
+- [x] **Step 6:** Commit: `feat(eval): validate, split and freeze blind-authored and real temporal question sets`
 
 ### T019 Bộ chấm `eval_temporal` — chấm theo danh mục, **không** theo bảng phiên bản của hệ thống
 

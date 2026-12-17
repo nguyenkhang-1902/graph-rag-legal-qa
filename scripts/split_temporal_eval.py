@@ -215,7 +215,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(str(e))
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for name, data in (("dev", dev), ("test", test)):
-        (args.out_dir / f"temporal_{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        (args.out_dir / f"temporal_{name}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     print(f"Tổng {len(items)} câu, giữ {len(kept)}; dev {len(dev)}, test {len(test)}")
     for reason, n in dropped.items():
         print(f"  loại {n}: {reason}")
