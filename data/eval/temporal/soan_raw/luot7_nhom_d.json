@@ -1,0 +1,526 @@
+[
+  {
+    "id": "TD301",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-02",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Chú năm nay đủ tuổi nghỉ rồi, tính ra đóng bảo hiểm ở công ty được tầm 17 năm. Năm 2025 chú làm thủ tục nhận lương hưu thì không biết mỗi tháng được tính bao nhiêu phần trăm lương vậy cháu?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "nghỉ hưu",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 56},
+      {"so_hieu": "41/2024/QH15", "dieu": 66}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025 (năm Luật BHXH 2024 có hiệu lực từ 01/07/2025), không rõ trước hay sau mốc đổi luật nên đáp án phụ thuộc thời điểm cụ thể và phải gồm cả hai Điều cũ và mới."
+  },
+  {
+    "id": "TD302",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-02",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Cho em hỏi giùm bố em ạ, bố là thợ cơ khí đóng bhxh bắt buộc được 18 năm r, dự kiến năm 2025 bố nghỉ việc luôn để lãnh hưu thì tỷ lệ phần trăm có bị thiệt nhiều so với người đóng đủ 20 năm ko ạ",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "nghỉ hưu",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 56},
+      {"so_hieu": "41/2024/QH15", "dieu": 66}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025 (năm Luật BHXH 2024 có hiệu lực từ 01/07/2025), không rõ trước hay sau mốc đổi luật nên đáp án phụ thuộc thời điểm cụ thể và phải gồm cả hai Điều cũ và mới."
+  },
+  {
+    "id": "TD303",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-03",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Tôi đi làm tạp vụ đóng bảo hiểm từ hồi 2004 tới giờ cũng hơn 20 năm mà lương đóng thấp quá, tính ra tiền hưu chắc chả được mấy đồng. Năm 2025 tôi nghỉ hưu thì có được nhà nước bù cho bằng mức sàn tối thiểu không?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "nghỉ hưu",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 56},
+      {"so_hieu": "41/2024/QH15", "dieu": 141}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau ngày 01/07/2025 nên áp dụng cả Điều 56 Luật 58/2014 và Điều 141 Luật 41/2024 (trong đó có quy định chuyển tiếp cho người tham gia trước 01/07/2025 đóng đủ 20 năm)."
+  },
+  {
+    "id": "TD304",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-03",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Em là kế toán đang tính chế độ cho 1 bác bảo vệ nghỉ hưu năm 2025, bác ấy đóng bhxh từ năm 2009 và mức đóng rất thấp. Trường hợp này lương hưu của bác ấy có được áp mức tối thiểu chung nữa không anh chị?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "nghỉ hưu",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 56},
+      {"so_hieu": "41/2024/QH15", "dieu": 141}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau ngày 01/07/2025 nên đáp án phải xét cả quy định cũ và quy định chuyển tiếp mới."
+  },
+  {
+    "id": "TD305",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-04",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Cô buôn bán ngoài chợ nên tự đóng bảo hiểm ở phường được 16 năm rồi. Năm 2025 cô đủ tuổi nghỉ ngơi thì có được lĩnh tiền hưu hằng tháng không hay phải đóng thêm mấy năm nữa cho đủ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "nghỉ hưu",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 73},
+      {"so_hieu": "41/2024/QH15", "dieu": 98}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025 (năm đổi mốc từ 20 năm xuống 15 năm đối với BHXH tự nguyện từ 01/07/2025), nên phải dẫn chiếu cả hai Điều."
+  },
+  {
+    "id": "TD306",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-04",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Mẹ em ở nhà nội trợ, có mua bảo hiểm tự đóng được tầm 15 năm r. Nghe nói sắp có thay đổi gì đó, năm 2025 mẹ em đủ tuổi rồi thì đã được nhận lương hưu chưa ạ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "nghỉ hưu",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 73},
+      {"so_hieu": "41/2024/QH15", "dieu": 98}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ thời điểm trước hay sau 01/07/2025 nên phải lấy cả Điều 73 Luật 58/2014 và Điều 98 Luật 41/2024."
+  },
+  {
+    "id": "TD307",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-05",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Tôi làm công nhân may, đóng bh được 17 năm thì tới năm 2025 là đủ tuổi nghỉ. Tôi không muốn chờ lương hưu ít ỏi mà muốn lãnh cục tiền một lần luôn có được không?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "rút BHXH một lần khi đủ tuổi nghỉ hưu",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 60},
+      {"so_hieu": "41/2024/QH15", "dieu": 70}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau 01/07/2025 (mốc đổi điều kiện rút một lần khi đủ tuổi từ chưa đủ 20 năm xuống chưa đủ 15 năm)."
+  },
+  {
+    "id": "TD308",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-05",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Bác tôi năm 2025 tới tuổi nghỉ rồi nhưng mới đóng bảo hiểm ở xí nghiệp có 16 năm thôi. Bác muốn xin rút hết một cục cho gọn thì bên bảo hiểm có giải quyết không ạ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "rút BHXH một lần khi đủ tuổi nghỉ hưu",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 60},
+      {"so_hieu": "41/2024/QH15", "dieu": 70}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau 01/07/2025 nên phải gồm cả hai phía quy định."
+  },
+  {
+    "id": "TD309",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-06",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Chị bị bệnh nặng bác sĩ kêu phải điều trị cả năm trời. Năm 2025 chị bắt đầu xin nghỉ làm để chữa bệnh thì chế độ bảo hiểm cho nghỉ tối đa bao nhiêu ngày và tính luôn thứ bảy chủ nhật không?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "nghỉ ốm đau do bệnh cần chữa trị dài ngày",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 26},
+      {"so_hieu": "41/2024/QH15", "dieu": 43}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ thời điểm bắt đầu nghỉ ốm trước hay sau 01/07/2025 nên đáp án phụ thuộc mốc cụ thể."
+  },
+  {
+    "id": "TD310",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-06",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Bên em có 1 anh nhân viên mới phát bệnh nặng phải nằm viện điều trị liên tục trong năm 2025. Giờ em làm hồ sơ ốm đau cho ảnh thì tính theo mốc 180 ngày cả ngày nghỉ hay tính theo ngày làm việc vậy ạ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "nghỉ ốm đau do bệnh cần chữa trị dài ngày",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 26},
+      {"so_hieu": "41/2024/QH15", "dieu": 43}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ nhân viên bắt đầu nghỉ trước hay sau 01/07/2025 nên phải dẫn chiếu cả hai Điều cũ và mới."
+  },
+  {
+    "id": "TD311",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-08",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Vợ em sinh em bé năm 2025 mà lúc đó công ty em đang chạy dự án gấp quá. Em tính qua hẳn hơn một tháng sau mới xin nghỉ chế độ chăm vợ con thì có còn được hưởng tiền bảo hiểm không?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "lao động nam nghỉ khi vợ sinh con",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 34},
+      {"so_hieu": "41/2024/QH15", "dieu": 53}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ vợ sinh trước hay sau 01/07/2025 (mốc đổi thời hạn từ 30 ngày lên 60 ngày)."
+  },
+  {
+    "id": "TD312",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-08",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Anh hỏi giúp cậu em làm tài xế, năm 2025 vợ cậu ấy sinh. Cậu ấy muốn tách ra nghỉ lắt nhắt trong vòng gần 2 tháng kể từ lúc vợ sinh thì bên bhxh có duyệt không nhỉ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "lao động nam nghỉ khi vợ sinh con",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 34},
+      {"so_hieu": "41/2024/QH15", "dieu": 53}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ thời điểm vợ sinh trước hay sau 01/07/2025 nên phải lấy cả hai Điều."
+  },
+  {
+    "id": "TD313",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-09",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Vợ em có đi làm đóng bhxh nhưng mới được có mấy tháng nên không đủ điều kiện hưởng lúc sinh con năm 2025. Em thì đóng lâu rồi, vậy em có đứng ra lãnh khoản tiền hỗ trợ một lần thay vợ được không?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "nhận trợ cấp một lần khi sinh con",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 38},
+      {"so_hieu": "41/2024/QH15", "dieu": 58}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ vợ sinh trước hay sau ngày 01/07/2025 nên cần cả Điều 38 Luật 58/2014 và Điều 58 Luật 41/2024."
+  },
+  {
+    "id": "TD314",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-09",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Nhờ tư vấn giúp em ca này của công nhân trong xưởng: năm 2025 vợ anh đó sinh em bé, chị vợ vẫn có sổ bh đang đóng nhưng chưa đủ tháng để hưởng, còn anh chồng đóng đủ rồi. Vậy anh chồng có được nhận tiền tã lót một lần ko ạ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "nhận trợ cấp một lần khi sinh con",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 38},
+      {"so_hieu": "41/2024/QH15", "dieu": 58}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ thời điểm sinh con trước hay sau 01/07/2025 nên phải gồm cả hai phía."
+  },
+  {
+    "id": "TD315",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-10",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Vợ chồng em hiếm muộn nên em phải nghỉ làm một thời gian để chạy chữa theo bác sĩ. Năm 2025 em sinh bé, nếu tính lùi lại 2 năm trước sinh thì em có đủ 6 tháng đóng bhxh, vậy em có được lãnh tiền sinh đẻ không?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "hưởng thai sản khi nghỉ điều trị vô sinh",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 31},
+      {"so_hieu": "41/2024/QH15", "dieu": 50}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ ngày sinh trước hay sau 01/07/2025 (mốc bổ sung ngoại lệ điều trị vô sinh)."
+  },
+  {
+    "id": "TD316",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-10",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Em gái em đi làm văn phòng, vì khó có con nên phải xin nghỉ việc ngang để đi khám chữa bệnh mãi mới đậu thai. Tới năm 2025 sinh con thì tính trong vòng 1 năm trước sinh không đủ 6 tháng đóng bảo hiểm, trường hợp này có được xét cách khác để hưởng chế độ không ạ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "hưởng thai sản khi nghỉ điều trị vô sinh",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 31},
+      {"so_hieu": "41/2024/QH15", "dieu": 50}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau 01/07/2025 nên phải lấy cả Điều 31 Luật 58/2014 và Điều 50 Luật 41/2024."
+  },
+  {
+    "id": "TD317",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-11",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Em bán hàng online ở nhà nên tự mua bảo hiểm của nhà nước theo diện tự đóng. Năm 2025 em sinh em bé thì có được nhà nước hỗ trợ thêm khoản tiền nào lúc sinh không chị?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "trợ cấp thai sản BHXH tự nguyện",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 4},
+      {"so_hieu": "41/2024/QH15", "dieu": 95}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ thời điểm sinh con trước hay sau 01/07/2025 (mốc bắt đầu có trợ cấp thai sản 2 triệu đồng cho BHXH tự nguyện)."
+  },
+  {
+    "id": "TD318",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-11",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Chị dâu em không đi làm công ty mà chỉ tham gia đóng bảo hiểm hưu trí tự do ở xã thôi. Năm 2025 chị sinh bé thì có được lãnh tiền trợ cấp sinh con 2 triệu gì đó như người ta nói không ạ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "trợ cấp thai sản BHXH tự nguyện",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 4},
+      {"so_hieu": "41/2024/QH15", "dieu": 95}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau 01/07/2025 nên phải dẫn chiếu cả hai Điều."
+  },
+  {
+    "id": "TD319",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-13b",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Tôi mở tiệm sửa xe máy có giấy phép kinh doanh đàng hoàng ở quận. Năm 2025 tôi có bị bắt buộc phải đóng bảo hiểm xã hội không hay muốn đóng thì đóng thôi?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "đóng BHXH bắt buộc đối với chủ hộ kinh doanh",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 2},
+      {"so_hieu": "41/2024/QH15", "dieu": 2}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau ngày 01/07/2025 (mốc chủ hộ kinh doanh có đăng ký thuộc diện BHXH bắt buộc)."
+  },
+  {
+    "id": "TD320",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-13b",
+    "nhom": "D",
+    "co_F": false,
+    "cau_hoi": "Em đứng tên giấy phép mở quán trà sữa gia đình, không có thành lập công ty. Cho em hỏi trong năm 2025 thì người đứng tên hộ buôn bán như em có phải đi đóng bhxh bắt buộc không ạ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "đóng BHXH bắt buộc đối với chủ hộ kinh doanh",
+    "gold_dieu": [
+      {"so_hieu": "58/2014/QH13", "dieu": 2},
+      {"so_hieu": "41/2024/QH15", "dieu": 2}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau 01/07/2025 nên phải lấy cả hai Điều 2 của hai luật."
+  },
+  {
+    "id": "TD321",
+    "nguon": "soan",
+    "ma_thay_doi": "BHYT-01",
+    "nhom": "D",
+    "co_F": true,
+    "cau_hoi": "Em nhận vào làm phụ việc ở xưởng gỗ, sếp ký giấy tờ thời hạn đúng 2 tháng thôi. Trong năm 2025 thì chỗ làm có phải đóng bảo hiểm y tế cho em không hay phải từ 3 tháng mới có?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "tham gia BHYT theo hợp đồng ngắn hạn",
+    "gold_dieu": [
+      {"so_hieu": "25/2008/QH12", "dieu": 12}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025 (năm Luật sửa đổi BHYT 2024 có hiệu lực từ 01/07/2025, đổi ngưỡng từ 3 tháng xuống 1 tháng). Dòng có loai = sua_khoan nên co_F = true."
+  },
+  {
+    "id": "TD322",
+    "nguon": "soan",
+    "ma_thay_doi": "BHYT-01",
+    "nhom": "D",
+    "co_F": true,
+    "cau_hoi": "Mình làm nhân sự bên chuỗi nhà hàng, năm 2025 tụi mình ký HĐLĐ 1 tháng với mấy bạn nhân viên mới. Trường hợp này công ty có bắt buộc đóng bhyt cho các bạn ấy ngay không ạ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "tham gia BHYT theo hợp đồng ngắn hạn",
+    "gold_dieu": [
+      {"so_hieu": "25/2008/QH12", "dieu": 12}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau 01/07/2025. Dòng có loai = sua_khoan nên co_F = true."
+  },
+  {
+    "id": "TD323",
+    "nguon": "soan",
+    "ma_thay_doi": "BHYT-02",
+    "nhom": "D",
+    "co_F": true,
+    "cau_hoi": "Tôi làm cùng lúc ở hai công ty, bên công ty A lương thấp hơn nhưng đang đóng bhxh cho tôi, còn công ty B lương cao hơn. Năm 2025 tôi phải đóng bảo hiểm y tế theo bên nào mới đúng quy định?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "đóng BHYT khi có nhiều hợp đồng lao động",
+    "gold_dieu": [
+      {"so_hieu": "25/2008/QH12", "dieu": 13}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau 01/07/2025 (mốc đổi từ đóng theo HĐ lương cao nhất sang HĐ đang đóng BHXH bắt buộc). co_F = true vì loai = sua_khoan."
+  },
+  {
+    "id": "TD324",
+    "nguon": "soan",
+    "ma_thay_doi": "BHYT-02",
+    "nhom": "D",
+    "co_F": true,
+    "cau_hoi": "Em đang làm kế toán cho 1 anh kỹ sư có 2 hợp đồng ở 2 nơi khác nhau trong năm 2025. Bên đóng bhxh cho ảnh thì trả lương ít hơn chỗ kia, giờ em không biết trích tiền bhyt theo mức lương của chỗ nào cho chuẩn?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "đóng BHYT khi có nhiều hợp đồng lao động",
+    "gold_dieu": [
+      {"so_hieu": "25/2008/QH12", "dieu": 13}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau 01/07/2025. co_F = true vì loai = sua_khoan."
+  },
+  {
+    "id": "TD325",
+    "nguon": "soan",
+    "ma_thay_doi": "BHYT-12",
+    "nhom": "D",
+    "co_F": true,
+    "cau_hoi": "Con trai chị năm nay 12 tuổi, cháu bị lé mắt bẩm sinh nên bác sĩ bảo đi mổ chỉnh lại. Năm 2025 chị đưa cháu đi bệnh viện công thì có được bảo hiểm y tế trả tiền cho không?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "khám chữa bệnh lác/tật khúc xạ mắt bằng BHYT",
+    "gold_dieu": [
+      {"so_hieu": "25/2008/QH12", "dieu": 23}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau 01/07/2025 (mốc nâng độ tuổi được chi trả từ dưới 6 tuổi lên dưới 18 tuổi). co_F = true vì loai = sua_khoan."
+  },
+  {
+    "id": "TD326",
+    "nguon": "soan",
+    "ma_thay_doi": "BHYT-12",
+    "nhom": "D",
+    "co_F": true,
+    "cau_hoi": "Em có đứa em 15 tuổi bị tật mắt nặng phải vô viện điều trị trong năm 2025. Thẻ bhyt học sinh của nó có chi trả vụ này không hay chỉ trẻ nhỏ xíu mới được hưởng ạ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2025",
+    "su_kien": "khám chữa bệnh lác/tật khúc xạ mắt bằng BHYT",
+    "gold_dieu": [
+      {"so_hieu": "25/2008/QH12", "dieu": 23}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2025, không rõ trước hay sau 01/07/2025. co_F = true vì loai = sua_khoan."
+  },
+  {
+    "id": "TD327",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-142",
+    "nhom": "D",
+    "co_F": true,
+    "cau_hoi": "Công ty tôi làm ăn thua lỗ quá, năm 2026 đang phải làm thủ tục phục hồi lại hoạt động theo diện cứu vãn doanh nghiệp chứ chưa dừng hẳn sản xuất. Vậy có được xin tạm ngưng đóng phần tiền hưu trí và tử tuất cho nhân viên không?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2026",
+    "su_kien": "tạm dừng đóng quỹ hưu trí và tử tuất",
+    "gold_dieu": [
+      {"so_hieu": "41/2024/QH15", "dieu": 37}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2026, không rõ trước hay sau ngày 01/03/2026 (ngày Luật Phục hồi, phá sản 142/2025/QH15 có hiệu lực sửa khoản 1 Điều 37 Luật BHXH 2024). co_F = true vì loai = sua_khoan."
+  },
+  {
+    "id": "TD328",
+    "nguon": "soan",
+    "ma_thay_doi": "BHXH-142",
+    "nhom": "D",
+    "co_F": true,
+    "cau_hoi": "Em là nhân sự hỏi giùm sếp, trong năm 2026 xưởng em bị vướng nợ phải vô diện phục hồi doanh nghiệp theo tòa án chứ ko tạm nghỉ kinh doanh. Trường hợp này bên em có được nộp đơn xin tạm dừng đóng khoản hưu trí tử tuất tối đa 12 tháng không ạ?",
+    "loai_moc": "chi_nam",
+    "ngay_ap_dung_dung": "2026",
+    "su_kien": "tạm dừng đóng quỹ hưu trí và tử tuất",
+    "gold_dieu": [
+      {"so_hieu": "41/2024/QH15", "dieu": 37}
+    ],
+    "dau_hieu_dung": [],
+    "dau_hieu_sai": [],
+    "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": true, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
+    "giai_thich": "Câu hỏi chỉ nêu năm 2026, không rõ trước hay sau ngày 01/03/2026. co_F = true vì loai = sua_khoan."
+  }
+]

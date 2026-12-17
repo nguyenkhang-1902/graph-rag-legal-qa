@@ -365,3 +365,5 @@ Câu cụt tương tự ở văn bản khác: `python -m scripts.scan_truncated_
 | 2 | Nhóm D không dùng thay đổi có hiệu lực **01/01** | Nhóm D đo mơ hồ khi chỉ nêu năm. Đổi đúng đầu năm thì cả năm thuộc luật mới, không mơ hồ; 4 câu (TD091–TD094) còn ghi luật cũ vào gold dù luật cũ hết hiệu lực cả năm. | 26/45 câu D → chuyển sang B khi gộp |
 
 Cách chuyển D → B (khi gộp `soan_raw/luot1–6.json` thành `temporal_questions_soan.json`): `nhom` = B, `loai_moc` = `ro_rang`; bỏ khỏi `gold_dieu` Điều không có hiệu lực ngày nào trong năm nêu; bỏ khoá `ky_vong.canh_bao_uoc_luong` (hệ thống chỉ biết năm nên cảnh báo ước lượng hay không đều chấp nhận); ghi chú cuối `giai_thich`. Câu bị chuyển: TD041–043, TD045, TD091–095, TD139–143, TD145, TD187–192, TD194, TD195, TD243–245.
+
+**Lượt bổ sung nhóm D (2026-12-17):** 28 câu TD301–TD328 trên 14 thay đổi giữa năm (`prompt_soan_bo_sung_nhom_d.md`) → sau lọc giữ 14 (1 câu/mã; 1 câu rò chữ, còn lại trùng khoá). Nhóm D tổng 23 → dev 9, test 14. Bộ cuối: 391 câu đầu vào, giữ 269 (loại 34 rò chữ, 88 trùng) → dev 55, test 214. Câu thật trong dev A3 · B7 · C4 · E1 (không có câu D thật).
