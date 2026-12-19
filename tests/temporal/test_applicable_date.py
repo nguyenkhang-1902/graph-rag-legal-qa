@@ -98,4 +98,4 @@ def test_prompt_keeps_multidate_and_maternity_rules():  # A: chong hoi quy promp
         seen["p"] = prompt; return json.dumps({"ngay": None})
     resolve_applicable_date("làm IVF 6/2025, dự kiến sinh con 9/2026, hỏi chế độ thai sản", cap, T)
     assert "NGÀY SINH CON" in seen["p"]
-    assert "không phải mốc sớm nhất" in seen["p"]
+    assert "mốc sớm nhất" in seen["p"]  # giu luat chong neo moc som nhat (noi gon sau ban va 2026-12-19)

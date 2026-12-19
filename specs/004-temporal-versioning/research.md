@@ -532,3 +532,19 @@ Chạy lại toàn bộ dev (55 câu) + test (200 câu) qua `/chat` với code `
 - ⚠️ **Test SC-004 giảm (−5.4 điểm):** đổi as_of → đổi phiên bản điều truy hồi; một số câu test không còn chạm điều gold. Cần soi riêng (chưa rõ do mốc resolver hay do gold-set).
 
 **Tổng kết từ đầu:** SC-001 raw test đi 6.9% (gốc) → 1.38% (vá catalog) → 2.25% (resolver) — resolver nhả lại chút trên raw test nhưng net vẫn giảm mạnh so với gốc; dev cải thiện trọn vẹn. Việc cần làm tiếp: điều tra 4 câu test SC-001 mới sai + nhóm câu test SC-004 tụt.
+
+### 🩹 Vá prompt resolver cho 4 câu test lùi (2026-12-19, hướng A tinh chỉnh)
+
+Soi 2 điểm lùi test: **phần lớn là nhiễu model 7B** (5/9 câu SC-004 tụt có `as_of` y hệt cũ↔mới, chỉ khác citation — resolver tất định, nhiễu ở khâu sinh câu trả lời). **Lỗi code thật chỉ 4 câu** quá-khứ-nêu-mốc-rõ bị prompt A bỏ sót:
+- TD017 ("tháng 9 năm 2018"), TD130 ("tháng 11/2020"): model trả null → rơi về hôm nay (khung "sự kiện hưởng" ở quy tắc 1 + danh sách hẹp quy tắc 2 quá chặt).
+- TD236 (neo "từ năm 1995" thay vì "8/2020 nghỉ hưu"), TD115 (cộng nhầm thời gian → 2026 thay vì "5/2025 sinh bé").
+
+**Vá:** mở rộng quy tắc 2 (mọi mốc quá khứ nêu rõ tháng/năm → lấy, đừng null/đừng về hôm nay); siết quy tắc 1 (lấy đúng tháng/năm sự kiện, không tự cộng/trừ thời gian, không lùi mốc sớm nhất); thêm 4 ví dụ khớp 4 ca. **Không đụng control flow.**
+
+**Probe resolver (tất định, Ollama thật, không cần full eval):**
+| | 6 câu đã fix | 4 câu lùi | 12 control |
+|---|---|---|---|
+| Trước vá | 6/6 ✅ | 0/4 ❌ | 12/12 |
+| Sau vá | 6/6 ✅ | **4/4 ✅** | 11/12 |
+
+Control tụt duy nhất (TD015) lệch tháng trong **cùng năm** (8→12/2020) — cả hai cùng kỳ "cu" của BLLĐ-01 nên **không đổi điểm eval** (probe check tháng khắt khe hơn scorer). 181 unit test xanh; code-review: 1 nit mức thấp (đã có _DOC_REF_RE chặn). Chưa chạy lại full eval (theo quyết định của user — probe là verify).

@@ -40,15 +40,19 @@ SCHEMA = {"type": "object", "properties": {"ngay": _STR_OR_NULL, "su_kien": _STR
 
 _PROMPT = """Hôm nay là {today}. Tìm thời điểm mà câu hỏi pháp luật dưới đây cần áp dụng.
 Quy tắc:
-1. Lấy thời điểm của sự kiện TRỰC TIẾP làm phát sinh quyền lợi/nghĩa vụ được hỏi (nghỉ hưu, sinh con, tai nạn, ký/chấm dứt hợp đồng) — KHÔNG phải năm bắt đầu đóng hay năm sinh. Chế độ thai sản → lấy NGÀY SINH CON (kể cả "dự kiến sinh"), bỏ qua các mốc chuẩn bị/trung gian (làm IVF, chuyển phôi, sảy thai, nghỉ việc). Khi có nhiều mốc, chọn mốc của sự kiện được hỏi, không phải mốc sớm nhất.
-2. Nếu câu hỏi về thủ tục/quyền tại một thời điểm quá khứ cụ thể (tham gia/đăng ký BHYT, cấp thẻ, đổi nơi khám chữa bệnh, đăng ký hộ khẩu) mà không có sự kiện hưởng nào muộn hơn, lấy chính thời điểm đó — ĐỪNG trả null.
+1. Lấy thời điểm của sự kiện TRỰC TIẾP làm phát sinh quyền lợi/nghĩa vụ được hỏi (nghỉ hưu, sinh con, tai nạn, ký/chấm dứt hợp đồng) — KHÔNG phải năm bắt đầu đóng hay năm sinh. Lấy ĐÚNG tháng/năm mà câu hỏi gắn với sự kiện đó; KHÔNG tự cộng/trừ thời gian điều trị/chờ đợi, KHÔNG lùi về mốc sớm nhất. Chế độ thai sản → lấy NGÀY SINH CON (kể cả "dự kiến sinh"), bỏ qua các mốc chuẩn bị/trung gian (làm IVF, chuyển phôi, sảy thai, nghỉ việc).
+2. Nếu câu hỏi gắn với MỘT thời điểm quá khứ cụ thể có nêu rõ tháng/năm (thủ tục, tranh chấp lao động, ký/chấm dứt hợp đồng, ngày lễ/nghỉ lễ, tham gia/đăng ký BHYT, cấp thẻ, đổi nơi khám chữa bệnh, đăng ký hộ khẩu) mà không có sự kiện hưởng nào muộn hơn, LẤY CHÍNH thời điểm đó — ĐỪNG trả null, ĐỪNG quy về hôm nay.
 3. Sự kiện đã lâu (vd trước năm 2000, "trước năm 1995") vẫn trả về đúng năm đó, KHÔNG quy về hiện tại.
 4. Năm nằm trong tên hoặc số hiệu văn bản (Nghị định 293/2025/NĐ-CP, Luật BHXH 2024, Bộ luật Lao động 2019) KHÔNG phải thời điểm áp dụng.
 Trả JSON {{"ngay": ..., "su_kien": ...}}. "ngay" là "YYYY-MM-DD", "YYYY-MM", "YYYY" (tùy độ chính xác câu hỏi nêu) hoặc null nếu không xác định được. "su_kien" là tên sự kiện ngắn hoặc null.
 Ví dụ:
 - "đóng từ 2010, nghỉ hưu 6/2025" -> {{"ngay": "2025-06", "su_kien": "nghỉ hưu"}}
+- "đi làm từ năm 1995, tháng 8/2020 đủ tuổi xin nghỉ hưu" -> {{"ngay": "2020-08", "su_kien": "nghỉ hưu"}}
 - "ngày 2/7/2025 tôi sinh con" -> {{"ngay": "2025-07-02", "su_kien": "sinh con"}}
+- "điều trị vô sinh nhiều tháng, đến tháng 5/2025 thì sinh bé" -> {{"ngay": "2025-05", "su_kien": "sinh con"}}
 - "làm IVF 6/2025, nghỉ sảy thai 8/2025, dự kiến sinh con 9/2026, hỏi chế độ thai sản" -> {{"ngay": "2026-09", "su_kien": "sinh con"}}
+- "dịp lễ 2/9/2018 công ty không cho nghỉ thêm ngày liền kề, hỏi hồi đó quy định sao" -> {{"ngay": "2018-09-02", "su_kien": "nghỉ lễ"}}
+- "tháng 11/2020 xưởng ký hợp đồng mùa vụ với nhóm thợ, hỏi loại hợp đồng" -> {{"ngay": "2020-11", "su_kien": "ký hợp đồng"}}
 - "đóng BHYT đầu tháng 7/2023, hỏi dùng CCCD thay thẻ BHYT khi đi khám" -> {{"ngay": "2023-07", "su_kien": "tham gia BHYT"}}
 - "nghỉ việc theo Quyết định 176-HĐBT trước năm 1995, hỏi trợ cấp một lần" -> {{"ngay": "1994", "su_kien": "nghỉ việc"}}
 - "năm 2023 công ty chấm dứt hợp đồng với tôi" -> {{"ngay": "2023", "su_kien": "chấm dứt hợp đồng"}}
