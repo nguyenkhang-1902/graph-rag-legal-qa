@@ -512,3 +512,23 @@ Chạy 6 câu lỗi qua `/chat` (server kho v2, TEMPORAL_TODAY=2026-12-14): **6/
 | TT032 | 1994 | **từ chối** "dữ liệu từ 01/01/2016…" (nhóm E) |
 
 Một câu gặp `httpx.ReadTimeout` (Ollama quá giờ, 7B/CPU) ở lần đầu — chạy lại có retry thì qua; lỗi hạ tầng tạm thời, không phải lỗi code. Probe resolver đơn vị (6/6) + e2e (6/6) khớp nhau.
+
+### 📊 Full eval code mới (A+B) — cập nhật SC-001/SC-004 (2026-12-19)
+
+Chạy lại toàn bộ dev (55 câu) + test (200 câu) qua `/chat` với code `733b315`, kho v2, `TEMPORAL_TODAY=2026-12-14`. 0 timeout/lỗi (RAM 35% trống). Baseline = code cũ re-score **cùng catalog đã vá** (apples-to-apples, chỉ khác phần code resolver A+B).
+
+| Chỉ số (tong) | DEV cũ → mới | TEST cũ → mới |
+|---|---|---|
+| SC-001 trích sai (raw) | 9.40% (11/117) → **4.31%** (5/116) ✅ | 1.38% (6/434) → **2.25%** (10/445) ⚠️ |
+| SC-001 theo dấu hiệu (mốc nêu trong câu) | 1.82% (1) → **0.0%** (0) ✅ | 1.50% (3) → **1.0%** (2) ✅ |
+| SC-004 trích đủ điều gold | 53.8% → **69.2%** ✅ | 65.8% → **60.4%** ⚠️ |
+| SC-002 (ngày áp dụng) | — → 92.9 | — → 94.2 |
+| SC-003 (cảnh báo) | — → 74.5 | — → 82.0 |
+
+**Đọc kết quả:**
+- ✅ **Dev cải thiện mạnh:** SC-001 raw giảm hơn một nửa, theo-dấu-hiệu về 0%; SC-004 +15.4 điểm (resolver chọn đúng mốc → truy đúng phiên bản điều → trích đủ gold hơn).
+- ✅ **Metric "công bằng" (theo dấu hiệu — chỉ tính câu nêu mốc rõ) cải thiện cả 2 bộ.** Đây là lỗi thực sự của hệ thống; ước lượng/mặc định không tính.
+- ⚠️ **Test SC-001 raw tăng (6→10 câu sai):** 4 câu phát sinh đều ở nhóm mốc **ước lượng/mặc định** (không phải câu nêu mốc rõ — theo-dấu-hiệu vẫn giảm). Resolver mới phân giải được nhiều mốc hơn trước (trước rơi về hôm nay), vài mốc trúng vùng phiên bản bị catalog coi là "sai thời điểm".
+- ⚠️ **Test SC-004 giảm (−5.4 điểm):** đổi as_of → đổi phiên bản điều truy hồi; một số câu test không còn chạm điều gold. Cần soi riêng (chưa rõ do mốc resolver hay do gold-set).
+
+**Tổng kết từ đầu:** SC-001 raw test đi 6.9% (gốc) → 1.38% (vá catalog) → 2.25% (resolver) — resolver nhả lại chút trên raw test nhưng net vẫn giảm mạnh so với gốc; dev cải thiện trọn vẹn. Việc cần làm tiếp: điều tra 4 câu test SC-001 mới sai + nhóm câu test SC-004 tụt.
