@@ -467,3 +467,33 @@ Chạy nền `python -m scripts.eval_temporal --set test --resume` (200 câu = 1
 
 - Sau khi vá catalog (xem Bước 1 mục 1) → chấm lại **cả dev lẫn test từ cache**; SC-001 thô kỳ vọng tụt thêm (phần sai còn lại chủ yếu là dấu-hiệu-rõ 1.5%).
 - KHÔNG chỉnh model/retrieval theo tập test. Đây là số nền (baseline) trước khi bật `EXACT_LOOKUP_ENABLED` (Phần 1, nhánh 005) để so A/B.
+
+## 🩹 Vá catalog 115/2015 & 28/2015 + chấm lại (2026-12-19, user duyệt)
+
+Thêm 2 văn bản vào `hieu_luc_van_ban` (ngày khớp `tu/den` trong kho v2, văn bản thay thế lấy từ `thay_boi` của kho — không đoán):
+- `115/2015/NĐ-CP`: 2016-01-01 → 2025-06-30, thay bởi `158/2025/NĐ-CP`.
+- `28/2015/NĐ-CP`: 2015-05-01 → 2025-12-31, thay bởi `374/2025/NĐ-CP`.
+
+Validator: 39 văn bản, 0 lỗi cấu trúc. Chấm lại **từ cache** (không gọi lại mô hình):
+
+| Tập | SC-001 trước vá | SC-001 sau vá | Gỡ cờ oan |
+|---|---|---|---|
+| dev (55) | 19/117 = 16.2% | **11/117 = 9.4%** | 8 |
+| test (200) | 30/434 = 6.9% | **6/434 = 1.4%** | 24 |
+
+SC-002/003/004 và `nghi_diem_ao` không đổi (vá chỉ ảnh hưởng SC-001). Đã xác minh **25 câu được gỡ oan đều hỏi ở mốc 2019–2025** — lúc đó 2 nghị định còn hiệu lực nên trích đúng.
+
+### 🔬 6 câu còn lỗi thật (lỗi hệ thống) — đều ở bộ phân giải ngày (T015), KHÔNG phải kho/as_of
+
+| Kiểu | Câu | nguon_ngay | model chọn | mốc đúng | gốc |
+|---|---|---|---|---|---|
+| 1. bỏ sót mốc → mặc định hôm nay | TT010, TT018 | mac_dinh | 2026-12-14 | 2023 / 2021 | không bắt mốc quá khứ trong câu → phục vụ luật hiện hành (`188/2025`) |
+| 2. chọn sai neo (câu nhiều mốc) | TT024, TT025, TD230 | cau_hoi | mốc IVF/nghỉ | mốc sinh con | neo mốc sớm thay vì mốc sự kiện bảo hiểm → luật cũ (`58/2014`+`115/2015`) |
+| 3. không từ chối (nhóm E) | TT032 | tuong_lai | 2026-12-14 | từ chối (<1995) | mốc trước `moc_du_lieu_som_nhat` không bật luồng từ chối |
+
+Kiểu 1 & 2 ngược chiều nhưng cùng gốc: câu thật nhiều mốc rải rác, bộ phân giải hoặc bỏ sót hoặc neo nhầm. Kho v2 và lọc as_of đúng khi được cho đúng ngày.
+
+### ⏭️ Hướng xử lý (chờ user chọn — lõi spec 004)
+- **A (khuyến nghị):** siết prompt trích ngày — (1) câu thai sản/ốm đau neo mốc sự kiện bảo hiểm; (2) có mốc quá khứ rõ thì không về mặc định; (3) mốc < moc_du_lieu_som_nhat → từ chối. Đổi 1 file prompt, cần chạy lại ~6 câu để xác minh (không chấm được từ cache vì đổi đầu vào).
+- **B:** hậu kiểm tất định sau model (guard chọn mốc + ép từ chối). Không đụng model, test được.
+- **C:** nhận là trần 7B (6/252 ≈ 2.4%), ghi ROADMAP.
