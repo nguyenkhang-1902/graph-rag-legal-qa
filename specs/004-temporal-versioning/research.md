@@ -442,3 +442,28 @@ Server `uvicorn` + `.env.v2` + `RAG_API_TOKEN`. Vá `eval_temporal.call_chat` g�
 1. **Vá lỗ hổng catalog** (cần duyệt vì sửa danh mục đã duyệt): thêm `hieu_luc_van_ban` cho `115/2015/NĐ-CP` (2016-01-01→2025-06-30) và `28/2015/NĐ-CP` (2015→ bị thay). Sau đó **chấm lại từ cache, không chạy lại mô hình**.
 2. Câu thật trích luật cũ/văn bản tương lai (TT010/024/025) + nhóm E chưa từ chối (TT032): điều tra bộ phân giải ngày (T015) / lọc as_of — việc lõi spec 004, cần người quyết hướng.
 3. KHÔNG chỉnh theo tập test. Dev chưa đạt SC-001 ≤5% ngay cả sau hiệu chỉnh (9.4%) — chủ yếu do trần 7B + vài câu thật; quyết định ngưỡng chấp nhận là của người duyệt.
+
+## 🧪 T020 Bước 2 — chạy tập test qua mô hình (2026-12-19, kho v2, qwen2.5:7b, TEMPORAL_TODAY=2026-12-14)
+
+Chạy nền `python -m scripts.eval_temporal --set test --resume` (200 câu = 175 soạn + 25 thật), cùng server/token Bước 1. Phản hồi mô hình được cache (`scripts/.eval_temporal.cache.jsonl`, 255 dòng = 55 dev + 200 test) → **sáng chấm lại từ cache, không chạy lại mô hình**.
+
+| Chỉ số | soạn (175) | thật (25) | tổng (200) |
+|---|---|---|---|
+| SC-001 trích sai thời điểm (thô) | 24/369 (6.5%) | 6/65 (9.2%) | 30/434 (6.9%) |
+| SC-001 sai theo *dấu hiệu rõ* | 2 (1.1%) | 1 (4.0%) | 3 (1.5%) |
+| SC-002 đúng ngày áp dụng | 95.3% | 92.0% | 94.8% |
+| SC-003 cảnh báo | 87.4% | 80.0% | 86.5% |
+| SC-004 gold được trích | 68.4% | 46.2% | 65.8% |
+| nhóm G: lưu ý đủ | 75.8% | 33.3% | 69.2% |
+| 🚩 nghi điểm ảo | | | **TRUE** (soạn−thật = 22đ ở SC-004) |
+
+### 🔍 Đối chiếu với Bước 1 (dev)
+
+- **SC-001 test 6.9% thấp hơn hẳn dev 16.2%** → xác nhận lỗ hổng catalog `115/2015` & `28/2015` tập trung ở **câu dev**, không rải đều. Tập test ít đụng hai nghị định cũ đó.
+- **SC-004 test 65.8% > dev 53.8%** nhưng vẫn giữ nguyên dạng "câu thật kém câu soạn" (68.4% vs 46.2%) → đúng trần 7B + đặc tính câu thật đã phân tích ở Bước 1, không phải lỗi corpus.
+- **nghi điểm ảo vẫn TRUE** cùng lý do: câu thật hỏi thủ tục/nhiều ý, gold là 1 Điều cụ thể.
+
+### ⏭️ Để lại cho người duyệt (sáng 2026-12-19)
+
+- Sau khi vá catalog (xem Bước 1 mục 1) → chấm lại **cả dev lẫn test từ cache**; SC-001 thô kỳ vọng tụt thêm (phần sai còn lại chủ yếu là dấu-hiệu-rõ 1.5%).
+- KHÔNG chỉnh model/retrieval theo tập test. Đây là số nền (baseline) trước khi bật `EXACT_LOOKUP_ENABLED` (Phần 1, nhánh 005) để so A/B.
