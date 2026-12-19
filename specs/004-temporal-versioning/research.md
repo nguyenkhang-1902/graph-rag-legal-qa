@@ -497,3 +497,18 @@ Kiểu 1 & 2 ngược chiều nhưng cùng gốc: câu thật nhiều mốc rả
 - **A (khuyến nghị):** siết prompt trích ngày — (1) câu thai sản/ốm đau neo mốc sự kiện bảo hiểm; (2) có mốc quá khứ rõ thì không về mặc định; (3) mốc < moc_du_lieu_som_nhat → từ chối. Đổi 1 file prompt, cần chạy lại ~6 câu để xác minh (không chấm được từ cache vì đổi đầu vào).
 - **B:** hậu kiểm tất định sau model (guard chọn mốc + ép từ chối). Không đụng model, test được.
 - **C:** nhận là trần 7B (6/252 ≈ 2.4%), ghi ROADMAP.
+
+### ✅ Xác minh end-to-end hướng A+B (2026-12-19, qua /chat, code mới)
+
+Chạy 6 câu lỗi qua `/chat` (server kho v2, TEMPORAL_TODAY=2026-12-14): **6/6 đúng**.
+
+| Câu | ngay_ap_dung | Kết quả |
+|---|---|---|
+| TT010 | 2023-07-15 | trích dẫn đúng thời điểm (không còn 188/2025) |
+| TT018 | 2021-04-15 | đúng |
+| TT024 | 2026-09-15 | trích luật mới (41/2024) đúng |
+| TT025 | 2026-06-15 | đúng |
+| TD230 | 2025-09-15 | đúng |
+| TT032 | 1994 | **từ chối** "dữ liệu từ 01/01/2016…" (nhóm E) |
+
+Một câu gặp `httpx.ReadTimeout` (Ollama quá giờ, 7B/CPU) ở lần đầu — chạy lại có retry thì qua; lỗi hạ tầng tạm thời, không phải lỗi code. Probe resolver đơn vị (6/6) + e2e (6/6) khớp nhau.

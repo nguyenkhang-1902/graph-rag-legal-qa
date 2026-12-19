@@ -78,3 +78,24 @@ def test_prompt_says_document_year_is_not_the_date():  # I3
         seen["p"] = prompt; return json.dumps({"ngay": None})
     resolve_applicable_date("năm 2019 tôi nghỉ việc theo BLLĐ 2019", cap, T)
     assert "tên hoặc số hiệu văn bản" in seen["p"] and "Nghị định 293/2025 là bao nhiêu\" -> {\"ngay\": null" in seen["p"]
+
+
+def test_before_coverage_guard_on_llm_fallback():  # B: luoi an toan nhom E
+    # LLM tra null nhung co dau hieu truoc moc du lieu -> tra nam truoc do (api se tu choi)
+    ad = resolve_applicable_date("nghỉ việc theo Quyết định 176-HĐBT trước năm 1995", llm({"ngay": None}), T)
+    assert (ad.value, ad.year) == (19941231, 1994)
+    # LLM doc nham thanh tuong lai nhung van co dau hieu -> van ve nam truoc do
+    ad2 = resolve_applicable_date("trước năm 1990 tôi đã nghỉ việc", llm({"ngay": "2030-01"}), T)
+    assert ad2.value == 19891231
+    # KHONG co dau hieu -> giu nguyen hanh vi cu (ve hom nay)
+    ad3 = resolve_applicable_date("hồi 2024 tôi nghỉ việc", llm({"ngay": None}), T)
+    assert (ad3.value, ad3.source) == (T, "mac_dinh")
+
+
+def test_prompt_keeps_multidate_and_maternity_rules():  # A: chong hoi quy prompt (chi kiem tu khoa, chat luong can LLM)
+    seen = {}
+    def cap(prompt, schema):
+        seen["p"] = prompt; return json.dumps({"ngay": None})
+    resolve_applicable_date("làm IVF 6/2025, dự kiến sinh con 9/2026, hỏi chế độ thai sản", cap, T)
+    assert "NGÀY SINH CON" in seen["p"]
+    assert "không phải mốc sớm nhất" in seen["p"]
