@@ -95,6 +95,12 @@ RERANKER_MAX_LENGTH: int = int(os.getenv("RERANKER_MAX_LENGTH", "1024"))
 # du lua chon truoc khi cat).
 RERANK_FETCH_K: int = int(os.getenv("RERANK_FETCH_K", "15"))
 
+# --- Tra thang Dieu/van ban duoc neu ten (exact-citation lookup, spec 005) ---
+# Cau hoi neu dich danh so hieu / "Dieu N Luat ..." -> ghim thang Dieu do len dau
+# ngu canh truoc reranker (vector hay bo sot trich dan hien). Cau thuong giu
+# nguyen duong vector. Mac dinh OFF toi khi A/B tren bo navigational chung minh loi.
+EXACT_LOOKUP_ENABLED: bool = os.getenv("EXACT_LOOKUP_ENABLED", "false").lower() == "true"
+
 # --- Kiem tra cau tu choi "Chua tim thay ... ve <y>" tu mau thuan (NLI) ---
 # 7b hay tra loi 1 y roi lai noi "chua tim thay quy dinh ve <chinh y do>". Model NLI
 # nho (CPU, <1s) xem phan tra loi phia tren da noi ve <y> chua -> roi thi bo cau tu choi.
