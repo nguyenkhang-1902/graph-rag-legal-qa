@@ -16,6 +16,7 @@ Nguyen tac:
 """
 from __future__ import annotations
 
+import collections
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -159,14 +160,15 @@ def build_doc_index(entries) -> dict:
 
     Goi mot lan tu metadata Chroma (api.py). article_id da chuan hoa doc_id.
     """
-    so_hieu_to_doc: dict[str, str] = {}
+    entries = list(entries)
+    articles = {aid for aid, *_ in entries}
+    counts = collections.Counter(aid.split("_dieu-")[0] for aid in articles)
+    so_hieu_docs: dict[str, set[str]] = {}
     partial_to_docs: dict[tuple[str, str], list[str]] = {}
     ranges: dict[str, tuple[int, int]] = {}
-    articles: set[str] = set()
     for aid, so_hieu, tu, den in entries:
-        articles.add(aid)
         doc_id = aid.split("_dieu-")[0]
-        so_hieu_to_doc[norm_so_hieu(so_hieu)] = doc_id
+        so_hieu_docs.setdefault(norm_so_hieu(so_hieu), set()).add(doc_id)
         parts = so_hieu.split("/")  # so hieu goc con dau "/" de lay (so, nam)
         if len(parts) >= 2 and parts[0].strip().isdigit():
             key = (str(int(parts[0])), parts[1].strip())
@@ -176,5 +178,8 @@ def build_doc_index(entries) -> dict:
         tu, den = int(tu), int(den)
         lo, hi = ranges.get(doc_id, (tu, den))
         ranges[doc_id] = (min(lo, tu), max(hi, den))
+    # So hieu trung nhieu doc_id (vd ban hop nhat mang cung so hieu) -> giu ban
+    # co NHIEU Dieu nhat (luat that, khong phai stub/kiem-cho).
+    so_hieu_to_doc = {sh: max(ds, key=lambda d: counts[d]) for sh, ds in so_hieu_docs.items()}
     return {"so_hieu_to_doc": so_hieu_to_doc, "partial_to_docs": partial_to_docs,
             "ranges": ranges, "articles": articles}

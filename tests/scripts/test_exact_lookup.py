@@ -92,3 +92,13 @@ def test_full_so_hieu_and_alias_same_doc_no_spurious_sweep():
     # alias + so hieu cung tro 41/2024, Dieu 64 -> chi ghim, khong quet ca van ban
     pins, sweep = build_pins("Điều 64 Luật Bảo hiểm xã hội (41/2024/QH15)?", IDX, TODAY)
     assert pins == [_aid("41/2024/QH15", 64)] and sweep == []
+
+
+def test_duplicate_so_hieu_keeps_doc_with_more_articles():
+    # Ban hop nhat mang cung so hieu nhung it Dieu -> so_hieu_to_doc phai giu luat that
+    entries = [(f"41-2024-qh15_dieu-{d}", "41/2024/QH15", 20250701, 99991231) for d in (64, 70, 1)]
+    entries.append(("vbhn-41-2024_dieu-1", "41/2024/QH15", 20250701, 99991231))
+    idx = build_doc_index(entries)
+    assert idx["so_hieu_to_doc"][norm_so_hieu("41/2024/QH15")] == "41-2024-qh15"
+    pins, _ = build_pins("Điều 64 Luật 41/2024/QH15?", idx, TODAY)
+    assert pins == ["41-2024-qh15_dieu-64"]
