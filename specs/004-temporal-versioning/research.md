@@ -413,3 +413,32 @@ Bộ chấm `scripts/eval_temporal.py` đã viết và review từ đợt trư�
 
 > [!NOTE]
 > 💡 Bài học: bộ chấm viết trước khi có dữ liệu phải được "chạy khô" bằng response lý tưởng trên dữ liệu thật trước khi chạy hệ thống. Response hoàn hảo mà không được điểm tuyệt đối thì lỗi nằm ở bộ chấm, không phải hệ thống.
+
+## 🧪 T020 Bước 1 — chạy dev qua mô hình (2026-12-19, kho v2, qwen2.5:7b, TEMPORAL_TODAY=2026-12-14)
+
+Server `uvicorn` + `.env.v2` + `RAG_API_TOKEN`. Vá `eval_temporal.call_chat` gửi Bearer token (fail-closed, KT-TOKEN-001) — lỗ hổng T019 lộ khi lần đầu chạy qua server thật; có 2 test.
+
+| Chỉ số | soạn (40) | thật (15) | tổng (55) |
+|---|---|---|---|
+| SC-001 trích sai thời điểm | 7/79 (8.9%) | 12/38 (31.6%) | 19/117 (16.2%) |
+| SC-002 đúng ngày áp dụng | 89.3% | 78.6% | 85.7% |
+| SC-003 cảnh báo | 72.5% | 86.7% | 76.4% |
+| SC-004 gold được trích | 60.0% | 45.5% | 53.8% |
+| nhóm G: lưu ý đủ | 80.0% | — | 80.0% |
+| 🚩 nghi điểm ảo | | | **TRUE** (soạn−thật >10đ ở SC-002 & SC-004) |
+
+### 🔍 Phân tích nguyên nhân (T020 bắt buộc trước khi kết luận)
+
+**🐛 Lỗ hổng bộ chấm (không phải lỗi hệ thống): 8/19 câu "sai thời điểm" là trích `115/2015/NĐ-CP` và `28/2015/NĐ-CP`** — hai nghị định hướng dẫn CŨ (chi tiết Luật 58/2014 và BH thất nghiệp). Chúng **không có trong `hieu_luc_van_ban` của catalog**, nên `in_force(catalog,…)` trả False ở mọi ngày → bộ chấm coi là hết hiệu lực dù corpus vẫn còn hiệu lực tại ngày hỏi. **SC-001 thật ≈ 11/117 = 9.4%** (không phải 16.2%).
+
+**Phần sai còn lại là thật, nằm ở câu THẬT:**
+- TT024/TT025: hệ thống trích `58/2014/QH13` cho câu hỏi hiện hành 2026 (luật cũ đã hết hiệu lực 2025-06-30) → phục vụ bản cũ.
+- TT010: trích `188/2025/NĐ-CP` cho câu bối cảnh 2023 (văn bản tương lai so với mốc) → lọc as_of đáng lẽ loại.
+- TT032 (nhóm E): đáng lẽ từ chối (sự việc < 2016) nhưng vẫn trích `41/2024` → chưa từ chối đúng.
+
+**🚩 "Nghi điểm ảo" = câu thật kém câu soạn** (SC-004 60% vs 45%, SC-002 89% vs 79%): khớp bài học soát tay — câu thật hỏi thủ tục/nhiều ý, gold là 1 Điều cụ thể nên 7B vừa trích rộng (sai nhiều hơn) vừa trượt gold. Trần 53% gold-cited của 7B đã ghi ở ROADMAP GD4, nhất quán.
+
+### ⏭️ Để lại cho người duyệt (sáng 2026-12-19)
+1. **Vá lỗ hổng catalog** (cần duyệt vì sửa danh mục đã duyệt): thêm `hieu_luc_van_ban` cho `115/2015/NĐ-CP` (2016-01-01→2025-06-30) và `28/2015/NĐ-CP` (2015→ bị thay). Sau đó **chấm lại từ cache, không chạy lại mô hình**.
+2. Câu thật trích luật cũ/văn bản tương lai (TT010/024/025) + nhóm E chưa từ chối (TT032): điều tra bộ phân giải ngày (T015) / lọc as_of — việc lõi spec 004, cần người quyết hướng.
+3. KHÔNG chỉnh theo tập test. Dev chưa đạt SC-001 ≤5% ngay cả sau hiệu chỉnh (9.4%) — chủ yếu do trần 7B + vài câu thật; quyết định ngưỡng chấp nhận là của người duyệt.

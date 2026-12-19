@@ -286,3 +286,34 @@ def test_sc004_counts_dieu_phu_of_applicable_side():
     only_main = score(it, resp(["41-2024-qh15_dieu-10"], ngay="2026-01-10"), CAT)
     assert (both["gold_hit"], both["gold_total"]) == (2, 2)
     assert (only_main["gold_hit"], only_main["gold_total"]) == (1, 2)
+
+
+class _FakeResp:
+    def __init__(self, body=b"{}"): self._b = body
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def read(self): return self._b
+
+
+def test_call_chat_sends_bearer_token_from_env(monkeypatch):
+    import scripts.eval_temporal as ET
+    seen = {}
+    def fake(req, timeout=0):
+        seen["auth"] = req.headers.get("Authorization")
+        return _FakeResp(b'{"answer":"x"}')
+    monkeypatch.setenv("RAG_API_TOKEN", "secret-xyz")
+    monkeypatch.setattr(ET.urllib.request, "urlopen", fake)
+    ET.call_chat("hỏi?", "http://x")
+    assert seen["auth"] == "Bearer secret-xyz"
+
+
+def test_call_chat_omits_auth_when_no_token(monkeypatch):
+    import scripts.eval_temporal as ET
+    seen = {}
+    def fake(req, timeout=0):
+        seen["auth"] = req.headers.get("Authorization")
+        return _FakeResp(b"{}")
+    monkeypatch.delenv("RAG_API_TOKEN", raising=False)
+    monkeypatch.setattr(ET.urllib.request, "urlopen", fake)
+    ET.call_chat("q", "http://x")
+    assert seen["auth"] is None

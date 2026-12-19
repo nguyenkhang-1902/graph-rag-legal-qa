@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -165,8 +166,12 @@ def aggregate(rows: list[dict]) -> dict:
 
 
 def call_chat(question: str, api: str) -> dict:
-    req = urllib.request.Request(f"{api}/chat", json.dumps({"question": question, "history": []}).encode(),
-                                 {"Content-Type": "application/json"})
+    # /chat fail-closed theo Bearer token (KT-TOKEN-001); gui token tu env neu co.
+    headers = {"Content-Type": "application/json"}
+    token = os.getenv("RAG_API_TOKEN", "")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(f"{api}/chat", json.dumps({"question": question, "history": []}).encode(), headers)
     with urllib.request.urlopen(req, timeout=300) as r:
         return json.load(r)
 
