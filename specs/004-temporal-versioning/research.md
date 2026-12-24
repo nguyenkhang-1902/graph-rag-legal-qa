@@ -515,6 +515,9 @@ Một câu gặp `httpx.ReadTimeout` (Ollama quá giờ, 7B/CPU) ở lần đầ
 
 ### 📊 Full eval code mới (A+B) — cập nhật SC-001/SC-004 (2026-12-19)
 
+> [!IMPORTANT]
+> 📉 **Bảng số dưới đây là SÀN (floor), không phải số cuối.** Nó đo trên code `733b315` — *trước* bản vá `fcf2301` (xem mục "🩹 Vá prompt resolver" bên dưới). Bản vá sửa đúng 4 câu test bị resolver phân giải sai, nên số test thực tế của code hiện tại (`fcf2301`) **tốt hơn bảng này một chút**. CHƯA chạy lại full eval 4h để lấy số chốt sau vá (quyết định của user: dùng resolver probe tất định để verify, không tốn eval). Dùng bảng này như cận dưới đã được bảo chứng.
+
 Chạy lại toàn bộ dev (55 câu) + test (200 câu) qua `/chat` với code `733b315`, kho v2, `TEMPORAL_TODAY=2026-12-14`. 0 timeout/lỗi (RAM 35% trống). Baseline = code cũ re-score **cùng catalog đã vá** (apples-to-apples, chỉ khác phần code resolver A+B).
 
 | Chỉ số (tong) | DEV cũ → mới | TEST cũ → mới |
