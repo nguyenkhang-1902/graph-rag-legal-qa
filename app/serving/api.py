@@ -55,6 +55,7 @@ from app.serving.grounding import ungrounded_numbers
 from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
+from app.retrieval.exact_lookup import build_doc_index, build_pins
 from app.retrieval.lay_terms import expand_lay_terms, lay_legal_terms
 from app.retrieval.ranking import rank_article_ids
 from app.retrieval.reranker import rerank_ids
@@ -717,6 +718,46 @@ class _PartAnswer:
     versions: dict[str, dict] = field(default_factory=dict)  # article_id -> phien ban da dung
 
 
+@lru_cache(maxsize=1)
+def _doc_index() -> dict:
+    """Chi muc van ban (so hieu/ten -> doc_id, khoang hieu luc, tap Dieu) cho
+    exact-lookup. Dung mot lan tu metadata Chroma."""
+    col = embedder.get_chroma_collection()
+    r = col.get(include=["metadatas"])
+    def _den(v):
+        s = str(v)
+        return 99991231 if s in ("None", "", "OPEN_END") else int(v)
+    entries = [(i.split("@")[0], m["so_hieu"], int(m["tu"]), _den(m.get("den")))
+               for i, m in zip(r["ids"], r["metadatas"])]
+    return build_doc_index(entries)
+
+
+def _scoped_entry_ids(query: str, doc_id: str, as_of: int | None, k: int = 3) -> list[str]:
+    """Tim vector GIOI HAN trong mot van ban (cho truong hop neu ten van ban ma
+    khong neu Dieu)."""
+    emb = embedder.embed_texts([query])[0]
+    col = embedder.get_chroma_collection()
+    where = {"doc_id": doc_id}
+    if as_of is not None:
+        where = {"$and": [{"doc_id": doc_id}, {"tu": {"$lte": as_of}}, {"den": {"$gt": as_of}}]}
+    raw = col.query(query_embeddings=[emb], n_results=k, where=where)
+    return [i.split("@")[0] for i in (raw.get("ids") or [[]])[0]]
+
+
+def _exact_texts(ids: list[str], as_of: int | None) -> tuple[dict, dict]:
+    """Text + phien ban cho cac id ghim. Uu tien ban tai `as_of`; neu khong co
+    (van ban duoc neu dich danh da het hieu luc) thi lay ban moi nhat."""
+    versions = embedder.get_versions(ids)
+    texts, used = {}, {}
+    for i in ids:
+        vs = versions.get(i) or []
+        v = (embedder.pick_version(vs, as_of) if as_of is not None else None) \
+            or (max(vs, key=lambda x: x["tu"]) if vs else None)
+        if v:
+            texts[i], used[i] = v["text"], v
+    return texts, used
+
+
 def _answer_part(
     asked: str, explain_simply: bool = False, sub_queries: list[str] | tuple = (),
     as_of: int | None = None,
@@ -796,6 +837,23 @@ def _answer_part(
             else:
                 texts = {**texts, **embedder.get_texts([i for i in sources if i not in texts])}
             ranked_ids = (sources + [i for i in ranked_ids if i not in sources])[:max_articles]
+        if config.EXACT_LOOKUP_ENABLED:
+            # Cau neu dich danh Dieu/van ban -> ghim len dau ngu canh truoc khi cat.
+            ref = as_of if as_of is not None else today_int(config.TEMPORAL_TODAY)
+            pins, sweep = build_pins(asked, _doc_index(), ref)
+            for doc_id in sweep:
+                pins += _scoped_entry_ids(question, doc_id, as_of)
+            pins = _unique(pins)
+            new_ids = [i for i in pins if i not in texts]
+            if new_ids:
+                if as_of is not None:
+                    pin_texts, pin_versions = _exact_texts(new_ids, as_of)
+                    versions = {**versions, **pin_versions}
+                else:
+                    pin_texts = embedder.get_texts(new_ids)
+                texts = {**texts, **pin_texts}
+            pins = [i for i in pins if i in texts]
+            ranked_ids = _unique(pins + ranked_ids)[:max_articles]
         contexts = _classify_articles(client, set(ranked_ids), texts)
         # Temporal Resolver (GD2): soat hieu luc cac van ban trong ngu canh -
         # PHAI goi trong block `with` vi client dong sau day.
