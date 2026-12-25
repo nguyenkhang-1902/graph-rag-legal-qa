@@ -48,3 +48,9 @@ scripts/.eval_router.json
 .env.v2
 chroma_db_v2/
 data/build_report.json
+
+# Ruflo / claude-flow plugin local state (auto-generated)
+.claude-flow/
+.swarm/
+
+[OK] Command outcome recorded
