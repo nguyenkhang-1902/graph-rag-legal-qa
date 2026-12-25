@@ -201,3 +201,22 @@ def test_slug_from_url_strips_trailing_uuid():
         _slug_from_url(url)
         == "van-ban-hop-nhat-so-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi-so-41-2024-qh15"
     )
+
+
+def _article_ids_written(client):
+    return {c.kwargs["article_id"] for c in client.run.call_args_list
+            if "MERGE (a:Article" in c.args[0] and "article_id" in c.kwargs}
+
+
+def test_ingest_chi_dieu_writes_only_listed_articles_and_document():
+    text = FIXTURE.read_text(encoding="utf-8")
+    full, only = MagicMock(), MagicMock()
+    ingest_vbpl_doc(full, text, che_do=["huu_tri"])
+    ingest_vbpl_doc(only, text, che_do=["huu_tri"], chi_dieu={"2"})
+    assert len(_article_ids_written(full)) >= 2
+    got = _article_ids_written(only)
+    assert len(got) == 1 and all(a.endswith("dieu-2") for a in got)
+    assert "ngay_hieu_luc" in only.run.call_args_list[0].args[0]  # Document van duoc ghi
+    empty = MagicMock()
+    ingest_vbpl_doc(empty, text, che_do=["huu_tri"], chi_dieu=set())
+    assert _article_ids_written(empty) == set() and empty.run.call_count >= 1

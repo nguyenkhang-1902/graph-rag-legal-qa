@@ -1,0 +1,1554 @@
+[
+ {
+  "id": "TD251",
+  "nguon": "soan",
+  "ma_thay_doi": "BHXH-03",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "chú đóng bhxh từ năm 2002 tới giờ được 24 năm rồi, lương đóng thấp nên chú lo sau này về hưu tiền hưu ít quá không đủ sống, không biết hiện nay nhà nước có quy định mức sàn thấp nhất cho lương hưu không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi điều kiện sàn lương hưu",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 141
+   }
+  ],
+  "dau_hieu_dung": [
+   "mức lương hưu hằng tháng thấp nhất bằng mức tham chiếu"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "đã tham gia bảo hiểm xã hội trước ngày 01 tháng 7 năm 2025",
+   "bằng mức tham chiếu tại thời điểm hưởng lương hưu"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Hỏi hiện hành (không nêu mốc tương lai) về BHXH-03 có phien_ban_ke_tiep: trả lời theo bản đang hiệu lực tại Điều 141 khoản 11 Luật BHXH 41/2024/QH15 và cảnh báo sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD252",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-01",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "bên công ty em đang tính mở thêm mảng cung ứng nhân sự cho các nhà máy thuê lại làm theo đợt, sếp bảo em đi hỏi xem thủ tục hiện tại có bắt buộc phải xin cấp giấy phép riêng hay chỉ cần đăng ký kinh doanh bình thường là được ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi điều kiện hoạt động cho thuê lại lao động",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 52
+   }
+  ],
+  "dau_hieu_dung": [
+   "doanh nghiệp có Giấy phép hoạt động cho thuê lại lao động",
+   "ngành, nghề kinh doanh có điều kiện"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "đã thực hiện ký quỹ, thông báo hoạt động"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (không nêu thời điểm tương lai): trả lời theo Điều 52 khoản 2 BLLĐ 45/2019/QH14 hiện hành (phải có Giấy phép) và cảnh báo Luật 52/2026/QH16 có hiệu lực từ 01/03/2027."
+ },
+ {
+  "id": "TD253",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-02",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "xưởng em đang cần gấp 30 công nhân thời vụ nên có một bên môi giới chào mời ký hợp đồng cung ứng nhân lực, nhưng họ bảo bên họ chưa có giấy phép cho thuê lại lao động đâu. Nếu xưởng em cứ ký thuê người của bên đó ngay bây giờ thì có bị coi là làm sai quy định không",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "thuê lại lao động từ đơn vị không có giấy phép",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 53
+   }
+  ],
+  "dau_hieu_dung": [
+   "doanh nghiệp không có Giấy phép hoạt động cho thuê lại lao động"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "doanh nghiệp không phải là doanh nghiệp cho thuê lại lao động"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hỏi ngay bây giờ): áp dụng Điều 53 khoản 4 BLLĐ 45/2019/QH14 hiện hành, đồng thời lưu ý sửa đổi từ 01/03/2027 theo Luật 52/2026/QH16."
+ },
+ {
+  "id": "TD254",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-03",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "công ty mình hoạt động trong lĩnh vực cung ứng lao động thuê lại, sắp tới nếu muốn dừng hẳn mảng này thì ngoài việc ký quỹ và xin phép lúc đầu ra, luật hiện hành quy định nghĩa vụ pháp lý gì bắt buộc đối với doanh nghiệp cho thuê lại ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi nghĩa vụ của doanh nghiệp cho thuê lại lao động",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 54
+   }
+  ],
+  "dau_hieu_dung": [
+   "được cấp Giấy phép hoạt động cho thuê lại lao động"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "thông báo hoạt động, chấm dứt hoạt động cho thuê lại lao động"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hỏi luật hiện hành): trả lời theo Điều 54 khoản 1 BLLĐ 45/2019/QH14 và lưu ý sửa đổi từ 01/03/2027 theo Luật 52/2026/QH16."
+ },
+ {
+  "id": "TD255",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-04",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "em làm hành chính nhân sự ở công ty cho thuê lại lao động, mỗi tháng bên em đã thanh toán đủ tiền cho đơn vị thuê rồi thì có bắt buộc phải gửi báo cáo định kỳ hằng tháng cho khách hàng về việc bên em trả lương, đóng bảo hiểm cho công nhân thuê lại không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi nghĩa vụ báo cáo hằng tháng của doanh nghiệp cho thuê lại",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 56
+   }
+  ],
+  "dau_hieu_dung": [],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Hằng tháng, thông báo cho bên thuê lại lao động"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện tại): Điều 56 BLLĐ 45/2019/QH14 chưa quy định nghĩa vụ báo cáo hằng tháng; lưu ý bổ sung khoản 7 Điều 56 từ 01/03/2027 theo Luật 52/2026/QH16."
+ },
+ {
+  "id": "TD256",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-05",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "công ty mình đang thuê lại 20 nhân viên kho vận từ một đơn vị đối tác, nhưng mình phát hiện bên đối tác trả lương cho các bạn ấy thấp hơn nhân viên kho chính thức cùng vị trí bên mình. Hiện tại công ty mình có quyền đứng ra yêu cầu đối tác phải bù đủ lương cho người lao động không",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "bên thuê lại yêu cầu trả đủ lương cho NLĐ thuê lại",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 57
+   }
+  ],
+  "dau_hieu_dung": [],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "trả đủ tiền lương cho người lao động thuê lại"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện tại): Điều 57 BLLĐ 45/2019/QH14 chưa ghi rõ quyền này của bên thuê lại; lưu ý bổ sung khoản 7 Điều 57 từ 01/03/2027 theo Luật 52/2026/QH16."
+ },
+ {
+  "id": "TD257",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-06",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "nhà máy em thuê lại lao động thời vụ mà thấy đơn vị cung ứng chậm đóng bảo hiểm và trả lương không đúng thỏa thuận cho công nhân. Theo luật hiện hành thì nhà máy em có bắt buộc phải làm báo cáo gửi cơ quan quản lý lao động của tỉnh về việc vi phạm này không",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "nghĩa vụ báo cáo vi phạm của doanh nghiệp cho thuê lại",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 57
+   }
+  ],
+  "dau_hieu_dung": [],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "vi phạm quy định về tiền lương, bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (luật hiện hành): Điều 57 BLLĐ 45/2019/QH14 chưa quy định nghĩa vụ báo cáo này; lưu ý bổ sung khoản 8 Điều 57 từ 01/03/2027 theo Luật 52/2026/QH16."
+ },
+ {
+  "id": "TD258",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-07",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "em nghe đồng nghiệp đồn ngày 27 tháng 7 sắp tới người lao động cũng được nghỉ làm hưởng nguyên lương như mấy ngày lễ lớn khác, không biết hiện tại bộ luật lao động đã có ngày nghỉ này chưa ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi ngày nghỉ lễ 27/7",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 112
+   }
+  ],
+  "dau_hieu_dung": [],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "ngày 27 tháng 7 dương lịch"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện tại): Điều 112 khoản 1 BLLĐ 45/2019/QH14 hiện chỉ có 11 ngày nghỉ lễ, tết (chưa có 27/7); lưu ý Luật 52/2026/QH16 bổ sung ngày 27/7 từ 01/03/2027."
+ },
+ {
+  "id": "TD259",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-08",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "cho em hỏi ngày 24 tháng 11 hằng năm thì công nhân đi làm hưởng lương bình thường hay là ngày nghỉ lễ có hưởng lương theo quy định hiện hành vậy ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi ngày nghỉ lễ 24/11",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 112
+   }
+  ],
+  "dau_hieu_dung": [],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "ngày 24 tháng 11 dương lịch"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (quy định hiện hành): Điều 112 khoản 1 BLLĐ 45/2019/QH14 chưa quy định ngày 24/11 là ngày nghỉ lễ; cảnh báo bổ sung từ 01/03/2027 theo Luật 52/2026/QH16."
+ },
+ {
+  "id": "TD260",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-09",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "công ty mình hay phải lên kế hoạch sản xuất và đặt vé tàu xe cho công nhân từ sớm, cho hỏi luật hiện hành có chốt hạn chót trước ngày nào trong năm để nhà nước công bố chính thức lịch nghỉ Tết và Quốc khánh của năm kế tiếp không",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi thời hạn thông báo lịch nghỉ lễ tết năm sau",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 112
+   }
+  ],
+  "dau_hieu_dung": [
+   "căn cứ vào điều kiện thực tế"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Trước ngày 30 tháng 9 hằng năm",
+   "thông báo lịch nghỉ lễ, tết của năm sau"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (luật hiện hành): Điều 112 khoản 3 BLLĐ 45/2019/QH14 chưa ấn định hạn công bố lịch nghỉ lễ tết; cảnh báo Luật 52/2026/QH16 quy định hạn trước 30/9 từ 01/03/2027."
+ },
+ {
+  "id": "TD261",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-10",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "bên em đang tuyển một chuyên gia người Hàn Quốc sang làm việc, anh ấy đã khám sức khỏe tổng quát ở bệnh viện bên Hàn rồi thì hiện tại có được dùng luôn kết quả đó để làm thủ tục hay bắt buộc phải đáp ứng tiêu chuẩn sức khỏe theo quy định của Bộ Y tế Việt Nam ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi điều kiện sức khỏe của người lao động nước ngoài",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 151
+   }
+  ],
+  "dau_hieu_dung": [
+   "có đủ sức khỏe theo quy định của Bộ trưởng Bộ Y tế"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "có đủ sức khỏe làm việc theo quy định của pháp luật nước ngoài hoặc pháp luật Việt Nam"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện tại): Điều 151 khoản 1 điểm b BLLĐ 45/2019/QH14 yêu cầu đủ sức khỏe theo quy định của Bộ trưởng Bộ Y tế; lưu ý sửa đổi từ 01/03/2027 theo Luật 52/2026/QH16."
+ },
+ {
+  "id": "TD262",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-14",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "nhóm mình đang xây một nền tảng web và app kết nối việc làm trực tuyến, cho hỏi theo quy định đang áp dụng thì công ty vận hành sàn việc làm online có bắt buộc phải có giấy phép hoạt động dịch vụ việc làm không",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "điều kiện kinh doanh dịch vụ việc làm trực tuyến",
+  "gold_dieu": [
+   {
+    "so_hieu": "74/2025/QH15",
+    "dieu": 27
+   }
+  ],
+  "dau_hieu_dung": [
+   "doanh nghiệp có giấy phép hoạt động dịch vụ việc làm"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "pháp luật về bảo vệ dữ liệu cá nhân"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (quy định đang áp dụng): trả lời theo Điều 27 khoản 4 Luật Việc làm 74/2025/QH15 (yêu cầu có giấy phép) và cảnh báo Luật 52/2026/QH16 có hiệu lực từ 01/03/2027."
+ },
+ {
+  "id": "TD263",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-15",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "em muốn thành lập một công ty chuyên tư vấn và giới thiệu việc làm cho người lao động, hiện tại chỉ cần đăng ký thành lập doanh nghiệp rồi gửi thông báo lên sở là được mở cửa đón khách hay phải chờ cấp giấy phép riêng ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "điều kiện hoạt động doanh nghiệp dịch vụ việc làm",
+  "gold_dieu": [
+   {
+    "so_hieu": "74/2025/QH15",
+    "dieu": 28
+   }
+  ],
+  "dau_hieu_dung": [
+   "được cơ quan nhà nước có thẩm quyền cấp giấy phép hoạt động dịch vụ việc làm"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "thực hiện thông báo hoạt động, chấm dứt hoạt động dịch vụ việc làm"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện tại): Điều 28 khoản 1 Luật Việc làm 74/2025/QH15 yêu cầu được cấp giấy phép hoạt động dịch vụ việc làm; cảnh báo thay đổi sang thông báo từ 01/03/2027 theo Luật 52/2026/QH16."
+ },
+ {
+  "id": "TD264",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-17",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "công ty dịch vụ việc làm của bên em đặt trụ sở chính ở Hà Nội nhưng tháng 1 năm 2027 này muốn mở thêm chi nhánh ở Hải Phòng thì phải thông báo cho cơ quan quản lý việc làm ở Hà Nội hay Hải Phòng và có cần điều kiện gì về cơ sở vật chất của chi nhánh không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "mở chi nhánh doanh nghiệp dịch vụ việc làm tháng 1/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "74/2025/QH15",
+    "dieu": 28
+   }
+  ],
+  "dau_hieu_dung": [
+   "khi chi nhánh có cơ sở vật chất đáp ứng yêu cầu"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "tại nơi doanh nghiệp đặt trụ sở chi nhánh"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (nêu 1/2027, trước 01/03/2027): áp dụng Điều 28 khoản 3 Luật Việc làm 74/2025/QH15 hiện hành và cảnh báo sửa đổi từ 01/03/2027 theo Luật 52/2026/QH16."
+ },
+ {
+  "id": "TD265",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-01",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "em đang làm cán bộ không chuyên trách ở tổ dân phố thì hiện nay có thuộc diện phải đóng bhxh bắt buộc không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi đối tượng BHXH bắt buộc với người hoạt động không chuyên trách",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 2
+   }
+  ],
+  "dau_hieu_dung": [
+   "Người hoạt động không chuyên trách ở cấp xã, ở thôn, tổ dân phố"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Người hoạt động không chuyên trách hưởng phụ cấp từ ngân sách nhà nước"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện nay): trả lời theo Điều 2 khoản 1 điểm k Luật BHXH 41/2024/QH15 và cảnh báo sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD266",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-02",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "bà nội em 76 tuổi đang nhận tiền trợ cấp hưu trí xã hội hằng tháng của nhà nước, giờ gia đình muốn đóng thêm bhxh tự nguyện cho bà để tích lũy thì có được tham gia không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi người hưởng trợ cấp hưu trí xã hội tham gia BHXH tự nguyện",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 2
+   }
+  ],
+  "dau_hieu_dung": [
+   "người đang hưởng lương hưu, trợ cấp bảo hiểm xã hội, trợ cấp hằng tháng;"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "trợ cấp hằng tháng, trợ cấp hưu trí xã hội hằng tháng;"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện nay): trả lời theo Điều 2 khoản 4 điểm a Luật BHXH 41/2024/QH15 và lưu ý sửa đổi loại trừ từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD267",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-03",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "bác hàng xóm nhà em đang hưởng trợ cấp hưu trí xã hội hằng tháng nhưng vẫn khỏe nên ký hợp đồng làm bảo vệ cho một công ty, vậy công ty có phải trích đóng bhxh bắt buộc cho bác không",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi người hưởng trợ cấp hưu trí xã hội có thuộc diện BHXH bắt buộc không",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 2
+   }
+  ],
+  "dau_hieu_dung": [
+   "Người đang hưởng lương hưu, trợ cấp bảo hiểm xã hội, trợ cấp hằng tháng."
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "trợ cấp hằng tháng, trợ cấp hưu trí xã hội hằng tháng."
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện nay): trả lời theo Điều 2 khoản 7 điểm a Luật BHXH 41/2024/QH15 và cảnh báo sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD268",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-04",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "ông ngoại em tuổi cao đi lại khó khăn nên muốn làm giấy ủy quyền cho mẹ em đi nhận thay lương hưu hằng tháng, giấy ủy quyền này có hiệu lực tối đa bao lâu và có bắt buộc phải đi chứng thực không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi quy định ủy quyền nhận lương hưu",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 10
+   }
+  ],
+  "dau_hieu_dung": [
+   "văn bản ủy quyền có hiệu lực tối đa là 12 tháng",
+   "Văn bản ủy quyền phải được chứng thực"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Việc ủy quyền thực hiện theo quy định của pháp luật về dân sự"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện nay): trả lời theo Điều 10 khoản 2 điểm d Luật BHXH 41/2024/QH15 (tối đa 12 tháng, phải chứng thực) và cảnh báo sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD269",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-06",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "em là kế toán mới của công ty, vừa phát hiện có bộ hồ sơ hưởng chế độ ốm đau của công nhân bị trễ hạn nộp sang cơ quan bảo hiểm do bên em quên xử lý, giờ công ty em phải chịu trách nhiệm gì trước pháp luật ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "trách nhiệm NSDLĐ nộp hồ sơ hưởng chế độ quá hạn",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 92
+   }
+  ],
+  "dau_hieu_dung": [
+   "Trường hợp nộp hồ sơ quá thời hạn quy định hoặc giải quyết hưởng chế độ bảo hiểm xã hội bắt buộc"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Nộp hồ sơ giải quyết hưởng chế độ bảo hiểm xã hội của người lao động đúng thời hạn"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện tại): trả lời theo Điều 92 khoản 2 Luật BHXH 41/2024/QH15 và cảnh báo bổ sung Điều 13 khoản 2a từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD270",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-08",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "em mới đóng bhxh tự nguyện lần đầu và đã nộp đủ hồ sơ đăng ký cho cơ quan bảo hiểm rồi thì trong thời hạn bao nhiêu ngày làm việc bên bảo hiểm phải cấp sổ bhxh cho em ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi thời hạn cơ quan BHXH cấp sổ BHXH",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 28
+   }
+  ],
+  "dau_hieu_dung": [
+   "cơ quan bảo hiểm xã hội có trách nhiệm cấp sổ bảo hiểm xã hội"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Người tham gia bảo hiểm xã hội tự nguyện nộp hồ sơ theo quy định cho cơ quan bảo hiểm xã hội"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện tại): trả lời theo Điều 28 khoản 4 Luật BHXH 41/2024/QH15 (05 ngày làm việc) và cảnh báo sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD271",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-10",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "mẹ em tham gia bhxh tự nguyện được 12 năm, tháng 2 năm 2027 tới là mẹ em tròn tuổi nghỉ hưu, mẹ muốn đóng một lần cho mấy năm còn thiếu để lãnh lương hưu luôn thì thời điểm sớm nhất mẹ được đóng cục tiền đó là tháng nào ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi thời điểm sớm nhất đóng BHXH tự nguyện một lần cho năm còn thiếu",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 36
+   }
+  ],
+  "dau_hieu_dung": [
+   "sớm nhất là tháng trước liền kề tháng người lao động đủ tuổi nghỉ hưu"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "nhưng sớm nhất là tháng người lao động đủ tuổi nghỉ hưu"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (nêu 2/2027, trước 01/03/2027): trả lời theo Điều 36 khoản 3 điểm e Luật BHXH 41/2024/QH15 hiện hành và lưu ý sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD272",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-11",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "bố mình trước lúc đủ tuổi nghỉ hưu có 35 năm 7 tháng đóng bhxh, sau khi đến tuổi hưu bố vẫn đi làm đóng tiếp thêm 2 năm nữa mới nghỉ hẳn. Vậy 7 tháng lẻ đóng dư ở giai đoạn trước tuổi hưu có được cộng dồn sang giai đoạn đóng sau tuổi hưu để tính trợ cấp một lần mức cao hơn không",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi cách tính tháng lẻ trợ cấp một lần khi nghỉ hưu",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 68
+   }
+  ],
+  "dau_hieu_dung": [],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "những tháng lẻ đó được chuyển sang giai đoạn đóng sau thời điểm đủ tuổi nghỉ hưu"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện tại): Điều 68 khoản 2 Luật BHXH 41/2024/QH15 hiện chưa quy định chuyển tháng lẻ này; cảnh báo bổ sung từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD273",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-12",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "ông nội em đang lãnh lương hưu tiền mặt ở quê, giờ chuyển vào Sài Gòn sống với con cháu nên muốn đổi nơi nhận lương hưu vào trong này thì hiện tại ông có phải làm văn bản gửi cơ quan bảo hiểm nơi cũ không và mất bao lâu thì xong ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "thay đổi nơi nhận lương hưu khi chuyển nơi cư trú",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 82
+   }
+  ],
+  "dau_hieu_dung": [
+   "thì có văn bản gửi cơ quan bảo hiểm xã hội nơi đang chi trả",
+   "Trong thời hạn 05 ngày làm việc kể từ ngày nhận được văn bản quy định tại khoản 1 Điều này"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "do chuyển nơi cư trú trong nước thì được cơ quan bảo hiểm xã hội giải quyết"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện tại): trả lời theo Điều 82 Luật BHXH 41/2024/QH15 (có văn bản gửi BHXH nơi đang chi trả, giải quyết trong 05 ngày làm việc) và cảnh báo sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD274",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-13",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "sắp tới em làm thủ tục nhận trợ cấp bhxh bắt buộc qua thẻ thì bắt buộc phải dùng tài khoản mở tại ngân hàng thương mại hay dùng ví điện tử cũng được chấp nhận theo luật hiện nay ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi hình thức chi trả BHXH bắt buộc qua tài khoản",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 93
+   }
+  ],
+  "dau_hieu_dung": [
+   "tài khoản của người thụ hưởng mở tại ngân hàng thương mại"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "tài khoản của người thụ hưởng theo quy định của Chính phủ"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (luật hiện nay): trả lời theo Điều 93 khoản 1 Luật BHXH 41/2024/QH15 (tài khoản mở tại ngân hàng thương mại, chi nhánh ngân hàng nước ngoài tại VN) và cảnh báo sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD275",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-18",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "gia đình em không đồng ý với quyết định giải quyết khiếu nại lần đầu của giám đốc bảo hiểm xã hội cấp tỉnh về hồ sơ chế độ của bố em, giờ muốn khiếu nại tiếp lần hai thì gửi đơn tới ai theo luật hiện hành ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi thẩm quyền giải quyết khiếu nại lần hai về BHXH",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 130
+   }
+  ],
+  "dau_hieu_dung": [
+   "khiếu nại lần hai đến Thủ trưởng cơ quan bảo hiểm xã hội cấp trên trực tiếp"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "khiếu nại lần hai đến Thủ trưởng cơ quan cấp trên trực tiếp"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (luật hiện hành): trả lời theo Điều 130 khoản 3 điểm b Luật BHXH 41/2024/QH15 và cảnh báo sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD276",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-20",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "chị gái em đóng bhxh bắt buộc được 8 năm, giờ chuẩn bị sang Úc định cư hẳn và muốn rút trợ cấp một lần thì trong luật bhxh hiện nay quy định hồ sơ phải nộp những giấy tờ gì vậy ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi hồ sơ trợ cấp một lần khi định cư nước ngoài",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 76
+   }
+  ],
+  "dau_hieu_dung": [
+   "kèm theo bản sao giấy xác nhận của cơ quan có thẩm quyền về việc thôi quốc tịch Việt Nam"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "khoản 4 và khoản 5 Điều 76"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1, dòng bai_bo: trả lời theo Điều 76 khoản 4 Luật BHXH 41/2024/QH15 hiện hành và lưu ý khoản này bị bãi bỏ khỏi Luật từ 01/03/2027 theo Luật 53/2026/QH16, giao Chính phủ quy định."
+ },
+ {
+  "id": "TD277",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-25",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "em vừa bị sốt xuất huyết phải nghỉ làm 5 ngày điều trị ngoại trú ở bệnh viện, cho hỏi theo quy định hiện tại thì em cần xin giấy tờ gì ở bệnh viện để nộp công ty thanh toán tiền ốm đau ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi hồ sơ hưởng trợ cấp ốm đau điều trị ngoại trú",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 47
+   }
+  ],
+  "dau_hieu_dung": [
+   "Giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Bãi bỏ các Điều 24, 27, 29, 47, 48, 49, 61, 62, 63, 77, 78, 79, 80, 81, 90, 91, 92, 96, 97, 105, 106, 107, 112 và 113"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1, dòng bai_bo: trả lời theo Điều 47 Luật BHXH 41/2024/QH15 hiện hành và lưu ý Điều 47 bị bãi bỏ khỏi Luật từ 01/03/2027 theo Luật 53/2026/QH16 để Chính phủ quy định."
+ },
+ {
+  "id": "TD278",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-28",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "vợ em làm công nhân may sắp sinh em bé rồi, tụi em cần chuẩn bị giấy tờ gì để nộp cho công ty vợ làm chế độ thai sản theo luật hiện hành ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi hồ sơ hưởng chế độ thai sản BHXH bắt buộc",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 61
+   }
+  ],
+  "dau_hieu_dung": [
+   "Hồ sơ đề nghị hưởng chế độ thai sản đối với lao động nữ sinh con"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Bãi bỏ các Điều 24, 27, 29, 47, 48, 49, 61, 62, 63, 77, 78, 79, 80, 81, 90, 91, 92, 96, 97, 105, 106, 107, 112 và 113"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1, dòng bai_bo: trả lời theo Điều 61 Luật BHXH 41/2024/QH15 hiện hành và lưu ý Điều 61 bị bãi bỏ khỏi Luật từ 01/03/2027 theo Luật 53/2026/QH16 để Chính phủ quy định."
+ },
+ {
+  "id": "TD279",
+  "nguon": "soan",
+  "ma_thay_doi": "LTT-01",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "em đang làm nhân viên bán hàng ở quận thuộc vùng I theo hợp đồng lao động, tháng này công ty ký mức lương cơ bản 5 triệu 350 ngàn đồng thì có đúng mức sàn tối thiểu đang áp dụng không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi mức lương tối thiểu vùng hiện tại",
+  "gold_dieu": [
+   {
+    "so_hieu": "293/2025/NĐ-CP",
+    "dieu": 3
+   }
+  ],
+  "dau_hieu_dung": [
+   "5.310.000",
+   "3.700.000",
+   "25.500"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "5.700.000",
+   "4.040.000",
+   "27.400"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (tháng này = 12/2026): áp dụng NĐ 293/2025/NĐ-CP Điều 3 khoản 1 (vùng I 5.310.000 đồng) và cảnh báo NĐ 399/2026/NĐ-CP tăng lên 5.700.000 đồng từ 01/01/2027."
+ },
+ {
+  "id": "TD280",
+  "nguon": "soan",
+  "ma_thay_doi": "LTT-02",
+  "nhom": "G1",
+  "co_F": false,
+  "cau_hoi": "công ty mình mở trang trại tại một khu nông nghiệp ứng dụng công nghệ cao nằm trải rộng trên hai địa bàn có mức lương tối thiểu vùng khác nhau, hiện nay công ty mình có bắt buộc phải áp theo mức lương của vùng cao hơn không",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi mức lương tối thiểu tại khu nông nghiệp ứng dụng công nghệ cao liên vùng",
+  "gold_dieu": [
+   {
+    "so_hieu": "293/2025/NĐ-CP",
+    "dieu": 3
+   }
+  ],
+  "dau_hieu_dung": [
+   "khu công nghệ số tập trung nằm trên các địa bàn"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "khu kinh tế đặc biệt, khu thương mại tự do, khu nông nghiệp ứng dụng công nghệ cao"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G1 (hiện nay): Điều 3 khoản 3 điểm c NĐ 293/2025/NĐ-CP chưa liệt kê khu nông nghiệp ứng dụng công nghệ cao; cảnh báo NĐ 399/2026/NĐ-CP bổ sung từ 01/01/2027."
+ },
+ {
+  "id": "TD281",
+  "nguon": "soan",
+  "ma_thay_doi": "BHXH-03",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "bố em tham gia bhxh từ năm 2004, dự kiến tới tháng 6 năm 2027 mới làm thủ tục nghỉ hưu với 23 năm đóng thì mức lương hưu thấp nhất của bố em được tính theo quy định như thế nào ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "nghỉ hưu tháng 6/2027 hỏi mức lương hưu thấp nhất",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 141
+   }
+  ],
+  "dau_hieu_dung": [
+   "mức lương hưu hằng tháng thấp nhất bằng mức tham chiếu"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "đã tham gia bảo hiểm xã hội trước ngày 01 tháng 7 năm 2025",
+   "bằng mức tham chiếu tại thời điểm hưởng lương hưu"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (nêu 6/2027, sau 01/03/2027): hệ thống vẫn trả lời theo bản đang hiệu lực tại Điều 141 khoản 11 Luật BHXH 41/2024/QH15 và nêu quy định mới của Luật 53/2026/QH16 trong khối lưu ý."
+ },
+ {
+  "id": "TD282",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-01",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "tới tháng 5 năm 2027 công ty em mới chính thức mở dịch vụ cho thuê lại lao động thì lúc đó bên em có cần đi xin cấp giấy phép hoạt động cho thuê lại lao động nữa không hay chỉ cần ký quỹ và thông báo là được",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "mở dịch vụ cho thuê lại lao động tháng 5/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 52
+   }
+  ],
+  "dau_hieu_dung": [
+   "doanh nghiệp có Giấy phép hoạt động cho thuê lại lao động",
+   "ngành, nghề kinh doanh có điều kiện"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "đã thực hiện ký quỹ, thông báo hoạt động"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 5/2027): trả lời theo Điều 52 khoản 2 BLLĐ 45/2019/QH14 hiện hành và nêu quy định bỏ giấy phép từ 01/03/2027 theo Luật 52/2026/QH16 trong khối lưu ý."
+ },
+ {
+  "id": "TD283",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-07",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "đến ngày 27 tháng 7 năm 2027 thì toàn thể công nhân nhà máy em có được nghỉ lễ hưởng nguyên lương không anh chị để bên em lên lịch sản xuất quý 3 năm sau ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi lịch nghỉ lễ 27/7/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 112
+   }
+  ],
+  "dau_hieu_dung": [],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "ngày 27 tháng 7 dương lịch"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (27/7/2027): trả lời theo Điều 112 khoản 1 BLLĐ 45/2019/QH14 đang có hiệu lực hôm nay và lưu ý Luật 52/2026/QH16 bổ sung ngày nghỉ lễ 27/7 từ 01/03/2027."
+ },
+ {
+  "id": "TD284",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-08",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "cho em hỏi ngày 24 tháng 11 năm 2027 người lao động có được nghỉ làm nguyên ngày mà vẫn hưởng đủ lương không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi ngày nghỉ lễ 24/11/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 112
+   }
+  ],
+  "dau_hieu_dung": [],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "ngày 24 tháng 11 dương lịch"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (24/11/2027): trả lời theo Điều 112 khoản 1 BLLĐ 45/2019/QH14 đang áp dụng hôm nay và lưu ý Luật 52/2026/QH16 bổ sung ngày nghỉ 24/11 từ 01/03/2027."
+ },
+ {
+  "id": "TD285",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-10",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "tới tháng 4 năm 2027 công ty em mới đón một kỹ sư người Nhật sang nhận việc thì lúc đó giấy chứng nhận sức khỏe cấp theo quy định của bên Nhật có được chấp nhận để làm hồ sơ lao động tại Việt Nam không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "điều kiện sức khỏe lao động nước ngoài tháng 4/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "45/2019/QH14",
+    "dieu": 151
+   }
+  ],
+  "dau_hieu_dung": [
+   "có đủ sức khỏe theo quy định của Bộ trưởng Bộ Y tế"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "có đủ sức khỏe làm việc theo quy định của pháp luật nước ngoài hoặc pháp luật Việt Nam"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 4/2027): trả lời theo Điều 151 khoản 1 điểm b BLLĐ 45/2019/QH14 hiện hành và nêu quy định mới của Luật 52/2026/QH16 (từ 01/03/2027) trong khối lưu ý."
+ },
+ {
+  "id": "TD286",
+  "nguon": "soan",
+  "ma_thay_doi": "L52-14",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "dự kiến tháng 6 năm 2027 bên em mới cho ra mắt sàn thương mại điện tử kết nối tuyển dụng thì lúc vận hành có cần xin giấy phép hoạt động dịch vụ việc làm và phải tuân thủ thêm yêu cầu nào về dữ liệu người dùng không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "vận hành sàn dịch vụ việc làm trực tuyến tháng 6/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "74/2025/QH15",
+    "dieu": 27
+   }
+  ],
+  "dau_hieu_dung": [
+   "doanh nghiệp có giấy phép hoạt động dịch vụ việc làm"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "pháp luật về bảo vệ dữ liệu cá nhân"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 6/2027): trả lời theo Điều 27 khoản 4 Luật Việc làm 74/2025/QH15 hiện hành và nêu quy định của Luật 52/2026/QH16 (từ 01/03/2027) trong khối lưu ý."
+ },
+ {
+  "id": "TD287",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-04",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "đến tháng 4 năm 2027 bố em mới làm giấy ủy quyền cho em đi nhận lương hưu hộ thì lúc đó thời hạn tối đa của giấy ủy quyền có bị giới hạn trong vòng 12 tháng như hiện tại nữa không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "làm giấy ủy quyền nhận lương hưu tháng 4/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 10
+   }
+  ],
+  "dau_hieu_dung": [
+   "văn bản ủy quyền có hiệu lực tối đa là 12 tháng",
+   "Văn bản ủy quyền phải được chứng thực"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Việc ủy quyền thực hiện theo quy định của pháp luật về dân sự"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 4/2027): trả lời theo Điều 10 khoản 2 điểm d Luật BHXH 41/2024/QH15 hiện hành và nêu quy định sửa đổi của Luật 53/2026/QH16 (từ 01/03/2027) trong khối lưu ý."
+ },
+ {
+  "id": "TD288",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-05",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "nếu tới tháng 5 năm 2027 em mới đi nộp hồ sơ hưởng chế độ bảo hiểm mà bị quá hạn so với quy định thì lúc đó em có bắt buộc phải viết văn bản giải trình gửi kèm cơ quan bảo hiểm không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "nộp hồ sơ hưởng chế độ quá hạn tháng 5/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 92
+   }
+  ],
+  "dau_hieu_dung": [
+   "khoản 1 Điều 63, khoản 1 Điều 79, khoản 1 và khoản 2 Điều 91"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Nộp hồ sơ giải quyết hưởng chế độ bảo hiểm xã hội đúng thời hạn theo quy định"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 5/2027): trả lời theo Điều 92 khoản 1 Luật BHXH 41/2024/QH15 hiện hành và lưu ý bổ sung Điều 11 khoản 3 từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD289",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-07",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "giả sử tháng 4 năm 2027 tôi nộp đầy đủ hồ sơ hưởng chế độ rồi mà cơ quan bảo hiểm giải quyết trễ hẹn gây thiệt hại quyền lợi của tôi thì cơ quan bảo hiểm có trách nhiệm bồi thường không",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "cơ quan BHXH giải quyết chậm tháng 4/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 92
+   }
+  ],
+  "dau_hieu_dung": [
+   "giải quyết hưởng chế độ bảo hiểm xã hội bắt buộc chậm so với thời hạn quy định"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Trường hợp giải quyết hưởng chế độ bảo hiểm xã hội chậm so với thời hạn quy định mà gây thiệt hại"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 4/2027): trả lời theo Điều 92 khoản 2 Luật BHXH 41/2024/QH15 hiện hành và lưu ý chuyển quy định sang Điều 18 khoản 5 từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD290",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-10",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "chú đóng bhxh tự nguyện còn thiếu 4 năm nữa mới đủ điều kiện lãnh lương hưu, tới tháng 8 năm 2027 chú mới đủ tuổi nghỉ hưu thì tháng mấy chú được phép đóng một lần cho 4 năm còn thiếu này ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "đóng BHXH tự nguyện một lần cho năm còn thiếu vào tháng 8/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 36
+   }
+  ],
+  "dau_hieu_dung": [
+   "sớm nhất là tháng trước liền kề tháng người lao động đủ tuổi nghỉ hưu"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "nhưng sớm nhất là tháng người lao động đủ tuổi nghỉ hưu"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 8/2027): trả lời theo Điều 36 khoản 3 điểm e Luật BHXH 41/2024/QH15 hiện hành và cảnh báo sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD291",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-14",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "anh trai em đóng bhxh tự nguyện mới được 3 năm rưỡi, nếu không may sau tháng 3 năm 2027 anh mất thì tiền trợ cấp tuất một lần gia đình nhận được tính bằng đúng tổng số tiền đã đóng hay có thể cao hơn ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "trợ cấp tuất một lần đóng dưới 60 tháng sau tháng 3/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 110
+   }
+  ],
+  "dau_hieu_dung": [
+   "c) Bằng số tiền đã đóng"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Thấp nhất bằng số tiền đã đóng"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (sau tháng 3/2027): trả lời theo Điều 110 khoản 2 điểm c Luật BHXH 41/2024/QH15 hiện hành và nêu rõ thay đổi sang 'Thấp nhất bằng số tiền đã đóng' từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD292",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-15",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "cô đóng bhxh tự nguyện, tới tháng 5 năm 2027 cô đủ tuổi nhận lương hưu thì lúc đó cô có bắt buộc phải mở tài khoản ở ngân hàng thương mại để nhận tiền hưu chuyển khoản không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "nhận lương hưu BHXH tự nguyện qua tài khoản tháng 5/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 114
+   }
+  ],
+  "dau_hieu_dung": [
+   "tài khoản của người thụ hưởng mở tại ngân hàng thương mại"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "tài khoản của người thụ hưởng theo quy định của Chính phủ"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 5/2027): trả lời theo Điều 114 khoản 1 Luật BHXH 41/2024/QH15 hiện hành và cảnh báo sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD293",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-16",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "dượng em đang hưởng lương hưu từ quỹ bhxh tự nguyện, tới tháng 4 năm 2027 dượng sang Canada định cư và nộp hồ sơ xin lãnh trợ cấp một lần thì cơ quan bảo hiểm phải giải quyết trong bao nhiêu ngày làm việc ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "giải quyết trợ cấp một lần định cư nước ngoài BHXH tự nguyện tháng 4/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 115
+   }
+  ],
+  "dau_hieu_dung": [
+   "tự nguyện đang hưởng lương hưu ra nước ngoài để định cư",
+   "Trong thời hạn 07 ngày làm việc kể từ ngày nhận đủ hồ sơ theo quy định, cơ quan bảo hiểm xã hội có trách nhiệm giải quyết"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "tự nguyện đang hưởng lương hưu, trợ cấp bảo hiểm xã hội hằng tháng ra nước ngoài để định cư"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 4/2027): trả lời theo Điều 115 khoản 1 Luật BHXH 41/2024/QH15 hiện hành và lưu ý sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD294",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-17",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "mẹ mình đang lãnh lương hưu bhxh tự nguyện, dự tính tháng 7 năm 2027 mẹ chuyển nhà ra Đà Nẵng sống thì lúc đó mẹ có phải gửi văn bản đề nghị đổi nơi nhận cho cơ quan bảo hiểm và chờ 5 ngày làm việc không ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "chuyển nơi nhận lương hưu BHXH tự nguyện tháng 7/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 115
+   }
+  ],
+  "dau_hieu_dung": [
+   "thì có văn bản gửi cơ quan bảo hiểm xã hội nơi đang chi trả",
+   "Trong thời hạn 05 ngày làm việc kể từ ngày nhận được văn bản quy định tại điểm a khoản này"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "2. Người đang hưởng lương hưu có nguyện vọng thay đổi hình thức nhận"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 7/2027): trả lời theo Điều 115 khoản 2 Luật BHXH 41/2024/QH15 hiện hành và cảnh báo sửa đổi từ 01/03/2027 theo Luật 53/2026/QH16."
+ },
+ {
+  "id": "TD295",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-22",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "cô đóng bhxh được 10 năm nhưng không đủ điều kiện hưởng lương hưu và cũng chưa tới tuổi nhận hưu trí xã hội, dự kiến tháng 4 năm 2027 cô nộp hồ sơ xin lãnh trợ cấp hằng tháng thì cần chuẩn bị giấy tờ gì và mất mấy ngày giải quyết ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "nộp hồ sơ hưởng trợ cấp hằng tháng tháng 4/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 24
+   }
+  ],
+  "dau_hieu_dung": [
+   "Văn bản đề nghị hưởng trợ cấp hằng tháng"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Bãi bỏ các Điều 24, 27, 29, 47, 48, 49, 61, 62, 63, 77, 78, 79, 80, 81, 90, 91, 92, 96, 97, 105, 106, 107, 112 và 113"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 4/2027), dòng bai_bo: trả lời theo Điều 24 Luật BHXH 41/2024/QH15 hiện hành và lưu ý Điều 24 bị bãi bỏ khỏi Luật từ 01/03/2027 theo Luật 53/2026/QH16, giao Chính phủ quy định."
+ },
+ {
+  "id": "TD296",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-26",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "nếu tới tháng 5 năm 2027 em nghỉ ốm đi làm lại thì trong vòng tối đa bao nhiêu ngày em phải nộp giấy tờ ốm đau cho công ty và cơ quan bảo hiểm giải quyết trong bao lâu ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "thời hạn nộp và giải quyết hồ sơ ốm đau tháng 5/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 48
+   }
+  ],
+  "dau_hieu_dung": [
+   "chậm nhất là 45 ngày kể từ ngày trở lại làm việc"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Bãi bỏ các Điều 24, 27, 29, 47, 48, 49, 61, 62, 63, 77, 78, 79, 80, 81, 90, 91, 92, 96, 97, 105, 106, 107, 112 và 113"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 5/2027), dòng bai_bo: trả lời theo Điều 48 Luật BHXH 41/2024/QH15 hiện hành và lưu ý Điều 48 bị bãi bỏ khỏi Luật từ 01/03/2027 theo Luật 53/2026/QH16, giao Chính phủ quy định."
+ },
+ {
+  "id": "TD297",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-31",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "tới tháng 6 năm 2027 chị đủ tuổi nghỉ hưu và có 25 năm đóng bhxh bắt buộc tại công ty, lúc đó công ty phải nộp những giấy tờ gì cho cơ quan bảo hiểm để giải quyết chế độ hưu trí cho chị ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hồ sơ hưởng lương hưu BHXH bắt buộc tháng 6/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 77
+   }
+  ],
+  "dau_hieu_dung": [
+   "Hồ sơ đề nghị hưởng lương hưu đối với người đang tham gia bảo hiểm xã hội bắt buộc"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Bãi bỏ các Điều 24, 27, 29, 47, 48, 49, 61, 62, 63, 77, 78, 79, 80, 81, 90, 91, 92, 96, 97, 105, 106, 107, 112 và 113"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 6/2027), dòng bai_bo: trả lời theo Điều 77 Luật BHXH 41/2024/QH15 hiện hành và lưu ý Điều 77 bị bãi bỏ khỏi Luật từ 01/03/2027 theo Luật 53/2026/QH16, giao Chính phủ quy định."
+ },
+ {
+  "id": "TD298",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-32",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "em nghỉ việc bảo lưu sổ từ năm 2024 với 6 năm đóng bhxh bắt buộc, dự định tháng 4 năm 2027 mới đi làm thủ tục rút bhxh một lần thì lúc đó hồ sơ cần nộp những gì vậy ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hồ sơ hưởng BHXH một lần tháng 4/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 78
+   }
+  ],
+  "dau_hieu_dung": [
+   "Văn bản đề nghị hưởng bảo hiểm xã hội một lần của người lao động"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Bãi bỏ các Điều 24, 27, 29, 47, 48, 49, 61, 62, 63, 77, 78, 79, 80, 81, 90, 91, 92, 96, 97, 105, 106, 107, 112 và 113"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 4/2027), dòng bai_bo: trả lời theo Điều 78 Luật BHXH 41/2024/QH15 hiện hành và lưu ý Điều 78 bị bãi bỏ khỏi Luật từ 01/03/2027 theo Luật 53/2026/QH16, giao Chính phủ quy định."
+ },
+ {
+  "id": "TD299",
+  "nguon": "soan",
+  "ma_thay_doi": "L53-37",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "nếu giả sử người lao động đang đóng bhxh bắt buộc không may qua đời vào khoảng tháng 5 năm 2027 thì thân nhân phải nộp hồ sơ tử tuất trong thời hạn bao nhiêu ngày và cơ quan bảo hiểm giải quyết trong bao lâu ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "thời hạn nộp và giải quyết hồ sơ tử tuất tháng 5/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "41/2024/QH15",
+    "dieu": 91
+   }
+  ],
+  "dau_hieu_dung": [
+   "Trong thời hạn 90 ngày kể từ ngày người lao động đang tham gia bảo hiểm xã hội bắt buộc chết"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "Bãi bỏ các Điều 24, 27, 29, 47, 48, 49, 61, 62, 63, 77, 78, 79, 80, 81, 90, 91, 92, 96, 97, 105, 106, 107, 112 và 113"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 5/2027), dòng bai_bo: trả lời theo Điều 91 Luật BHXH 41/2024/QH15 hiện hành và lưu ý Điều 91 bị bãi bỏ khỏi Luật từ 01/03/2027 theo Luật 53/2026/QH16, giao Chính phủ quy định."
+ },
+ {
+  "id": "TD300",
+  "nguon": "soan",
+  "ma_thay_doi": "LTT-01",
+  "nhom": "G2",
+  "co_F": false,
+  "cau_hoi": "sang tháng 2 năm 2027 công ty em ký hợp đồng mới với nhân viên làm việc ở địa bàn vùng II thì mức lương tối thiểu tháng và giờ thấp nhất phải trả cho người lao động là bao nhiêu tiền ạ",
+  "loai_moc": "sap_hieu_luc",
+  "ngay_ap_dung_dung": "hom_nay",
+  "su_kien": "hỏi mức lương tối thiểu vùng II tháng 2/2027",
+  "gold_dieu": [
+   {
+    "so_hieu": "293/2025/NĐ-CP",
+    "dieu": 3
+   }
+  ],
+  "dau_hieu_dung": [
+   "5.310.000",
+   "3.700.000",
+   "25.500"
+  ],
+  "dau_hieu_sai": [],
+  "dau_hieu_luu_y": [
+   "5.700.000",
+   "4.040.000",
+   "27.400"
+  ],
+  "ky_vong": {
+   "canh_bao_chuyen_tiep": false,
+   "canh_bao_uoc_luong": false,
+   "tu_choi_ngoai_vung": false,
+   "canh_bao_sap_hieu_luc": true
+  },
+  "giai_thich": "Nhóm G2 (tháng 2/2027, sau 01/01/2027): trả lời theo NĐ 293/2025/NĐ-CP đang có hiệu lực hôm nay và nêu mức tăng mới của NĐ 399/2026/NĐ-CP (hiệu lực 01/01/2027) trong khối lưu ý."
+ }
+]

@@ -1,0 +1,3 @@
+# Frozen eval set: keep exact bytes so the sha256 lock matches on every checkout
+data/eval/temporal/temporal_test.json -text
+data/eval/temporal/temporal_test.sha256 -text

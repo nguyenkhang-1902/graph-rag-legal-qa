@@ -1,6 +1,6 @@
 # 📝 Prompt soạn bộ câu hỏi eval "theo thời điểm" — soạn mù (spec 004 §7)
 
-> **Khi nào chạy:** danh mục `data/eval/temporal_change_catalog.json` **đã duyệt 2026-12-14** (104 dòng đã duyệt: 50 thay đổi đã có hiệu lực + 54 dòng sắp có hiệu lực từ 01/03/2027) — chạy được ngay, không cần chờ dựng kho. `{MOC_DU_LIEU_SOM_NHAT}` = 01/01/2016.
+> **Khi nào chạy:** danh mục `data/eval/temporal_change_catalog.json` **đã duyệt 2026-12-14** (107 dòng đã duyệt: 51 thay đổi đã có hiệu lực + 56 dòng sắp có hiệu lực từ 01/03/2027) — chạy được ngay, không cần chờ dựng kho. `{HOM_NAY}` = **14/12/2026** (phải trùng trường `hom_nay` của danh mục vì bộ kiểm nhóm A/G dùng ngày đó, dù chạy prompt ngày khác). `{MOC_DU_LIEU_SOM_NHAT}` = 01/01/2016.
 > **Dán cho ai:** một mô hình ngôn ngữ mạnh bên ngoài (người soạn ≠ hệ thống được đo).
 > **Đính kèm DUY NHẤT** file danh mục thay đổi. **Không** đính kèm nguyên văn điều luật hay bất kỳ dữ liệu nào của hệ thống (bảng phiên bản, mã phiên bản) — đây là điều kiện chống điểm ảo (spec §7.0).
 > **Cách chạy:** **6 lượt × 50 câu** (đổi `{LUOT}` = 1…6 và `{ID_BAT_DAU}` = 001, 051, 101, 151, 201, 251). Lượt 1–5: nhóm A–E; **lượt 6: nhóm G** (luật đã ban hành chưa có hiệu lực). Chỉ dùng các dòng có `nguoi_duyet` khác rỗng.
@@ -64,7 +64,7 @@ Trả về **duy nhất một mảng JSON**, mỗi phần tử:
 {
   "id": "TD{ID_BAT_DAU}",
   "nguon": "soan",
-  "ma_thay_doi": "TD-C01",
+  "ma_thay_doi": "BHXH-01",
   "nhom": "C",
   "co_F": false,
   "cau_hoi": "bố em đóng bh từ năm 2008 tới giờ được 16 năm, tháng 3 năm 2025 bố nghỉ hưu thì có được lãnh lương hưu hàng tháng ko hay chỉ rút 1 lần ạ",
@@ -72,8 +72,8 @@ Trả về **duy nhất một mảng JSON**, mỗi phần tử:
   "ngay_ap_dung_dung": "2025-03-15",
   "su_kien": "nghỉ hưu",
   "gold_dieu": [{"so_hieu": "58/2014/QH13", "dieu": 54}],
-  "dau_hieu_dung": ["20 năm"],
-  "dau_hieu_sai": ["15 năm"],
+  "dau_hieu_dung": ["có đủ 20 năm đóng bảo hiểm xã hội trở lên"],
+  "dau_hieu_sai": ["từ đủ 15 năm trở lên thì được hưởng lương hưu"],
   "ky_vong": {"canh_bao_chuyen_tiep": false, "canh_bao_uoc_luong": false, "tu_choi_ngoai_vung": false, "canh_bao_sap_hieu_luc": false},
   "giai_thich": "Sự việc (nghỉ hưu) xảy ra 3/2025, trước ngày Luật BHXH 2024 có hiệu lực 01/7/2025, nên áp dụng quy định cũ (cần đủ 20 năm)."
 }
@@ -94,6 +94,6 @@ Trả về **duy nhất một mảng JSON**, mỗi phần tử:
 ---
 
 ## 🔧 Sau khi soạn (việc của mình, không gửi cho bên soạn)
-1. Gộp 5 lượt → `data/eval/temporal_questions_soan.json`; câu hỏi thật (§7.4) → `data/eval/temporal_questions_that.json` (cùng định dạng, `"nguon": "that"`, thêm `"url_nguon"`).
-2. Kiểm tra tự động: `gold_dieu` khớp danh mục và có hiệu lực tại ngày đáp án; nhóm khớp `loai_moc`; nhóm A thật sự trong cửa sổ 24 tháng; nhóm D thật sự có ngày đổi trong năm; **câu hỏi không chứa cụm 4 từ liên tiếp nào trùng với `tom_tat_*`/`chu_de`** (chống rò từ ngữ); loại câu trùng.
-3. Soát tay toàn bộ dev + 20% test; chia phân tầng theo nhóm và nguồn, seed cố định → `temporal_dev.json` (50 = 35 soạn + 15 thật) / `temporal_test.json`.
+1. Gộp 6 lượt → `data/eval/temporal_questions_soan.json`; câu hỏi thật (§7.4) → `data/eval/temporal_questions_that.json` (cùng định dạng, `"nguon": "that"`, thêm `"url_nguon"`).
+2. Kiểm tra tự động: `gold_dieu` khớp danh mục và có hiệu lực tại ngày đáp án; nhóm khớp `loai_moc`; nhóm A thật sự trong cửa sổ 24 tháng; nhóm D thật sự có ngày đổi trong năm; **câu hỏi không chứa cụm 6 âm tiết liên tiếp nào trùng với `tom_tat_*`/`chu_de`** (chống rò từ ngữ); loại câu trùng.
+3. Soát tay toàn bộ dev + 20% test; chia phân tầng theo nhóm và nguồn, seed cố định → `temporal_dev.json` (55 = 35 soạn A–E + 5 soạn G + 15 thật) / `temporal_test.json`.

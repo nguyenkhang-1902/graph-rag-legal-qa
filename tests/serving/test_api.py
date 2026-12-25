@@ -590,7 +590,7 @@ def test_chat_co_ket_qua_tinh_dua_dieu_can_cu_len_dau_va_vao_prompt(monkeypatch,
     monkeypatch.setattr(api.embedder, "get_texts",
                         MagicMock(side_effect=lambda ids: {i: "Noi dung." for i in ids}))
     monkeypatch.setattr(api, "route_calculation",
-                        lambda q: CalcResult("THUẾ PHẢI NỘP: 120.000 đồng/tháng", ["tax_dieu_9"]))
+                        lambda q, as_of=None: CalcResult("THUẾ PHẢI NỘP: 120.000 đồng/tháng", ["tax_dieu_9"]))
     body = test_client.post("/chat", json={"question": "lương 20 triệu đóng thuế không"}).json()
     assert body["citation_path"][0]["article_id"] == "tax_dieu_9"
     assert "120.000 đồng/tháng" in api._call_ollama.call_args.args[0]
@@ -756,7 +756,7 @@ def _part(answer, refused=False, aid="45-2019-qh14_dieu-1"):
 def _fake_parts(monkeypatch, results):
     calls = []
 
-    def fake(asked, explain_simply=False, sub_queries=()):
+    def fake(asked, explain_simply=False, sub_queries=(), as_of=None):
         calls.append({"asked": asked, "sub_queries": list(sub_queries)})
         return results[len(calls) - 1]
 
@@ -808,7 +808,7 @@ def test_sub_queries_widen_retrieval_rerank_each_and_list_parts_in_prompt(monkey
     monkeypatch.setattr(api.config, "RERANK_ENABLED", True)
     monkeypatch.setattr(api.config, "MAX_CONTEXT_ARTICLES", 2)
     eps = {"Q goc": ["art_1", "art_2"], "Y mot": ["art_1"], "Y hai": ["art_3"]}
-    fep = MagicMock(side_effect=lambda q, top_k: [EntryPointResult(article_id=a, similarity=0.9) for a in eps[q]])
+    fep = MagicMock(side_effect=lambda q, top_k, as_of=None: [EntryPointResult(article_id=a, similarity=0.9) for a in eps[q]])
     monkeypatch.setattr(api, "find_entry_points", fep)
     monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
         visited_article_ids={"art_1", "art_2", "art_3"}, edges=[], external_article_ids=set(), visited_term_ids=set())))
@@ -835,7 +835,7 @@ def test_sub_queries_without_rerank_keep_pool_at_max_and_interleave_entry_points
     monkeypatch.setattr(api.config, "MAX_CONTEXT_ARTICLES", 2)
     eps = {"Q goc": ["art_1", "art_2"], "Y mot": ["art_1"], "Y hai": ["art_3"]}
     monkeypatch.setattr(api, "find_entry_points", MagicMock(
-        side_effect=lambda q, top_k: [EntryPointResult(article_id=a, similarity=0.9) for a in eps[q]]))
+        side_effect=lambda q, top_k, as_of=None: [EntryPointResult(article_id=a, similarity=0.9) for a in eps[q]]))
     monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
         visited_article_ids={"art_1", "art_2", "art_3"}, edges=[], external_article_ids=set(), visited_term_ids=set())))
     monkeypatch.setattr(api.embedder, "get_texts", MagicMock(side_effect=lambda ids: {i: "noi dung " + i for i in ids}))

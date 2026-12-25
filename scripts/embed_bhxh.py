@@ -32,6 +32,7 @@ from app.extraction.vbpl_parser import parse_vbpl_content
 from scripts.fetch_bhxh_corpus import so_hieu_from_slug
 from app.ingest import _all_articles
 from app.retrieval import embedder
+from app.temporal.raw_overrides import read_raw_text
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +57,7 @@ def embed_bhxh_txt(paths: list[Path]) -> int:
 
     for path in paths:
         path = Path(path)
-        text = path.read_text(encoding="utf-8")
+        text = read_raw_text(path)
         tt_path = path.with_name(path.name[: -len(".txt")] + ".tt.txt")
         thuoc_tinh = tt_path.read_text(encoding="utf-8") if tt_path.exists() else ""
         # so hieu AUTHORITATIVE tu ten file (= slug URL curated) -> doc_id/

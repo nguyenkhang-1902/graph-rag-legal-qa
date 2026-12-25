@@ -59,16 +59,26 @@ _CLAUSE_ID_SEPARATOR = "#"
 # PHAN BIET cung xuat hien trong hau het truong hop.
 _FETCH_MULTIPLIER = 6
 
+# Vector id phien ban (spec 004): `{article_id}@{YYYYMMDD}`.
+_VERSION_SEPARATOR = "@"
+
 
 def _article_id_of(vector_id: str) -> str:
-    """`{article_id}#khoan-{n}` -> `{article_id}`; id Dieu tra ve nguyen.
+    """`{article_id}#khoan-{n}@{YYYYMMDD}` -> `{article_id}`; id Dieu tra ve nguyen.
 
     Graph/traversal lam viec tren `article_id` - id Khoan tho ("...#khoan-3")
     KHONG ton tai trong Neo4j, tra ve no se lam traversal khong khop gi."""
-    return vector_id.split(_CLAUSE_ID_SEPARATOR, 1)[0]
+    return vector_id.split(_CLAUSE_ID_SEPARATOR, 1)[0].split(_VERSION_SEPARATOR, 1)[0]
 
 
-def find_entry_points(query: str, top_k: int = 5) -> list[EntryPointResult]:
+def _date_filter(as_of: int) -> dict:
+    """Chi giu phien ban con hieu luc tai ngay `as_of` (YYYYMMDD): tu <= as_of < den."""
+    return {"$and": [{"tu": {"$lte": as_of}}, {"den": {"$gt": as_of}}]}
+
+
+def find_entry_points(
+    query: str, top_k: int = 5, as_of: int | None = None
+) -> list[EntryPointResult]:
     """Tim toi da `top_k` Article lam diem bat dau graph traversal cho `query`.
 
     1. Embed `query` qua `embed_texts` (mot phan tu - CHI embed cau hoi,
@@ -97,9 +107,11 @@ def find_entry_points(query: str, top_k: int = 5) -> list[EntryPointResult]:
     query_embedding = embed_texts([query])[0]
 
     collection = get_chroma_collection()
+    kwargs = {"where": _date_filter(as_of)} if as_of is not None else {}
     raw = collection.query(
         query_embeddings=[query_embedding],
         n_results=top_k * _FETCH_MULTIPLIER,
+        **kwargs,
     )
 
     result_ids = (raw.get("ids") or [[]])[0]

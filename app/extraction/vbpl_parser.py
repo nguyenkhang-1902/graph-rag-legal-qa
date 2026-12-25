@@ -21,11 +21,14 @@ bua": neu khong tim thay ngay hieu luc/het hieu luc o dau ca, tra ve
 """
 from __future__ import annotations
 
+import logging
 import re
 from dataclasses import dataclass
 
 from app.extraction.doc_identity import build_doc_identity
 from app.extraction.structure_parser import ParsedDocument, parse_document
+
+logger = logging.getLogger(__name__)
 
 # "Luat Bao hiem xa hoi so 41/2024/QH15" / "So hieu: 41/2024/QH15" ->
 # (so="41", nam="2024", ma_hieu="QH15"). Ma hieu co the co gach ngang
@@ -65,6 +68,35 @@ def _strip_page_chrome(body_text: str) -> str:
     if not matches:
         return body_text
     return body_text[matches[-1].end() :]
+
+
+# Phan duoi van ban (cau thong qua + chu ky, "Noi nhan", footer trang + muc luc)
+# khong thuoc Dieu nao. Khong cat thi no dinh vao Dieu cuoi, va phu luc mau hop
+# dong ("Điều 5. Cam kết...", NĐ 188/2025) de len Dieu that cung so. Marker phai
+# dung dau dong; \s+ vi vbpl co NBSP giua chu (74/2025 "Luật này\xa0được").
+_DOCUMENT_END_RE = re.compile(
+    r"(?m)^[^\S\n]*(?:Nơi\s+nhận:|(?:Bộ\s+)?[Ll]uật\s+này\s+(?:đã\s+)?được\s+Quốc\s+hội|TM\.\s+CHÍNH\s+PHỦ"
+    r"|KT\.\s+BỘ\s+TRƯỞNG|BỘ\s+TRƯỞNG[^\S\n]*$|CƠ\s+SỞ\s+DỮ\s+LIỆU\s+QUỐC\s+GIA\s+VỀ\s+PHÁP\s+LUẬT)"
+)
+
+
+_ARTICLE_NO_RE = re.compile(r"(?m)^[^\S\n]*Điều\s+(\d+)\.")
+
+
+def _strip_document_end(body_text: str) -> str:
+    match = _DOCUMENT_END_RE.search(body_text)
+    if not match:
+        return body_text
+    kept, tail = body_text[: match.start()], body_text[match.start() :]
+    # Muc luc/phu luc chi lap lai so <= Dieu cuoi; so LON hon = marker trung giua than -> mat dieu that
+    last_kept = max(map(int, _ARTICLE_NO_RE.findall(kept)), default=0)
+    dropped = sorted({int(n) for n in _ARTICLE_NO_RE.findall(tail) if int(n) > last_kept})
+    if dropped:
+        logger.warning(
+            "Cat phan duoi van ban tai %r lam mat Điều %s (sau Điều %d) - marker trung giua than van ban?",
+            match.group(0).strip(), ", ".join(map(str, dropped)), last_kept,
+        )
+    return kept
 
 # Cac nhan metadata KHAC co the xuat hien tren bang "Thuoc tinh"
 # (vbpl-source-notes.md) - dung de CHAN cua so quet cua mot nhan lai
@@ -209,7 +241,8 @@ def parse_vbpl_content(
     # Cat chrome truoc moi buoc parse: dam bao _parse_so_hieu khong vo nham
     # so hieu tu banner cookie, va ca ingest LAN embed (deu goi ham nay) cho
     # cung doc_id. Idempotent: text da sach -> khong tim thay marker -> no-op.
-    noi_dung_text = _strip_page_chrome(noi_dung_text)
+    noi_dung_text = _strip_document_end(_strip_page_chrome(noi_dung_text))
+    noi_dung_text = re.sub(r"(?m)^(\s*)Điêu(?=\s+\d)", r"\1Điều", noi_dung_text)  # loi go vbpl (41/2024 Đ38)
     if so_hieu_hint is not None:
         so, nam, ma_hieu = so_hieu_hint
     else:

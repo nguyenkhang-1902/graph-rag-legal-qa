@@ -163,3 +163,23 @@ Mục tiêu người dùng: gold-được-trích > 70%. Thử 3 đòn bẩy, đo
 **Kết luận trung thực về mục tiêu 70%:** với **qwen2.5:7b**, 70% gold-cited KHÔNG đạt lành mạnh. Giờ 84% gold đã vào ngữ cảnh nhưng model chỉ trích 53% (tỉ lệ dùng 63%) → nút thắt là **khả năng phân biệt của 7B**, không phải dữ liệu. Mọi cách ép recall không đụng model đều làm precision sụp. Đường tới 70% = model mạnh hơn (14b không đủ VRAM RTX 3050 6GB → phải CPU/chậm, hoặc API ngoài). 53% là trần thực tế của 7B — adopt reranker-ON (vốn là mặc định) làm cấu hình chính thức.
 
 Eval harness nâng cấp: đo precision trích dẫn + chịu lỗi per-câu (Ollama timeout không crash cả run, nới timeout 300s).
+
+## 🔜 Sau spec 004 (T020) — Thử contextual embedding bản tất định
+
+> [!NOTE]
+> Ý tưởng từ kỹ thuật *contextual retrieval*: ghép ngữ cảnh vào trước chunk rồi mới embed để chunk không "mồ côi". **Chỉ làm sau T020** — đổi cách embed giữa lúc đo eval thời điểm sẽ lẫn 2 thay đổi vào một số liệu.
+
+**Vấn đề:** mỗi chunk = 1 Điều, nhưng văn bản embed chỉ bắt đầu bằng `Điều 19. Điều khoản chuyển tiếp…` — vector không biết Điều thuộc luật nào, chương nào. Tên luật chỉ nằm ở metadata (dùng để lọc ngày), không vào vector.
+
+**Bản gốc (bài viết):** LLM đọc cả văn bản (prompt caching) rồi viết 1–2 câu ngữ cảnh cho từng chunk. **Không hợp dự án:** Ollama local không có prompt caching kiểu API; một bộ luật dài hàng trăm nghìn token > `num_ctx` 8192.
+
+**Bản tất định (đề xuất):** ghép tiền tố lấy từ cấu trúc sẵn có, không cần LLM:
+`Luật Bảo hiểm xã hội 41/2024/QH15 › Chương V. Bảo hiểm thất nghiệp › Điều 64. …`
+
+- [ ] Thêm tiền tố ở bước dựng văn bản phiên bản trước khi embed (chỉ đổi text đem embed; text đưa vào prompt giữ nguyên để không tốn context)
+- [ ] Dựng kho thử riêng (vd `chroma_db_v3`), **không** đè kho v2 — cần người dùng duyệt trước khi dựng
+- [ ] A/B trên bộ dev thời điểm + bộ 20 câu đa-điều + bộ QA BHXH: độ phủ gold, Recall@k, MRR; giữ nguyên reranker/ngưỡng để chỉ 1 biến thay đổi
+- [ ] Kiểm lại `SIMILARITY_THRESHOLD` 0,60 — tiền tố chung làm các Điều cùng luật gần nhau hơn, ngưỡng có thể phải chỉnh
+- [ ] Chỉ adopt khi tăng rõ trên **cả** bộ soạn lẫn câu thật; âm tính thì ghi số vào đây như clause-vectors (3c)
+
+**Đánh đổi:** + rẻ, không bịa được, tận dụng cấu trúc luật · − phải embed lại toàn kho (~2 nghìn chunk, chạy ở máy có GPU); tiền tố dài có thể pha loãng phần nội dung → so cả bản ngắn (chỉ số hiệu + tên Điều) và bản đủ (thêm Chương).

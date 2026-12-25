@@ -35,6 +35,7 @@ from app.extraction.vbpl_parser import parse_vbpl_content
 from app.graph_store.neo4j_client import Neo4jClient
 from app.graph_store.upsert import upsert_definitions, upsert_term_usages
 from app.ingest import _all_articles
+from app.temporal.raw_overrides import read_raw_text
 from scripts.extract_bhxh_references import DEFAULT_DATA_DIR, _noidung_files
 from scripts.fetch_bhxh_corpus import so_hieu_from_slug
 
@@ -51,7 +52,7 @@ def extract_bhxh_terms(
     # (article_id, full_text) cho ca hai pass - parse MOT LAN.
     articles: list[tuple[str, str]] = []
     for noi_dung_path in paths:
-        noi_dung_text = noi_dung_path.read_text(encoding="utf-8")
+        noi_dung_text = read_raw_text(noi_dung_path)
         tt_path = noi_dung_path.with_name(noi_dung_path.stem + ".tt.txt")
         thuoc_tinh = tt_path.read_text(encoding="utf-8") if tt_path.exists() else ""
         hint = so_hieu_from_slug(noi_dung_path.stem)

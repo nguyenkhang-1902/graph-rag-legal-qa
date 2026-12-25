@@ -62,7 +62,7 @@ def test_embed_texts_calls_encode_once_with_full_batch(monkeypatch):
     result = embedder.embed_texts(texts)
 
     mock_cls.return_value.encode.assert_called_once_with(
-        texts, convert_to_numpy=True
+        texts, convert_to_numpy=True, batch_size=embedder.config.EMBED_BATCH_SIZE
     )
     assert result == [[0.1, 0.2], [0.3, 0.4], [0.5, 0.6]]
 
@@ -243,3 +243,93 @@ def test_release_model_does_not_touch_chroma_collection():
     emb.release_model()
     assert emb._collection_cache["instance"] is sentinel
     emb._collection_cache["instance"] = None
+
+
+def _versioned_collection(monkeypatch):
+    col = MagicMock()
+    col.get.return_value = {
+        "ids": ["a_dieu-1@20250701", "a_dieu-1@20200101"],
+        "documents": ["ban moi", "ban cu"],
+        "metadatas": [
+            {"article_id": "a_dieu-1", "doc_id": "a", "so_hieu": "01/2025", "tu": 20250701,
+             "den": 99991231, "nguon": "x", "sua_doi_boi": "01/2025", "thay_cho": ""},
+            {"article_id": "a_dieu-1", "doc_id": "a", "so_hieu": "01/2020", "tu": 20200101,
+             "den": 20250701, "nguon": "x", "sua_doi_boi": "", "thay_cho": "", "thay_boi": "02/2025"},
+        ],
+    }
+    monkeypatch.setattr(embedder, "get_chroma_collection", lambda: col)
+    return col
+
+
+def test_get_versions_groups_and_sorts_by_tu(monkeypatch):
+    col = _versioned_collection(monkeypatch)
+    result = embedder.get_versions(["a_dieu-1"])
+    col.get.assert_called_once_with(
+        where={"article_id": {"$in": ["a_dieu-1"]}}, include=["documents", "metadatas"]
+    )
+    versions = result["a_dieu-1"]
+    assert [v["tu"] for v in versions] == [20200101, 20250701]
+    assert versions[0]["text"] == "ban cu"
+    assert versions[0]["version_id"] == "a_dieu-1@20200101"
+    assert versions[1]["sua_doi_boi"] == "01/2025"
+    assert (versions[0]["thay_boi"], versions[1]["thay_boi"]) == ("02/2025", None)
+
+
+def test_get_versions_empty_input_skips_chroma(monkeypatch):
+    col = _versioned_collection(monkeypatch)
+    assert embedder.get_versions([]) == {}
+    col.get.assert_not_called()
+
+
+def test_get_texts_as_of_picks_valid_version(monkeypatch):
+    _versioned_collection(monkeypatch)
+    assert embedder.get_texts(["a_dieu-1"], as_of=20240101) == {"a_dieu-1": "ban cu"}
+    assert embedder.get_texts(["a_dieu-1"], as_of=20260101) == {"a_dieu-1": "ban moi"}
+
+
+def test_get_texts_as_of_boundaries_and_no_valid_version(monkeypatch):
+    _versioned_collection(monkeypatch)
+    assert embedder.get_texts(["a_dieu-1"], as_of=20250701) == {"a_dieu-1": "ban moi"}
+    assert embedder.get_texts(["a_dieu-1"], as_of=20250630) == {"a_dieu-1": "ban cu"}
+    assert embedder.get_texts(["a_dieu-1"], as_of=20190101) == {}
+
+
+def test_pick_version_half_open_interval():
+    vs = [{"tu": 20200101, "den": 20250701}, {"tu": 20250701, "den": 99991231}]
+    assert embedder.pick_version(vs, 20250701)["tu"] == 20250701
+    assert embedder.pick_version(vs, 20250630)["tu"] == 20200101
+    assert embedder.pick_version(vs, 20100101) is None
+
+
+def test_get_texts_as_of_none_keeps_old_path(monkeypatch):
+    col = MagicMock()
+    col.get.return_value = {"ids": ["art_1"], "documents": ["x"]}
+    monkeypatch.setattr(embedder, "get_chroma_collection", lambda: col)
+    assert embedder.get_texts(["art_1"], as_of=None) == {"art_1": "x"}
+    col.get.assert_called_once_with(ids=["art_1"])
+
+
+def test_get_texts_without_as_of_uses_today_when_temporal_on(monkeypatch):
+    # I6: eval_bhxh_retrieval/qa/ablation, export_replay_trace goi get_texts(pool) khong as_of; kho v2 id co @ngay
+    _versioned_collection(monkeypatch)
+    monkeypatch.setattr(embedder.config, "TEMPORAL_ENABLED", True)
+    monkeypatch.setattr(embedder.config, "TEMPORAL_TODAY", "2026-01-01")
+    assert embedder.get_texts(["a_dieu-1"]) == {"a_dieu-1": "ban moi"}
+    monkeypatch.setattr(embedder.config, "TEMPORAL_TODAY", "2024-01-01")
+    assert embedder.get_texts(["a_dieu-1"]) == {"a_dieu-1": "ban cu"}
+
+
+def test_get_texts_without_as_of_temporal_off_queries_bare_ids(monkeypatch):
+    col = MagicMock()
+    col.get.return_value = {"ids": ["art_1"], "documents": ["x"]}
+    monkeypatch.setattr(embedder, "get_chroma_collection", lambda: col)
+    monkeypatch.setattr(embedder.config, "TEMPORAL_ENABLED", False)
+    assert embedder.get_texts(["art_1"]) == {"art_1": "x"}
+    col.get.assert_called_once_with(ids=["art_1"])
+
+
+def test_embed_texts_passes_configured_batch_size(monkeypatch):
+    mock_cls = _mock_sentence_transformer_cls(np.array([[0.1, 0.2]]))
+    monkeypatch.setattr(embedder, "SentenceTransformer", mock_cls)
+    embedder.embed_texts(["a"])
+    assert mock_cls.return_value.encode.call_args.kwargs["batch_size"] == embedder.config.EMBED_BATCH_SIZE

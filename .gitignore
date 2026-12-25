@@ -40,5 +40,11 @@ out/
 scripts/.poc_*
 scripts/.eval_answer_quality.json
 scripts/.eval_answer_quality.cache.jsonl
+scripts/.eval_temporal.cache.jsonl
 scripts/.judge_refusals*
 scripts/.eval_router.json
+
+# Kho v2 temporal (spec 004)
+.env.v2
+chroma_db_v2/
+data/build_report.json

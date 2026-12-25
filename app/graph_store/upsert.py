@@ -404,3 +404,34 @@ def upsert_references(
             target_id=reference.target_article_id,
             raw_text=reference.raw_text,
         )
+
+
+_VERSIONS_QUERY = (
+    "UNWIND $rows AS row "
+    "MERGE (a:Article {article_id: row.article_id}) "
+    "ON CREATE SET a.so_dieu = row.so_dieu, a.is_external = false "
+    "MERGE (v:ArticleVersion {version_id: row.version_id}) "
+    "SET v.tu = row.tu, v.den = row.den, v.nguon = row.nguon, v.noi_dung_preview = row.preview "
+    "MERGE (a)-[:HAS_VERSION]->(v)"
+)
+_VERSION_AMENDS_QUERY = (
+    "UNWIND $rows AS row "
+    "MATCH (s:Article {article_id: row.source}) MATCH (v:ArticleVersion {version_id: row.version_id}) "
+    "MERGE (s)-[r:AMENDS]->(v) SET r.ngay = row.ngay"
+)
+
+
+def upsert_versions(client, versions) -> None:
+    rows = [{"article_id": v.article_id, "so_dieu": v.so_dieu, "version_id": v.version_id, "tu": v.tu,
+             "den": v.den, "nguon": v.nguon, "preview": v.text[:200]} for v in versions]
+    client.run(_VERSIONS_QUERY, rows=rows)
+
+
+def upsert_version_amends(client, versions) -> None:
+    rows = [{"source": v.sua_doi_tu_dieu, "version_id": v.version_id, "ngay": v.tu}
+            for v in versions if v.sua_doi_tu_dieu]
+    client.run(_VERSION_AMENDS_QUERY, rows=rows)
+
+
+def mark_amending_articles(client, article_ids) -> None:
+    client.run("UNWIND $ids AS id MATCH (a:Article {article_id: id}) SET a.la_dieu_sua_doi = true", ids=article_ids)

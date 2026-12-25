@@ -300,3 +300,20 @@ def test_threshold_applied_to_grouped_max_not_to_each_clause(monkeypatch):
 
     assert [r.article_id for r in results] == ["luat-a_dieu-1"]
     assert results[0].similarity == pytest.approx(0.7)
+
+
+def test_version_ids_map_back_to_article_and_where_filter(monkeypatch):
+    col = MagicMock()
+    col.query.return_value = {"ids": [["a_dieu-1@20250701", "a_dieu-2@20090701"]], "distances": [[0.1, 0.2]]}
+    monkeypatch.setattr(entry_point, "embed_texts", lambda t: [[0.1, 0.2]])
+    monkeypatch.setattr(entry_point, "get_chroma_collection", lambda: col)
+    out = entry_point.find_entry_points("q", top_k=5, as_of=20250801)
+    assert [r.article_id for r in out] == ["a_dieu-1", "a_dieu-2"]
+    assert col.query.call_args.kwargs["where"] == {"$and": [{"tu": {"$lte": 20250801}}, {"den": {"$gt": 20250801}}]}
+
+def test_no_as_of_means_no_where(monkeypatch):
+    col = MagicMock(); col.query.return_value = {"ids": [[]], "distances": [[]]}
+    monkeypatch.setattr(entry_point, "embed_texts", lambda t: [[0.1]])
+    monkeypatch.setattr(entry_point, "get_chroma_collection", lambda: col)
+    entry_point.find_entry_points("q")
+    assert "where" not in col.query.call_args.kwargs
