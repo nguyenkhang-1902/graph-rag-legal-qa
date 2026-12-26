@@ -26,7 +26,7 @@
 1. 🔒 Repo **public**: không lưu thông tin định danh người hỏi, không tên máy/hostname nội bộ. Commit email = GitHub noreply.
 2. Chỉ lưu **câu hỏi đã viết lại** + URL + ngày + tóm tắt ý chính câu trả lời chính thức; **không** chép nguyên văn câu trả lời dài.
 3. Cửa sổ câu thật: ngày đăng **≥ 2025-07-01**, ngoại lệ phải có cờ `quy_dinh_khong_doi` + lý do.
-4. **10 chủ đề** (enum cố định, tên mã): `huu_tri_tu_tuat`, `om_dau_thai_san`, `bhxh_mot_lan_bao_luu`, `that_nghiep`, `tnld_bnn`, `bhyt`, `bhxh_tu_nguyen`, `hop_dong_lao_dong`, `tien_luong_lam_them_nghi_phep`, `thue_tncn`. Sàn **20 câu/chủ đề**.
+4. **11 chủ đề** (enum cố định, tên mã): `huu_tri_tu_tuat`, `om_dau_thai_san`, `bhxh_mot_lan_bao_luu`, `that_nghiep`, `tnld_bnn`, `bhyt`, `bhxh_tu_nguyen`, `hop_dong_lao_dong`, `tien_luong_lam_them_nghi_phep`, `thue_tncn`, `thu_nop_so_the` (thủ tục thu–nộp, sổ BHXH, thẻ BHYT). Sàn **20 câu/chủ đề**.
 5. Ngưỡng ứng viên thêm văn bản: **≥3% câu trong phạm vi** HOẶC **≥20% câu một chủ đề**, VÀ đang còn hiệu lực. Lô **≤5 văn bản**. Ghi thành hằng số, không rải số trong code.
 6. Bộ test **chỉ chạy ở mốc** (baseline, sau mỗi lô, trước release). Mọi chỉ số kèm **n + khoảng tin cậy Wilson 95%**.
 7. Crawler (nếu được phép): **1 yêu cầu / 3–5 giây**, chỉ trang danh sách + câu "Đã trả lời", User-Agent trung tính.
@@ -54,7 +54,7 @@ T012 ─────────────────────────
 - [ ] Kiểm nguồn dự phòng: tài liệu hỏi đáp trên `pbgdpl.gov.vn`; nguồn cho 3 chủ đề không có trên trang BHXH (hợp đồng lao động, tiền lương, thuế TNCN).
 - [ ] Ghi `specs/007-eval-coverage/research.md` mục "Spike nguồn": kết quả + **quyết định crawler hay bán thủ công**.
 
-**Nghiệm thu:** research.md có quyết định thu thập kèm bằng chứng (trích ngắn điều khoản, URL mẫu), danh sách nguồn cho đủ 10 chủ đề.
+**Nghiệm thu:** research.md có quyết định thu thập kèm bằng chứng (trích ngắn điều khoản, URL mẫu), danh sách nguồn cho đủ 11 chủ đề.
 
 ### T002 [P] 🧪 Schema câu hỏi + validator
 **Files:** Create `scripts/product_eval/schema.py`, `scripts/product_eval/validate.py`, `tests/product_eval/test_validate.py`
@@ -107,7 +107,7 @@ T012 ─────────────────────────
 - [ ] Khang duyệt: đúng/sửa từng trường (chủ đề, phạm vi, văn bản căn cứ, ý bắt buộc, Điều gold).
 - [ ] Nhập lại kết quả: câu đã duyệt → `trang_thai = "da_duyet"`, ghi tỉ lệ nhãn nháp bị sửa vào research.md (đo chất lượng nhãn Claude).
 
-**Nghiệm thu:** ≥60 câu `da_duyet`, đủ 10 chủ đề (**SC-002**); research.md có tỉ lệ nhãn nháp bị sửa theo từng trường.
+**Nghiệm thu:** ≥60 câu `da_duyet`, đủ 11 chủ đề (**SC-002**); research.md có tỉ lệ nhãn nháp bị sửa theo từng trường.
 
 ---
 

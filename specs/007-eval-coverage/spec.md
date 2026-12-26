@@ -16,7 +16,7 @@
 > 6. **Phạm vi sản phẩm:** BHXH, lao động, tiền lương, thuế TNCN từ tiền lương **+ BHYT, TNLĐ–BNN, bảo hiểm thất nghiệp** (Q6).
 > 7. **Người duyệt:** Khang duyệt **60–80 câu lõi vàng** (~4–5 giờ); nhãn chưa duyệt luôn gắn cờ "nháp" (Q7).
 > 8. **Chấm điểm:** chỉ số tự động là chính; giám khảo LLM là phụ và phải đo độ khớp với người trên lõi vàng trước khi được báo cáo (Q8).
-> 9. **10 chủ đề, sàn 20 câu/chủ đề**, phần còn lại theo tỉ lệ câu thật; giữ ~10% câu ngoài phạm vi (Q10).
+> 9. **11 chủ đề, sàn 20 câu/chủ đề**, phần còn lại theo tỉ lệ câu thật; giữ ~10% câu ngoài phạm vi (Q10; chủ đề 11 `thu_nop_so_the` thêm 2026-12-26 sau spike T001).
 > 10. **Ngưỡng thêm văn bản:** căn cứ của **≥3% câu trong phạm vi** hoặc **≥20% câu một chủ đề**, và đang còn hiệu lực; thêm **theo lô ≤5 văn bản**, đo lại sau mỗi lô (Q12).
 > 11. **Thu thập:** spike trước (trang BHXH hiện chặn mạng phát triển); crawler lịch sự chỉ khi điều khoản cho phép, nếu không thì bán thủ công + nguồn dự phòng (Q13).
 > 12. **Đáp án tham chiếu** = câu trả lời chính thức của cơ quan (rút 2–4 ý bắt buộc + Điều được dẫn); không có thì Claude soạn nháp chờ duyệt (Q14).
@@ -77,7 +77,7 @@ Người phát triển thêm một lô văn bản ứng viên và thấy ngay đ
 ### Functional Requirements
 
 **Kho câu hỏi & nhãn**
-- **FR-001**: Mỗi câu MUST có: id, nguồn (`that`/`soan`), URL + ngày đăng (câu thật), chủ đề (1 trong 10), phạm vi (`trong`/`ngoai`), câu hỏi đã viết lại, danh sách văn bản căn cứ (số hiệu, Điều nếu có), ý bắt buộc, dấu hiệu sai (tùy chọn), Điều gold, trạng thái nhãn (`nhap`/`da_duyet`).
+- **FR-001**: Mỗi câu MUST có: id, nguồn (`that`/`soan`), URL + ngày đăng (câu thật), chủ đề (1 trong 11), phạm vi (`trong`/`ngoai`), câu hỏi đã viết lại, danh sách văn bản căn cứ (số hiệu, Điều nếu có), ý bắt buộc, dấu hiệu sai (tùy chọn), Điều gold, trạng thái nhãn (`nhap`/`da_duyet`).
 - **FR-002**: Validator MUST từ chối câu chứa thông tin định danh (điện thoại, email, số CCCD/BHXH, họ tên đầy đủ kèm địa chỉ).
 - **FR-003**: Validator MUST từ chối câu thật đăng trước 2025-07-01 trừ khi có cờ `quy_dinh_khong_doi` kèm lý do.
 - **FR-004**: Câu soạn MUST qua lọc rò chữ (n-gram với nguyên văn kho) và lọc trùng như spec 004.
@@ -108,7 +108,7 @@ Người phát triển thêm một lô văn bản ứng viên và thấy ngay đ
 ## 🎯 Success Criteria
 
 - **SC-001**: Bộ đề có **≥330 câu** (dev ≥80, test ≥250); mỗi chủ đề **≥20 câu**; câu thật chiếm **≥60%**.
-- **SC-002**: **≥60 câu lõi vàng** có trạng thái `da_duyet`, phủ đủ 10 chủ đề.
+- **SC-002**: **≥60 câu lõi vàng** có trạng thái `da_duyet`, phủ đủ 11 chủ đề.
 - **SC-003**: Có báo cáo độ phủ: tỉ lệ tổng + theo chủ đề (kèm khoảng tin cậy) và danh sách văn bản thiếu xếp hạng, tạo lại được bằng một lệnh, không gọi model.
 - **SC-004**: Có **baseline test** cho mọi chỉ số FR-012, kèm khoảng tin cậy, ghi trong `research.md`.
 - **SC-005**: **≥90%** câu được phủ mà thất bại trên dev được phân vào đúng một nhóm nguyên nhân.

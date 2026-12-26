@@ -14,7 +14,7 @@
 - 2 tab: **"Phản ánh, kiến nghị đã trả lời"** và **"Hỏi – đáp đã trả lời"** → lấy được riêng câu đã có trả lời.
 - Bộ lọc tìm kiếm: tiêu đề, người gửi, nội dung, **lĩnh vực**, **từ ngày – đến ngày** → lọc được đúng cửa sổ từ 01/7/2025 theo từng lĩnh vực.
 - Câu hỏi do các đơn vị nghiệp vụ của BHXH Việt Nam trả lời.
-- **10 chuyên mục** của trang và cách map sang 10 chủ đề của spec:
+- **10 chuyên mục** của trang và cách map sang 11 chủ đề của spec:
 
 | Chuyên mục trang | Chủ đề spec |
 |---|---|
@@ -25,8 +25,8 @@
 | BHXH tự nguyện | `bhxh_tu_nguyen` |
 | BHXH một lần | `bhxh_mot_lan_bao_luu` |
 | BH thất nghiệp | `that_nghiep` |
-| Thu – nộp BHXH, BHYT, BHTN | ⚠️ **chưa có chủ đề tương ứng** |
-| Sổ BHXH – Thẻ BHYT | ⚠️ **chưa có chủ đề tương ứng** |
+| Thu – nộp BHXH, BHYT, BHTN | `thu_nop_so_the` (chủ đề 11, thêm 2026-12-26) |
+| Sổ BHXH – Thẻ BHYT | `thu_nop_so_the` |
 | Câu hỏi khác | map từng câu |
 
 - ⚠️ 3 chủ đề của spec **không có chuyên mục** trên trang này: `hop_dong_lao_dong`, `tien_luong_lam_them_nghi_phep`, `thue_tncn` → cần nguồn khác.
