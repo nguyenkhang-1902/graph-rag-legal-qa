@@ -17,6 +17,7 @@ KHO = {"van_ban": [
 def _item(**over):
     base = {
         "id": "TQ001", "nguon": "that", "chu_de": "huu_tri_tu_tuat", "pham_vi": "trong", "trang_thai": "nhap",
+        "url": "https://baohiemxahoi.gov.vn/hoidap/x", "ngay_dang": "2025-09-01",
         "cau_hoi": "Đóng BHXH 16 năm có được lương hưu không?",
         "van_ban_can_cu": [{"so_hieu": "41/2024/QH15"}, {"so_hieu": "158/2025/NĐ-CP"}],
         "y_bat_buoc": ["15 năm | mười lăm năm", "tuổi nghỉ hưu"],
@@ -201,3 +202,43 @@ def test_more_wrongful_refusals_on_synthetic_is_not_inflation():
     rows = [s.score(_item(id=f"T{i}", nguon="that"), GOOD, KHO) for i in range(10)]
     rows += [s.score(_item(id=f"S{i}", nguon="soan"), refusal if i < 5 else GOOD, KHO) for i in range(10)]
     assert "tu_choi_oan" not in s.aggregate(rows)["nghi_diem_ao"]
+
+
+def test_aggregate_splits_by_topic_and_source_together():
+    cell = s.aggregate(_rows())["theo_chu_de_nguon"]["huu_tri_tu_tuat|that"]["du_y"]
+    assert cell["k"] == 5 and cell["n"] == 10 and len(cell["ci95"]) == 2
+
+
+@pytest.mark.parametrize("that_ok, soan_ok", [(6, 7), (7, 8), (8, 9)])
+def test_gap_of_exactly_ten_points_is_not_flagged(that_ok, soan_ok):
+    rows = [s.score(_item(id=f"{src}{i}", nguon=src), GOOD if i < ok else _resp("sai"), KHO)
+            for src, ok in (("that", that_ok), ("soan", soan_ok)) for i in range(10)]
+    assert s.aggregate(rows)["nghi_diem_ao"] == []
+
+
+def test_blank_alternative_never_matches():
+    item = _item(y_bat_buoc=["15 năm |", "tuổi nghỉ hưu"])
+    r = s.score(item, _resp("Đủ tuổi nghỉ hưu thì được.", GOOD["cited_article_ids"]), KHO)
+    assert r["du_y"] is False
+
+
+def test_resume_does_not_reuse_answers_from_another_store(tmp_path, monkeypatch):
+    _write_set(tmp_path, "dev", [_item(id="A")])
+    calls = []
+    monkeypatch.setattr(run_eval, "call_chat", lambda q, api: calls.append(q) or GOOD)
+    argv = ["--set", "dev", "--data-dir", str(tmp_path), "--cache", str(tmp_path / "c.jsonl"),
+            "--kho", str(tmp_path / "kho.json"), "--out", str(tmp_path / "r.json"), "--resume"]
+    run_eval.main(argv)
+    kho2 = {"van_ban": KHO["van_ban"] + [{"doc_id": "374-2025-nd-cp", "so_hieu": "374/2025/NĐ-CP", "dieu": ["1"]}]}
+    (tmp_path / "kho.json").write_text(json.dumps(kho2), encoding="utf-8")
+    run_eval.main(argv)
+    run_eval.main(argv + ["--nhan-he-thong", "model-moi"])
+    assert len(calls) == 3
+
+
+def test_run_refuses_invalid_items(tmp_path, monkeypatch):
+    _write_set(tmp_path, "dev", [_item(dieu_gold=[{"so_hieu": "Luật BHXH", "dieu": 1}])])
+    monkeypatch.setattr(run_eval, "call_chat", lambda q, api: pytest.fail("không được gọi bot"))
+    argv = ["--set", "dev", "--data-dir", str(tmp_path), "--cache", str(tmp_path / "c.jsonl"),
+            "--kho", str(tmp_path / "kho.json"), "--out", str(tmp_path / "r.json")]
+    assert run_eval.main(argv) == 1

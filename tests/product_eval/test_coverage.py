@@ -116,3 +116,24 @@ def test_bare_number_merges_into_the_one_matching_document():
     items = [_q(1, can_cu=("159/2025/NĐ-CP",)), _q(2, can_cu=("159/2025",))]
     missing = _missing(items)
     assert list(missing) == ["159-2025-nd"] and missing["159-2025-nd"]["so_cau_can"] == 2
+
+
+def test_proposed_batch_is_at_most_five_documents():
+    items = [_q(i, can_cu=(f"{100 + i}/2025/NĐ-CP",)) for i in range(7)]
+    rep = c.compute(items, KHO)
+    assert len(rep["van_ban_thieu"]) == 7 and len(rep["lo_de_xuat"]) == 5
+
+
+@pytest.mark.parametrize("flags, stem", [([], "coverage_report"), (["--chi-da-duyet"], "coverage_report_da_duyet")])
+def test_one_command_writes_json_and_markdown(tmp_path, flags, stem):
+    item = {
+        "id": "TQ001", "nguon": "soan", "chu_de": "huu_tri_tu_tuat", "pham_vi": "trong", "trang_thai": "da_duyet",
+        "cau_hoi": "Đóng BHXH 16 năm có được lương hưu không?",
+        "van_ban_can_cu": [{"so_hieu": "41/2024/QH15", "con_hieu_luc": True}],
+        "y_bat_buoc": ["15 năm", "tuổi nghỉ hưu"], "dieu_gold": [],
+    }
+    (tmp_path / "q.json").write_text(json.dumps([item], ensure_ascii=False), encoding="utf-8")
+    (tmp_path / "kho.json").write_text(json.dumps(KHO), encoding="utf-8")
+    assert c.main([str(tmp_path / "q.json"), "--kho", str(tmp_path / "kho.json"), "--out-dir", str(tmp_path), *flags]) == 0
+    rep = json.loads((tmp_path / f"{stem}.json").read_text(encoding="utf-8"))
+    assert rep["do_phu"]["tong"]["k"] == 1 and (tmp_path / f"{stem}.md").exists()

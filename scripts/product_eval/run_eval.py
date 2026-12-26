@@ -14,6 +14,7 @@ from pathlib import Path
 from scripts.eval_temporal import call_chat
 from scripts.product_eval.kho_snapshot import DEFAULT_OUT as KHO_PATH, load_snapshot
 from scripts.product_eval.score import aggregate, score
+from scripts.product_eval.validate import validate_items
 
 DATA_DIR = Path("data/eval/product")
 CACHE_PATH = Path("scripts/.product_eval.cache.jsonl")
@@ -53,21 +54,29 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cache", type=Path, default=CACHE_PATH)
     ap.add_argument("--kho", type=Path, default=KHO_PATH)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--nhan-he-thong", default="",
+                    help="nhãn phiên bản hệ thống (model, commit...); đổi nhãn thì --resume không dùng lại phản hồi cũ")
     args = ap.parse_args(argv)
-    if args.limit is not None and args.set == "test":
-        raise SystemExit("--limit chỉ dùng cho dev: bộ test chạy trọn bộ ở mốc.")
+    if args.limit is not None and (args.set == "test" or args.limit < 1):
+        raise SystemExit("--limit chỉ dùng cho dev và phải ≥ 1: bộ test chạy trọn bộ ở mốc.")
     items = load_items(args.set, args.data_dir)[: args.limit]
+    errs = validate_items(items)
+    if errs:
+        print("\n".join(errs) + f"\n-> dừng: {len(errs)} lỗi nhãn, chưa gọi bot")
+        return 1
     kho = load_snapshot(args.kho)
+    fingerprint = hashlib.sha256(args.kho.read_bytes()).hexdigest()[:16] + "|" + args.nhan_he_thong
     cache = _load_cache(args.cache) if args.resume else {}
     rows = []
     for it in items:
-        key = hashlib.sha1(f"{it['id']}|{it['cau_hoi']}".encode()).hexdigest()
+        key = hashlib.sha1(f"{it['id']}|{it['cau_hoi']}|{fingerprint}".encode()).hexdigest()
         if key not in cache:
             cache[key] = call_chat(it["cau_hoi"], args.api)
             with args.cache.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"key": key, "res": cache[key]}, ensure_ascii=False) + "\n")
         rows.append(score(it, cache[key], kho))
-    report = {"bo": args.set, "so_van_ban_kho": len(kho["van_ban"]), **aggregate(rows), "cau": rows}
+    report = {"bo": args.set, "so_van_ban_kho": len(kho["van_ban"]), "dau_van_tay": fingerprint,
+              **aggregate(rows), "cau": rows}
     out = args.out or args.data_dir / f"ket_qua_{args.set}.json"
     out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for m, r in report["tong"].items():

@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections import defaultdict
+from fractions import Fraction
 
 from scripts.eval_temporal import SUSPECT_GAP, _model_text, _parse_citation
 from scripts.product_eval.kho_snapshot import co_trong_kho
@@ -53,7 +54,7 @@ def score(item: dict, response: dict, kho: dict) -> dict:
     hits = [any(k and cung_van_ban(khoa_so_hieu(g["so_hieu"]), k) and d == g["dieu"] for k, d in cited)
             for g in item.get("dieu_gold") or []]
     text = _norm(_model_text(answer, response))
-    row["y_thieu"] = [y for y in item.get("y_bat_buoc") or [] if not any(_norm(a) in text for a in y.split("|"))]
+    row["y_thieu"] = [y for y in item.get("y_bat_buoc") or [] if not any(_norm(a) in text for a in y.split("|") if a.strip())]
     row["dau_hieu_sai_gap"] = [m for m in item.get("dau_hieu_sai") or [] if _norm(m) in text]
     row.update(
         tu_choi_oan=refused, gold_trich=sum(hits), gold_tong=len(hits),
@@ -97,6 +98,6 @@ def _inflated(by_source: dict) -> list[str]:
     for m in METRICS:
         if m in LOWER_IS_BETTER or soan[m]["ty_le"] is None or that[m]["ty_le"] is None:
             continue
-        if (soan[m]["ty_le"] - that[m]["ty_le"]) * 100 > SUSPECT_GAP:
+        if (Fraction(soan[m]["k"], soan[m]["n"]) - Fraction(that[m]["k"], that[m]["n"])) * 100 > SUSPECT_GAP:
             flagged.append(m)
     return flagged

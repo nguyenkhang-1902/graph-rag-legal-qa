@@ -81,8 +81,10 @@ def tim_van_ban(so_hieu: str, kho: dict | None = None) -> dict | None:
 
 def co_trong_kho(so_hieu: str, dieu: int | str | None = None, kho: dict | None = None) -> bool:
     doc = tim_van_ban(so_hieu, kho)
-    if doc is None or dieu is None:
-        return doc is not None
+    if doc is None:
+        return False
+    if dieu is None:
+        return not doc.get("chi_nap_dieu_sua_doi")  # luat chi nap Dieu sua doi: noi dung rieng khong co trong kho
     if doc.get("dieu") is None:
         raise ValueError(f"ảnh chụp kho không có danh sách Điều của {doc['doc_id']} - tạo lại kèm --raw-dir")
     return str(dieu) in doc["dieu"]

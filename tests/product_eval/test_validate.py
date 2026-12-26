@@ -187,3 +187,60 @@ def test_cli_reports_errors_and_exit_code(tmp_path, capsys):
 
     p.write_text(json.dumps([good], ensure_ascii=False), encoding="utf-8")
     assert v.main([str(p)]) == 0
+
+
+def test_window_start_date_needs_no_flag():
+    assert v.validate_item(_item(ngay_dang="2025-07-01")) == []
+
+
+@pytest.mark.parametrize("over", [
+    {"tom_tat_tra_loi": "Cơ quan BHXH trả lời số 0912345678"},
+    {"y_bat_buoc": ["15 năm", "liên hệ a.b@gmail.com"]},
+])
+def test_pii_blocked_in_other_stored_text(over):
+    assert any("định danh" in e for e in v.validate_item(_item(**over)))
+
+
+def test_five_item_sample_with_two_bad_reports_exactly_two_errors():
+    items = [_item(id=f"TQ{i:03d}") for i in range(1, 6)]
+    items[1]["chu_de"] = "dat_dai"
+    items[3]["ngay_dang"] = "2025-06-30"
+    errs = v.validate_items(items)
+    assert len(errs) == 2 and errs[0].startswith("TQ002") and errs[1].startswith("TQ004")
+
+
+@pytest.mark.parametrize("text", [
+    "Bà TRẦN THỊ LAN hỏi về chế độ thai sản",
+    "Tôi tên NGUYỄN Văn An, đóng BHXH 10 năm",
+    "Em là Nguyễn Văn An, ở Hà Nội",
+    "Họ và tên: Nguyễn Văn An, địa chỉ xã Tân Lập",
+    "Nguyễn Văn An, trú tại số 12 Lê Lợi, Quận 1, hỏi về BHXH",
+    "CCCD 001 203 004 567",
+    "CCCD: 001.203.004.567",
+    "mã số BHXH 79-1234-5678",
+])
+def test_pii_review_gaps_detected(text):
+    assert v.find_pii(text), text
+
+
+@pytest.mark.parametrize("text", [
+    "Doanh nghiệp nợ 1.234.567.890 đồng tiền BHXH thì bị phạt thế nào?",
+    "Bảo Hiểm Xã Hội Việt Nam trả lời như sau",
+])
+def test_pii_review_gaps_no_false_positive(text):
+    assert v.find_pii(text) == [], text
+
+
+@pytest.mark.parametrize("field,value", [
+    ("dieu_gold", ["41/2024/QH15 Điều 64"]),
+    ("van_ban_can_cu", ["41/2024/QH15"]),
+    ("van_ban_can_cu", "41/2024/QH15"),
+    ("y_bat_buoc", "15 năm; lương hưu"),
+])
+def test_wrong_shapes_reported_not_crashing(field, value):
+    errs = v.validate_item(_item(**{field: value}))
+    assert any(field in e for e in errs)
+
+
+def test_empty_alternative_in_required_point_rejected():
+    assert any("y_bat_buoc" in e for e in v.validate_item(_item(y_bat_buoc=["15 năm |", "tuổi nghỉ hưu"])))

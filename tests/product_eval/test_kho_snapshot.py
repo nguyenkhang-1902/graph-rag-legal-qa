@@ -82,3 +82,9 @@ def test_load_snapshot_roundtrip(tmp_path):
     p = tmp_path / "kho.json"
     p.write_text(json.dumps(_snapshot(), ensure_ascii=False), encoding="utf-8")
     assert k.co_trong_kho("158/2025/NĐ-CP", 10, kho=k.load_snapshot(p))
+
+
+def test_amendment_only_law_is_not_a_present_document():
+    snap = _snapshot()
+    snap["van_ban"].append({"doc_id": "73-2025-qh15", "so_hieu": "73/2025/QH15", "chi_nap_dieu_sua_doi": True, "dieu": []})
+    assert not k.co_trong_kho("73/2025/QH15", kho=snap)

@@ -17,26 +17,48 @@ from scripts.product_eval.so_hieu import cung_van_ban, khoa_so_hieu
 _PHONE = re.compile(r"(?<![\d.])(?:\+?84[\s.\-]?|0)(?:[35789]\d(?:[\s.\-]?\d){7}|2\d(?:[\s.\-]?\d){8})(?!\d|[.,]\d)")
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 _ID_NUMBER = re.compile(r"(?<![\d./,])\d{9,}(?![\d/]|[.,]\d)")
-_NAME_INTRO = re.compile(r"(?:^|[\s,.;:(])(?:tôi tên(?: là)?|tôi là|ông|bà|anh|chị|em)\s+(\S+(?:\s+\S+){1,4})", re.IGNORECASE)
+_NAME_INTRO = re.compile(
+    r"(?:^|[\s,.;:(])(?:tôi tên(?: là)?|tôi là|em là|họ(?: và)? tên|ông|bà|anh|chị|em)[\s:]+(\S+(?:\s+\S+){1,4})", re.IGNORECASE)
+_ADDRESS_AFTER = re.compile(r",?\s*(?:trú tại|thường trú|tạm trú|địa chỉ|sinh năm)\b", re.IGNORECASE)
+_LABELLED_ID = re.compile(
+    r"(?:cccd|cmnd|căn cước|định danh|mã số(?: bhxh| bảo hiểm xã hội)?|số sổ(?: bhxh)?|sổ bhxh)\s*(?:số|là)?\s*:?\s*((?:\d[\s.\-]?){8,}\d)",
+    re.IGNORECASE)
 
 
 def find_pii(text: str) -> list[str]:
-    hits = [m.group(0).strip() for rx in (_PHONE, _EMAIL, _ID_NUMBER) for m in rx.finditer(text or "")]
-    for m in _NAME_INTRO.finditer(text or ""):
+    text = text or ""
+    hits = [m.group(0).strip() for rx in (_PHONE, _EMAIL, _ID_NUMBER) for m in rx.finditer(text)]
+    hits += [m.group(1).strip() for m in _LABELLED_ID.finditer(text)]
+    for m in _NAME_INTRO.finditer(text):
         name = _leading_capitalized(m.group(1).split())
         if len(name) >= 2:
             hits.append(" ".join(name))
+    hits += _names_followed_by_address(text)
     return list(dict.fromkeys(hits))
+
+
+def _is_name_word(w: str) -> bool:
+    return w.isalpha() and w[:1].isupper() and (w[1:].islower() or w.isupper())
 
 
 def _leading_capitalized(words: list[str]) -> list[str]:
     out = []
     for w in words:
         w = w.strip(",.;:()")
-        if not (w[:1].isupper() and w[1:].islower()):
+        if not _is_name_word(w):
             break
         out.append(w)
     return out
+
+
+def _names_followed_by_address(text: str) -> list[str]:
+    """'Nguyễn Văn An, trú tại ...': ≥3 chữ viết hoa liền nhau ngay trước từ chỉ địa chỉ."""
+    hits = []
+    for m in _ADDRESS_AFTER.finditer(text):
+        name = _leading_capitalized(text[: m.start()].split()[::-1][:5])
+        if len(name) >= 3:
+            hits.append(" ".join(reversed(name)))
+    return hits
 
 
 def validate_item(item: dict) -> list[str]:
@@ -84,8 +106,28 @@ def _check_real_source(item: dict) -> list[str]:
     return errs
 
 
+def _check_shapes(item: dict) -> list[str]:
+    errs = []
+    for key in ("van_ban_can_cu", "dieu_gold"):
+        val = item.get(key)
+        if val is not None and not (isinstance(val, list) and all(isinstance(x, dict) for x in val)):
+            errs.append(f"{key} phải là danh sách đối tượng {{so_hieu, ...}}")
+    for key in ("y_bat_buoc", "dau_hieu_sai"):
+        val = item.get(key)
+        if val is not None and not (isinstance(val, list) and all(isinstance(x, str) for x in val)):
+            errs.append(f"{key} phải là danh sách chuỗi")
+    if not errs:
+        for y in item.get("y_bat_buoc") or []:
+            if any(not alt.strip() for alt in y.split("|")):
+                errs.append(f"y_bat_buoc {y!r} có phương án rỗng quanh dấu |")
+    return errs
+
+
 def _check_basis(item: dict) -> list[str]:
-    errs, keys = [], []
+    errs = _check_shapes(item)
+    if errs:
+        return errs
+    keys = []
     for doc in item.get("van_ban_can_cu") or []:
         errs += [f"van_ban_can_cu: trường lạ {k}" for k in doc if k not in s.TRUONG_VAN_BAN]
         key = khoa_so_hieu(doc.get("so_hieu", ""))
@@ -111,7 +153,9 @@ def _check_basis(item: dict) -> list[str]:
 
 
 def _check_pii(item: dict) -> list[str]:
-    texts = [item.get("cau_hoi"), item.get("tom_tat_tra_loi"), item.get("ghi_chu"), *(item.get("y_bat_buoc") or [])]
+    lists = [x for k in ("y_bat_buoc", "dau_hieu_sai") if isinstance(item.get(k), list) for x in item[k]]
+    names = [d.get("ten") for d in item.get("van_ban_can_cu") or [] if isinstance(d, dict)]
+    texts = [item.get(k) for k in ("cau_hoi", "tom_tat_tra_loi", "ghi_chu", "quy_dinh_khong_doi")] + lists + names
     hits = [h for t in texts if isinstance(t, str) for h in find_pii(t)]
     return [f"có thông tin định danh: {h!r}" for h in hits]
 
