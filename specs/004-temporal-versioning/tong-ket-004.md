@@ -11,7 +11,7 @@ Chatbot luật lao động/BHXH phải trả lời **theo luật có hiệu lự
 
 | Thước đo | Ý nghĩa | Hướng tốt |
 |---|---|---|
-| 🎯 **SC-001** | Tỉ lệ trích dẫn **sai thời điểm**. *Raw* = mọi trích dẫn; *theo dấu hiệu* = chỉ câu nêu mốc rõ (lỗi thật của hệ thống) | ↓ thấp |
+| 🎯 **SC-001** | Tỉ lệ trích dẫn **sai thời điểm**. *Raw* = số **trích dẫn** chỉ vào Điều không có hiệu lực tại ngày sự việc / tổng trích dẫn; *theo dấu hiệu* = số **câu hỏi** có câu trả lời chứa cụm từ đặc trưng của luật sai thời điểm (dấu hiệu sai gắn sẵn trong đề) mà không có dấu hiệu đúng nào / tổng câu | ↓ thấp |
 | SC-002 | Phân giải đúng ngày áp dụng | ↑ cao |
 | SC-004 | Trích **đủ** điều gold (năng lực sinh câu trả lời) | ↑ cao |
 
@@ -32,7 +32,7 @@ Chatbot luật lao động/BHXH phải trả lời **theo luật có hiệu lự
 > 📉 Các số trên là **SÀN** — đo *trước* bản vá regression cuối (`fcf2301`). Bản vá sửa đúng 4 câu test bị phân giải sai → số test thật của code hiện tại nhỉnh hơn một chút. CHƯA chạy lại full eval 4h để lấy số chốt (quyết định: dùng probe tất định verify).
 
 **Chỉ số lõi (ở GĐ resolver A+B):**
-- 🎯 **SC-001 theo dấu hiệu** (câu nêu mốc rõ — lỗi thật): **dev 0% · test 1.0%** → tính năng temporal đạt mục tiêu.
+- 🎯 **SC-001 theo dấu hiệu** (nội dung trả lời nói theo luật sai thời điểm): **dev 0% (0/55 câu) · test 1.0% (2/200 câu)** → tính năng temporal đạt mục tiêu.
 - SC-002 đúng ngày: dev 92.9 · test 94.2 · SC-004 trích đủ gold: dev 69.2% · test 60.4%.
 
 **Hiệu ứng ròng từ gốc:** SC-001 raw test đi **6.9% → 1.38% → 2.25%** — vá catalog là cú nhảy lớn nhất; resolver nhả lại chút trên raw test nhưng SC-001-theo-dấu-hiệu và dev đều cải thiện trọn vẹn.
