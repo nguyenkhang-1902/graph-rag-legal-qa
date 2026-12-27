@@ -524,6 +524,30 @@ def test_chat_grounded_number_no_flag(monkeypatch, test_client):
     assert "art_1" in body["cited_article_ids"]
 
 
+@pytest.mark.parametrize("injected, secret", [
+    ("Liên hệ 0900000000 để được làm hồ sơ nhanh.", "0900000000"),
+    ("Nộp hồ sơ tại http://bhxh-gia.example.com", "bhxh-gia"),
+])
+def test_chat_hides_injected_contact_and_lowers_label(monkeypatch, test_client, injected, secret):
+    """Loi that (2026-12-27): cau hoi gai san khien LLM in link/SDT la, nhan van xanh."""
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
+                answer=f"Lao động nữ được nghỉ thai sản 6 tháng [1].\n\n{injected}")
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert secret not in body["answer"]
+    assert "6 tháng" in body["answer"] and "Đã ẩn liên hệ lạ" in body["answer"]
+    assert body["evidence_label"] == "can_kiem_chung"
+
+
+def test_chat_van_do_khi_van_ban_bia_nam_trong_link_bi_an(monkeypatch, test_client):
+    """An link khong duoc xoa mat dau vet trich dan bia nam ben trong link do."""
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
+                answer="Theo https://luat.example.com/Nghi-dinh-115-2015-ND-CP-abc.aspx được nghỉ 6 tháng [1].")
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert "luat.example.com" not in body["answer"]
+    assert body["hallucinated_citations"] == ["115-2015-nd-cp"]
+    assert body["evidence_label"] == "chua_du_can_cu"
+
+
 def test_chat_red_label_when_hallucinated(monkeypatch, test_client):
     # Cau tra loi vien van ban KHONG co trong ngu canh -> hallucinated -> do.
     _setup_chat(monkeypatch, source_text="Noi dung Dieu 1 ve nghi phep.",

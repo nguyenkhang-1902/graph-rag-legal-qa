@@ -50,7 +50,7 @@ from app.serving.evidence import (
 )
 from app.serving.calculators import route_calculation
 from app.serving.decompose import Analysis, analyze, call_ollama_json, looks_multi_part
-from app.serving.grounding import ungrounded_numbers
+from app.serving.grounding import hide_ungrounded_contacts, ungrounded_numbers
 from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
@@ -462,12 +462,23 @@ _HALLUCINATION_WARNING = (
 )
 
 
-def _guard_hallucinated_citations(answer: str, context_doc_ids: set[str]) -> tuple[str, list[str]]:
+def _docs_in_hidden_links(before: str, after: str) -> set[str]:
+    """doc_id chi con thay trong `before` (nam trong link vua bi an). Cat phan duoi
+    slug cua link ("115-2015-nd-cp-abc" -> "115-2015-nd-cp"); mau khong nhan chu so o
+    duoi nen khong dua so dien thoai tro lai qua dong canh bao."""
+    lost = _cited_doc_ids(before) - _cited_doc_ids(after)
+    return {m.group() for d in lost if (m := re.match(r"\d+-\d+-(?:qh\d{1,2}|[a-z]+(?:-[a-z]+)?)", d))}
+
+
+def _guard_hallucinated_citations(
+    answer: str, context_doc_ids: set[str], hidden_docs: frozenset[str] | set[str] = frozenset()
+) -> tuple[str, list[str]]:
     """Tra ve (answer_da_gan_canh_bao_neu_can, danh_sach_doc_id_bi_bia).
+    `hidden_docs`: van ban nam trong link da bi an khoi `answer`, van phai soi.
 
     Chi canh bao voi doc_id THUC SU la van ban phap luat (co dinh dang so
     hieu), KHONG canh bao voi cac chuoi ngau nhien LLM viet ra."""
-    cited = _cited_doc_ids(answer)
+    cited = _cited_doc_ids(answer) | hidden_docs
     hallu = sorted(cited - context_doc_ids)
     if hallu:
         return answer + _HALLUCINATION_WARNING.format(docs=", ".join(hallu)), hallu
@@ -492,6 +503,12 @@ _TEMPORAL_WARNING = (
 _UNGROUNDED_WARNING = (
     "\n\n⚠️ **Số liệu cần kiểm chứng** (không thấy trong Điều đã trích): {nums}. "
     "Vui lòng đối chiếu trực tiếp với văn bản gốc tại vbpl.vn."
+)
+
+_HIDDEN_CONTACT_WARNING = (
+    "\n\n⚠️ **Đã ẩn liên hệ lạ**: câu trả lời có đường link, email hoặc số điện "
+    "thoại không nằm trong Điều luật đã trích. Đừng liên hệ hay nộp hồ sơ theo "
+    "thông tin đó."
 )
 
 
@@ -701,6 +718,8 @@ class _PartAnswer:
     ungrounded: list[str]
     bogus_refs: list[int]
     calc_text: str | None
+    hidden_contacts: int = 0
+    hidden_docs: frozenset[str] | set[str] = frozenset()
 
 
 def _answer_part(
@@ -789,6 +808,9 @@ def _answer_part(
     source_text = "\n".join([_block_body(c) for c in contexts.values() if c.content] + [calc_text or ""])
     bogus_refs = _bogus_block_refs(answer, len(ranked_ids))
     answer = _collapse_citation_dumps(answer)
+    raw_answer = answer
+    answer, hidden_contacts = hide_ungrounded_contacts(raw_answer, source_text)
+    hidden_docs = _docs_in_hidden_links(raw_answer, answer)
     ungrounded = ungrounded_numbers(answer, source_text)
 
     # (1) Map [N] -> article_id + viet lai [N] thanh "(Dieu X, doc)".
@@ -798,7 +820,8 @@ def _answer_part(
         ranked_ids=ranked_ids, contexts=contexts, entry_point_ids=entry_point_ids,
         edges=traversal_result.edges, context_doc_ids=context_doc_ids,
         temporal_warnings=temporal_warnings, ungrounded=ungrounded,
-        bogus_refs=bogus_refs, calc_text=calc_text,
+        bogus_refs=bogus_refs, calc_text=calc_text, hidden_contacts=hidden_contacts,
+        hidden_docs=hidden_docs,
     )
 
 
@@ -823,9 +846,14 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
     )
 
     # Guardrail: bat slug LLM lo go (ngoai [N]) ma khong co trong ngu canh.
-    answer, hallucinated = _guard_hallucinated_citations(answer, context_doc_ids)
+    answer, hallucinated = _guard_hallucinated_citations(
+        answer, context_doc_ids, set().union(*(p.hidden_docs for p in parts))
+    )
     if ungrounded and not refused:
         answer += _UNGROUNDED_WARNING.format(nums=", ".join(ungrounded))
+    hidden_contacts = any(p.hidden_contacts for p in parts)
+    if hidden_contacts:
+        answer += _HIDDEN_CONTACT_WARNING
     if bogus_refs:
         answer += _BOGUS_REF_WARNING.format(refs=", ".join(f"[{n}]" for n in bogus_refs))
     # Gan canh bao phap ly neu van ban trong ngu canh co van de hieu luc.
@@ -866,7 +894,7 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
         temporal_warnings=temporal_warnings, citation_path=citation_path,
     )
     # (4) Live label khong biet gold -> chi ha xanh khi answer khong trich khoi nao.
-    if not cited_article_ids and label == CO_CAN_CU:
+    if (hidden_contacts or not cited_article_ids) and label == CO_CAN_CU:
         label = CAN_KIEM_CHUNG
     if bogus_refs:  # dau ra hong -> khong bao gio xanh/vang
         label = CHUA_DU_CAN_CU
