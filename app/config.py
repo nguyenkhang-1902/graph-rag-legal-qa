@@ -80,8 +80,9 @@ TEMPORAL_TODAY: str = os.getenv("TEMPORAL_TODAY", "")
 # (giai quyet Q bam Dieu phu). Model DA cache offline.
 RERANK_ENABLED: bool = os.getenv("RERANK_ENABLED", "true").lower() == "true"
 RERANKER_MODEL: str = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
-# CPU: GPU 8GB da co bge-m3 (embedder) + qwen-7b (Ollama) -> reranker GPU se
-# OOM. CPU cham hon (~vai giay/cau) nhung an toan.
+# "cuda" nhanh hon ~30-40 lan (do that RTX 3050 6GB: 0.7s thay vi 30s/cau) nhung phai
+# di kem EMBEDDING_DEVICE=cpu, neu khong qwen-7b (Ollama) bi day bot khoi GPU va viet cham.
+# Het VRAM -> tu lui ve CPU. Mac dinh "cpu": an toan cho may khong co/it VRAM.
 RERANKER_DEVICE: str = os.getenv("RERANKER_DEVICE", "cpu")
 RERANKER_MAX_LENGTH: int = int(os.getenv("RERANKER_MAX_LENGTH", "1024"))
 # So ung vien fetch de rerank (rong hon MAX_CONTEXT_ARTICLES de reranker co
@@ -123,6 +124,9 @@ CHROMA_COLLECTION_NAME: str = os.getenv("CHROMA_COLLECTION_NAME", "legal_article
 # --- Embedding (T009f — app/retrieval/embedder.py + scripts/backfill_embeddings.py,
 # research.md sổ bẫy 12e: model reload crash trên Windows nếu không cache) ---
 EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
+# Rong = tu chon (cuda neu co). "cpu" khi phuc vu /chat: 1 cau hoi embed ~0.2s, nhuong
+# VRAM cho reranker. Embed ca kho van ban thi dat lai "cuda" cho lan chay do.
+EMBEDDING_DEVICE: str = os.getenv("EMBEDDING_DEVICE", "")
 # Batch size cho embedding inference (T009f) — KHÁC với INGEST_BATCH_SIZE
 # (batch số file ingest vào Neo4j/checkpoint): đây là batch số text đưa vào
 # 1 lần gọi model, throughput characteristics khác nhau, không gộp chung.

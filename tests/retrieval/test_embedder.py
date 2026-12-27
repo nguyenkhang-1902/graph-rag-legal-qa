@@ -243,3 +243,11 @@ def test_release_model_does_not_touch_chroma_collection():
     emb.release_model()
     assert emb._collection_cache["instance"] is sentinel
     emb._collection_cache["instance"] = None
+
+
+def test_configured_embedding_device_wins_over_auto_detection(monkeypatch):
+    monkeypatch.setattr("torch.cuda.is_available", lambda: True)
+    monkeypatch.setattr(embedder.config, "EMBEDDING_DEVICE", "cpu")
+    assert embedder._resolve_device() == "cpu"
+    monkeypatch.setattr(embedder.config, "EMBEDDING_DEVICE", "")
+    assert embedder._resolve_device() == "cuda"

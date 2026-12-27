@@ -59,9 +59,12 @@ _collection_cache: dict[str, Any] = {"instance": None}
 
 
 def _resolve_device() -> str:
-    """Tra ve 'cuda' neu torch phat hien GPU kha dung, nguoc lai 'cpu' -
+    """`config.EMBEDDING_DEVICE` neu co dat; khong thi 'cuda' neu torch phat hien GPU kha dung, nguoc lai 'cpu' -
     ban sao nho, doc lap repo cua `D:\\RAG Chatbot\\app\\device.py`'s
     `resolve_device()` (khong import xuyen repo)."""
+    if config.EMBEDDING_DEVICE:
+        return config.EMBEDDING_DEVICE
+
     import torch  # import cuc bo - torch nang, chi tai khi thuc su can chon device
 
     return "cuda" if torch.cuda.is_available() else "cpu"
