@@ -39,6 +39,8 @@ _FACT_NUM_RE = re.compile(
 _CITE_PREFIX_RE = re.compile(r"(?:điều|khoản|điểm|chương)\s*$", re.IGNORECASE)
 # "tháng bảy năm 2025", "lần thứ hai năm 2024": chữ số đứng sau là thứ tự.
 _ORDINAL_PREFIX_RE = re.compile(r"(?:thứ|tháng|ngày|quý|điều|khoản|điểm|chương)\s*$", re.IGNORECASE)
+# "ngày 01 tháng 7 năm 2025" là ngày lịch, không phải thời hạn "1 tháng" hay "7 năm".
+_DATE_PREFIX_RE = {"tháng": re.compile(r"ngày\s*$", re.IGNORECASE), "năm": re.compile(r"tháng\s*$", re.IGNORECASE)}
 _REF_RE = re.compile(r"\[\d+\]")
 _TIME_UNITS = {"tháng", "năm", "ngày", "tuần", "giờ", "lần"}
 
@@ -68,6 +70,8 @@ def _facts(text: str) -> list[tuple[str, str]]:
         words = (m["words"] or "").casefold()
         if unit in ("năm", "ngày") and _CITE_PREFIX_RE.search(before):
             continue
+        if unit in _DATE_PREFIX_RE and _DATE_PREFIX_RE[unit].search(before) and re.match(r"\s*\d", text[m.end(): m.end() + 4]):
+            continue
         if words and unit in _TIME_UNITS and (
             # "một lần" là tên chế độ; "số năm tháng" là năm và tháng, không phải 5 tháng.
             words == "một" or (words == "năm" and unit != "năm") or _ORDINAL_PREFIX_RE.search(before)
@@ -96,7 +100,7 @@ def _facts(text: str) -> list[tuple[str, str]]:
 
 def ungrounded_numbers(answer: str, source: str) -> list[str]:
     """Trả về các số liệu xuất hiện trong `answer` nhưng KHÔNG có trong
-    `source` (các đoạn Điều đã truy xuất). Rỗng = mọi số liệu đều có căn cứ.
+    `source` (nội dung các Điều được trích). Rỗng = mọi số liệu đều có căn cứ.
 
     So theo GIÁ TRỊ nên cách viết khác nhau vẫn khớp; trả về chuỗi GỐC (hiển
     thị được), khử trùng theo giá trị."""

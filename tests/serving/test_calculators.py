@@ -94,23 +94,43 @@ def test_route_skips_llm_without_gate_keyword(monkeypatch):
     post.assert_not_called()
 
 
-def test_route_no_tool_call_or_error_returns_none(monkeypatch):
+def test_route_no_tool_call_returns_none(monkeypatch):
     _router_reply(monkeypatch, {"content": "KHONG"})
     assert calc.route_calculation("tuổi nghỉ hưu quy định thế nào") is None
-    monkeypatch.setattr(calc.httpx, "post", MagicMock(side_effect=TimeoutError))
-    assert calc.route_calculation("tuổi nghỉ hưu quy định thế nào") is None
+
+
+def _timeout(post):
+    post.side_effect = TimeoutError("qua gio")
+
+
+def _http_500(post):
+    post.return_value.raise_for_status.side_effect = RuntimeError("500")
+
+
+def _broken_json(post):
+    post.return_value.json.return_value = {"choices": [{"message": {"tool_calls": [
+        {"function": {"name": "tinh_thue_tncn", "arguments": "{hong"}}]}}]}
+
+
+def _no_choices(post):
+    post.return_value.json.return_value = {"error": "model not found"}
+
+
+@pytest.mark.parametrize("break_router", [_timeout, _http_500, _broken_json, _no_choices])
+def test_route_failure_is_reported_and_logged(monkeypatch, caplog, break_router):
+    """Loi that (2026-12-28): router hong -> None khong log, LLM am tham tu tinh."""
+    break_router(_router_reply(monkeypatch, {}))
+    monkeypatch.setattr(config, "CALC_ROUTER_API_KEY", "khoa-gia-de-test")
+    with pytest.raises(calc.CalcUnavailable):
+        calc.route_calculation("lương bí mật 77 triệu đóng thuế bao nhiêu")
+    assert [r.levelname for r in caplog.records] == ["WARNING"]
+    assert "khoa-gia-de-test" not in caplog.text and "77 triệu" not in caplog.text
 
 
 def test_route_accepts_dict_arguments(monkeypatch):
     _router_reply(monkeypatch, {"tool_calls": [{"function": {
         "name": "tinh_thue_tncn", "arguments": {"thu_nhap_trieu": 20}}}]})
     assert "120.000 đồng" in calc.route_calculation("lương 20 triệu đóng thuế bao nhiêu").text
-
-
-def test_route_http_error_status_returns_none(monkeypatch):
-    post = _router_reply(monkeypatch, {})
-    post.return_value.raise_for_status.side_effect = RuntimeError("500")
-    assert calc.route_calculation("tuổi nghỉ hưu quy định thế nào") is None
 
 
 def test_dispatch_rejects_birth_year_not_in_question():

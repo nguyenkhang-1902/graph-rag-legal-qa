@@ -10,6 +10,7 @@ Ollama local; doi sang LLM cloud chi can doi CALC_ROUTER_BASE_URL/MODEL/API_KEY.
 from __future__ import annotations
 
 import json
+import logging
 import re
 from dataclasses import dataclass
 
@@ -17,6 +18,8 @@ import httpx
 
 from app import config
 from app.retrieval.lay_terms import fold_accents
+
+logger = logging.getLogger(__name__)
 
 # --- Thue TNCN (Luat 109/2025/QH15) -----------------------------------------
 PERSONAL_DEDUCTION = 15_500_000  # Dieu 10 k1a
@@ -201,9 +204,13 @@ def _dispatch(name: str, args: dict, question: str) -> CalcResult | None:
     return None
 
 
+class CalcUnavailable(Exception):
+    """Cau hoi co the can tinh nhung router hong - KHAC voi None (khong can tinh)."""
+
+
 def route_calculation(question: str) -> CalcResult | None:
-    """Tra ket qua tinh neu cau hoi can tinh, nguoc lai None. Moi loi router
-    (timeout, JSON hong) -> None: buoc phu KHONG duoc lam vo /chat."""
+    """Tra ket qua tinh neu cau hoi can tinh, nguoc lai None. Router hong (timeout,
+    JSON hong) -> CalcUnavailable: ben goi van tra loi, nhung phai bao cho nguoi dung."""
     if not config.CALC_TOOLS_ENABLED or not _GATE_RE.search(fold_accents(question.lower())):
         return None
     headers = {"Authorization": f"Bearer {config.CALC_ROUTER_API_KEY}"} if config.CALC_ROUTER_API_KEY else {}
@@ -229,5 +236,9 @@ def route_calculation(question: str) -> CalcResult | None:
         fn = calls[0]["function"]
         args = fn["arguments"]
         return _dispatch(fn["name"], json.loads(args) if isinstance(args, str) else args, question)
-    except Exception:
-        return None
+    except Exception as exc:
+        # KHONG log noi dung loi: httpx co the in nguyen header Authorization ra thong bao.
+        status = getattr(getattr(exc, "response", None), "status_code", "khong co")
+        logger.warning("router tinh toan hong (%s, HTTP %s) - LLM khong co ket qua tinh san",
+                       type(exc).__name__, status)
+        raise CalcUnavailable from exc

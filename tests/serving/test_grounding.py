@@ -215,6 +215,11 @@ def test_known_link_cannot_carry_a_fake_one():
     assert hidden and "evil" not in answer
 
 
+def test_calendar_date_is_not_a_duration():
+    assert ungrounded_numbers("Áp dụng từ ngày 29 tháng 6 năm 2024.", "") == []
+    assert ungrounded_numbers("Đủ 2 năm 6 tháng, sau 3 tháng 15 ngày.", "") == ["2 năm", "6 tháng", "3 tháng", "15 ngày"]
+
+
 def test_long_digit_run_stays_fast():
     start = time.perf_counter()
     ungrounded_numbers("1" * 20000 + " " + "1." * 10000, "9" * 20000)
