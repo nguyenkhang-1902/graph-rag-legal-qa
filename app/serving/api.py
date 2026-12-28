@@ -334,6 +334,18 @@ def _numbered_blocks(
     return "\n\n".join(blocks) if blocks else "(không có ngữ cảnh)"
 
 
+def _split_grouped_refs(answer: str) -> str:
+    """LLM hay viet gop "[1, 2]", "[1-3]", "[1 và 2]", "[ 2 ]" -> "[1][2]...", khong thi
+    trich dan do bi bo sot. Goi TRUOC buoc go [N] o dong tu choi."""
+    def split(m):
+        numbers = []
+        for first, last in re.findall(r"(\d+)(?:\s*[-–]\s*(\d+))?", m.group()):
+            numbers += range(int(first), int(last or first) + 1) or [int(first), int(last)]
+        return "".join(f"[{n}]" for n in numbers)
+
+    return re.sub(r"\[\s*\d{1,3}(?:\s*(?:[,;–-]|và)\s*\d{1,3})*\s*\]", split, answer)
+
+
 def _bogus_block_refs(answer: str, n_blocks: int) -> list[int]:
     """So khoi [N] ngoai 1..n_blocks - dau hieu dau ra hong (vd LLM lap [11]..[100]
     khi chi co 10 khoi). _resolve_citations am tham bo chung nen phai dem truoc."""
@@ -796,7 +808,7 @@ def _answer_part(
     if sub_queries:
         prompt_question += "\nCâu hỏi gồm các ý (trả lời lần lượt từng ý; ý nào ngữ cảnh không có căn cứ thì nói rõ chưa tìm thấy, không suy đoán):\n" + "\n".join(f"- {q}" for q in sub_queries)
     prompt = _build_prompt(prompt_question, contexts, ranked_ids, calc_text, explain_simply)
-    answer = _call_ollama(prompt)
+    answer = _split_grouped_refs(_call_ollama(prompt))
 
     # (2) Tu choi SACH: cat bo phan bia sau dong tu choi.
     answer = _drop_bare_refusal(_strip_refusal_citations(_truncate_at_refusal(answer)))
@@ -892,9 +904,12 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str) -> dict:
     label = evidence_label(
         hallucinated=hallucinated, ungrounded=ungrounded,
         temporal_warnings=temporal_warnings, citation_path=citation_path,
+        cited_has_full_text=[
+            bool((c.content or "").strip()) and not c.is_preview
+            for p in parts for c in map(p.contexts.get, p.cited_article_ids)
+        ],
     )
-    # (4) Live label khong biet gold -> chi ha xanh khi answer khong trich khoi nao.
-    if (hidden_contacts or not cited_article_ids) and label == CO_CAN_CU:
+    if hidden_contacts and label == CO_CAN_CU:
         label = CAN_KIEM_CHUNG
     if bogus_refs:  # dau ra hong -> khong bao gio xanh/vang
         label = CHUA_DU_CAN_CU

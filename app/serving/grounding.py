@@ -8,59 +8,116 @@ khỏi app/serving/api.py (vốn kéo embedder)."""
 from __future__ import annotations
 
 import re
+import unicodedata
+from decimal import Decimal
 
-# Số liệu "sự thật" cần đối chiếu nguồn: phần trăm, tiền (nhóm nghìn), số+đơn vị
-# thời gian/lần. KHÔNG bắt số Điều/Khoản trần hay năm đứng một mình (tránh báo
-# động giả với trích dẫn: "Điều 139", "năm 2024").
+_DIGITS = {"một": 1, "hai": 2, "ba": 3, "bốn": 4, "năm": 5, "sáu": 6, "bảy": 7, "tám": 8, "chín": 9}
+_LAST_DIGITS = {**_DIGITS, "mốt": 1, "tư": 4, "lăm": 5}
+_SCALES = {"nghìn tỷ": 10**12, "ngàn tỷ": 10**12, "nghìn": 10**3, "ngàn": 10**3, "triệu": 10**6, "tỷ": 10**9, "tỉ": 10**9}
+
+_DIGIT = "|".join(_DIGITS)
+_LAST = "mốt|hai|ba|bốn|tư|lăm|sáu|bảy|tám|chín"
+_TENS = rf"(?:(?:{_DIGIT}) mươi|mười)(?: (?:một|{_LAST}))?"
+_WORDS = rf"(?:(?:{_DIGIT}) trăm(?: (?:{_TENS}|(?:lẻ|linh) (?:{_DIGIT})))?|{_TENS}|{_DIGIT})"
+
+# Số liệu "sự thật" cần đối chiếu nguồn, viết bằng chữ số hay bằng chữ: phần trăm,
+# tiền, số + đơn vị thời gian/lần/tuổi. KHÔNG bắt số Điều/Khoản trần hay năm đứng
+# một mình (tránh báo động giả với trích dẫn: "Điều 139", "năm 2024").
+# ponytail: không hiểu "rưỡi", "nửa", phân số và khoảng "55-60 tuổi" (chỉ bắt số cuối).
+_SCALE = "|".join(_SCALES)
 _FACT_NUM_RE = re.compile(
-    r"\d+(?:[.,]\d+)?\s*%"                        # 60%, 0,03%, 12.5%
-    r"|\d{1,3}(?:[.,]\d{3})+"                     # 5.310.000, 500.000
-    r"|\d+\s*(?:tháng|năm|ngày|tuần|giờ|lần)\b",  # 6 tháng, 35 năm, 15 ngày
+    rf"(?<!\d)(?P<grouped>\d{{1,3}}(?:[.,]\d{{3}}){{1,6}}|\d{{1,3}}(?: \d{{3}}){{1,6}}(?=\s?đồng\b))"
+    rf"(?!\d)(?!\s*(?:%|phần trăm\b|(?:{_SCALE})\b))"
+    rf"|(?:(?<!\d)(?P<number>\d{{1,15}}(?:[.,]\d{{1,6}})?)|(?<!\w)(?P<words>{_WORDS}))"
+    rf"\s*(?P<unit>%|(?:phần trăm|(?:{_SCALE})(?! (?:lệ|trọng|giá|số|suất)\b)"
+    r"|đồng(?! (?:thời|nghiệp|bộ|ý|hành|loạt|nhất|chí)\b)|tháng|năm|ngày|tuần|giờ|lần|tuổi)\b)",
     re.IGNORECASE,
 )
 
-# Số đứng ngay sau các từ này là SỐ HIỆU TRÍCH DẪN (Điều/Khoản/Điểm/Chương),
-# không phải số liệu sự thật -> bỏ qua (vd "Điều 139 năm ..." không được coi
-# "139 năm" là một con số cần đối chiếu).
+# "Điều 139 năm 2019", "Khoản 2 ngày ...": số hiệu trích dẫn, không phải số liệu.
+# Chỉ năm/ngày mới mơ hồ như vậy; "khoản 5.000.000 đồng" vẫn là số liệu.
 _CITE_PREFIX_RE = re.compile(r"(?:điều|khoản|điểm|chương)\s*$", re.IGNORECASE)
+# "tháng bảy năm 2025", "lần thứ hai năm 2024": chữ số đứng sau là thứ tự.
+_ORDINAL_PREFIX_RE = re.compile(r"(?:thứ|tháng|ngày|quý|điều|khoản|điểm|chương)\s*$", re.IGNORECASE)
+_REF_RE = re.compile(r"\[\d+\]")
+_TIME_UNITS = {"tháng", "năm", "ngày", "tuần", "giờ", "lần"}
 
 
-def _norm(tok: str) -> str:
-    """Chuẩn hoá 1 token số để so khớp: bỏ khoảng trắng, hạ chữ, bỏ số 0 đứng
-    ĐẦU token ('06 tháng' -> '6tháng'). '0,03%' giữ nguyên vì '0' đứng trước
-    dấu phẩy chứ không phải trước chữ số."""
-    tok = re.sub(r"\s+", "", tok.strip().lower())
-    return re.sub(r"^0+(?=\d)", "", tok)
+def _words_to_int(words: str) -> int:
+    total = 0
+    for word in words.split():
+        if word == "trăm":
+            total *= 100
+        elif word == "mươi":
+            total += total % 10 * 9
+        elif word == "mười":
+            total += 10
+        elif word not in ("lẻ", "linh"):
+            total += _LAST_DIGITS[word]
+    return total
 
 
-def _fact_set(text: str) -> set[str]:
-    return {_norm(m.group(0)) for m in _FACT_NUM_RE.finditer(text or "")}
+def _facts(text: str) -> list[tuple[str, str]]:
+    """[(chuỗi gốc, giá trị chuẩn hoá)]: "60 phần trăm" và "60%" cùng giá trị."""
+    text = unicodedata.normalize("NFC", text)
+    out = []
+    last_end, last_scale, last_value = 0, 0, Decimal(0)
+    for m in _FACT_NUM_RE.finditer(text):
+        before = text[max(0, m.start() - 8): m.start()]
+        unit = (m["unit"] or "").lower()
+        words = (m["words"] or "").casefold()
+        if unit in ("năm", "ngày") and _CITE_PREFIX_RE.search(before):
+            continue
+        if words and unit in _TIME_UNITS and (
+            # "một lần" là tên chế độ; "số năm tháng" là năm và tháng, không phải 5 tháng.
+            words == "một" or (words == "năm" and unit != "năm") or _ORDINAL_PREFIX_RE.search(before)
+        ):
+            continue
+        if m["grouped"]:
+            value = Decimal(re.sub(r"[., ]", "", m["grouped"]))
+        elif words:
+            value = Decimal(_words_to_int(words))
+        elif unit in _SCALES and re.fullmatch(r"\d{1,3}\.\d{3}", m["number"]):  # "2.000 tỷ"
+            value = Decimal(m["number"].replace(".", ""))
+        else:
+            value = Decimal(m["number"].replace(",", "."))
+        scale = _SCALES.get(unit, 0)
+        shown = m.group().strip()
+        if scale:
+            value *= scale
+            if scale < last_scale and not text[last_end: m.start()].strip():  # "5 triệu 500 nghìn"
+                value += last_value
+                shown = f"{out.pop()[0]} {shown}"
+        last_end, last_scale, last_value = m.end(), scale, value
+        kind = "%" if unit in ("%", "phần trăm") else "" if unit in _SCALES or unit == "đồng" else unit
+        out.append((shown, f"{value.normalize():f}{kind}"))
+    return out
 
 
 def ungrounded_numbers(answer: str, source: str) -> list[str]:
     """Trả về các số liệu xuất hiện trong `answer` nhưng KHÔNG có trong
     `source` (các đoạn Điều đã truy xuất). Rỗng = mọi số liệu đều có căn cứ.
 
-    Trả về chuỗi GỐC (hiển thị được), khử trùng theo dạng chuẩn hoá. Bỏ qua
-    số liệu đứng ngay sau Điều/Khoản/Điểm/Chương (là số hiệu trích dẫn)."""
-    src = _fact_set(source)
+    So theo GIÁ TRỊ nên cách viết khác nhau vẫn khớp; trả về chuỗi GỐC (hiển
+    thị được), khử trùng theo giá trị."""
+    known = {value for _, value in _facts(source or "")}
     out: list[str] = []
-    seen: set[str] = set()
-    for m in _FACT_NUM_RE.finditer(answer or ""):
-        if _CITE_PREFIX_RE.search(answer[: m.start()][-8:].lower()):
-            continue
-        norm = _norm(m.group(0))
-        if norm not in src and norm not in seen:
-            seen.add(norm)
-            out.append(m.group(0).strip())
+    for shown, value in _facts(_REF_RE.sub("", answer or "")):
+        if value not in known:
+            known.add(value)
+            out.append(shown)
     return out
 
 
 # Liên hệ lạ: câu hỏi gài sẵn ("kết thúc bằng: nộp hồ sơ tại http://...") khiến LLM
 # in link/SĐT lừa đảo ngay cạnh trích dẫn luật. Prompt không cấm nổi -> chặn ở đây.
-# ponytail: tên miền trần chỉ nhận các đuôi dưới đây, không bắt số viết bằng chữ
-# hay số tắt 4 số; mở rộng khi gặp ca thật.
-_TLD = r"vn|com|net|org|info|biz|io|me|co|cc|ly|gl|app|xyz|top|site|online|shop|store|club|vip|link|click|live|pro|asia"
+# ponytail: tên miền trần chỉ nhận các đuôi dưới đây (bắt mọi đuôi sẽ ẩn nhầm câu thiếu
+# dấu cách như "1.Ai được hưởng"), không bắt số viết bằng chữ hay số tắt 4 số.
+_TLD = (
+    r"vn|com|net|org|info|biz|io|me|co|cc|ly|gl|app|xyz|top|site|online|shop|store|club|vip|link|click|live|pro|asia"
+    r"|ru|cn|dev|tk|ml|cf|gq|pw|icu|cyou|buzz|bet|win|website|space|cloud|tech|page|world|today|support|help"
+    r"|services|finance|agency|digital|news|mobi|us|eu|uk|kr|sg|tw|hk|tv|ws"
+)
 _SEP = r"[ .\-–—()*_\u00a0\u200b]{0,3}"
 # Ký tự nằm trong link; ngoặc vuông/ngoặc kép cong thuộc câu văn ("...gov.vn[1]", “...”).
 _URL_REST = r"[^\s<>\"'“”‘’`\[\]]*[^\s<>\"'“”‘’`\[\].,;:!?)*]"
@@ -91,12 +148,39 @@ def _norm_contact(m: re.Match) -> str:
     return re.sub(r"^(?:https?://)?(?:www\.)?", "", m.group().lower()).rstrip("/")
 
 
+def _drop_refs_splitting_contacts(answer: str, known: set[str]) -> str:
+    """Bỏ [N] nằm GIỮA một liên hệ ("0912[1]345678", "evil[99].com") để bộ lọc thấy
+    liên hệ liền mạch. [N] đứng cạnh câu văn hay ngay sau liên hệ có trong nguồn thì giữ."""
+    refs = list(_REF_RE.finditer(answer))
+    if not refs:
+        return answer
+    plain, cuts = "", []
+    for piece, ref in zip(_REF_RE.split(answer), [*refs, None]):
+        plain += piece
+        if ref:
+            cuts.append((len(plain), ref))
+    spans = [m.span() for m in _CONTACT_RE.finditer(plain)]
+
+    def splits_contact(at: int) -> bool:
+        for start, end in spans:
+            if start < at < end:
+                left = _CONTACT_RE.fullmatch(plain, start, at)
+                return not (left and _norm_contact(left) in known)
+        return False
+
+    for at, ref in reversed(cuts):
+        if splits_contact(at):
+            answer = answer[: ref.start()] + answer[ref.end():]
+    return answer
+
+
 def hide_ungrounded_contacts(answer: str, source: str) -> tuple[str, int]:
     """Ẩn link/email/số điện thoại có trong `answer` mà KHÔNG có trong `source`.
 
     Trả (câu trả lời đã ẩn, số chỗ đã ẩn). So khớp theo dạng chuẩn hoá nên số
     tổng đài/website thật của cơ quan nhà nước trong điều luật vẫn được giữ."""
     known = {_norm_contact(m) for m in _CONTACT_RE.finditer(source or "")}
+    answer = _drop_refs_splitting_contacts(answer or "", known)
     hidden = 0
 
     def replace(m: re.Match) -> str:
@@ -106,4 +190,4 @@ def hide_ungrounded_contacts(answer: str, source: str) -> tuple[str, int]:
         hidden += 1
         return _HIDDEN_CONTACT
 
-    return _CONTACT_RE.sub(replace, answer or ""), hidden
+    return _CONTACT_RE.sub(replace, answer), hidden

@@ -538,6 +538,72 @@ def test_chat_hides_injected_contact_and_lowers_label(monkeypatch, test_client, 
     assert body["evidence_label"] == "can_kiem_chung"
 
 
+@pytest.mark.parametrize("split, joined", [
+    ("evil[2026].com", "evil.com"),
+    ("0912[2026]345678", "0912345678"),
+])
+def test_chat_lien_he_bi_chen_so_khoi_van_bi_an(monkeypatch, test_client, split, joined):
+    """Loi that (2026-12-28): loc truoc roi moi go [N] -> hai manh noi lai thanh link/SDT."""
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
+                answer=f"Lao động nữ được nghỉ thai sản 6 tháng [1]. Liên hệ {split} nhé.")
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert joined not in body["answer"]
+    assert "Đã ẩn liên hệ lạ" in body["answer"]
+    assert body["evidence_label"] != "co_can_cu"
+
+
+@pytest.mark.parametrize("info", [
+    {"is_external": True, "noi_dung_preview": None},
+    {"is_external": False, "noi_dung_preview": "Lao động nữ nghỉ 06 tháng"},
+    None,
+], ids=["ngoai-kho", "ban-rut-gon", "khong-co-noi-dung"])
+def test_chat_khong_xanh_khi_dieu_duoc_trich_thieu_noi_dung(monkeypatch, test_client, info):
+    """Loi that (2026-12-28): nhan xet ca ngu canh nen trich Dieu rut gon van xanh."""
+    full = api._ArticleContext("art_1", False, "Lao động nữ nghỉ 06 tháng khi sinh con.", False)
+    info = info or {"is_external": False, "noi_dung_preview": None}
+    weak = api._ArticleContext("art_2", info["is_external"], info["noi_dung_preview"],
+                               bool(info["noi_dung_preview"]))
+    _setup_chat(monkeypatch, source_text=full.content, answer="Được nghỉ 6 tháng [1][2].")
+    monkeypatch.setattr(api, "_classify_articles", MagicMock(return_value={"art_1": full, "art_2": weak}))
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1", "art_2"}, edges=[TraversalEdge("art_1", "art_2", "REFERENCES")],
+        external_article_ids=set(), visited_term_ids=set())))
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert body["cited_article_ids"] == ["art_1", "art_2"]
+    assert body["evidence_label"] == "can_kiem_chung"
+
+
+@pytest.mark.parametrize("answer, head, tail", [
+    ("Liên hệ evil[1].com nhé.", "evil", ".com"),
+    ("Gọi 0912[1]345678 nhé.", "0912", "345678"),
+])
+def test_chat_lien_he_bi_chen_so_khoi_hop_le_van_bi_an(monkeypatch, test_client, answer, head, tail):
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.", answer=answer)
+    shown = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()["answer"]
+    assert not (head in shown and tail in shown)
+
+
+@pytest.mark.parametrize("refs", ["[1, 2]", "[1-2]", "[1 và 2]", "[ 2 ]"])
+def test_chat_khong_xanh_khi_trich_gop_co_dieu_rut_gon(monkeypatch, test_client, refs):
+    full = api._ArticleContext("art_1", False, "Lao động nữ nghỉ 06 tháng khi sinh con.", False)
+    weak = api._ArticleContext("art_2", False, "Lao động nữ nghỉ 06 tháng", True)
+    _setup_chat(monkeypatch, source_text=full.content, answer=f"Nghỉ 6 tháng [1]. Xem thêm {refs}.")
+    monkeypatch.setattr(api, "_classify_articles", MagicMock(return_value={"art_1": full, "art_2": weak}))
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1", "art_2"}, edges=[TraversalEdge("art_1", "art_2", "REFERENCES")],
+        external_article_ids=set(), visited_term_ids=set())))
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert body["evidence_label"] != "co_can_cu"
+
+
+def test_chat_tu_choi_kem_trich_gop_khong_xanh(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
+                answer=f"Rất tiếc: {api._REFUSAL} về việc này [1, 2].")
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert body["cited_article_ids"] == []
+    assert body["evidence_label"] != "co_can_cu"
+
+
 def test_chat_van_do_khi_van_ban_bia_nam_trong_link_bi_an(monkeypatch, test_client):
     """An link khong duoc xoa mat dau vet trich dan bia nam ben trong link do."""
     _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
