@@ -300,11 +300,31 @@ def test_number_with_separator_is_never_cut_in_half(answer):
     ("luong em 20tr, phu cap 500k", "Lương 20 triệu, phụ cấp 500 nghìn đồng."),
     ("lương 5tr5", "Lương 5.500.000 đồng."),
     ("luong 5000000 co phai dong khong", "Lương 5 triệu đồng thì phải đóng."),
+    ("lương 5 000 000 thì sao", "Lương 5 triệu đồng thì phải đóng."),
+    ("luong 12 500 000 dong", "Lương 12.500.000 đồng."),
+    ("nghi 2-3 ngay", "Nghỉ 2 ngày hay 3 ngày đều được."),
+    ("lương từ 5 đến 7 triệu", "Lương 5 triệu hoặc 7 triệu."),
+    ("huong 60-75%", "Mức 60% hay 75%."),
+    ("nop tre hai thang", "Nộp trễ 2 tháng."),
+    ("nghi viec sau 5 nam dong bao hiem", "Bạn đã đóng 5 năm."),
     ("huong 75 phan tram a", "Mức 75% như bạn nêu."),
     ("con em 2 tuoi, om 10 ngay", "Con bạn 2 tuổi, ốm 10 ngày."),
 ])
 def test_number_stated_by_the_asker_is_not_hidden(stated, answer):
     assert hide_ungrounded_sentences(answer, _LAW, stated) == (answer, [])
+
+
+@pytest.mark.parametrize("stated", ["9" * 60_000, "1 000 " * 10_000, "2-3 " * 15_000, "5 đến " * 10_000, "2" + " " * 60_000,
+                                    "hai" + " " * 60_000, "2 -" + " " * 60_000], ids=range(7))
+def test_very_long_question_does_not_hang(stated):
+    start = time.perf_counter()
+    hide_ungrounded_sentences("Đã 28 năm.", _LAW, stated)
+    assert time.perf_counter() - start < 2
+
+
+def test_refusal_that_names_a_number_is_kept():
+    answer = "Được hưởng 45% [1].\nChưa tìm thấy quy định cụ thể trong dữ liệu về trường hợp nộp trễ 2 tháng."
+    assert hide_ungrounded_sentences(answer, _LAW) == (answer, [])
 
 
 def test_asker_number_does_not_excuse_another_number_in_the_sentence():

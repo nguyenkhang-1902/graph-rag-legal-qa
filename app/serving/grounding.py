@@ -11,6 +11,8 @@ import re
 import unicodedata
 from decimal import Decimal
 
+from app.serving.refusal_check import REFUSAL
+
 _DIGITS = {"một": 1, "hai": 2, "ba": 3, "bốn": 4, "năm": 5, "sáu": 6, "bảy": 7, "tám": 8, "chín": 9}
 _LAST_DIGITS = {**_DIGITS, "mốt": 1, "tư": 4, "lăm": 5}
 _SCALES = {"nghìn tỷ": 10**12, "ngàn tỷ": 10**12, "nghìn": 10**3, "ngàn": 10**3, "triệu": 10**6, "tỷ": 10**9, "tỉ": 10**9}
@@ -118,19 +120,29 @@ _SENTENCE_GAP_RE = re.compile(r"((?<=[.!?;])\s+|\n+)")
 _LIST_MARKER_RE = re.compile(r"\s*(?:(?:[-*•+]|\w{1,2}[.)])\s+)?")
 _REPEATED_NOTICE_RE = re.compile(rf"{re.escape(HIDDEN_SENTENCE)}(?:[ \t]+{re.escape(HIDDEN_SENTENCE)})+")
 
-# Người hỏi hay gõ không dấu hoặc viết tắt: "28 nam", "20tr", "5tr5", "lương 5000000".
-# ponytail: không hiểu số viết bằng chữ không dấu ("hai nam") và số đầu của khoảng "2-3 ngày".
+# Người hỏi hay gõ không dấu hoặc viết tắt: "28 nam", "20tr", "5tr5", "5 000 000", "2-3 ngay", "hai thang".
+# ponytail: số bằng chữ không dấu chỉ hiểu tới mười ("hai muoi nam" thì không).
 _TYPED_UNITS = {
     "thang": "tháng", "nam": "năm", "ngay": "ngày", "tuan": "tuần", "gio": "giờ", "lan": "lần", "tuoi": "tuổi",
     "trieu": "triệu", "tr": "triệu", "nghin": "nghìn", "ngan": "ngàn", "k": "nghìn", "ty": "tỷ", "ti": "tỷ",
     "phan tram": "phần trăm", "dong": "đồng", "đ": "đồng",
 }
-_TYPED_UNIT_RE = re.compile(rf"(\d)\s*({'|'.join(_TYPED_UNITS)})(?!\w)", re.IGNORECASE)
+_TYPED_UNIT = "|".join(_TYPED_UNITS)
+_TYPED_UNIT_RE = re.compile(rf"(\d)\s{{0,3}}({_TYPED_UNIT})(?!\w)", re.IGNORECASE)
+_TYPED_WORDS = {w: n for n, w in enumerate("mot hai ba bon nam sau bay tam chin muoi".split(), 1)}
+_TYPED_WORD_RE = re.compile(rf"(?<!\w)(?<!\d )({'|'.join(_TYPED_WORDS)})(?=\s{{1,3}}(?:{_TYPED_UNIT})(?!\w))", re.IGNORECASE)
+_TYPED_RANGE_RE = re.compile(
+    rf"(?<!\d)(\d{{1,15}}(?:[.,]\d{{1,6}})?)(\s{{0,3}}(?:[-–]|đến|den|tới|toi)\s{{0,3}}\d{{1,15}}(?:[.,]\d{{1,6}})?\s{{0,3}}(%|(?:{'|'.join(set(_TYPED_UNITS.values()))})(?!\w)))",
+    re.IGNORECASE,
+)
 
 
 def _spell_typed_units(text: str) -> str:
+    text = re.sub(r"(?<![\d.,])\d{1,3}(?: \d{3}){1,3}(?!\d)", lambda m: m[0].replace(" ", ""), text)
+    text = _TYPED_WORD_RE.sub(lambda m: str(_TYPED_WORDS[m[1].lower()]), text)
     text = re.sub(r"(\d)\s?tr(\d{1,3})(?!\w)", r"\1,\2 triệu", text, flags=re.IGNORECASE)
     text = _TYPED_UNIT_RE.sub(lambda m: f"{m[1]} {_TYPED_UNITS[m[2].lower()]}", text)
+    text = _TYPED_RANGE_RE.sub(r"\1 \3\2", text)
     return re.sub(r"(?<![\w.,])(\d{5,12})(?![\w.,])", r"\1 đồng", text)
 
 
@@ -160,7 +172,8 @@ def hide_ungrounded_sentences(answer: str, source: str, stated: str = "") -> tup
     pieces, hidden = _split_sentences(answer or ""), []
     for i in range(0, len(pieces), 2):  # vị trí lẻ là khoảng trắng giữa các câu
         sentence = pieces[i]
-        if all(value in known for _, value in _answer_facts(sentence)):
+        # Câu "chưa tìm thấy ... về trường hợp 2 tháng" chỉ nhắc chủ đề: ẩn đi là mất lời báo thiếu dữ liệu.
+        if REFUSAL.lower() in sentence.lower() or all(value in known for _, value in _answer_facts(sentence)):
             continue
         hidden.append(sentence)
         refs = "".join(_REF_RE.findall(sentence))
