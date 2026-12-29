@@ -327,6 +327,13 @@ def test_refusal_that_names_a_number_is_kept():
     assert hide_ungrounded_sentences(answer, _LAW) == (answer, [])
 
 
+@pytest.mark.parametrize("tail", [", nhưng mức phạt là 80 triệu đồng.", " nhưng mức phạt là 80 triệu đồng.", ": phạt 80 triệu đồng.",
+                                  " (thường là 80 triệu đồng)."])
+def test_number_invented_right_after_a_refusal_is_hidden(tail):
+    answer = "Chưa tìm thấy quy định cụ thể trong dữ liệu về việc nộp trễ 2,5 tháng" + tail
+    assert hide_ungrounded_sentences(answer, _LAW)[1] == ["80 triệu"]
+
+
 def test_asker_number_does_not_excuse_another_number_in_the_sentence():
     text, hidden = hide_ungrounded_sentences("Đóng 28 năm thì hưởng 71%.", _LAW, "em đóng 28 năm")
     assert text == HIDDEN_SENTENCE

@@ -118,6 +118,11 @@ def ungrounded_numbers(answer: str, source: str) -> list[str]:
 HIDDEN_SENTENCE = "(đã ẩn câu có số liệu lạ)"
 _SENTENCE_GAP_RE = re.compile(r"((?<=[.!?;])\s+|\n+)")
 _LIST_MARKER_RE = re.compile(r"\s*(?:(?:[-*•+]|\w{1,2}[.)])\s+)?")
+# "Chưa tìm thấy ... về trường hợp 2 tháng": số chỉ nhắc chủ đề, ẩn đi là mất lời báo thiếu dữ liệu.
+# Dừng ở dấu câu hoặc "nhưng" vì model hay từ chối rồi bịa tiếp ngay trong câu.
+_REFUSAL_TOPIC_RE = re.compile(
+    re.escape(REFUSAL) + r".*?(?=[,.;:](?:\s|$)|\(|\s(?:nhưng|tuy nhiên|song|còn|mà)\s|$)", re.IGNORECASE | re.DOTALL
+)
 _REPEATED_NOTICE_RE = re.compile(rf"{re.escape(HIDDEN_SENTENCE)}(?:[ \t]+{re.escape(HIDDEN_SENTENCE)})+")
 
 # Người hỏi hay gõ không dấu hoặc viết tắt: "28 nam", "20tr", "5tr5", "5 000 000", "2-3 ngay", "hai thang".
@@ -172,10 +177,10 @@ def hide_ungrounded_sentences(answer: str, source: str, stated: str = "") -> tup
     pieces, hidden = _split_sentences(answer or ""), []
     for i in range(0, len(pieces), 2):  # vị trí lẻ là khoảng trắng giữa các câu
         sentence = pieces[i]
-        # Câu "chưa tìm thấy ... về trường hợp 2 tháng" chỉ nhắc chủ đề: ẩn đi là mất lời báo thiếu dữ liệu.
-        if REFUSAL.lower() in sentence.lower() or all(value in known for _, value in _answer_facts(sentence)):
+        strange = [shown for shown, value in _answer_facts(_REFUSAL_TOPIC_RE.sub("", sentence)) if value not in known]
+        if not strange:
             continue
-        hidden.append(sentence)
+        hidden += strange
         refs = "".join(_REF_RE.findall(sentence))
         pieces[i] = _LIST_MARKER_RE.match(sentence)[0] + HIDDEN_SENTENCE + (f" {refs}" if refs else "")
     if not hidden:
