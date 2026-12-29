@@ -334,3 +334,82 @@ def test_calculator_gets_the_applicable_date_and_its_failure_is_reported(client,
     resp = client.post("/chat", json={"question": "lương 20 triệu đóng thuế bao nhiêu"})
     assert resp.status_code == 200 and seen == [AS_OF]
     assert api._CALC_FAILED_WARNING in resp.json()["answer"]
+
+
+def test_finalize_keeps_both_sides_across_several_parts():
+    """Nhieu _PartAnswer: hau to cua moi phan khong bi soi, van ban trong link an cua mot phan van bi soi."""
+    old = _full("a", 20200101, 20250101, so_hieu="1/2020/QH14")
+    new = _full("b", 20200101, OPEN_END, sua_doi_boi="74/2025/QH15")
+
+    def part(aid, version, **kw):
+        ctx = api._ArticleContext(article_id=aid, content="nội dung", is_external=False, is_preview=False)
+        base = dict(answer="", refused=False, cited_article_ids=[aid], ranked_ids=[aid], contexts={aid: ctx},
+                    entry_point_ids={aid}, edges=[], context_doc_ids={"d"}, temporal_warnings=[],
+                    ungrounded=[], bogus_refs=[], calc_text=None, versions={aid: version})
+        return api._PartAnswer(**{**base, **kw})
+
+    text = f"A (Điều 1, d{api.version_suffix(old)}). B (Điều 2, d{api.version_suffix(new)})."
+    out = api._finalize([part("d_dieu-1", old, hidden_contacts=1),
+                         part("d_dieu-2", new, calc_failed=True, hidden_docs={"115-2015-nd-cp"})], text, "q")
+    assert out["answer"].startswith(text)
+    assert out["hallucinated_citations"] == ["115-2015-nd-cp"]
+    assert out["answer"].count(api._HIDDEN_CONTACT_WARNING) == 1
+    assert out["answer"].count(api._CALC_FAILED_WARNING) == 1
+    assert [c["version_id"] for c in out["citation_path"]] == ["art_1@20200101", "art_1@20200101"]
+
+
+@pytest.mark.parametrize("temporal", [True, False])
+def test_pinned_article_is_checked_like_retrieved_ones(client, wired, monkeypatch, temporal):
+    """Exact lookup ghim Dieu ngoai retrieval: so doi chieu voi ban da ghim, hau to chi khi loc theo ngay."""
+    pinned = _full("Mức đóng là 8%. Tra cứu tại http://vbpl.vn", 20200101, 20250101)  # het han tai AS_OF
+    monkeypatch.setattr(api.config, "TEMPORAL_ENABLED", temporal)
+    monkeypatch.setattr(api.config, "EXACT_LOOKUP_ENABLED", True)
+    monkeypatch.setattr(api, "_doc_index", lambda: {})
+    monkeypatch.setattr(api, "build_pins", lambda q, idx, ref: (["d_dieu-9"], []))
+    monkeypatch.setattr(api.embedder, "get_versions", MagicMock(
+        side_effect=lambda ids: {"d_dieu-9": [pinned]} if "d_dieu-9" in ids else {}))
+    monkeypatch.setattr(api.embedder, "get_texts", MagicMock(
+        side_effect=lambda ids, **kw: {i: pinned["text"] for i in ids if i == "d_dieu-9"}))
+    wired["llm"].return_value = "Mức đóng là 8% [1], không phải 10% [1]. Xem http://vbpl.vn"
+    body = client.post("/chat", json={"question": "Điều 9 quy định gì"}).json()
+    assert body["cited_article_ids"] == ["d_dieu-9"] and body["ungrounded_numbers"] == ["10%"]
+    assert "http://vbpl.vn" in body["answer"] and api._HIDDEN_CONTACT_WARNING not in body["answer"]
+    assert ("bản hiệu lực đến 31/12/2024" in body["answer"]) is temporal
+    assert body["hallucinated_citations"] == []
+
+
+def test_contact_only_in_another_version_is_hidden(client, wired, monkeypatch):
+    _versions(monkeypatch, _full("Nộp tại http://cu.gov.vn", 20200101, 20250101),
+              _full("Nộp tại cơ quan BHXH.", 20250101, OPEN_END))
+    wired["llm"].return_value = "Nộp tại http://cu.gov.vn [1]."
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert "cu.gov.vn" not in body["answer"] and api._HIDDEN_CONTACT_WARNING in body["answer"]
+    assert body["evidence_label"] != api.CO_CAN_CU
+
+
+def test_calculated_numbers_and_source_article_version_pass_the_checks(client, wired, monkeypatch):
+    calc = MagicMock(text="Thuế phải nộp: 120.000 đồng", source_article_ids=["d_dieu-10"])
+    monkeypatch.setattr(api, "route_calculation", lambda q, as_of=None: calc)
+    monkeypatch.setattr(api.embedder, "get_versions", MagicMock(side_effect=lambda ids: {
+        i: [_full("Biểu thuế.", 20200101, OPEN_END, sua_doi_boi="74/2025/QH15")] for i in ids if i == "d_dieu-10"}))
+    wired["llm"].return_value = "Thuế là 120.000 đồng [1]."
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert body["cited_article_ids"] == ["d_dieu-10"] and "sửa đổi bởi 74/2025/QH15" in body["answer"]
+    assert body["ungrounded_numbers"] == [] and body["hallucinated_citations"] == []
+    assert api._CALC_FAILED_WARNING not in body["answer"]
+
+
+def test_answer_checks_still_run_with_temporal_off(client, wired, monkeypatch):
+    seen = []
+
+    def broken(question, as_of=None):
+        seen.append(as_of)
+        raise api.CalcUnavailable
+
+    monkeypatch.setattr(api.config, "TEMPORAL_ENABLED", False)
+    monkeypatch.setattr(api, "route_calculation", broken)
+    monkeypatch.setattr(api.embedder, "get_texts", MagicMock(return_value={"art_1": "Mức đóng là 8%."}))
+    wired["llm"].return_value = "Mức đóng là 10% [1]. Gọi 0912345678."
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert seen == [None] and body["ungrounded_numbers"] == ["10%"] and "0912345678" not in body["answer"]
+    assert api._CALC_FAILED_WARNING in body["answer"] and api._HIDDEN_CONTACT_WARNING in body["answer"]
