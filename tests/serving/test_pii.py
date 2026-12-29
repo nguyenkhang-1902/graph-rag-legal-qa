@@ -55,6 +55,44 @@ MASKED = [
     ("stk nhận lương 15000000 là 0123456789", "stk nhận lương 15000000 là [STK]"),
     ("lương 15.500.000 đ, CCCD 001099012345, sđt 0912345678", "lương 15.500.000 đ, CCCD [CCCD], sđt [SĐT]"),
     ("stk 0912345678", "stk [STK]"),
+    # Dấu câu, xuống dòng, nhiều loại số trong một câu
+    ("(CCCD:001099012345).", "(CCCD:[CCCD])."),
+    ("CCCD:\n001099012345", "CCCD:\n[CCCD]"),
+    ("sdt 0912345678 cccd 001099012345 mst 8312345678 stk 19031234567", "sdt [SĐT] cccd [CCCD] mst [MST] stk [STK]"),
+    ("chung minh thu 123456789", "chung minh thu [CMND]"),
+    # Số tròn nghìn hoặc tách nhóm 3 vẫn che khi đứng sát từ chỉ giấy tờ, tài khoản
+    ("Số CMND của tôi là 123456000", "Số CMND của tôi là [CMND]"),
+    ("MST 1234567000 của công ty", "MST [MST] của công ty"),
+    ("stk 1234567000 vietcombank", "stk [STK] vietcombank"),
+    ("stk Vietcombank: 1234567000", "stk Vietcombank: [STK]"),
+    ("tài khoản của tôi là 1234567000", "tài khoản của tôi là [STK]"),
+    ("sđt 912345000", "sđt [SĐT]"),
+    ("1234567000 là stk của em", "[STK] là stk của em"),
+    ("CMND của nhân viên 123456789", "CMND của nhân viên [CMND]"),
+    # Bắt đầu bằng 0, không có từ ngữ cảnh
+    ("001099012345 muốn rút bhxh thì làm sao", "[CCCD] muốn rút bhxh thì làm sao"),
+    ("001099012345 - cccd của em", "[CCCD] - cccd của em"),
+    ("079.099.012.345 rút một lần", "[CCCD] rút một lần"),
+    ("0123456789 rút một lần", "[ID] rút một lần"),
+    # Danh sách
+    ("tôi có 2 sổ bhxh 7912345678 7912345679", "tôi có 2 sổ bhxh [BHXH] [BHXH]"),
+    ("sổ bhxh 7912345678\n7912345679", "sổ bhxh [BHXH]\n[BHXH]"),
+    ("sổ bhxh 7912345678 7912345000", "sổ bhxh [BHXH] [BHXH]"),
+    ("CMND 823 083 162\n0913/460/379", "CMND [CMND]\n[SĐT]"),
+    ("CMND 123.456.789 145/2020/NĐ-CP", "CMND [CMND] 145/2020/NĐ-CP"),
+    ("sổ bhxh 7912 345 678 7912 345 679", "sổ bhxh [BHXH] [BHXH]"),
+    # Giới hạn độ dài theo loại
+    ("CMND 123 456 789 45 tuổi nghỉ hưu được chưa", "CMND [CMND] 45 tuổi nghỉ hưu được chưa"),
+    ("CCCD 001 099 012 345 45 tuổi", "CCCD [CCCD] 45 tuổi"),
+    ("CMND 001 099 012 345", "CMND [CMND]"),
+    ("mã số bhxh 7912 345 678 15 năm", "mã số bhxh [BHXH] 15 năm"),
+    # Dấu ngăn khác trong SĐT
+    ("gọi 0912–345–678 nhé", "gọi [SĐT] nhé"),
+    ("gọi 0912_345_678 nhé", "gọi [SĐT] nhé"),
+    ("gọi 0912/345/678 nhé", "gọi [SĐT] nhé"),
+    ("gọi 84 912 345 678 nhé", "gọi [SĐT] nhé"),
+    # Lương đứng trước, từ ngữ cảnh của số sau nằm trong ngoặc
+    ("lương 15500500 (stk 0123456789)", "lương 15500500 (stk [STK])"),
 ]
 
 KEPT = [
@@ -73,6 +111,17 @@ KEPT = [
     "Nữ 55 tuổi, mang thai 32 tuần, bị ung thư, đóng bảo hiểm 18 năm 6 tháng",
     "Hotline 1900 9068 của BHXH",
     "CCCD của tôi hết hạn năm 2025 thì sao?",
+    "",
+    "đóng bhxh trên lương 125.500.500 thì thuế bao nhiêu",
+    "đóng bhxh trên lương 125500500 thì thuế bao nhiêu",
+    "sổ BHXH ghi mức lương 125500500",
+    "tài khoản nhận 15500500 mỗi tháng",
+    "Tài khoản nhận lương 15.000.000",
+    "vay ngân hàng 500000000 mua nhà",
+    "lương 84.560.926 145 giờ làm thêm",
+    "Nghỉ thai sản từ 08/12/2025 – 10/06/2026",
+    "Hợp đồng 08/2024/HĐLĐ, từ 09/2020 10/2023",
+    "Nghị định 84/2019/NĐ-CP, Thông tư 09/2020/TT-BLĐTBXH",
 ]
 
 
