@@ -52,6 +52,7 @@ from app.serving.evidence import (
 from app.serving.calculators import route_calculation
 from app.serving.decompose import Analysis, analyze, call_ollama_json, looks_multi_part
 from app.serving.grounding import ungrounded_numbers
+from app.serving.pii import mask_pii
 from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
@@ -1026,8 +1027,9 @@ def _applicable_date(asked: str) -> ApplicableDate:
         return resolve_applicable_date(
             asked, lambda p, s: call_ollama_json(p, s, _OLLAMA_TIMEOUT_SECONDS), today
         )
-    except Exception:
-        logger.exception("resolve_applicable_date failed; using today")
+    except Exception as exc:
+        # Chi ghi loai loi: noi dung loi co the kem cau hoi (hien phap Dieu 10).
+        logger.error("resolve_applicable_date failed (%s); using today", type(exc).__name__)
         return ApplicableDate(today, "mac_dinh")
 
 
@@ -1069,7 +1071,11 @@ def chat(request: ChatRequest) -> dict:
     Khong co entry point nao tim duoc -> tra ve som (HTTP 200, answer giai
     thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
     gi de traverse/tra loi tu)."""
-    asked, explain_simply = _condense_question(request.question, request.history)
+    question, history = request.question, request.history
+    if config.PII_MASK_ENABLED:
+        question = mask_pii(question)
+        history = [t.model_copy(update={"content": mask_pii(t.content)}) for t in history]
+    asked, explain_simply = _condense_question(question, history)
     # Tat phien ban (kho v1): khong ngay ap dung, khong loc tu/den, khong ghi chu phien ban.
     applicable = _applicable_date(asked) if config.TEMPORAL_ENABLED else None
     if applicable is not None:
