@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from app.retrieval.lay_terms import fold_accents
+from app.retrieval.lay_terms import fold_accents, lay_legal_terms
 from app.serving import api, reaccent as module
 from app.serving.reaccent import needs_reaccent, reaccent
 
@@ -78,6 +78,7 @@ def test_everyday_phrases_missing_from_the_corpus_are_known():
 def test_keeps_original_case_spacing_and_punctuation():
     assert reaccent("Nghi viec,  BHXH  tien luong ?") == "Nghỉ việc,  BHXH  tiền lương ?"
     assert reaccent("DUOI VIEC dung luat") == "ĐUỔI VIỆC đúng luật"
+    assert reaccent("MOI NAM LAM VIEC") == "MỖI NĂM LÀM VIỆC"
 
 
 def test_words_already_accented_are_never_touched():
@@ -97,6 +98,12 @@ def test_letters_numbers_and_symbols_never_change(question):
     assert fold_accents(result) == fold_accents(question)
 
 
+def test_decomposed_accents_in_an_unaccented_question_are_kept():
+    # Bàn phím/macOS có thể gửi NFD: chữ đã có dấu vẫn phải được nhận là một từ và giữ nguyên.
+    question = unicodedata.normalize("NFD", "cong ty tra luong đẻ nguoi lao dong nghi")
+    assert reaccent(question) == "công ty trả lương đẻ người lao động nghỉ"
+
+
 def test_corpus_is_read_once(corpus):
     reaccent("nghi viec khong bao truoc")
     reaccent("lao dong nam nghi viec")
@@ -114,6 +121,52 @@ def test_corpus_failure_keeps_the_question_without_logging_it_and_recovers(monke
         assert reaccent(question) == question
     assert "RuntimeError" in caplog.text and question not in caplog.text
     assert reaccent(question) == "nghỉ việc không báo trước"
+
+
+@pytest.mark.parametrize("question, expected", [
+    ("em la nam dong bhxh 30 nam", "em là nam đóng bhxh 30 năm"),
+    ("cong ty co nam 61 tuoi nghi viec", "công ty có nam 61 tuổi nghỉ việc"),   # cụm mẫu chỉ có "nam 60 tuổi"
+    ("lao dong nam sinh nam 1972", "lao động nam sinh năm 1972"),
+    ("nam dong bhxh 30 nam", "nam đóng bhxh 30 năm"),
+    ("dong bao hiem bao nhieu nam", "đóng bảo hiểm bao nhiêu năm"),
+])
+def test_male_is_not_confused_with_year(question, expected, monkeypatch):
+    """Tuổi hưu của nam và nữ khác nhau; kho luật thì "năm" nhiều gấp bội "nam"."""
+    year = "Đóng bảo hiểm 15 năm. Năm 2025 là năm đóng đủ, có năm đủ 60 tuổi. Có năm nghỉ việc."
+    monkeypatch.setattr(module, "get_chroma_collection",
+                        lambda: SimpleNamespace(get=lambda include: {"documents": DOCS + [year] * 20}))
+    assert reaccent(question) == expected
+
+
+def test_lay_terms_still_match_after_accents_are_added(monkeypatch):
+    """Cụm đời thường bị thêm sai dấu sẽ mất phần ghép thuật ngữ luật mà bản không dấu vẫn có."""
+    rival = "Những ngày lẻ được cộng dồn. Bệnh đó nghề nào cũng gặp."
+    monkeypatch.setattr(module, "get_chroma_collection",
+                        lambda: SimpleNamespace(get=lambda include: {"documents": DOCS + [rival] * 20}))
+    for question in ("tang ca ngay le duoc tra bao nhieu", "benh do nghe"):
+        assert lay_legal_terms(question) and lay_legal_terms(reaccent(question)) == lay_legal_terms(question)
+
+
+@pytest.mark.parametrize("question", ["can I take a day off", "What is the minimum wage in Vietnam?"])
+def test_foreign_language_questions_are_untouched(question, corpus):
+    assert reaccent(question) == question
+    assert corpus == []
+
+
+def test_short_uppercase_abbreviations_are_kept(monkeypatch):
+    monkeypatch.setattr(module, "get_chroma_collection",
+                        lambda: SimpleNamespace(get=lambda include: {"documents": DOCS + ["quả ớt, vật nặng"]}))
+    assert reaccent("cong ty khong tra luong OT, VAT") == "công ty không trả lương OT, VAT"
+
+
+def test_equal_scores_always_give_the_same_accent(monkeypatch):
+    # Thứ tự set đổi theo PYTHONHASHSEED; nhiều cặp ngang điểm thì khó trúng do may.
+    forms = [("bá", "bà"), ("cá", "cà"), ("lá", "là"), ("xú", "xù"), ("ví", "vì"), ("tó", "tò"), ("ké", "kè"), ("rú", "rù")]
+    monkeypatch.setattr(module, "LAY_TERMS", {})
+    monkeypatch.setattr(module, "_EVERYDAY", [])
+    monkeypatch.setattr(module, "get_chroma_collection",
+                        lambda: SimpleNamespace(get=lambda include: {"documents": [w for pair in forms for w in pair]}))
+    assert [reaccent(fold_accents(a)) for a, _ in forms] == [min(pair) for pair in forms]
 
 
 # --- Nối vào chat() ----------------------------------------------------------
