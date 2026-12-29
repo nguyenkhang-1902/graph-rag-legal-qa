@@ -15,6 +15,7 @@ from app.serving import api
 from app.serving.pii import mask_pii
 
 MASKED = [
+    ("bhxh tháng 9 7912345678 chưa chốt", "bhxh tháng 9 [BHXH] chưa chốt"),
     ("Mail em là an.nguyen+1@example.com.vn nhé", "Mail em là [EMAIL] nhé"),
     # SĐT: không cần từ ngữ cảnh, chỉ nhận đầu số Việt Nam
     ("Gọi em số 0912345678 nhé", "Gọi em số [SĐT] nhé"),
@@ -140,6 +141,10 @@ MASKED = [
 ]
 
 KEPT = [
+    # Dãy số nhỏ hoặc nhiều số tiền liền nhau sau chữ "bhxh" không phải mã BHXH
+    "Luật BHXH điều 50 51 52 53 54 quy định gì",
+    "bhxh tháng 1 2 3 4 5 6 7 8 9 10 chưa đóng",
+    "bảng lương bhxh 5.310.000 4.730.000 4.140.000 3.700.000",
     "Lương 120000000 một tháng",
     "Lương 5.000.000 2025 có đổi không?",
     "Lương 1.098.500.000 5 tháng thì đóng thuế bao nhiêu?",

@@ -56,6 +56,9 @@ _DAY, _MONTH = r"(?:0?[1-9]|[12]\d|3[01])", r"(?:0?[1-9]|1[0-2])"
 _LEADING_DATE_RE = re.compile(
     rf"(?:{_DAY}[./-]{_MONTH}[./-]|(?<=/)|(?<=nam ))(?:19|20)\d\d(?!\d)|(?:{_DAY}[./]{_MONTH}(?: - |, ?| )){{2}}"
 )
+# Không phải mã số: "điều 50 51 52", "tháng 1 2 3", "5.310.000 4.730.000".
+_SMALL_NUMBERS_RE = re.compile(r"(?<![a-z])(?:dieu|khoan|diem|thang|muc) ?(?P<list>\d{1,2}(?:[ ,.-]{1,3}\d{1,2})+)(?!\d)")
+_AMOUNT_LIST_RE = re.compile(r"[1-9]\d{0,2}(?:[.,]\d{3})+(?:[ -]{1,3}[1-9]\d{0,2}(?:[.,]\d{3})+)+(?!\d)")
 _CONTEXT_WINDOW = 45
 _LEADING_AMOUNT_RE = re.compile(r"[1-9]\d{0,2}(?:[.,]\d{3}){2,}(?=[ -]|\. )")
 _UNIT_AFTER = r" ?(?:nam|thang|tuan|ngay|gio|lan|nguoi)(?![a-z])"
@@ -143,9 +146,16 @@ def _money_word_before(text: str, window: int, start: int, ranges: bool = True) 
 def _numbers_with_context(text: str, folded: str):
     pos = prev_end = 0
     phone_ends = [m.end() for m in _PHONE_RE.finditer(folded)]
+    small = {m.start("list"): m.end("list") for m in _SMALL_NUMBERS_RE.finditer(folded)}
     prev_kind = None
     while m := _NUMBER_RE.search(folded, pos):
         start, pos = m.span()
+        if start in small:
+            pos = small[start]
+            continue
+        if amounts := _AMOUNT_LIST_RE.match(folded, start):
+            pos = amounts.end()
+            continue
         if date := _LEADING_DATE_RE.match(folded, start):
             pos = date.end()
             continue

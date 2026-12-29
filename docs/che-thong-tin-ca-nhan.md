@@ -66,6 +66,9 @@ Bật/tắt bằng `PII_MASK_ENABLED` (mặc định bật, chỉ `false` mới 
   15 000 000): 44 câu lọt, gần hết là số cạnh tên ngân hàng tách nhóm 3 như tiền, 0 câu mất số
   cần giữ, 0 câu đổi khi che lần hai. Hai phép trộn này chỉ phủ các kiểu viết đã nghĩ ra.
 - Chưa có số đo tỷ lệ bỏ sót trên câu hỏi thật.
+- Nửa giữ kín của bộ thử khó (76 câu, không dùng khi sửa mẫu): đúng 62/76 → 73/76, câu lọt
+  14/48 → 3/48 (Wilson 95%: 2–17%), 0 câu mất số cần giữ. Đây là con số nên tin. Đáp án do
+  LLM soạn từ đặc tả, chưa có người duyệt.
 
 ## Giới hạn
 
@@ -92,3 +95,4 @@ Che nhầm:
   đơn vị (`thu nhập năm 1234567890`).
 - Số điện thoại viết tách nhóm, gần tên ngân hàng, có thể nuốt luôn con số đứng ngay sau.
 - Câu có từ của hai loại giấy tờ thì nhãn có thể sai loại, nhưng số vẫn bị che.
+- Mã tài khoản kế toán (`tk 911 334 338`) bị nhận nhầm là số tài khoản.
