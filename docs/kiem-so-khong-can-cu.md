@@ -1,6 +1,7 @@
-# Đo bước kiểm số không có căn cứ
+# Kiểm số không có căn cứ: đo và cách chặn
 
-Đo ngày 29–30/12/2026, trước khi chọn cách chặn. Chưa đổi code của bot.
+Đo ngày 29–30/12/2026. **Đã chọn phương án 2:** ẩn câu văn có số lạ, số do người hỏi tự nêu thì chỉ cảnh báo.
+Các mục từ "Cách đo" tới "17 câu bị cờ" là số đo *trước* khi đổi code; kết quả sau khi đổi ở mục "Sau khi ẩn câu văn".
 
 **Định nghĩa.** Một câu trả lời *bị gắn cờ* khi `ungrounded_numbers` ([grounding.py](../app/serving/grounding.py))
 tìm thấy ít nhất một số (phần trăm, tiền, số kèm đơn vị thời gian/lần/tuổi) không có trong các Điều được trích hay
@@ -66,9 +67,41 @@ con số có mặt trong Điều hay không, không biết số bị hiểu sai.
 | Nghỉ chăm con ốm dưới 3 tuổi | 20 ngày | Đúng, thiếu trích |
 | Bệnh nghề nghiệp suy giảm 18% | 11,5 lần | Đúng: 5 + 13 × 0,5 |
 
+## Sau khi ẩn câu văn
+
+**Vì sao chọn phương án 2.** Bắt được số câu sai ngang phương án 1 và 3 (7/8), nhưng người hỏi vẫn đọc được phần còn lại
+của câu trả lời, không tốn thêm 25 giây và không có nguy cơ viết câu đúng thành sai như phương án 3.
+
+**Cách làm** (`hide_ungrounded_sentences` trong [grounding.py](../app/serving/grounding.py)):
+
+- Câu văn có số không nằm trong Điều được trích, trong bộ tính hay trong lời người hỏi thì thay bằng
+  "(đã ẩn câu có số liệu lạ)", kèm một cảnh báo ở cuối. Số bị ẩn chỉ có trong trường `hidden_numbers` của API.
+- "Lời người hỏi" là câu hỏi và các lượt trước do người dùng gõ, **không** gồm lời của bot, nên số bot bịa ở lượt trước
+  không tự thành căn cứ. Hiểu cả cách gõ "28 nam", "20tr", "5 000 000", "2-3 ngay", "hai thang".
+- Lời báo "Chưa tìm thấy quy định..." có nhắc số thì giữ lại; số bịa thêm phía sau trong cùng câu vẫn bị ẩn.
+
+| | 240 câu cũ (áp lại lên câu trả lời đã lưu) | 60 lượt hỏi tiếp mới (chạy bot thật) |
+|---|---|---|
+| Câu trả lời có nội dung | 240 (gồm 3 câu từ chối) | 54 |
+| Có số lạ | 44 | 13 = 24,1% (14,6–36,9) |
+| Bị ẩn ít nhất một câu văn | 17 = 7,1% (4,5–11,0) | 3 = 5,6% (1,9–15,1) |
+| **Ẩn oan** | 10 = 4,2% (2,3–7,5) | 1 = 1,9% (0,3–9,8) |
+| Ẩn đúng | 7 trong 8 câu sai đã biết | 2 |
+| Câu văn mất đi | 24/172 | 4/20 |
+
+Cột phải là câu **chưa dùng** khi thiết kế: 60 lượt lấy ngẫu nhiên (seed 23) từ các lượt sau của `long_conversations`,
+6 lượt không tìm được Điều nào. Ba câu bị ẩn: cộng sai số năm đóng (23 năm); chia sai 2.000.000 ÷ 24 thành 83 triệu;
+và một câu tính đúng "từ ngày 11 đến ngày 20 là 10 ngày" (ẩn oan). 11 câu còn cảnh báo đều chỉ nhắc số người hỏi.
+
 ## Giới hạn
 
+- Phép tính đúng do model tự làm vẫn bị ẩn: bộ kiểm không biết cộng trừ.
+- Ẩn được số lạ, không sửa được kết luận sai. Trong 60 lượt mới có một câu trích đúng "từ đủ 70 đến dưới 75 tuổi" rồi
+  kết luận ngược cho người 73 tuổi.
+- Người hỏi nêu số sai luật mà bot lặp lại thì chỉ có cảnh báo.
+- Chưa hiểu vài cách gõ: "28t", "12 củ", số không kèm đơn vị, số bằng chữ không dấu lớn hơn mười.
+- Số bị ẩn nằm trong bảng hoặc chữ đậm thì phần trình bày quanh đó có thể bị vỡ.
+
 - Số câu sai ít (8), nên tỷ lệ bắt được 7/8 chỉ để tham khảo.
-- Phần lớn câu hỏi do AI soạn. Quy tắc "tha số người hỏi" rút ra từ chính bộ này, nên khi code phải đo lại trên
-  câu khác (các lượt sau của `long_conversations`).
+- Phần lớn câu hỏi do AI soạn, và cả hai lần đo đều do AI chấm.
 - Chưa đo khi bật lọc theo ngày áp dụng.
