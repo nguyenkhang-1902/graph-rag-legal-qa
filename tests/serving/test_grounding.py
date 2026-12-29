@@ -3,9 +3,13 @@ import time
 
 import unicodedata
 
+import re
+
 import pytest
 
-from app.serving.grounding import hide_ungrounded_contacts, ungrounded_numbers
+from app.serving.grounding import (
+    HIDDEN_SENTENCE, hide_ungrounded_contacts, hide_ungrounded_sentences, ungrounded_numbers,
+)
 
 
 def test_number_in_source_not_flagged_leading_zero_variant():
@@ -244,3 +248,84 @@ def test_contact_split_by_block_ref_hidden(answer, shown):
 ])
 def test_block_refs_next_to_text_or_known_contact_kept(answer):
     assert hide_ungrounded_contacts(answer, "https://vbpl.vn/a, 1900 9068") == (answer, 0)
+
+
+# --- An cau van co so lieu khong co trong Dieu da trich --------------------------
+
+_LAW = "Tỷ lệ hưởng là 45%, sau đó mỗi năm thêm 2%. Nghỉ tối đa 50 ngày."
+
+
+def test_hides_only_the_sentence_with_a_strange_number():
+    answer = "Bạn đủ điều kiện [1]. Mức hưởng là 71% [1]. Tỷ lệ ban đầu là 45% [1]."
+    assert hide_ungrounded_sentences(answer, _LAW) == (
+        f"Bạn đủ điều kiện [1]. {HIDDEN_SENTENCE} [1] Tỷ lệ ban đầu là 45% [1].", ["71%"])
+
+
+def test_answer_without_strange_number_is_returned_unchanged():
+    answer = "Bạn đủ điều kiện [1].  Tỷ lệ là 45%;\n\n- nghỉ 50 ngày [1]."
+    assert hide_ungrounded_sentences(answer, _LAW) == (answer, [])
+
+
+@pytest.mark.parametrize("line, expected", [
+    ("- Nam: mức hưởng 71%.", f"- {HIDDEN_SENTENCE}"),
+    ("  * Nam: mức hưởng 71%.", f"  * {HIDDEN_SENTENCE}"),
+    ("1. Phạt 80.000.000 đồng.", f"1. {HIDDEN_SENTENCE}"),
+    ("a) phạt 80 triệu; b) nghỉ 50 ngày", f"a) {HIDDEN_SENTENCE} b) nghỉ 50 ngày"),
+])
+def test_hidden_sentence_keeps_list_marker(line, expected):
+    assert hide_ungrounded_sentences(line, _LAW)[0] == expected
+
+
+def test_neighbouring_hidden_sentences_share_one_notice():
+    text, hidden = hide_ungrounded_sentences("Nam: 56 tuổi. Nữ: 54 tuổi.\nNghỉ 50 ngày.", _LAW)
+    assert text == f"{HIDDEN_SENTENCE}\nNghỉ 50 ngày."
+    assert hidden == ["56 tuổi", "54 tuổi"]
+
+
+def test_same_strange_number_is_hidden_everywhere_but_listed_once():
+    text, hidden = hide_ungrounded_sentences("Hưởng 71%.\nVậy là 71% [2].", _LAW)
+    assert "71%" not in text and "[2]" in text
+    assert hidden == ["71%"]
+
+
+@pytest.mark.parametrize("answer", ["Tiền là 5.000.000 đồng.", "Tỷ lệ là 2,5% mỗi năm.", "Nghỉ 71[1]% nhé."])
+def test_number_with_separator_is_never_cut_in_half(answer):
+    text, _ = hide_ungrounded_sentences(answer, _LAW)
+    assert not re.search(r"\d", text.replace("[1]", ""))
+
+
+@pytest.mark.parametrize("stated, answer", [
+    ("em 30 tuổi, đóng được 28 năm", "Bạn 30 tuổi và đã đóng 28 năm."),
+    ("em dong duoc 28 nam, nghi 3 thang", "Bạn đã đóng 28 năm, nghỉ 3 tháng."),
+    ("luong em 20tr, phu cap 500k", "Lương 20 triệu, phụ cấp 500 nghìn đồng."),
+    ("lương 5tr5", "Lương 5.500.000 đồng."),
+    ("luong 5000000 co phai dong khong", "Lương 5 triệu đồng thì phải đóng."),
+    ("huong 75 phan tram a", "Mức 75% như bạn nêu."),
+    ("con em 2 tuoi, om 10 ngay", "Con bạn 2 tuổi, ốm 10 ngày."),
+])
+def test_number_stated_by_the_asker_is_not_hidden(stated, answer):
+    assert hide_ungrounded_sentences(answer, _LAW, stated) == (answer, [])
+
+
+def test_asker_number_does_not_excuse_another_number_in_the_sentence():
+    text, hidden = hide_ungrounded_sentences("Đóng 28 năm thì hưởng 71%.", _LAW, "em đóng 28 năm")
+    assert text == HIDDEN_SENTENCE
+    assert hidden == ["71%"]
+
+
+@pytest.mark.parametrize("stated", ["em 28 tuổi", "Điều 28", "nam 1968", "so 28", "28 kg"])
+def test_asker_number_with_another_unit_is_not_an_excuse(stated):
+    assert hide_ungrounded_sentences("Phải đóng đủ 28 năm.", _LAW, stated)[1] == ["28 năm"]
+
+
+def test_grounded_amount_broken_across_lines_is_kept():
+    answer = "Mức là 5 triệu\n500 nghìn đồng."
+    source = "Mức là 5.500.000 đồng."
+    assert ungrounded_numbers(answer, source) == []
+    assert hide_ungrounded_sentences(answer, source) == (answer, [])
+
+
+def test_hidden_number_does_not_survive_when_broken_across_lines():
+    text, hidden = hide_ungrounded_sentences("Mức 75\n% nhé. Lại là 75%.", _LAW)
+    assert len(hidden) == 1 and "75" not in text
+    assert ungrounded_numbers(text, _LAW) == []

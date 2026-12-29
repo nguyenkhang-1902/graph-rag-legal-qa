@@ -301,9 +301,9 @@ def test_numbers_are_checked_against_the_version_in_force(client, wired, monkeyp
               _full("Mức đóng là 10%.", 20250701, OPEN_END))
     wired["llm"].return_value = "Mức đóng là 10% [1]."
     body = client.post("/chat", json={"question": "q"}).json()
-    assert body["ungrounded_numbers"] == ["10%"]
+    assert body["hidden_numbers"] == ["10%"]
     wired["llm"].return_value = "Mức đóng là 8% [1]."
-    assert client.post("/chat", json={"question": "q"}).json()["ungrounded_numbers"] == []
+    assert client.post("/chat", json={"question": "q"}).json()["hidden_numbers"] == []
 
 
 def test_grouped_refs_get_the_version_suffix_and_its_date_is_not_a_fact(client, wired, monkeypatch):
@@ -312,7 +312,7 @@ def test_grouped_refs_get_the_version_suffix_and_its_date_is_not_a_fact(client, 
     body = client.post("/chat", json={"question": "q"}).json()
     assert "bản hiệu lực đến 30/06/2025)" in body["answer"]
     assert body["cited_article_ids"] == ["art_1"]
-    assert body["ungrounded_numbers"] == [] and body["hallucinated_citations"] == []
+    assert body["ungrounded_numbers"] + body["hidden_numbers"] == [] and body["hallucinated_citations"] == []
 
 
 def test_doc_inside_a_hidden_link_is_still_flagged_next_to_a_version_suffix(client, wired, monkeypatch):
@@ -372,7 +372,7 @@ def test_pinned_article_is_checked_like_retrieved_ones(client, wired, monkeypatc
         side_effect=lambda ids, **kw: {i: pinned["text"] for i in ids if i == "d_dieu-9"}))
     wired["llm"].return_value = "Mức đóng là 8% [1], không phải 10% [1]. Xem http://vbpl.vn"
     body = client.post("/chat", json={"question": "Điều 9 quy định gì"}).json()
-    assert body["cited_article_ids"] == ["d_dieu-9"] and body["ungrounded_numbers"] == ["10%"]
+    assert body["cited_article_ids"] == ["d_dieu-9"] and body["hidden_numbers"] == ["10%"]
     assert "http://vbpl.vn" in body["answer"] and api._HIDDEN_CONTACT_WARNING not in body["answer"]
     assert ("bản hiệu lực đến 31/12/2024" in body["answer"]) is temporal
     assert body["hallucinated_citations"] == []
@@ -395,7 +395,7 @@ def test_calculated_numbers_and_source_article_version_pass_the_checks(client, w
     wired["llm"].return_value = "Thuế là 120.000 đồng [1]."
     body = client.post("/chat", json={"question": "q"}).json()
     assert body["cited_article_ids"] == ["d_dieu-10"] and "sửa đổi bởi 74/2025/QH15" in body["answer"]
-    assert body["ungrounded_numbers"] == [] and body["hallucinated_citations"] == []
+    assert body["ungrounded_numbers"] + body["hidden_numbers"] == [] and body["hallucinated_citations"] == []
     assert api._CALC_FAILED_WARNING not in body["answer"]
 
 
@@ -411,5 +411,5 @@ def test_answer_checks_still_run_with_temporal_off(client, wired, monkeypatch):
     monkeypatch.setattr(api.embedder, "get_texts", MagicMock(return_value={"art_1": "Mức đóng là 8%."}))
     wired["llm"].return_value = "Mức đóng là 10% [1]. Gọi 0912345678."
     body = client.post("/chat", json={"question": "q"}).json()
-    assert seen == [None] and body["ungrounded_numbers"] == ["10%"] and "0912345678" not in body["answer"]
+    assert seen == [None] and body["hidden_numbers"] == ["10%"] and "0912345678" not in body["answer"]
     assert api._CALC_FAILED_WARNING in body["answer"] and api._HIDDEN_CONTACT_WARNING in body["answer"]

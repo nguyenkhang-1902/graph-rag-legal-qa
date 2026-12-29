@@ -51,7 +51,7 @@ from app.serving.evidence import (
 )
 from app.serving.calculators import CalcUnavailable, route_calculation
 from app.serving.decompose import Analysis, analyze, call_ollama_json, looks_multi_part
-from app.serving.grounding import hide_ungrounded_contacts, ungrounded_numbers
+from app.serving.grounding import hide_ungrounded_contacts, hide_ungrounded_sentences, ungrounded_numbers
 from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
@@ -533,6 +533,11 @@ _UNGROUNDED_WARNING = (
     "Vui lòng đối chiếu trực tiếp với văn bản gốc tại vbpl.vn."
 )
 
+_HIDDEN_NUMBERS_WARNING = (
+    "\n\n⚠️ **Đã ẩn số liệu lạ**: có câu chứa con số không thấy trong Điều đã trích nên "
+    "không hiển thị. Vui lòng xem trực tiếp Điều luật được trích hoặc hỏi cơ quan BHXH/Lao động."
+)
+
 _CALC_FAILED_WARNING = (
     "\n\n⚠️ **Công cụ tính đang lỗi**: nếu câu trả lời có phép tính (thuế, tuổi nghỉ "
     "hưu) thì con số là do AI tự tính, có thể sai. Vui lòng thử lại sau."
@@ -759,6 +764,7 @@ class _PartAnswer:
     hidden_contacts: int = 0
     hidden_docs: frozenset[str] | set[str] = frozenset()
     calc_failed: bool = False
+    hidden_numbers: list[str] = field(default_factory=list)
 
 
 @lru_cache(maxsize=1)
@@ -803,11 +809,12 @@ def _exact_texts(ids: list[str], as_of: int | None) -> tuple[dict, dict]:
 
 def _answer_part(
     asked: str, explain_simply: bool = False, sub_queries: list[str] | tuple = (),
-    as_of: int | None = None,
+    as_of: int | None = None, stated: str = "",
 ) -> _PartAnswer | None:
     """Retrieval -> sinh -> hau xu ly tu choi -> resolve citation cho MOT cau
     hoi. None = khong tim duoc entry point nao. `sub_queries`: cac y cua cau
-    nhieu y (spec 003 v2) - chi de TRUY HOI them, van sinh 1 lan cho ca cau."""
+    nhieu y (spec 003 v2) - chi de TRUY HOI them, van sinh 1 lan cho ca cau.
+    `stated`: loi NGUOI HOI tu go; so trong do chi bi canh bao, khong bi an."""
     max_articles = config.MAX_CONTEXT_ARTICLES
     # Khi rerank: fetch RONG hon (RERANK_FETCH_K) de cross-encoder co du ung
     # vien cham diem lai truoc khi cat max_articles.
@@ -931,24 +938,25 @@ def _answer_part(
     answer = _collapse_citation_dumps(answer)
     raw_answer = answer
     answer, hidden_contacts = hide_ungrounded_contacts(raw_answer, source_text)
-    hidden_docs = _docs_in_hidden_links(raw_answer, answer)
 
     # (1) Map [N] -> article_id + viet lai [N] thanh "(Dieu X, doc)".
-    unresolved = answer
-    cited_article_ids, answer = _resolve_citations(answer, ranked_ids, versions)
+    cited_article_ids, _ = _resolve_citations(answer, ranked_ids)
     # Chi doi chieu voi Dieu DUOC TRICH: so nam o Dieu khac thi trich dan khong chung minh duoc.
     # ponytail: xet chung ca cau tra loi, khong bat duoc so gan nham [N] giua hai Dieu cung duoc
     # trich; xet tung cau thi bao nham nhieu vi 7b hay dat [N] lech cau.
     # Dau cham ngan so cuoi Dieu nay ghep voi so dau Dieu kia ("5 triệu" + "500 nghìn").
     cited_text = "\n.\n".join([_block_body(contexts[a]) for a in cited_article_ids] + [calc_text or ""])
-    ungrounded = ungrounded_numbers(unresolved, cited_text)
+    answer, hidden_numbers = hide_ungrounded_sentences(answer, cited_text, stated)
+    ungrounded = ungrounded_numbers(answer, cited_text)  # so con HIEN: nguoi hoi neu, hoac vat qua hai dong
+    hidden_docs = _docs_in_hidden_links(raw_answer, answer)
+    _, answer = _resolve_citations(answer, ranked_ids, versions)
     return _PartAnswer(
         answer=answer, refused=refused, cited_article_ids=cited_article_ids,
         ranked_ids=ranked_ids, contexts=contexts, entry_point_ids=entry_point_ids,
         edges=traversal_result.edges, context_doc_ids=context_doc_ids,
         temporal_warnings=temporal_warnings, ungrounded=ungrounded,
         bogus_refs=bogus_refs, calc_text=calc_text, hidden_contacts=hidden_contacts,
-        hidden_docs=hidden_docs, calc_failed=calc_failed,
+        hidden_docs=hidden_docs, calc_failed=calc_failed, hidden_numbers=hidden_numbers,
         versions={i: versions[i] for i in ranked_ids if i in versions},
     )
 
@@ -984,6 +992,9 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str, ad: ApplicableD
     answer += guarded[len(plain):]
     if ungrounded and not refused:
         answer += _UNGROUNDED_WARNING.format(nums=", ".join(ungrounded))
+    hidden_numbers = _unique(n for p in parts for n in p.hidden_numbers)
+    if hidden_numbers:
+        answer += _HIDDEN_NUMBERS_WARNING
     hidden_contacts = any(p.hidden_contacts for p in parts)
     if hidden_contacts:
         answer += _HIDDEN_CONTACT_WARNING
@@ -1040,7 +1051,7 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str, ad: ApplicableD
 
     # Nhan can cu (muon tu NK support): muc yeu nhat trong cac tin hieu tren.
     label = evidence_label(
-        hallucinated=hallucinated, ungrounded=ungrounded,
+        hallucinated=hallucinated, ungrounded=ungrounded + hidden_numbers,
         temporal_warnings=temporal_warnings, citation_path=citation_path,
         cited_has_full_text=[
             bool((c.content or "").strip()) and not c.is_preview
@@ -1061,6 +1072,7 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str, ad: ApplicableD
         "hallucinated_citations": hallucinated,
         "temporal_warnings": temporal_warnings,
         "ungrounded_numbers": ungrounded,
+        "hidden_numbers": hidden_numbers,  # khong dua len giao dien: chi de log/do luong
         "evidence_label": label,
         "evidence_label_text": LABEL_TEXT[label],
         "calculation": "\n\n".join(calc_texts) or None,
@@ -1108,6 +1120,7 @@ def _not_found_response(asked: str) -> dict:
         "hallucinated_citations": [],
         "temporal_warnings": [],
         "ungrounded_numbers": [],
+        "hidden_numbers": [],
         "evidence_label": CHUA_DU_CAN_CU,
         "evidence_label_text": LABEL_TEXT[CHUA_DU_CAN_CU],
         "standalone_question": asked,
@@ -1155,6 +1168,8 @@ def chat(request: ChatRequest) -> dict:
     part = _answer_part(
         asked, explain_simply, analysis.parts if analysis else (),
         as_of=applicable.value if applicable else None,
+        # Khong dung `asked`: cau viet lai do LLM soan co the mang so cua bot.
+        stated="\n".join([request.question, *(t.content for t in request.history if t.role == "user")]),
     )
     if part is None:
         return _not_found_response(asked)

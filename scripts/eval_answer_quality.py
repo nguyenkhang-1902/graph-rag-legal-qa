@@ -43,7 +43,7 @@ _REFUSAL = "Chưa tìm thấy quy định cụ thể trong dữ liệu"
 # ponytail: key chi gom (cau hoi, lich su), khong gom config/code pipeline -> doi prompt/HyDE thi chay lai KHONG --resume.
 _CACHE_PATH = Path("scripts/.eval_answer_quality.cache.jsonl")
 _CACHED_FIELDS = ("answer", "cited_article_ids", "hallucinated_citations", "ungrounded_numbers",
-                  "evidence_label", "standalone_question")
+                  "hidden_numbers", "evidence_label", "standalone_question")
 _cache: dict[str, dict] = {}
 
 
@@ -173,14 +173,15 @@ def _score(qs: list[dict], use_history: bool = True) -> dict:
         missed_parts = [p["y"] for p in q["parts"] if not set(p["gold"]) & cited_ids]
         parts_hit += len(q["parts"]) - len(missed_parts)
         n_hallu += bool(res["hallucinated_citations"])
-        n_ungrounded += bool(res["ungrounded_numbers"])
+        ungrounded = res["ungrounded_numbers"] + (res.get("hidden_numbers") or [])
+        n_ungrounded += bool(ungrounded)
         n_refuse += (_REFUSAL in answer)
         labels[res["evidence_label"]] += 1
         detail.append({
             "q": q["q"][:70], "gold": q["gold"],
             "gold_in_ctx": sorted(g_in_ctx), "gold_cited": sorted(g_cited),
             "hallucinated": res["hallucinated_citations"],
-            "ungrounded": res["ungrounded_numbers"],
+            "ungrounded": ungrounded,
             "label": res["evidence_label"], "asked": res.get("standalone_question"),
             "ref": q.get("ref"), "id": q.get("id"),
             "cited": sorted(cited_ids), "missed_parts": missed_parts,

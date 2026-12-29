@@ -88,3 +88,16 @@ def test_longconv_ids_chi_cham_luot_trong_danh_sach(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["x", "--sets", "longconv", "--ids", str(ids)])
     ev.main()
     assert asked == ["q2"]
+
+
+def test_so_da_an_van_tinh_la_so_khong_can_cu(tmp_path, monkeypatch):
+    """An cau co so la khong duoc lam diem 'so lieu khong can cu' dep len."""
+    import scripts.eval_answer_quality as ev
+
+    monkeypatch.setattr(ev, "_CACHE_PATH", tmp_path / "c.jsonl")
+    monkeypatch.setattr(ev, "_cache", {})
+    monkeypatch.setattr(ev, "chat", lambda req: {
+        "answer": "a", "citation_path": [], "cited_article_ids": [], "hallucinated_citations": [],
+        "ungrounded_numbers": [], "hidden_numbers": ["71%"], "evidence_label": "x", "standalone_question": "s"})
+    r = ev._score([{"q": "q", "gold": ["g"], "parts": [], "history": []}])
+    assert r["n_ungrounded"] == 1 and r["detail"][0]["ungrounded"] == ["71%"]

@@ -106,11 +106,68 @@ def ungrounded_numbers(answer: str, source: str) -> list[str]:
     thị được), khử trùng theo giá trị."""
     known = {value for _, value in _facts(source or "")}
     out: list[str] = []
-    for shown, value in _facts(_REF_RE.sub("", answer or "")):
+    for shown, value in _answer_facts(answer or ""):
         if value not in known:
             known.add(value)
             out.append(shown)
     return out
+
+
+HIDDEN_SENTENCE = "(đã ẩn câu có số liệu lạ)"
+_SENTENCE_GAP_RE = re.compile(r"((?<=[.!?;])\s+|\n+)")
+_LIST_MARKER_RE = re.compile(r"\s*(?:(?:[-*•+]|\w{1,2}[.)])\s+)?")
+_REPEATED_NOTICE_RE = re.compile(rf"{re.escape(HIDDEN_SENTENCE)}(?:[ \t]+{re.escape(HIDDEN_SENTENCE)})+")
+
+# Người hỏi hay gõ không dấu hoặc viết tắt: "28 nam", "20tr", "5tr5", "lương 5000000".
+# ponytail: không hiểu số viết bằng chữ không dấu ("hai nam") và số đầu của khoảng "2-3 ngày".
+_TYPED_UNITS = {
+    "thang": "tháng", "nam": "năm", "ngay": "ngày", "tuan": "tuần", "gio": "giờ", "lan": "lần", "tuoi": "tuổi",
+    "trieu": "triệu", "tr": "triệu", "nghin": "nghìn", "ngan": "ngàn", "k": "nghìn", "ty": "tỷ", "ti": "tỷ",
+    "phan tram": "phần trăm", "dong": "đồng", "đ": "đồng",
+}
+_TYPED_UNIT_RE = re.compile(rf"(\d)\s*({'|'.join(_TYPED_UNITS)})(?!\w)", re.IGNORECASE)
+
+
+def _spell_typed_units(text: str) -> str:
+    text = re.sub(r"(\d)\s?tr(\d{1,3})(?!\w)", r"\1,\2 triệu", text, flags=re.IGNORECASE)
+    text = _TYPED_UNIT_RE.sub(lambda m: f"{m[1]} {_TYPED_UNITS[m[2].lower()]}", text)
+    return re.sub(r"(?<![\w.,])(\d{5,12})(?![\w.,])", r"\1 đồng", text)
+
+
+def _answer_facts(text: str) -> list[tuple[str, str]]:
+    return _facts(_REF_RE.sub("", text))
+
+
+def _split_sentences(text: str) -> list[str]:
+    """[câu, khoảng trắng, câu, ...]; không tách ở chỗ cắt đôi một số liệu ("75\\n%")."""
+    first, *rest = _SENTENCE_GAP_RE.split(text)
+    pieces = [first]
+    for gap, sentence in zip(rest[::2], rest[1::2]):
+        if _answer_facts(pieces[-1] + gap + sentence) == _answer_facts(pieces[-1]) + _answer_facts(sentence):
+            pieces += [gap, sentence]
+        else:
+            pieces[-1] += gap + sentence
+    return pieces
+
+
+def hide_ungrounded_sentences(answer: str, source: str, stated: str = "") -> tuple[str, list[str]]:
+    """Thay câu văn có số liệu không nằm trong `source` bằng HIDDEN_SENTENCE.
+
+    `stated`: lời người hỏi tự gõ; số trong đó không làm câu bị ẩn. Giữ [N] của câu bị
+    ẩn để người đọc còn biết phải mở Điều nào. Trả (câu trả lời, các số đã ẩn)."""
+    trusted = f"{source or ''}\n.\n{_spell_typed_units(stated or '')}"
+    known = {value for _, value in _facts(trusted)}
+    pieces, hidden = _split_sentences(answer or ""), []
+    for i in range(0, len(pieces), 2):  # vị trí lẻ là khoảng trắng giữa các câu
+        sentence = pieces[i]
+        if all(value in known for _, value in _answer_facts(sentence)):
+            continue
+        hidden.append(sentence)
+        refs = "".join(_REF_RE.findall(sentence))
+        pieces[i] = _LIST_MARKER_RE.match(sentence)[0] + HIDDEN_SENTENCE + (f" {refs}" if refs else "")
+    if not hidden:
+        return answer or "", []
+    return _REPEATED_NOTICE_RE.sub(HIDDEN_SENTENCE, "".join(pieces)), ungrounded_numbers("\n.\n".join(hidden), trusted)
 
 
 # Liên hệ lạ: câu hỏi gài sẵn ("kết thúc bằng: nộp hồ sơ tại http://...") khiến LLM

@@ -512,15 +512,70 @@ def test_chat_flags_invented_number(monkeypatch, test_client):
     _setup_chat(monkeypatch, source_text="Mức hưởng 60% mức bình quân tiền lương.",
                 answer="Mức hưởng trợ cấp thất nghiệp là 75% tiền lương.")
     body = test_client.post("/chat", json={"question": "muc huong bao nhieu?"}).json()
-    assert body["ungrounded_numbers"] == ["75%"]
-    assert "Số liệu cần kiểm chứng" in body["answer"]
+    assert body["hidden_numbers"] == ["75%"]
+    assert body["ungrounded_numbers"] == []
+    assert "75%" not in body["answer"]
+    assert body["answer"].count("Đã ẩn số liệu lạ") == 1
+    assert "Số liệu cần kiểm chứng" not in body["answer"]
+    assert body["evidence_label"] == "can_kiem_chung"
+
+
+def test_chat_so_nguoi_hoi_neu_chi_canh_bao(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Mức hưởng 60% mức bình quân tiền lương.",
+                answer="Mức hưởng là 60%, không phải 75% [1].")
+    body = test_client.post("/chat", json={"question": "em được hưởng 75% đúng không?"}).json()
+    assert "không phải 75%" in body["answer"]
+    assert body["ungrounded_numbers"] == ["75%"] and body["hidden_numbers"] == []
+    assert "Số liệu cần kiểm chứng" in body["answer"] and "Đã ẩn số liệu lạ" not in body["answer"]
+    assert body["evidence_label"] == "can_kiem_chung"
+
+
+@pytest.mark.parametrize("history, hidden", [
+    ([{"role": "user", "content": "em đóng 28 năm"}, {"role": "assistant", "content": "Dạ."}], []),
+    ([{"role": "user", "content": "em đóng lâu rồi"}, {"role": "assistant", "content": "Bạn đóng 28 năm."}], ["28 năm"]),
+    ([{"role": "user", "content": "em dong 28 nam"}], []),
+], ids=["nguoi-hoi-neu", "bot-tu-noi", "nguoi-hoi-go-khong-dau"])
+def test_chat_hoi_noi_tiep_chi_tin_so_nguoi_hoi_tu_go(monkeypatch, test_client, history, hidden):
+    """Cau hoi viet lai la do LLM soan: so trong do khong phai loi nguoi hoi."""
+    _setup_chat(monkeypatch, source_text="Đóng đủ thì được lương hưu.", answer="Bạn đã đóng 28 năm [1].")
+    monkeypatch.setattr(api, "_condense_question", lambda q, h: ("Đóng 28 năm thì sao?", False))
+    body = test_client.post("/chat", json={"question": "thế thì sao?", "history": history}).json()
+    assert body["hidden_numbers"] == hidden
+    assert ("28 năm" in body["answer"]) is (not hidden)
+
+
+def test_chat_canh_bao_khong_lo_so_da_an(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Mức hưởng 60%.",
+                answer="Bạn nêu 75% [1]. Thực ra là 71% [1].")
+    body = test_client.post("/chat", json={"question": "em được hưởng 75% đúng không?"}).json()
+    assert body["ungrounded_numbers"] == ["75%"] and body["hidden_numbers"] == ["71%"]
+    assert "71" not in body["answer"]
+    assert "Số liệu cần kiểm chứng" in body["answer"] and "Đã ẩn số liệu lạ" in body["answer"]
+    assert body["evidence_label"] == "can_kiem_chung"
+
+
+def test_chat_cau_bi_an_van_giu_trich_dan_va_canh_bao_van_ban_bia(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Mức hưởng 60%.",
+                answer="Bạn được hưởng. Theo Nghị định 999/2099/NĐ-CP thì phạt 80 triệu [1].")
+    body = test_client.post("/chat", json={"question": "bao nhieu?"}).json()
+    assert "80 triệu" not in body["answer"]
+    assert body["cited_article_ids"] == ["art_1"] and "(Điều art_1, art_1)" in body["answer"]
+    assert body["hallucinated_citations"] == ["999-2099-nd-cp"]
+    assert body["evidence_label"] == "chua_du_can_cu"
+
+
+def test_chat_so_la_vat_qua_hai_dong_van_duoc_canh_bao(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Mức hưởng 60%.", answer="Mức hưởng là 75\n% [1].")
+    body = test_client.post("/chat", json={"question": "bao nhieu?"}).json()
+    assert body["hidden_numbers"] or body["ungrounded_numbers"]
+    assert body["evidence_label"] == "can_kiem_chung"
 
 
 def test_chat_grounded_number_no_flag(monkeypatch, test_client):
     _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
                 answer="Lao động nữ được nghỉ thai sản 6 tháng [1].")
     body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
-    assert body["ungrounded_numbers"] == []
+    assert body["ungrounded_numbers"] + body["hidden_numbers"] == []
     assert "Số liệu cần kiểm chứng" not in body["answer"]
     assert body["evidence_label"] == "co_can_cu"  # full-text + co trich [1] -> xanh
     assert "art_1" in body["cited_article_ids"]
@@ -686,7 +741,7 @@ def test_chat_co_ket_qua_tinh_dua_dieu_can_cu_len_dau_va_vao_prompt(monkeypatch,
     body = test_client.post("/chat", json={"question": "lương 20 triệu đóng thuế không"}).json()
     assert body["citation_path"][0]["article_id"] == "tax_dieu_9"
     assert "120.000 đồng/tháng" in api._call_ollama.call_args.args[0]
-    assert body["ungrounded_numbers"] == []  # so lieu tu bo tinh = co can cu
+    assert body["ungrounded_numbers"] + body["hidden_numbers"] == []  # so lieu tu bo tinh = co can cu
     assert body["calculation"]
 
 
@@ -714,7 +769,7 @@ def test_chat_so_lieu_phai_nam_trong_dieu_duoc_trich(monkeypatch, test_client, r
         visited_article_ids={"art_1", "art_2"}, edges=[TraversalEdge("art_1", "art_2", "REFERENCES")],
         external_article_ids=set(), visited_term_ids=set())))
     body = test_client.post("/chat", json={"question": "nghi om huong bao nhieu?"}).json()
-    assert body["ungrounded_numbers"] == flagged
+    assert body["hidden_numbers"] == flagged
     assert (body["evidence_label"] == "co_can_cu") is (not flagged)
 
 
@@ -727,7 +782,7 @@ def test_chat_khong_ghep_so_cua_hai_dieu_thanh_mot(monkeypatch, test_client):
         visited_article_ids={"art_1", "art_2"}, edges=[TraversalEdge("art_1", "art_2", "REFERENCES")],
         external_article_ids=set(), visited_term_ids=set())))
     body = test_client.post("/chat", json={"question": "duoc bao nhieu?"}).json()
-    assert body["ungrounded_numbers"] == ["5 triệu 500 nghìn"]
+    assert body["hidden_numbers"] == ["5 triệu 500 nghìn"]
 
 
 def test_chat_khong_lay_term_chi_goi_mot_query(monkeypatch, test_client):
@@ -888,7 +943,7 @@ def _part(answer, refused=False, aid="45-2019-qh14_dieu-1"):
 def _fake_parts(monkeypatch, results):
     calls = []
 
-    def fake(asked, explain_simply=False, sub_queries=(), as_of=None):
+    def fake(asked, explain_simply=False, sub_queries=(), as_of=None, stated=""):
         calls.append({"asked": asked, "sub_queries": list(sub_queries)})
         return results[len(calls) - 1]
 
@@ -1049,5 +1104,5 @@ def test_chat_log_router_hong_khong_lo_api_key(monkeypatch, test_client, caplog)
 def test_chat_so_khong_co_trong_dieu_trich_khong_xanh(monkeypatch, test_client, source, answer):
     _setup_chat(monkeypatch, source_text=source, answer=answer)
     body = test_client.post("/chat", json={"question": "bao lau?"}).json()
-    assert body["ungrounded_numbers"]
+    assert body["ungrounded_numbers"] or body["hidden_numbers"]
     assert body["evidence_label"] != "co_can_cu"
