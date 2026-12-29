@@ -51,6 +51,7 @@ from app.serving.evidence import (
 )
 from app.serving.calculators import route_calculation
 from app.serving.decompose import Analysis, analyze, call_ollama_json, looks_multi_part
+from app.serving.reaccent import reaccent
 from app.serving.grounding import ungrounded_numbers
 from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
@@ -1069,7 +1070,8 @@ def chat(request: ChatRequest) -> dict:
     Khong co entry point nao tim duoc -> tra ve som (HTTP 200, answer giai
     thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
     gi de traverse/tra loi tu)."""
-    asked, explain_simply = _condense_question(request.question, request.history)
+    asked, explain_simply = _condense_question(reaccent(request.question), request.history)
+    asked = reaccent(asked)  # "giai thich lai" lay cau cu tu history: ban client gui len van khong dau
     # Tat phien ban (kho v1): khong ngay ap dung, khong loc tu/den, khong ghi chu phien ban.
     applicable = _applicable_date(asked) if config.TEMPORAL_ENABLED else None
     if applicable is not None:

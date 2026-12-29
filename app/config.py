@@ -115,6 +115,12 @@ REFUSAL_NLI_THRESHOLD: float = float(os.getenv("REFUSAL_NLI_THRESHOLD", "0.5"))
 DECOMPOSE_ENABLED: bool = os.getenv("DECOMPOSE_ENABLED", "false").lower() == "true"
 DECOMPOSE_MAX_PARTS: int = int(os.getenv("DECOMPOSE_MAX_PARTS", "4"))
 
+# --- Them dau lai cho cau hoi go khong dau (docs/cau-hoi-khong-dau.md) ---
+# Ti le am tiet co dau duoi nguong -> chon dau theo cap tu cua kho luat truoc moi buoc khac (khong goi model).
+# 0.4: 289 cau co dau (khong tinh nguon cua bo test khoa) thap nhat la 0.46 -> khong cau co dau nao bi dung toi.
+REACCENT_ENABLED: bool = os.getenv("REACCENT_ENABLED", "false").lower() == "true"
+REACCENT_MAX_ACCENTED_RATIO: float = float(os.getenv("REACCENT_MAX_ACCENTED_RATIO", "0.4"))
+
 # --- HyDE (Hypothetical Document Embeddings) ---
 # Sinh câu trả lời giả định (văn phong luật) rồi ghép vào câu hỏi trước khi
 # embed, để thu hẹp khoảng cách từ vựng câu-hỏi-đời-thường vs văn-bản-luật.

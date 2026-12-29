@@ -1,0 +1,118 @@
+# -*- coding: utf-8 -*-
+"""Thêm dấu lại cho câu hỏi gõ không dấu, trước mọi bước khác của `/chat`.
+
+Câu không dấu có vector rất xa văn bản luật nên rơi dưới SIMILARITY_THRESHOLD.
+Mỗi chữ không dấu có vài cách bỏ dấu ("nam" -> nam/năm/nằm...); chọn dãy chữ hay đi
+liền nhau nhất theo số lần xuất hiện trong kho luật (Viterbi trên cặp từ). Không gọi
+model, và chỉ chọn trong các chữ bỏ dấu ra đúng chữ người dùng gõ nên không đổi được
+chữ hay số. Vẫn có thể chọn SAI DẤU: xem số đo ở docs/cau-hoi-khong-dau.md.
+"""
+from __future__ import annotations
+
+import logging
+import math
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from functools import lru_cache
+
+from app import config
+from app.retrieval.embedder import get_chroma_collection
+from app.retrieval.lay_terms import LAY_TERMS, fold_accents
+
+logger = logging.getLogger(__name__)
+
+_WORD_RE = re.compile(r"[^\W\d_]+")
+_TOKEN_RE = re.compile(r"\w+")
+# Hình dạng một âm tiết tiếng Việt đã bỏ dấu: loại viết tắt (bhxh, tncn, nđ) khỏi phép đếm.
+_SYLLABLE_RE = re.compile(
+    r"(?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdghklmnprstvx])?[aeiouy]{1,3}(?:ng|nh|ch|[cmnpt])?"
+)
+
+_START = "<s>"
+# Tỉ trọng cặp từ / từ đơn: cặp từ quyết định, từ đơn chỉ đỡ khi kho chưa từng có cặp đó.
+_PAIR_WEIGHT, _WORD_WEIGHT = 0.8, 0.2
+# Lời hỏi đời thường mà văn bản luật không có; mỗi cụm tính như xuất hiện 50 lần trong kho.
+_EVERYDAY_WEIGHT = 50
+_EVERYDAY = """
+bao nhiêu|bao nhiêu tiền|được bao nhiêu|là bao nhiêu|bao lâu|được bao lâu|trong bao lâu|bao giờ
+khi nào|thế nào|như thế nào|ra sao|làm sao|tại sao|vì sao|là gì|gồm những gì
+có được không|có phải không|có đúng không|được không ạ|phải không ạ|thì sao ạ
+tôi muốn hỏi|cho tôi hỏi|cho em hỏi|cho mình hỏi|xin hỏi|hỏi giúp|nhờ tư vấn|em cảm ơn|tôi cảm ơn
+tôi có được|tôi bị|tôi đang làm|của tôi|em bị|em có được|mình có được|anh chị ơi|mọi người ơi
+vợ tôi|chồng tôi|con tôi|bố tôi|mẹ tôi|bố mẹ|vợ em|chồng em|công ty tôi|công ty em|sếp tôi|sếp em
+năm nay|hiện nay|hôm nay|tháng này|bây giờ|dạo này|hôm qua|vừa rồi|mấy ngày|mấy tháng|mấy năm
+muốn nghỉ|đòi nghỉ|xin nghỉ|đã nghỉ|bị nợ lương|chưa trả|không trả|không cho|bắt làm
+cần làm gì|phải làm gì|nên làm|có cần|thì được|như vậy|vậy thì|rồi mà|rồi thì|lúc đó
+""".strip().replace("\n", "|").split("|")
+
+
+def _has_accent(word: str) -> bool:
+    return fold_accents(word) != word.lower()
+
+
+def needs_reaccent(question: str) -> bool:
+    """Câu có âm tiết tiếng Việt nhưng phần lớn không mang dấu."""
+    words = [
+        w for w in _WORD_RE.findall(unicodedata.normalize("NFC", question))
+        if _SYLLABLE_RE.fullmatch(fold_accents(w))
+    ]
+    return bool(words) and sum(map(_has_accent, words)) / len(words) < config.REACCENT_MAX_ACCENTED_RATIO
+
+
+@lru_cache(maxsize=1)
+def _word_counts() -> tuple[Counter, Counter, dict[str, set[str]]]:
+    """(số lần mỗi từ, số lần mỗi cặp từ liền nhau, chữ không dấu -> các chữ có dấu) của kho."""
+    words, pairs, forms = Counter(), Counter(), defaultdict(set)
+    documents = get_chroma_collection().get(include=["documents"])["documents"]
+    lay_terms = [term for keys, terms in LAY_TERMS.items() for term in (*keys, *terms)]
+    for texts, weight in ((documents, 1), (lay_terms, 1), (_EVERYDAY, _EVERYDAY_WEIGHT)):
+        for text in texts:
+            tokens = _TOKEN_RE.findall(unicodedata.normalize("NFC", text).lower())
+            for token in tokens:
+                words[token] += weight
+            for pair in zip([_START, *tokens], tokens):
+                pairs[pair] += weight
+    for word in words:
+        forms[fold_accents(word)].add(word)
+    return words, pairs, dict(forms)
+
+
+def _best_accents(tokens: list[str]) -> list[str]:
+    words, pairs, forms = _word_counts()
+    total = sum(words.values())
+
+    def score(previous: str, word: str) -> float:
+        by_pair = pairs[previous, word] / max(words[previous], 1)
+        return math.log(_PAIR_WEIGHT * by_pair + _WORD_WEIGHT * (words[word] + 0.1) / total)
+
+    best: dict[str, tuple[float, list[str]]] = {_START: (0.0, [])}
+    for token in tokens:
+        # Từ đã có dấu là chữ người dùng gõ đúng ý: không chọn lại.
+        choices = {token} if _has_accent(token) else forms.get(token, {token})
+        step = {}
+        for word in choices:
+            previous = max(best, key=lambda p: best[p][0] + score(p, word))
+            step[word] = (best[previous][0] + score(previous, word), [*best[previous][1], word])
+        best = step
+    return max(best.values(), key=lambda b: b[0])[1]
+
+
+def _with_case_of(original: str, word: str) -> str:
+    if word == original.lower():
+        return original
+    return "".join(w.upper() if o.isupper() else w for o, w in zip(original, word))
+
+
+def reaccent(question: str) -> str:
+    """Câu hỏi đã thêm dấu; tắt cờ, câu đã có dấu hoặc không đọc được kho -> trả nguyên câu gốc."""
+    if not config.REACCENT_ENABLED or not needs_reaccent(question):
+        return question
+    text = unicodedata.normalize("NFC", question)
+    try:
+        chosen = iter(_best_accents([t.lower() for t in _TOKEN_RE.findall(text)]))
+    except Exception as exc:
+        # Chỉ ghi loại lỗi: nội dung lỗi có thể kèm câu hỏi của người dùng (hiến pháp Điều 10).
+        logger.warning("reaccent failed (%s); keeping the original question", type(exc).__name__)
+        return question
+    return _TOKEN_RE.sub(lambda m: _with_case_of(m.group(), next(chosen)), text)
