@@ -17,9 +17,11 @@ kiếm, log và câu trả lời chỉ thấy nhãn.
 | Mã số, số sổ BHXH | `[BHXH]` | có từ ngữ cảnh |
 | Thẻ BHYT | `[BHYT]` | mã 2 chữ + 13 số, hoặc có từ ngữ cảnh |
 | Số tài khoản, số thẻ ngân hàng | `[STK]` | có từ ngữ cảnh, hoặc cạnh tên ngân hàng (trước hay ngay sau số) |
-| Dãy liền từ 9 chữ số | `[CCCD]` nếu 12 số bắt đầu bằng 0, còn lại `[ID]` | không cần từ ngữ cảnh, miễn không giống tiền |
+| Dãy liền từ 9 chữ số, hoặc dãy tách nhóm mà nhóm đầu bắt đầu bằng 0 và có từ 3 số | `[CCCD]` nếu 12 số bắt đầu bằng 0, còn lại `[ID]` | không cần từ ngữ cảnh, miễn không giống tiền |
 
-Từ ngữ cảnh khớp cả khi gõ không dấu. Lương, tuổi, ngày tháng, bệnh, thai sản và số
+Số có thể gõ tách nhóm bằng dấu cách, chấm, phẩy, gạch, kể cả tách từng chữ số
+(`sổ bhxh 7 9 1 2 3 4 5 6 7 8`), và phải che trọn, không để sót nhóm cuối. Từ ngữ cảnh
+khớp cả khi gõ không dấu. Lương, tuổi, ngày tháng, bệnh, thai sản và số
 hiệu văn bản được giữ nguyên vì bot cần chúng để trả lời và để tính thuế, tuổi hưu.
 
 Bật/tắt bằng `PII_MASK_ENABLED` (mặc định bật, chỉ `false` mới tắt).
@@ -30,7 +32,7 @@ Bật/tắt bằng `PII_MASK_ENABLED` (mặc định bật, chỉ `false` mới 
   bảng "nhãn → số thật" là tạo ra đúng thứ cần tránh.
 - **Dãy liền từ 9 chữ số thì che, trừ khi giống tiền.** Chỉ dựa vào độ dài thì
   `Lương 120000000 một tháng` bị nhận nhầm là CMND 9 số. Coi là tiền khi (tối đa 12 chữ số,
-  không bắt đầu bằng 0) số đó tách nhóm 3 bằng dấu chấm, có đơn vị tiền phía sau, đứng gần
+  không bắt đầu bằng 0) số đó tách nhóm 3 bằng dấu chấm hoặc phẩy, có đơn vị tiền phía sau, đứng gần
   từ như "lương", "vay", "bán", "thuế", hoặc là số tròn nghìn.
 - **Từ chỉ giấy tờ đứng sát thì thắng dấu hiệu tiền** (`CMND của tôi là 123456000`).
 - **Cạnh tên ngân hàng thì số tròn nghìn từ 9 chữ số vẫn là tài khoản**
@@ -53,10 +55,16 @@ Bật/tắt bằng `PII_MASK_ENABLED` (mặc định bật, chỉ `false` mới 
 - Che oan 0/289 câu trong sáu bộ đề (`bhxh_eval_set`, `bhxh_qa_set`, `bhxh_graph_set`,
   `_multihop_raw`, `navigational_questions`, `temporal_dev`). Đây là bằng chứng yếu: chỉ
   2 câu trong đó có dãy từ 6 chữ số.
+- Bộ thử khó 76 câu do người khác soạn từ đặc tả, không xem code
+  (`tests/serving/pii_hard_cases.json`): trước khi sửa đúng 64/76, lọt 12/48 câu có số cần
+  che; sau khi sửa đúng 76/76, 0 câu mất số cần giữ. Mẫu đã được sửa theo chính bộ này nên
+  con số sau lạc quan hơn thực tế.
 - 100.000 câu ghép ngẫu nhiên từ số bịa, tên ngân hàng, số tiền, tuổi, ngày và số hiệu văn
-  bản: 38 câu lọt số, 4 câu mất tiền, tuổi hoặc số hiệu, 0 câu đổi khi che lần
-  hai. Các câu lọt đều là số 9 chữ số nối ngay sau một số tiền. Phép thử này chỉ phủ các kiểu
-  viết đã nghĩ ra.
+  bản: 38 câu lọt (số 9 chữ số nối ngay sau một số tiền), 1 câu mất số cần giữ, 0 câu đổi khi
+  che lần hai.
+- 60.000 câu ghép với số tách nhóm ngẫu nhiên và tiền gõ đủ kiểu (150k, 15tr5, 15,5 triệu,
+  15 000 000): 44 câu lọt, gần hết là số cạnh tên ngân hàng tách nhóm 3 như tiền, 0 câu mất số
+  cần giữ, 0 câu đổi khi che lần hai. Hai phép trộn này chỉ phủ các kiểu viết đã nghĩ ra.
 - Chưa có số đo tỷ lệ bỏ sót trên câu hỏi thật.
 
 ## Giới hạn
@@ -68,10 +76,12 @@ Còn lọt:
   (`CMND của chị Lương 123456789`, `nhận lương qua Vietcombank 1234567000`).
 - Số 9 chữ số nối ngay sau một số tiền, vì trông như "lương từ A đến B"
   (`lương 15000000, 123456789 là của em`).
+- Số cạnh tên ngân hàng mà tách nhóm 3 bằng chấm hoặc phẩy (`Vietcombank 834.543.674`).
+- Số điện thoại tách nhóm mà có nhóm giống năm (`gọi 09 1919 1966`).
 - Số tròn nghìn không có từ ngữ cảnh, hoặc chỉ có chữ "ngân hàng" chung chung
   (`ngân hàng 1234567000`).
 - Dãy dưới 9 chữ số, hoặc dãy tách nhóm không bắt đầu bằng 0, mà không có từ ngữ cảnh trong
-  45 ký tự.
+  45 ký tự (`212 345 678 của em`).
 - Gõ không dấu: "vay" cũng là "vậy", nên `vay 123456789 la so gi` bị coi là tiền.
 
 Che nhầm:

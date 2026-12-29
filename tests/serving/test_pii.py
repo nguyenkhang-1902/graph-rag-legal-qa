@@ -1,6 +1,9 @@
 """Che thông tin cá nhân trước khi câu hỏi tới model. Mọi số ở đây đều là số bịa."""
+import json
 import logging
+import re
 import unicodedata
+from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
@@ -116,6 +119,16 @@ MASKED = [
     ("1234567000 ACB\n08/12/2025", "[STK] ACB\n08/12/2025"),
     ("MB: 403357360851 lương 158730646", "MB: [STK] lương 158730646"),
     ("vay 196000000. 731178037 là gì", "vay 196000000. [ID] là gì"),
+    ("đóng 10,5%, vcb 683532176", "đóng 10,5%, vcb [STK]"),
+    ("phạt 71.000đ - vcb 847346609", "phạt 71.000đ - vcb [STK]"),
+    ("thu nhập 227.242.027. 094080895695, 644896907", "thu nhập 227.242.027. [CCCD], [ID]"),
+    ("từ 08/12/2025, 09.11666.197", "từ 08/12/2025, [SĐT]"),
+    ("cmnd 123 456 789 đóng bhxh", "cmnd [CMND] đóng bhxh"),
+    ("cmnd 1-6-7-4-4-7-2-7-8", "cmnd [CMND]"),
+    ("cmnd 123 456 789 k biết", "cmnd [CMND] k biết"),
+    ("cmnd 123 456 789 ngân hàng ACB", "cmnd [CMND] ngân hàng ACB"),
+    ("tk 2100 2053 1122 7 năm nay", "tk [STK] 7 năm nay"),
+    ("mst 8312 345 678 - 278k", "mst [MST] - 278k"),
     ("lương 196000000\n731178037 là gì", "lương 196000000\n[ID] là gì"),
     ("MB 64820351667 41/2024/QH15", "MB [STK] 41/2024/QH15"),
     ("145/2020/NĐ-CP 1319560041685 MB", "145/2020/NĐ-CP [STK] MB"),
@@ -169,6 +182,15 @@ KEPT = [
     "công ty nợ 125500500, phạt 125500500",
     "Vietcombank 123.456.789",
     "file 512 MB thì gửi sao",
+    "từ 08/12/2025, 51 tuổi",
+    "nghỉ 08/12, 09/12, 10/12 có lương không",
+    "nghỉ 08.12 09.12 10.12 có lương không",
+    "nghỉ 08/12 - 09/12 - 10/12 có lương không",
+    "tài khoản 5.500.000đ rút sao",
+    "hệ số 2,34 2,67 3,00 3,33 đóng bhxh",
+    "lương 15tr5, phạt 150k, thưởng 1tỷ2, trợ cấp 15,5 triệu",
+    "lương 125 500 000, vay 125,500,000",
+    "đóng bhxh lương 5.500.000 - 892.500",
     "lương 84.560.926 145 giờ làm thêm",
     "Nghỉ thai sản từ 08/12/2025 – 10/06/2026",
     "Hợp đồng 08/2024/HĐLĐ, từ 09/2020 10/2023",
@@ -190,6 +212,22 @@ def test_keeps(text):
 def test_second_pass_changes_nothing(text):
     once = mask_pii(text)
     assert mask_pii(once) == once
+
+
+HARD = json.loads(Path(__file__).with_name("pii_hard_cases.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("case", HARD, ids=lambda c: c["id"])
+def test_hard_cases(case):
+    """Bộ do người khác soạn từ đặc tả. So từng chữ số nên che dở dang cũng là sai."""
+    expected = case["text"]
+    for value in case["phai_mat"]:
+        expected = expected.replace(value, " ", 1)
+    masked = mask_pii(case["text"])
+    assert re.sub(r"\D", "", masked) == re.sub(r"\D", "", expected)
+    assert all(value not in masked for value in case["phai_mat"])
+    assert all(value in masked for value in case["phai_con"])
+    assert mask_pii(masked) == masked
 
 
 def test_decomposed_unicode_does_not_shift_positions():
