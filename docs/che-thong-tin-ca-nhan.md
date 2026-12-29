@@ -16,8 +16,8 @@ kiếm, log và câu trả lời chỉ thấy nhãn.
 | Mã số thuế | `[MST]` | có từ ngữ cảnh |
 | Mã số, số sổ BHXH | `[BHXH]` | có từ ngữ cảnh |
 | Thẻ BHYT | `[BHYT]` | mã 2 chữ + 13 số, hoặc có từ ngữ cảnh |
-| Số tài khoản, số thẻ ngân hàng | `[STK]` | có từ ngữ cảnh |
-| Dãy từ 9 chữ số bắt đầu bằng 0 | `[CCCD]` nếu đủ 12 số, còn lại `[ID]` | không cần từ ngữ cảnh |
+| Số tài khoản, số thẻ ngân hàng | `[STK]` | có từ ngữ cảnh, hoặc cạnh tên ngân hàng (trước hay ngay sau số) |
+| Dãy liền từ 9 chữ số | `[CCCD]` nếu 12 số bắt đầu bằng 0, còn lại `[ID]` | không cần từ ngữ cảnh, miễn không giống tiền |
 
 Từ ngữ cảnh khớp cả khi gõ không dấu. Lương, tuổi, ngày tháng, bệnh, thai sản và số
 hiệu văn bản được giữ nguyên vì bot cần chúng để trả lời và để tính thuế, tuổi hưu.
@@ -28,12 +28,17 @@ Bật/tắt bằng `PII_MASK_ENABLED` (mặc định bật, chỉ `false` mới 
 
 - **Che một chiều, không có bảng khôi phục.** Server không lưu hội thoại; giữ thêm
   bảng "nhãn → số thật" là tạo ra đúng thứ cần tránh.
-- **Dãy số trần không bắt đầu bằng 0 cần từ ngữ cảnh đứng gần.** Chỉ dựa vào độ dài thì
-  `Lương 120000000 một tháng` bị nhận nhầm là CMND 9 số. Tiền không bắt đầu bằng 0, nên
-  dãy từ 9 chữ số bắt đầu bằng 0 được che luôn.
-- **Phân biệt tiền với số giấy tờ khi chúng nằm gần nhau.** Số trông giống tiền (tròn
-  nghìn, tách nhóm 3 bằng dấu chấm, có đơn vị, hoặc đứng sau "lương", "mức", "nhận"...)
-  được giữ nguyên, trừ khi đứng sát từ chỉ giấy tờ (`CMND của tôi là 123456000`).
+- **Dãy liền từ 9 chữ số thì che, trừ khi giống tiền.** Chỉ dựa vào độ dài thì
+  `Lương 120000000 một tháng` bị nhận nhầm là CMND 9 số. Coi là tiền khi (tối đa 12 chữ số,
+  không bắt đầu bằng 0) số đó tách nhóm 3 bằng dấu chấm, có đơn vị tiền phía sau, đứng gần
+  từ như "lương", "vay", "bán", "thuế", hoặc là số tròn nghìn.
+- **Từ chỉ giấy tờ đứng sát thì thắng dấu hiệu tiền** (`CMND của tôi là 123456000`).
+- **Cạnh tên ngân hàng thì số tròn nghìn từ 9 chữ số vẫn là tài khoản**
+  (`Vietcombank 1234567000`), nhưng từ tiền vẫn thắng (`Vietcombank cho vay 500000000`).
+- **Số lẻ từ 10 chữ số trở lên được che dù gần từ tiền.** Độ dài đó gần như luôn là mã BHXH,
+  MST hay tài khoản (`em đóng được 5 năm, 7912345678 tra giúp`), hiếm khi là tiền.
+- **Từ tiền xét trên chữ còn dấu,** vì bỏ dấu thì "nhận"/"nhân", "bán"/"bạn" lẫn nhau. Dạng
+  không dấu chỉ nhận những từ ít nhầm.
 - **Thứ tự ưu tiên khi hai yêu cầu kéo ngược nhau:** không lọt số có từ chỉ loại đứng
   sát, rồi tới không che lương, rồi tới phần còn lại.
 - **Nhiều giá trị cùng loại dùng chung một nhãn, không đánh số.** Câu trả lời không cần
@@ -48,9 +53,10 @@ Bật/tắt bằng `PII_MASK_ENABLED` (mặc định bật, chỉ `false` mới 
 - Che oan 0/289 câu trong sáu bộ đề (`bhxh_eval_set`, `bhxh_qa_set`, `bhxh_graph_set`,
   `_multihop_raw`, `navigational_questions`, `temporal_dev`). Đây là bằng chứng yếu: chỉ
   2 câu trong đó có dãy từ 6 chữ số.
-- 100.000 câu ghép ngẫu nhiên từ số bịa, lương, tuổi, ngày và số hiệu văn bản: 0 câu lọt
-  số, 0 câu đổi khi che lần hai, 1 câu mất ngày tháng. Phép thử này chỉ phủ các kiểu viết
-  đã nghĩ ra.
+- 100.000 câu ghép ngẫu nhiên từ số bịa, tên ngân hàng, số tiền, tuổi, ngày và số hiệu văn
+  bản: 38 câu lọt số, 4 câu mất tiền, tuổi hoặc số hiệu, 0 câu đổi khi che lần
+  hai. Các câu lọt đều là số 9 chữ số nối ngay sau một số tiền. Phép thử này chỉ phủ các kiểu
+  viết đã nghĩ ra.
 - Chưa có số đo tỷ lệ bỏ sót trên câu hỏi thật.
 
 ## Giới hạn
@@ -58,14 +64,21 @@ Bật/tắt bằng `PII_MASK_ENABLED` (mặc định bật, chỉ `false` mới 
 Còn lọt:
 
 - Tên người, tên công ty, địa chỉ, ngày sinh, số hộ chiếu.
-- Số không bắt đầu bằng 0 mà không có từ ngữ cảnh, hoặc từ ngữ cảnh cách quá 45 ký tự.
-- Số trông giống tiền mà từ chỉ giấy tờ không đứng sát, hoặc chỉ có tên ngân hàng
-  (`số tài khoản nhận lương 1234567000`, `Vietcombank 1234567000`).
-- CMND 9 số đứng sau một chữ trùng với từ chỉ tiền (`CMND của chị Lương 123456789`).
-- Mã BHXH gõ thiếu số (dưới 10 chữ số, không bắt đầu bằng 0).
+- Số lẻ 9 chữ số, hoặc số tròn nghìn, đứng sau từ tiền mà không sát từ chỉ giấy tờ
+  (`CMND của chị Lương 123456789`, `nhận lương qua Vietcombank 1234567000`).
+- Số 9 chữ số nối ngay sau một số tiền, vì trông như "lương từ A đến B"
+  (`lương 15000000, 123456789 là của em`).
+- Số tròn nghìn không có từ ngữ cảnh, hoặc chỉ có chữ "ngân hàng" chung chung
+  (`ngân hàng 1234567000`).
+- Dãy dưới 9 chữ số, hoặc dãy tách nhóm không bắt đầu bằng 0, mà không có từ ngữ cảnh trong
+  45 ký tự.
+- Gõ không dấu: "vay" cũng là "vậy", nên `vay 123456789 la so gi` bị coi là tiền.
 
 Che nhầm:
 
-- Số tiền viết liền đứng sát "tài khoản" (`tài khoản 15000000 rút ra được không`).
-- Ngày viết bằng dấu chấm nối gạch ngang với một số khác, gần từ "sđt" (hiếm).
+- Số tiền viết liền đứng sát "tài khoản" (`tài khoản 15000000 rút ra được không`), hoặc số
+  tròn từ 9 chữ số cạnh tên ngân hàng mà không có từ tiền (`gửi Vietcombank 500000000 lãi sao`).
+- Số tiền lẻ từ 9 chữ số không kèm từ tiền hay đơn vị, và số tiền lẻ từ 10 chữ số không kèm
+  đơn vị (`thu nhập năm 1234567890`).
+- Số điện thoại viết tách nhóm, gần tên ngân hàng, có thể nuốt luôn con số đứng ngay sau.
 - Câu có từ của hai loại giấy tờ thì nhãn có thể sai loại, nhưng số vẫn bị che.
