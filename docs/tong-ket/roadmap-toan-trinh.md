@@ -76,7 +76,7 @@
 ### 🗓️ 004 — Temporal versioning (14–24/12) · *mới nhất*
 - **🎯 Mục tiêu:** nâng từ *cảnh báo hiệu lực cấp văn bản* (GĐ3) lên **lọc phiên bản điều luật theo đúng ngày sự việc** — lưu hiệu lực từ–đến cấp Điều, không xóa bản cũ; bộ phân giải ngày (T015) suy `ngay_ap_dung` từ câu hỏi.
 - **🔧 Các bước:** vá catalog thay đổi độc lập → siết bộ phân giải ngày (hướng A prompt + B guard tất định) → vá regression (đập chuột).
-- **📊 Số liệu (SC-001 trích sai thời điểm, dev/test):** gốc 16.2%/6.9% → vá catalog 9.4%/1.38% → resolver A+B **4.31%/2.25%**. **SC-001 theo dấu hiệu** (câu nêu mốc rõ — lõi tính năng): **dev 0% · test 1%**. SC-004 trích đủ gold 69.2%/60.4% (= trần 7B).
+- **📊 Số liệu (SC-001 trích sai thời điểm, dev/test):** gốc 16.2%/6.9% → vá catalog 9.4%/1.38% → resolver A+B **4.31%/2.25%**. **SC-001 theo dấu hiệu** (số câu có nội dung trả lời theo luật sai thời điểm): **dev 0% (0/55) · test 1% (2/200)**. SC-004 trích đủ gold 69.2%/60.4% (= trần 7B).
 - **💡 Bài học riêng:** nửa "regression" trên test là **nhiễu sinh văn bản 7B** (cùng `as_of`, khác citation), không phải code; verify bằng **resolver probe tất định** thay vì full eval 4h. Chi tiết: [`../../specs/004-temporal-versioning/tong-ket-004.md`](../../specs/004-temporal-versioning/tong-ket-004.md).
 
 ---

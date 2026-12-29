@@ -10,6 +10,7 @@ Ollama local; doi sang LLM cloud chi can doi CALC_ROUTER_BASE_URL/MODEL/API_KEY.
 from __future__ import annotations
 
 import json
+import logging
 import re
 from dataclasses import dataclass
 
@@ -18,6 +19,8 @@ import httpx
 from app import config
 from app.retrieval.lay_terms import fold_accents
 from app.temporal.dates import OPEN_END
+
+logger = logging.getLogger(__name__)
 
 # --- Thue TNCN (Luat 109/2025/QH15) -----------------------------------------
 PERSONAL_DEDUCTION = 15_500_000  # Dieu 10 k1a
@@ -207,9 +210,13 @@ def _dispatch(name: str, args: dict, question: str) -> CalcResult | None:
     return None
 
 
+class CalcUnavailable(Exception):
+    """Cau hoi co the can tinh nhung router hong - KHAC voi None (khong can tinh)."""
+
+
 def route_calculation(question: str, as_of: int | None = None) -> CalcResult | None:
-    """Tra ket qua tinh neu cau hoi can tinh, nguoc lai None. Moi loi router
-    (timeout, JSON hong) -> None: buoc phu KHONG duoc lam vo /chat.
+    """Tra ket qua tinh neu cau hoi can tinh, nguoc lai None. Router hong (timeout,
+    JSON hong) -> CalcUnavailable: ben goi van tra loi, nhung phai bao cho nguoi dung.
     `as_of` ngoai khoang hieu luc cua ham tinh -> None (cong thuc khong ap dung)."""
     if not config.CALC_TOOLS_ENABLED or not _GATE_RE.search(fold_accents(question.lower())):
         return None
@@ -239,5 +246,9 @@ def route_calculation(question: str, as_of: int | None = None) -> CalcResult | N
         if as_of is not None and not low <= as_of <= high:
             return None
         return _dispatch(fn["name"], json.loads(args) if isinstance(args, str) else args, question)
-    except Exception:
-        return None
+    except Exception as exc:
+        # KHONG log noi dung loi: httpx co the in nguyen header Authorization ra thong bao.
+        status = getattr(getattr(exc, "response", None), "status_code", "khong co")
+        logger.warning("router tinh toan hong (%s, HTTP %s) - LLM khong co ket qua tinh san",
+                       type(exc).__name__, status)
+        raise CalcUnavailable from exc

@@ -333,3 +333,11 @@ def test_embed_texts_passes_configured_batch_size(monkeypatch):
     monkeypatch.setattr(embedder, "SentenceTransformer", mock_cls)
     embedder.embed_texts(["a"])
     assert mock_cls.return_value.encode.call_args.kwargs["batch_size"] == embedder.config.EMBED_BATCH_SIZE
+
+
+def test_configured_embedding_device_wins_over_auto_detection(monkeypatch):
+    monkeypatch.setattr("torch.cuda.is_available", lambda: True)
+    monkeypatch.setattr(embedder.config, "EMBEDDING_DEVICE", "cpu")
+    assert embedder._resolve_device() == "cpu"
+    monkeypatch.setattr(embedder.config, "EMBEDDING_DEVICE", "")
+    assert embedder._resolve_device() == "cuda"

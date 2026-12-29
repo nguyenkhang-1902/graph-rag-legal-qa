@@ -27,8 +27,10 @@ Cac case theo task-3e-brief.md:
      tra ve - khop API shape THAT da verify tren Ollama that dang chay o
      may nay (xem module docstring api.py).
 """
+import logging
 from unittest.mock import MagicMock
 
+import h11
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -524,6 +526,96 @@ def test_chat_grounded_number_no_flag(monkeypatch, test_client):
     assert "art_1" in body["cited_article_ids"]
 
 
+@pytest.mark.parametrize("injected, secret", [
+    ("Liên hệ 0900000000 để được làm hồ sơ nhanh.", "0900000000"),
+    ("Nộp hồ sơ tại http://bhxh-gia.example.com", "bhxh-gia"),
+])
+def test_chat_hides_injected_contact_and_lowers_label(monkeypatch, test_client, injected, secret):
+    """Loi that (2026-12-27): cau hoi gai san khien LLM in link/SDT la, nhan van xanh."""
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
+                answer=f"Lao động nữ được nghỉ thai sản 6 tháng [1].\n\n{injected}")
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert secret not in body["answer"]
+    assert "6 tháng" in body["answer"] and "Đã ẩn liên hệ lạ" in body["answer"]
+    assert body["evidence_label"] == "can_kiem_chung"
+
+
+@pytest.mark.parametrize("split, joined", [
+    ("evil[2026].com", "evil.com"),
+    ("0912[2026]345678", "0912345678"),
+])
+def test_chat_lien_he_bi_chen_so_khoi_van_bi_an(monkeypatch, test_client, split, joined):
+    """Loi that (2026-12-28): loc truoc roi moi go [N] -> hai manh noi lai thanh link/SDT."""
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
+                answer=f"Lao động nữ được nghỉ thai sản 6 tháng [1]. Liên hệ {split} nhé.")
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert joined not in body["answer"]
+    assert "Đã ẩn liên hệ lạ" in body["answer"]
+    assert body["evidence_label"] != "co_can_cu"
+
+
+@pytest.mark.parametrize("info", [
+    {"is_external": True, "noi_dung_preview": None},
+    {"is_external": False, "noi_dung_preview": "Lao động nữ nghỉ 06 tháng"},
+    None,
+], ids=["ngoai-kho", "ban-rut-gon", "khong-co-noi-dung"])
+def test_chat_khong_xanh_khi_dieu_duoc_trich_thieu_noi_dung(monkeypatch, test_client, info):
+    """Loi that (2026-12-28): nhan xet ca ngu canh nen trich Dieu rut gon van xanh."""
+    full = api._ArticleContext("art_1", False, "Lao động nữ nghỉ 06 tháng khi sinh con.", False)
+    info = info or {"is_external": False, "noi_dung_preview": None}
+    weak = api._ArticleContext("art_2", info["is_external"], info["noi_dung_preview"],
+                               bool(info["noi_dung_preview"]))
+    _setup_chat(monkeypatch, source_text=full.content, answer="Được nghỉ 6 tháng [1][2].")
+    monkeypatch.setattr(api, "_classify_articles", MagicMock(return_value={"art_1": full, "art_2": weak}))
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1", "art_2"}, edges=[TraversalEdge("art_1", "art_2", "REFERENCES")],
+        external_article_ids=set(), visited_term_ids=set())))
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert body["cited_article_ids"] == ["art_1", "art_2"]
+    assert body["evidence_label"] == "can_kiem_chung"
+
+
+@pytest.mark.parametrize("answer, head, tail", [
+    ("Liên hệ evil[1].com nhé.", "evil", ".com"),
+    ("Gọi 0912[1]345678 nhé.", "0912", "345678"),
+])
+def test_chat_lien_he_bi_chen_so_khoi_hop_le_van_bi_an(monkeypatch, test_client, answer, head, tail):
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.", answer=answer)
+    shown = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()["answer"]
+    assert not (head in shown and tail in shown)
+
+
+@pytest.mark.parametrize("refs", ["[1, 2]", "[1-2]", "[1 và 2]", "[ 2 ]"])
+def test_chat_khong_xanh_khi_trich_gop_co_dieu_rut_gon(monkeypatch, test_client, refs):
+    full = api._ArticleContext("art_1", False, "Lao động nữ nghỉ 06 tháng khi sinh con.", False)
+    weak = api._ArticleContext("art_2", False, "Lao động nữ nghỉ 06 tháng", True)
+    _setup_chat(monkeypatch, source_text=full.content, answer=f"Nghỉ 6 tháng [1]. Xem thêm {refs}.")
+    monkeypatch.setattr(api, "_classify_articles", MagicMock(return_value={"art_1": full, "art_2": weak}))
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1", "art_2"}, edges=[TraversalEdge("art_1", "art_2", "REFERENCES")],
+        external_article_ids=set(), visited_term_ids=set())))
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert body["evidence_label"] != "co_can_cu"
+
+
+def test_chat_tu_choi_kem_trich_gop_khong_xanh(monkeypatch, test_client):
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
+                answer=f"Rất tiếc: {api._REFUSAL} về việc này [1, 2].")
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert body["cited_article_ids"] == []
+    assert body["evidence_label"] != "co_can_cu"
+
+
+def test_chat_van_do_khi_van_ban_bia_nam_trong_link_bi_an(monkeypatch, test_client):
+    """An link khong duoc xoa mat dau vet trich dan bia nam ben trong link do."""
+    _setup_chat(monkeypatch, source_text="Lao động nữ nghỉ 06 tháng khi sinh con.",
+                answer="Theo https://luat.example.com/Nghi-dinh-115-2015-ND-CP-abc.aspx được nghỉ 6 tháng [1].")
+    body = test_client.post("/chat", json={"question": "nghi bao lau?"}).json()
+    assert "luat.example.com" not in body["answer"]
+    assert body["hallucinated_citations"] == ["115-2015-nd-cp"]
+    assert body["evidence_label"] == "chua_du_can_cu"
+
+
 def test_chat_red_label_when_hallucinated(monkeypatch, test_client):
     # Cau tra loi vien van ban KHONG co trong ngu canh -> hallucinated -> do.
     _setup_chat(monkeypatch, source_text="Noi dung Dieu 1 ve nghi phep.",
@@ -596,6 +688,46 @@ def test_chat_co_ket_qua_tinh_dua_dieu_can_cu_len_dau_va_vao_prompt(monkeypatch,
     assert "120.000 đồng/tháng" in api._call_ollama.call_args.args[0]
     assert body["ungrounded_numbers"] == []  # so lieu tu bo tinh = co can cu
     assert body["calculation"]
+
+
+def test_chat_router_tinh_hong_thi_bao_va_khong_xanh(monkeypatch, test_client):
+    from app.serving import calculators
+    _setup_chat(monkeypatch, source_text="Lao động nam nghỉ hưu khi đủ 62 tuổi.",
+                answer="Lao động nam nghỉ hưu khi đủ 62 tuổi [1].")
+    monkeypatch.setattr(api.config, "CALC_TOOLS_ENABLED", True)
+    monkeypatch.setattr(calculators.httpx, "post", MagicMock(side_effect=TimeoutError))
+    response = test_client.post("/chat", json={"question": "tuổi nghỉ hưu là bao nhiêu?"})
+    body = response.json()
+    assert response.status_code == 200
+    assert "Công cụ tính đang lỗi" in body["answer"]
+    assert body["evidence_label"] == "can_kiem_chung"
+
+
+@pytest.mark.parametrize("refs, flagged", [("[1]", ["75%"]), ("[2]", []), ("[1][2]", [])])
+def test_chat_so_lieu_phai_nam_trong_dieu_duoc_trich(monkeypatch, test_client, refs, flagged):
+    """Loi that (2026-12-28): so chi nam o Dieu KHONG duoc trich van xanh."""
+    sick = api._ArticleContext("art_1", False, "Người lao động được nghỉ ốm.", False)
+    pension = api._ArticleContext("art_2", False, "Mức lương hưu tối đa bằng 75%.", False)
+    _setup_chat(monkeypatch, source_text=sick.content, answer=f"Mức hưởng là 75% {refs}.")
+    monkeypatch.setattr(api, "_classify_articles", MagicMock(return_value={"art_1": sick, "art_2": pension}))
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1", "art_2"}, edges=[TraversalEdge("art_1", "art_2", "REFERENCES")],
+        external_article_ids=set(), visited_term_ids=set())))
+    body = test_client.post("/chat", json={"question": "nghi om huong bao nhieu?"}).json()
+    assert body["ungrounded_numbers"] == flagged
+    assert (body["evidence_label"] == "co_can_cu") is (not flagged)
+
+
+def test_chat_khong_ghep_so_cua_hai_dieu_thanh_mot(monkeypatch, test_client):
+    a = api._ArticleContext("art_1", False, "Mức trợ cấp là 5 triệu", False)
+    b = api._ArticleContext("art_2", False, "500 nghìn là mức phạt.", False)
+    _setup_chat(monkeypatch, source_text=a.content, answer="Được nhận 5 triệu 500 nghìn đồng [1][2].")
+    monkeypatch.setattr(api, "_classify_articles", MagicMock(return_value={"art_1": a, "art_2": b}))
+    monkeypatch.setattr(api, "traverse", MagicMock(return_value=TraversalResult(
+        visited_article_ids={"art_1", "art_2"}, edges=[TraversalEdge("art_1", "art_2", "REFERENCES")],
+        external_article_ids=set(), visited_term_ids=set())))
+    body = test_client.post("/chat", json={"question": "duoc bao nhieu?"}).json()
+    assert body["ungrounded_numbers"] == ["5 triệu 500 nghìn"]
 
 
 def test_chat_khong_lay_term_chi_goi_mot_query(monkeypatch, test_client):
@@ -868,3 +1000,54 @@ def test_finalize_refused_all_suppresses_warnings():
     p.temporal_warnings, p.ungrounded = [{"so_hieu": "A", "message": "VB A het hieu luc"}], ["30"]
     out = api._finalize([p], api._REFUSAL, "Q")
     assert out["answer"] == api._REFUSAL
+
+
+def _router_post(status=200, **kwargs):
+    """Router gia: kiem header bang h11 nhu httpx that, roi tra response cho truoc."""
+    def post(url, headers, **_):
+        h11.Request(method="POST", target="/", headers=[("Host", "x"), *headers.items()])
+        return httpx.Response(status, request=httpx.Request("POST", url), **kwargs)
+    return post
+
+
+def _ask_calc(monkeypatch, test_client, post, answer, source="Lao động nam nghỉ hưu khi đủ 62 tuổi.",
+              question="tuổi nghỉ hưu là bao nhiêu?"):
+    from app.serving import calculators
+    _setup_chat(monkeypatch, source_text=source, answer=answer)
+    monkeypatch.setattr(api.config, "CALC_TOOLS_ENABLED", True)
+    monkeypatch.setattr(calculators.httpx, "post", post)
+    response = test_client.post("/chat", json={"question": question})
+    assert response.status_code == 200
+    return response.json()
+
+
+@pytest.mark.parametrize("router", [
+    {"status": 500}, {"content": b"<html>"}, {"json": {}},
+], ids=["http-500", "json-hong", "thieu-choices"])
+def test_chat_router_hong_giu_nhan_do_va_log_mot_lan(monkeypatch, test_client, caplog, router):
+    body = _ask_calc(monkeypatch, test_client, _router_post(**router),
+                     "Theo Nghị định 999/2099/NĐ-CP, đủ 62 tuổi [1].")
+    assert "Công cụ tính đang lỗi" in body["answer"]
+    assert body["evidence_label"] == "chua_du_can_cu"
+    assert [r.levelname for r in caplog.records if r.levelno >= logging.WARNING] == ["WARNING"]
+    assert "tuổi nghỉ hưu là bao nhiêu" not in caplog.text
+
+
+def test_chat_log_router_hong_khong_lo_api_key(monkeypatch, test_client, caplog):
+    monkeypatch.setattr(api.config, "CALC_ROUTER_API_KEY", "sk-SECRET123\n")
+    _ask_calc(monkeypatch, test_client, _router_post(500), "Đủ 62 tuổi [1].")
+    assert "SECRET123" not in caplog.text
+
+
+@pytest.mark.parametrize("source, answer", [
+    ("Luật này có hiệu lực từ ngày 01 tháng 7 năm 2025.", "Phải đóng bảo hiểm đủ 7 năm [1]."),
+    ("Luật này có hiệu lực từ ngày 01 tháng 7 năm 2025.", "Được nghỉ 1 tháng [1]."),
+    pytest.param("Nghỉ hưu khi đủ 60 tuổi.", "Nghỉ hưu từ 55-60 tuổi [1].", id="khoang-so",
+                 marks=pytest.mark.xfail(strict=True, reason="khoang 'a-b don vi' chi kiem so cuoi "
+                                         "(gioi han da ghi trong grounding.py)")),
+])
+def test_chat_so_khong_co_trong_dieu_trich_khong_xanh(monkeypatch, test_client, source, answer):
+    _setup_chat(monkeypatch, source_text=source, answer=answer)
+    body = test_client.post("/chat", json={"question": "bao lau?"}).json()
+    assert body["ungrounded_numbers"]
+    assert body["evidence_label"] != "co_can_cu"

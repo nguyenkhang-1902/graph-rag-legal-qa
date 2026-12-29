@@ -7,7 +7,7 @@ external). Thuần, không import nặng -> test được mọi nơi."""
 from __future__ import annotations
 
 # 3 mức, từ chắc -> yếu. Trả về MỨC YẾU NHẤT bị kích hoạt.
-CO_CAN_CU = "co_can_cu"            # dựa trên Điều full-text trong corpus, không cờ
+CO_CAN_CU = "co_can_cu"            # mọi Điều được trích đều có full-text, không cờ
 CAN_KIEM_CHUNG = "can_kiem_chung"  # cờ vàng: preview-only / hiệu lực / số chưa căn cứ
 CHUA_DU_CAN_CU = "chua_du_can_cu"  # cờ đỏ: viện văn bản ngoài corpus / không có nguồn thật
 
@@ -24,6 +24,7 @@ def evidence_label(
     ungrounded: list,
     temporal_warnings: list,
     citation_path: list[dict],
+    cited_has_full_text: list[bool],
 ) -> str:
     """Suy nhãn căn cứ từ tín hiệu của một câu trả lời.
 
@@ -31,13 +32,15 @@ def evidence_label(
     thứ tự xếp hạng (nguồn ngữ cảnh). Logic lấy mức yếu nhất:
     - ĐỎ nếu viện văn bản ngoài corpus (`hallucinated`) HOẶC không có nguồn
       nội bộ nào có nội dung thật (toàn external / rỗng).
-    - VÀNG nếu có số liệu chưa căn cứ, cảnh báo hiệu lực, hoặc chỉ dựa vào
-      Điều preview (nội dung rút gọn, chưa đầy đủ).
-    - XANH nếu còn lại (có ít nhất 1 Điều full-text, không cờ)."""
+    - VÀNG nếu có số liệu chưa căn cứ, cảnh báo hiệu lực, không trích Điều nào,
+      hoặc có Điều được trích mà ta không có nội dung đầy đủ.
+    - XANH nếu còn lại.
+
+    `cited_has_full_text`: mỗi Điều câu trả lời THẬT SỰ trích một phần tử. Không
+    suy từ `citation_path`: đó là mọi Điều tìm được, kể cả Điều không được trích."""
     internal = [c for c in citation_path if not c.get("is_external")]
     if hallucinated or not internal:
         return CHUA_DU_CAN_CU
-    all_preview = all(c.get("is_preview") for c in internal)
-    if ungrounded or temporal_warnings or all_preview:
+    if ungrounded or temporal_warnings or not cited_has_full_text or not all(cited_has_full_text):
         return CAN_KIEM_CHUNG
     return CO_CAN_CU

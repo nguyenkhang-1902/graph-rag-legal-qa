@@ -10,7 +10,8 @@ _FULLTEXT = [{"article_id": "a1", "is_external": False, "is_preview": False}]
 
 
 def _lbl(**kw):
-    base = dict(hallucinated=[], ungrounded=[], temporal_warnings=[], citation_path=_FULLTEXT)
+    base = dict(hallucinated=[], ungrounded=[], temporal_warnings=[], citation_path=_FULLTEXT,
+                cited_has_full_text=[True])
     base.update(kw)
     return evidence_label(**base)
 
@@ -34,8 +35,14 @@ def test_yellow_when_ungrounded_or_temporal():
     assert _lbl(temporal_warnings=[{"message": "het hieu luc"}]) == CAN_KIEM_CHUNG
 
 
-def test_yellow_when_only_preview():
-    assert _lbl(citation_path=[{"article_id": "a1", "is_external": False, "is_preview": True}]) == CAN_KIEM_CHUNG
+def test_green_only_when_every_cited_article_has_full_text():
+    assert _lbl(cited_has_full_text=[True, True]) == CO_CAN_CU
+    assert _lbl(cited_has_full_text=[True, False]) == CAN_KIEM_CHUNG
+    assert _lbl(cited_has_full_text=[False]) == CAN_KIEM_CHUNG
+
+
+def test_yellow_when_nothing_cited():
+    assert _lbl(cited_has_full_text=[]) == CAN_KIEM_CHUNG
 
 
 def test_red_outranks_yellow():

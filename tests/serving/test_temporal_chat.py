@@ -79,6 +79,7 @@ def test_prompt_uses_text_of_version_valid_at_date(client, wired, monkeypatch):
     ]}))
     client.post("/chat", json={"question": "q"})
     assert "NOI DUNG BAN MOI" in wired["llm"].call_args.args[0]
+    assert "bản có hiệu lực tại 15/03/2025" in wired["llm"].call_args.args[0]
     assert "NOI DUNG BAN CU" not in wired["llm"].call_args.args[0]
     monkeypatch.setattr(api, "resolve_applicable_date",
                         lambda q, call, today: ApplicableDate(20230601, "cau_hoi"))
@@ -289,3 +290,47 @@ def test_document_expired_at_question_date_still_warned(monkeypatch):  # I5
     assert [w["kind"] for w in api._temporal_warnings(client, {"d"}, "2026-12-14")] == ["expired"]
     assert [w["kind"] for w in api._temporal_warnings(client, {"d"}, "2026-12-14", "2025-07-01")] == ["expired"]
     assert api._temporal_warnings(client, {"d"}, "2026-12-14", "2025-06-30") == []
+
+
+# --- Hau kiem cau tra loi (fix/answer-checks) chay CUNG loc theo ngay ap dung ---
+
+
+def test_numbers_are_checked_against_the_version_in_force(client, wired, monkeypatch):
+    """So chi co o ban khac ngay ap dung la so khong can cu, du dung voi ban moi nhat."""
+    _versions(monkeypatch, _full("Mức đóng là 8%.", 20200101, 20250701),
+              _full("Mức đóng là 10%.", 20250701, OPEN_END))
+    wired["llm"].return_value = "Mức đóng là 10% [1]."
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert body["ungrounded_numbers"] == ["10%"]
+    wired["llm"].return_value = "Mức đóng là 8% [1]."
+    assert client.post("/chat", json={"question": "q"}).json()["ungrounded_numbers"] == []
+
+
+def test_grouped_refs_get_the_version_suffix_and_its_date_is_not_a_fact(client, wired, monkeypatch):
+    _versions(monkeypatch, _full("Mức đóng là 8%.", 20200101, 20250701))
+    wired["llm"].return_value = "Mức đóng là 8% [ 1 ]."
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert "bản hiệu lực đến 30/06/2025)" in body["answer"]
+    assert body["cited_article_ids"] == ["art_1"]
+    assert body["ungrounded_numbers"] == [] and body["hallucinated_citations"] == []
+
+
+def test_doc_inside_a_hidden_link_is_still_flagged_next_to_a_version_suffix(client, wired, monkeypatch):
+    _versions(monkeypatch, _full("Mức đóng là 8%.", 20200101, OPEN_END, sua_doi_boi="74/2025/QH15"))
+    wired["llm"].return_value = "Mức đóng 8% [1]. Xem http://lua-dao.xyz/115-2015-nd-cp nhé."
+    body = client.post("/chat", json={"question": "q"}).json()
+    assert "lua-dao" not in body["answer"] and "sửa đổi bởi 74/2025/QH15" in body["answer"]
+    assert body["hallucinated_citations"] == ["115-2015-nd-cp"]
+
+
+def test_calculator_gets_the_applicable_date_and_its_failure_is_reported(client, wired, monkeypatch):
+    seen = []
+
+    def broken(question, as_of=None):
+        seen.append(as_of)
+        raise api.CalcUnavailable
+
+    monkeypatch.setattr(api, "route_calculation", broken)
+    resp = client.post("/chat", json={"question": "lương 20 triệu đóng thuế bao nhiêu"})
+    assert resp.status_code == 200 and seen == [AS_OF]
+    assert api._CALC_FAILED_WARNING in resp.json()["answer"]

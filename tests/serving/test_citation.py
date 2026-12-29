@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """Test 2 helper thuần của cơ chế trích dẫn [N] (T-generation-01)."""
+import pytest
+
 import app.serving.api as api
 from app.serving.api import (
     _REFUSAL, _VBPL_NOISE, _ArticleContext, _bogus_block_refs, _hyde_query,
@@ -195,3 +197,17 @@ def test_tu_choi_tron_la_cau_tra_loi_cua_y_co_tieu_de_duoc_giu():
     cung_dong = f"1. Về mức hưởng: 75% lương [1].\n2. Về tiền ký quỹ: {_R}."
     assert api._drop_bare_refusal(xuong_dong) == xuong_dong
     assert api._drop_bare_refusal(cung_dong) == cung_dong
+
+
+@pytest.mark.parametrize("tail, kept", [
+    (" về X. Tuy nhiên, theo [1], nam nghỉ hưu khi đủ 60 tuổi.", " về X. Tuy nhiên, theo [1], nam nghỉ hưu khi đủ 60 tuổi."),
+    (" về X [2]. Tuy nhiên, theo [1], đủ 60 tuổi [3].", " về X. Tuy nhiên, theo [1], đủ 60 tuổi [3]."),
+    (" về X [1][2].", " về X."),
+    (" về X [2]. **Tuy nhiên**, đủ 60 tuổi [1].", " về X. **Tuy nhiên**, đủ 60 tuổi [1]."),
+    (" về X. [1][2]", " về X. "),
+    (" về mức 1.800.000 đồng [1].", " về mức 1.800.000 đồng."),
+])
+def test_go_trich_dan_chi_trong_cau_tu_choi(tail, kept):
+    """Loi that (2026-12-28): cau tra loi that dung cung dong bi go mat [N]."""
+    out = api._strip_refusal_citations(api._REFUSAL + tail)
+    assert out.replace(" .", ".") == api._REFUSAL + kept

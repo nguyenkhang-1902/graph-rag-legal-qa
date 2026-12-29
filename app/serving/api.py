@@ -49,9 +49,9 @@ from app.serving.evidence import (
     LABEL_TEXT,
     evidence_label,
 )
-from app.serving.calculators import route_calculation
+from app.serving.calculators import CalcUnavailable, route_calculation
 from app.serving.decompose import Analysis, analyze, call_ollama_json, looks_multi_part
-from app.serving.grounding import ungrounded_numbers
+from app.serving.grounding import hide_ungrounded_contacts, ungrounded_numbers
 from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
@@ -211,6 +211,7 @@ def _classify_articles(
 _REFUSAL = "Chưa tìm thấy quy định cụ thể trong dữ liệu"
 
 _CITE_NUM_RE = re.compile(r"\[(\d+)\]")
+_NEXT_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+(?=[*_\"“(]*[^\W\d_])")
 
 
 def _split_article_id(article_id: str):
@@ -229,13 +230,18 @@ def _truncate_at_refusal(answer: str) -> str:
 
 def _strip_refusal_citations(answer: str) -> str:
     """Dong co cum tu choi ma van gan [1]..[10] = 7b 'nhoi' trich dan khi tu choi
-    mot phan -> go [N] o dong do (tu choi khong dua tren khoi nao)."""
+    mot phan -> go [N] trong cau tu choi (tu choi khong dua tren khoi nao). Cau tiep
+    theo cung dong ("... Tuy nhiên, theo [1] ...") la tra loi that -> giu [N]."""
     refusal = _REFUSAL.lower()
     out = []
     for line in answer.split("\n"):
         i = line.lower().find(refusal)
-        # Chi go [N] TU cum tu choi tro di - [N] cua y tra loi truoc do giu nguyen.
-        out.append(line if i < 0 else line[:i] + _CITE_NUM_RE.sub("", line[i:]))
+        if i >= 0:
+            # Chi go [N] TU cum tu choi toi het cau - [N] cua y truoc va cau sau giu nguyen.
+            end = _NEXT_SENTENCE_RE.search(line, i)
+            j = end.start() if end else len(line)
+            line = line[:i] + _CITE_NUM_RE.sub("", line[i:j]) + line[j:]
+        out.append(line)
     return "\n".join(out)
 
 
@@ -340,6 +346,18 @@ def _numbered_blocks(
         else:
             blocks.append(f"{head}\n{body}")
     return "\n\n".join(blocks) if blocks else "(không có ngữ cảnh)"
+
+
+def _split_grouped_refs(answer: str) -> str:
+    """LLM hay viet gop "[1, 2]", "[1-3]", "[1 và 2]", "[ 2 ]" -> "[1][2]...", khong thi
+    trich dan do bi bo sot. Goi TRUOC buoc go [N] o dong tu choi."""
+    def split(m):
+        numbers = []
+        for first, last in re.findall(r"(\d+)(?:\s*[-–]\s*(\d+))?", m.group()):
+            numbers += range(int(first), int(last or first) + 1) or [int(first), int(last)]
+        return "".join(f"[{n}]" for n in numbers)
+
+    return re.sub(r"\[\s*\d{1,3}(?:\s*(?:[,;–-]|và)\s*\d{1,3})*\s*\]", split, answer)
 
 
 def _bogus_block_refs(answer: str, n_blocks: int) -> list[int]:
@@ -472,12 +490,23 @@ _HALLUCINATION_WARNING = (
 )
 
 
-def _guard_hallucinated_citations(answer: str, context_doc_ids: set[str]) -> tuple[str, list[str]]:
+def _docs_in_hidden_links(before: str, after: str) -> set[str]:
+    """doc_id chi con thay trong `before` (nam trong link vua bi an). Cat phan duoi
+    slug cua link ("115-2015-nd-cp-abc" -> "115-2015-nd-cp"); mau khong nhan chu so o
+    duoi nen khong dua so dien thoai tro lai qua dong canh bao."""
+    lost = _cited_doc_ids(before) - _cited_doc_ids(after)
+    return {m.group() for d in lost if (m := re.match(r"\d+-\d+-(?:qh\d{1,2}|[a-z]+(?:-[a-z]+)?)", d))}
+
+
+def _guard_hallucinated_citations(
+    answer: str, context_doc_ids: set[str], hidden_docs: frozenset[str] | set[str] = frozenset()
+) -> tuple[str, list[str]]:
     """Tra ve (answer_da_gan_canh_bao_neu_can, danh_sach_doc_id_bi_bia).
+    `hidden_docs`: van ban nam trong link da bi an khoi `answer`, van phai soi.
 
     Chi canh bao voi doc_id THUC SU la van ban phap luat (co dinh dang so
     hieu), KHONG canh bao voi cac chuoi ngau nhien LLM viet ra."""
-    cited = _cited_doc_ids(answer)
+    cited = _cited_doc_ids(answer) | hidden_docs
     hallu = sorted(cited - context_doc_ids)
     if hallu:
         return answer + _HALLUCINATION_WARNING.format(docs=", ".join(hallu)), hallu
@@ -502,6 +531,17 @@ _TEMPORAL_WARNING = (
 _UNGROUNDED_WARNING = (
     "\n\n⚠️ **Số liệu cần kiểm chứng** (không thấy trong Điều đã trích): {nums}. "
     "Vui lòng đối chiếu trực tiếp với văn bản gốc tại vbpl.vn."
+)
+
+_CALC_FAILED_WARNING = (
+    "\n\n⚠️ **Công cụ tính đang lỗi**: nếu câu trả lời có phép tính (thuế, tuổi nghỉ "
+    "hưu) thì con số là do AI tự tính, có thể sai. Vui lòng thử lại sau."
+)
+
+_HIDDEN_CONTACT_WARNING = (
+    "\n\n⚠️ **Đã ẩn liên hệ lạ**: câu trả lời có đường link, email hoặc số điện "
+    "thoại không nằm trong Điều luật đã trích. Đừng liên hệ hay nộp hồ sơ theo "
+    "thông tin đó."
 )
 
 
@@ -716,6 +756,9 @@ class _PartAnswer:
     bogus_refs: list[int]
     calc_text: str | None
     versions: dict[str, dict] = field(default_factory=dict)  # article_id -> phien ban da dung
+    hidden_contacts: int = 0
+    hidden_docs: frozenset[str] | set[str] = frozenset()
+    calc_failed: bool = False
 
 
 @lru_cache(maxsize=1)
@@ -792,7 +835,11 @@ def _answer_part(
         return None
 
     # Cau can TINH (thue, tuoi huu): code tinh, LLM chi dien giai (7b tinh sai).
-    calc = route_calculation(asked, as_of)
+    calc, calc_failed = None, False
+    try:
+        calc = route_calculation(asked, as_of)
+    except CalcUnavailable:
+        calc_failed = True
 
     # Thu tu theo similarity giam dan (find_entry_points da sap) - GIU thu tu
     # nay, khong dung set, vi `rank_article_ids` phu thuoc vao no.
@@ -870,7 +917,7 @@ def _answer_part(
         prompt_question, contexts, ranked_ids, calc_text, explain_simply,
         fmt_vn(as_of) if as_of is not None else None,
     )
-    answer = _call_ollama(prompt)
+    answer = _split_grouped_refs(_call_ollama(prompt))
 
     # (2) Tu choi SACH: cat bo phan bia sau dong tu choi.
     answer = _drop_bare_refusal(_strip_refusal_citations(_truncate_at_refusal(answer)))
@@ -882,16 +929,26 @@ def _answer_part(
     source_text = "\n".join([_block_body(c) for c in contexts.values() if c.content] + [calc_text or ""])
     bogus_refs = _bogus_block_refs(answer, len(ranked_ids))
     answer = _collapse_citation_dumps(answer)
-    ungrounded = ungrounded_numbers(answer, source_text)
+    raw_answer = answer
+    answer, hidden_contacts = hide_ungrounded_contacts(raw_answer, source_text)
+    hidden_docs = _docs_in_hidden_links(raw_answer, answer)
 
     # (1) Map [N] -> article_id + viet lai [N] thanh "(Dieu X, doc)".
+    unresolved = answer
     cited_article_ids, answer = _resolve_citations(answer, ranked_ids, versions)
+    # Chi doi chieu voi Dieu DUOC TRICH: so nam o Dieu khac thi trich dan khong chung minh duoc.
+    # ponytail: xet chung ca cau tra loi, khong bat duoc so gan nham [N] giua hai Dieu cung duoc
+    # trich; xet tung cau thi bao nham nhieu vi 7b hay dat [N] lech cau.
+    # Dau cham ngan so cuoi Dieu nay ghep voi so dau Dieu kia ("5 triệu" + "500 nghìn").
+    cited_text = "\n.\n".join([_block_body(contexts[a]) for a in cited_article_ids] + [calc_text or ""])
+    ungrounded = ungrounded_numbers(unresolved, cited_text)
     return _PartAnswer(
         answer=answer, refused=refused, cited_article_ids=cited_article_ids,
         ranked_ids=ranked_ids, contexts=contexts, entry_point_ids=entry_point_ids,
         edges=traversal_result.edges, context_doc_ids=context_doc_ids,
         temporal_warnings=temporal_warnings, ungrounded=ungrounded,
-        bogus_refs=bogus_refs, calc_text=calc_text,
+        bogus_refs=bogus_refs, calc_text=calc_text, hidden_contacts=hidden_contacts,
+        hidden_docs=hidden_docs, calc_failed=calc_failed,
         versions={i: versions[i] for i in ranked_ids if i in versions},
     )
 
@@ -921,10 +978,18 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str, ad: ApplicableD
     plain = answer
     for v in picked.values():  # hau to trich dan do he thong sinh -> khong dua vao guard
         plain = plain.replace(version_suffix(v), "")
-    guarded, hallucinated = _guard_hallucinated_citations(plain, context_doc_ids)
+    guarded, hallucinated = _guard_hallucinated_citations(
+        plain, context_doc_ids, set().union(*(p.hidden_docs for p in parts))
+    )
     answer += guarded[len(plain):]
     if ungrounded and not refused:
         answer += _UNGROUNDED_WARNING.format(nums=", ".join(ungrounded))
+    hidden_contacts = any(p.hidden_contacts for p in parts)
+    if hidden_contacts:
+        answer += _HIDDEN_CONTACT_WARNING
+    calc_failed = any(p.calc_failed for p in parts)
+    if calc_failed:
+        answer += _CALC_FAILED_WARNING
     if bogus_refs:
         answer += _BOGUS_REF_WARNING.format(refs=", ".join(f"[{n}]" for n in bogus_refs))
     # Gan canh bao phap ly neu van ban trong ngu canh co van de hieu luc.
@@ -977,9 +1042,12 @@ def _finalize(parts: list[_PartAnswer], answer: str, asked: str, ad: ApplicableD
     label = evidence_label(
         hallucinated=hallucinated, ungrounded=ungrounded,
         temporal_warnings=temporal_warnings, citation_path=citation_path,
+        cited_has_full_text=[
+            bool((c.content or "").strip()) and not c.is_preview
+            for p in parts for c in map(p.contexts.get, p.cited_article_ids)
+        ],
     )
-    # (4) Live label khong biet gold -> chi ha xanh khi answer khong trich khoi nao.
-    if not cited_article_ids and label == CO_CAN_CU:
+    if (hidden_contacts or calc_failed) and label == CO_CAN_CU:
         label = CAN_KIEM_CHUNG
     if bogus_refs:  # dau ra hong -> khong bao gio xanh/vang
         label = CHUA_DU_CAN_CU

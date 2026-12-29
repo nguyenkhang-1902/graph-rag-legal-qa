@@ -3,8 +3,8 @@ bang cross-encoder (BAAI/bge-reranker-v2-m3) - dua Dieu DUNG TRONG TAM len dau
 truoc khi cat `config.MAX_CONTEXT_ARTICLES`.
 
 Trach nhiem: chi "noi chuyen voi reranker model" (constitution Dieu 5). Model
-CHAY TREN CPU (`config.RERANKER_DEVICE`) vi GPU 8GB da co bge-m3 (embedder) +
-qwen-7b (Ollama) - them reranker len GPU se OOM.
+chay tren `config.RERANKER_DEVICE`: "cpu" (mac dinh) hoac "cuda" (float16, nhanh
+hon ~30-40 lan; het VRAM thi tu lui ve CPU).
 
 Model duoc lazy-load va CACHE o cap module (KHONG tao CrossEncoder moi moi
 lan goi - cung so bay native tren Windows voi SentenceTransformer trong
@@ -13,17 +13,22 @@ scripts/eval_hybrid_reranker_baseline.py (T018)."""
 from __future__ import annotations
 
 import logging
+import threading
 
 from app import config
 
 logger = logging.getLogger(__name__)
 
 _model = None
+_lock = threading.Lock()  # /chat chay nhieu luong, chi 1 cau duoc cham diem moi luc
 
 
-def _get_model():
+def _get_model(device: str | None = None):
     global _model
     if _model is None:
+        device = device or config.RERANKER_DEVICE
+        import torch
+
         # Import muon: `app.retrieval.embedder` dat HF_HUB_OFFLINE=1 luc import
         # (dam bao load model tu cache, khong goi mang). CrossEncoder import
         # sau do de dung cung runtime sentence_transformers.
@@ -33,15 +38,35 @@ def _get_model():
         logger.info(
             "tai reranker %r (device=%s, max_length=%d)",
             config.RERANKER_MODEL,
-            config.RERANKER_DEVICE,
+            device,
             config.RERANKER_MAX_LENGTH,
         )
         _model = CrossEncoder(
             config.RERANKER_MODEL,
-            device=config.RERANKER_DEVICE,
+            device=device,
             max_length=config.RERANKER_MAX_LENGTH,
+            model_kwargs={"dtype": torch.float16} if device.startswith("cuda") else None,
         )
     return _model
+
+
+def _predict(pairs: list[tuple[str, str]]):
+    """Cham diem; het VRAM thi chuyen han sang CPU (cham nhung van tra loi duoc)."""
+    global _model
+    import torch
+
+    with _lock:
+        try:
+            # Lo nho + tra lai VRAM ngay: giu cho cho LLM cua Ollama tren cung card.
+            scores = _get_model().predict(pairs, batch_size=4)
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            return scores
+        except torch.cuda.OutOfMemoryError:
+            logger.warning("reranker het VRAM - chuyen sang CPU toi khi khoi dong lai")
+            _model = None
+        torch.cuda.empty_cache()
+        return _get_model("cpu").predict(pairs, batch_size=4)
 
 
 def rerank_ids(
@@ -61,8 +86,7 @@ def rerank_ids(
     if not scoreable:
         return list(candidate_ids)[:top_k]
 
-    model = _get_model()
-    scores = model.predict([(query, text) for _cid, text in scoreable])
+    scores = _predict([(query, text) for _cid, text in scoreable])
     by_score = sorted(zip(scoreable, scores), key=lambda pair: pair[1], reverse=True)
     ranked = [cid for (cid, _text), _score in by_score]
 
