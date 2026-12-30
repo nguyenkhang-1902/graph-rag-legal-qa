@@ -105,3 +105,25 @@ và một câu tính đúng "từ ngày 11 đến ngày 20 là 10 ngày" (ẩn o
 - Số câu sai ít (8), nên tỷ lệ bắt được 7/8 chỉ để tham khảo.
 - Phần lớn câu hỏi do AI soạn, và cả hai lần đo đều do AI chấm.
 - Chưa đo khi bật lọc theo ngày áp dụng.
+
+## Chạy lại với model thật sau khi gộp phần che thông tin cá nhân (30/12/2026)
+
+qwen2.5:7b, có reranker, tắt lọc theo thời điểm, chạy trên bản sao kho. So từng câu với câu trả lời lưu ngày 29/12, tức
+trước khi có bước ẩn số và bước che thông tin.
+
+| Bộ | Trích đủ điều luật: trước | Sau |
+|---|---|---|
+| `bhxh_qa_set` (95) | 82 | 83 |
+| `bhxh_eval_set` (30) | 26 | 27 |
+| `multi_part_questions` (15) | 9 | 7 |
+| **Tổng (140)** | **117 = 84%** (Wilson 95%: 77–89) | **117 = 84%** |
+
+- Mất 4 câu, được thêm 4 câu (McNemar p = 1,0): không thấy chất lượng giảm. Mẫu này không đủ để loại trừ chênh vài điểm.
+- Ngoài phạm vi: từ chối đúng 15/15. Trích dẫn bịa: 0. Lỗi hoặc quá giờ: 0.
+- Câu trả lời có kèm "chưa tìm thấy quy định" ở `bhxh_qa_set`: 24 → 33/95 (p = 0,09). Chưa đủ để kết luận, cần theo dõi.
+- Các bộ không có mốc cũ: `_multi_expanded` 5/20 câu trích đủ, `_multi7` 5/7, hỏi nối tiếp có lịch sử 6/10.
+- Có số bị ẩn: 11/202 lượt = 5% (3–9). Ít nhất 4 lượt là phép tính đơn giản trông đúng nhưng kết quả không nằm sẵn trong
+  điều luật: 8 + 5 = 13 năm, 7 triệu x 85% = 5,95 triệu, 6 năm x 0,5 = 3 tháng, 6 + 1 = 7 tháng. Đây là nhận định khi đọc lại, chưa có
+  người duyệt.
+- Không câu nào trong các bộ này chứa thông tin cá nhân, nên kết quả chỉ cho thấy bước che không làm hại câu hỏi thường.
+  Việc che được thử riêng bằng 20 câu, trong đó 15 câu có thông tin bịa: 0 câu lọt vào nội dung gửi cho model.
