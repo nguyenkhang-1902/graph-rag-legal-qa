@@ -8,6 +8,10 @@ kiếm, log và câu trả lời chỉ thấy nhãn.
 
 ## Che gì
 
+Nguyên tắc: **không chắc thì che**. Một con số chỉ được giữ khi nhận ra rõ nó là tiền có đơn
+vị (hoặc tiền tròn đứng cạnh từ như "lương"), ngày, năm, tuổi, số lượng, phần trăm, hệ số hay số
+hiệu luật. Còn lại đều thành `[SỐ]`, và câu trả lời kèm lời nhắc ghi thêm đơn vị nếu đó là số tiền.
+
 | Loại | Nhãn | Điều kiện |
 |---|---|---|
 | Email | `[EMAIL]` | theo dạng |
@@ -18,6 +22,12 @@ kiếm, log và câu trả lời chỉ thấy nhãn.
 | Thẻ BHYT | `[BHYT]` | mã 2 chữ + 13 số, hoặc có từ ngữ cảnh |
 | Số tài khoản, số thẻ ngân hàng | `[STK]` | có từ ngữ cảnh, hoặc cạnh tên ngân hàng (trước hay ngay sau số) |
 | Dãy liền từ 9 chữ số, hoặc dãy tách nhóm mà nhóm đầu bắt đầu bằng 0 và có từ 3 số | `[CCCD]` nếu 12 số bắt đầu bằng 0, còn lại `[ID]` | không cần từ ngữ cảnh, miễn không giống tiền |
+| Hộ chiếu | `[HỘ CHIẾU]` | chữ cái + 7–8 số, hoặc số đứng sau "hộ chiếu", "passport" |
+| Địa chỉ | `[ĐỊA CHỈ]` | có phần từ cấp phường/xã trở xuống: số nhà, ngõ, hẻm, đường, thôn, ấp, chung cư, phòng... |
+| Mã nhân viên, số hồ sơ, hợp đồng, biển số, OTP, số đọc thành chữ, mọi dãy số từ 4 chữ số không rõ loại | `[SỐ]` | mặc định |
+
+**Cố ý giữ:** tên người, ngày sinh, và tên tỉnh/huyện/quận đứng một mình (bot cần để tra lương tối
+thiểu vùng). Tên trong một cụm địa chỉ thì bị che theo cả cụm.
 
 Số có thể gõ tách nhóm bằng dấu cách, chấm, phẩy, gạch, kể cả tách từng chữ số
 (`sổ bhxh 7 9 1 2 3 4 5 6 7 8`), và phải che trọn, không để sót nhóm cuối. Từ ngữ cảnh
@@ -30,6 +40,11 @@ Bật/tắt bằng `PII_MASK_ENABLED` (mặc định bật, chỉ `false` mới 
 
 - **Che một chiều, không có bảng khôi phục.** Server không lưu hội thoại; giữ thêm
   bảng "nhãn → số thật" là tạo ra đúng thứ cần tránh.
+- **Vì sao đảo sang "không chắc thì che".** Cách cũ liệt kê thứ cần che nên kiểu viết chưa nghĩ ra là
+  lọt. Cách mới liệt kê thứ được giữ: kiểu viết lạ thì bị che, sai cũng chỉ mất một con số mà người
+  hỏi gõ lại được.
+- **Mẫu cũ vẫn chạy trước** để gắn đúng loại nhãn; lớp "không chắc" quét phần còn lại
+  (`app/serving/pii_strict.py`).
 - **Dãy liền từ 9 chữ số thì che, trừ khi giống tiền.** Chỉ dựa vào độ dài thì
   `Lương 120000000 một tháng` bị nhận nhầm là CMND 9 số. Coi là tiền khi (tối đa 12 chữ số,
   không bắt đầu bằng 0) số đó tách nhóm 3 bằng dấu chấm hoặc phẩy, có đơn vị tiền phía sau, đứng gần
@@ -52,47 +67,46 @@ Bật/tắt bằng `PII_MASK_ENABLED` (mặc định bật, chỉ `false` mới 
 
 ## Số đo
 
-- Che oan 0/289 câu trong sáu bộ đề (`bhxh_eval_set`, `bhxh_qa_set`, `bhxh_graph_set`,
-  `_multihop_raw`, `navigational_questions`, `temporal_dev`). Đây là bằng chứng yếu: chỉ
-  2 câu trong đó có dãy từ 6 chữ số.
-- Bộ thử khó 76 câu do người khác soạn từ đặc tả, không xem code
-  (`tests/serving/pii_hard_cases.json`): trước khi sửa đúng 64/76, lọt 12/48 câu có số cần
-  che; sau khi sửa đúng 76/76, 0 câu mất số cần giữ. Mẫu đã được sửa theo chính bộ này nên
-  con số sau lạc quan hơn thực tế.
-- 100.000 câu ghép ngẫu nhiên từ số bịa, tên ngân hàng, số tiền, tuổi, ngày và số hiệu văn
-  bản: 38 câu lọt (số 9 chữ số nối ngay sau một số tiền), 1 câu mất số cần giữ, 0 câu đổi khi
-  che lần hai.
-- 60.000 câu ghép với số tách nhóm ngẫu nhiên và tiền gõ đủ kiểu (150k, 15tr5, 15,5 triệu,
-  15 000 000): 44 câu lọt, gần hết là số cạnh tên ngân hàng tách nhóm 3 như tiền, 0 câu mất số
-  cần giữ, 0 câu đổi khi che lần hai. Hai phép trộn này chỉ phủ các kiểu viết đã nghĩ ra.
-- Chưa có số đo tỷ lệ bỏ sót trên câu hỏi thật.
-- Nửa giữ kín của bộ thử khó (76 câu, không dùng khi sửa mẫu): đúng 62/76 → 73/76, câu lọt
-  14/48 → 3/48 (Wilson 95%: 2–17%), 0 câu mất số cần giữ. Đây là con số nên tin. Đáp án do
-  LLM soạn từ đặc tả, chưa có người duyệt.
+Mỗi bộ dưới đây có 420 câu (320 câu có thứ cần che, 100 câu không) do người viết khác soạn từ đặc
+tả, không xem code. Mỗi bộ chỉ chấm **một lần** khi chưa ai mở ra; sau đó mới dùng để sửa luật.
+"Lọt" nghĩa là câu còn sót ít nhất một phần thông tin cần che.
+
+| Bộ | Bản cũ (chưa có luật mới) | Bản mới, lần chấm đầu | Che oan |
+|---|---|---|---|
+| 1 | 221/320 = 69% | 13/320 = 4,1% (Wilson 95%: 2,4–6,8) | 3/420 |
+| 2 | 234/320 = 73% | 24/320 = 7,5% (5,1–10,9) | 3/420 |
+| 3 | 231/320 = 72% | **6/320 = 1,9% (0,9–4,0)** | 0/420 |
+
+- **Con số nên tin là 1,9% của bộ 3.** Sáu câu đó đã được sửa, nhưng bản sau khi sửa chưa có bộ câu
+  mới để chấm. Bộ 2 cố ý khó hơn, nên 7,5% → 1,9% không hoàn toàn do luật tốt lên.
+- Sau bộ 3, bước soát code và phá thử còn tìm thêm vài kiểu lọt mà cả ba bộ không có (dãy số đứng trước
+  "cho", "nha", "con"; số CMND sau chữ "câu", "vùng") và một kiểu che oan ("lương cơ sở 2.340.000").
+  Đã sửa, có test. Điều này cho thấy vẫn còn kiểu viết chưa ai nghĩ tới.
+- 6 câu lọt ở bộ 3: 3 địa chỉ (sót tên xóm hoặc số nhà), 2 số đọc thành chữ, 1 email viết né `(a)`.
+  Hộ chiếu, CCCD, điện thoại, tài khoản, mã BHXH, mã số thuế: 0 câu lọt.
+- Che oan trên 745 câu hỏi của các bộ đề có sẵn: 0 câu. Trên 239 câu trả lời đã lưu của bot: 1 câu.
+- Trộn ngẫu nhiên 2 × 20.000 câu: 0 câu lọt, 0 câu đổi khi che lần hai. Khoảng 5–10% số tiền lẻ
+  không ghi đơn vị bị che, đúng theo nguyên tắc.
+- Cả ba bộ và bộ dùng để chỉnh (tổng 1.460 câu, dữ liệu bịa) nằm ở
+  `tests/serving/pii_blind_cases.json`, giờ chỉ còn giá trị chống thụt lùi.
+- Đáp án do LLM soạn, chưa có người duyệt. Chưa đo trên câu hỏi thật.
 
 ## Giới hạn
 
+**Không có con số nào ở trên chứng minh được 100%.** Địa chỉ gõ tự do là phần yếu nhất, vì không có
+hình dạng cố định như dãy số.
+
 Còn lọt:
 
-- Tên người, tên công ty, địa chỉ, ngày sinh, số hộ chiếu.
-- Số lẻ 9 chữ số, hoặc số tròn nghìn, đứng sau từ tiền mà không sát từ chỉ giấy tờ
-  (`CMND của chị Lương 123456789`, `nhận lương qua Vietcombank 1234567000`).
-- Số 9 chữ số nối ngay sau một số tiền, vì trông như "lương từ A đến B"
-  (`lương 15000000, 123456789 là của em`).
-- Số cạnh tên ngân hàng mà tách nhóm 3 bằng chấm hoặc phẩy (`Vietcombank 834.543.674`).
-- Số điện thoại tách nhóm mà có nhóm giống năm (`gọi 09 1919 1966`).
-- Số tròn nghìn không có từ ngữ cảnh, hoặc chỉ có chữ "ngân hàng" chung chung
-  (`ngân hàng 1234567000`).
-- Dãy dưới 9 chữ số, hoặc dãy tách nhóm không bắt đầu bằng 0, mà không có từ ngữ cảnh trong
-  45 ký tự (`212 345 678 của em`).
-- Gõ không dấu: "vay" cũng là "vậy", nên `vay 123456789 la so gi` bị coi là tiền.
+- Địa chỉ không có từ báo hiệu nào (`nhà em ngay sau chợ cũ`), tên làng xóm lạ viết thường.
+- Số từ 1 đến 3 chữ số đứng riêng.
+- Tên tài khoản mạng xã hội, đường dẫn trang cá nhân.
+- Dãy số có chữ thường chen giữa (`079 rồi tới 201 rồi 001234` chỉ che phần đủ dài).
+- Số ghi kèm đơn vị tiền thì luôn được coi là tiền (`12345678 đ`).
 
 Che nhầm:
 
-- Số tiền viết liền đứng sát "tài khoản" (`tài khoản 15000000 rút ra được không`), hoặc số
-  tròn từ 9 chữ số cạnh tên ngân hàng mà không có từ tiền (`gửi Vietcombank 500000000 lãi sao`).
-- Số tiền lẻ từ 9 chữ số không kèm từ tiền hay đơn vị, và số tiền lẻ từ 10 chữ số không kèm
-  đơn vị (`thu nhập năm 1234567890`).
-- Số điện thoại viết tách nhóm, gần tên ngân hàng, có thể nuốt luôn con số đứng ngay sau.
+- Số tiền lẻ không ghi đơn vị (`trợ cấp 7123456`), số tổng đài (`1900 9068`).
+- Tên người có chữ trùng từ chỉ địa danh (`Võ Thị Xóm Nhỏ`).
+- Nơi làm việc ghi kèm địa chỉ cũng bị che như địa chỉ nhà.
 - Câu có từ của hai loại giấy tờ thì nhãn có thể sai loại, nhưng số vẫn bị che.
-- Mã tài khoản kế toán (`tk 911 334 338`) bị nhận nhầm là số tài khoản.
