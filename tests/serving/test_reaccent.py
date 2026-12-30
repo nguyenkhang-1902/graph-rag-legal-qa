@@ -1,13 +1,16 @@
 # -*- coding: utf-8 -*-
 """Thêm dấu lại cho câu gõ không dấu: chọn dấu theo cặp từ của kho luật, không đổi được chữ."""
+import time
 import unicodedata
 from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import pytest
 
 from app.retrieval.lay_terms import fold_accents, lay_legal_terms
 from app.serving import api, reaccent as module
 from app.serving.reaccent import needs_reaccent, reaccent
+from tests.serving.test_pii import _scripted, _turns, llm  # noqa: F401 - `llm` là fixture
 
 # Kho giả nhỏ: "nam/năm", "nghi/nghỉ/nghị", "bao/báo" đều có nhiều cách bỏ dấu trùng nhau.
 DOCS = [
@@ -239,3 +242,73 @@ def test_labels_do_not_make_a_question_look_accented():
 @pytest.mark.parametrize("question", ["nghi viec [{}] khong bao truoc", "NGHI VIEC [{}] KHONG BAO TRUOC"])
 def test_labels_survive_accent_restoring(label, question):
     assert f"[{label}]" in reaccent(question.format(label))
+
+
+@pytest.mark.parametrize("explain_again", [False, True])
+def test_reaccent_and_model_never_see_raw_values(llm, monkeypatch, explain_again):
+    """Che trước, thêm dấu sau: kể cả khi "giải thích lại" lấy câu cũ từ history."""
+    spy = MagicMock(side_effect=reaccent)
+    monkeypatch.setattr(api, "reaccent", spy)
+    if explain_again:
+        llm.side_effect = lambda prompt: api._EXPLAIN_AGAIN if "CÂU HỎI ĐẦY ĐỦ:" in prompt else "Được [1]."
+    else:
+        _scripted(llm, "Được [1].")
+    body = _chat("sdt 0912345678, nghi viec khong bao truoc", _turns("cccd 001099012345, nghi viec khong bao truoc"))
+    seen_by = str(spy.call_args_list) + str(llm.call_args_list) + str(api.find_entry_points.call_args_list) + str(body)
+    assert "0912345678" not in seen_by and "001099012345" not in seen_by
+    label = "cccd [CCCD]" if explain_again else "sdt [SĐT]"  # "sdt" không có trong kho giả
+    assert body["standalone_question"] == f"{label}, nghỉ việc không báo trước"
+
+
+def test_unaccented_numbers_stay_trusted_and_masked_note_still_shows(llm):
+    _scripted(llm, "Bạn nghỉ 20 ngày [1]. Lương 15 triệu [1]. Được 80% [1].")
+    body = _chat("luong 15 trieu, nghi 20 ngay, so 12345678 thi sao")
+    assert body["standalone_question"].startswith("lương 15 ") and "nghỉ 20 ngày" in body["standalone_question"]
+    assert "[SỐ]" in body["standalone_question"]
+    assert "20 ngày" in body["answer"] and "15 triệu" in body["answer"]
+    assert body["hidden_numbers"] == ["80%"]
+    assert body["answer"].endswith(api._MASKED_NUMBER_NOTE) and "12345678" not in str(body)
+
+
+@pytest.mark.parametrize("accenting", [True, False])
+@pytest.mark.parametrize("masking", [True, False])
+def test_each_layer_switches_off_on_its_own(llm, monkeypatch, masking, accenting):
+    monkeypatch.setattr(api.config, "PII_MASK_ENABLED", masking)
+    monkeypatch.setattr(api.config, "REACCENT_ENABLED", accenting)
+    _scripted(llm, "Được [1].")
+    asked = _chat("cccd 079201001234, nghi viec khong bao truoc")["standalone_question"]
+    number = "[CCCD]" if masking else "079201001234"
+    rest = "nghỉ việc không báo trước" if accenting else "nghi viec khong bao truoc"
+    assert asked == f"cccd {number}, {rest}"
+    # Câu nối tiếp: model viết lại cũng phải đọc bản đã qua đúng các lớp đang bật.
+    llm.reset_mock()
+    _chat("cccd 079201001234, nghi viec khong bao truoc", _turns("chao em"))
+    assert f"TIN NHẮN MỚI: cccd {number}, {rest}" in llm.call_args_list[0].args[0]
+
+
+def test_turns_older_than_the_window_are_masked_too(llm, monkeypatch):
+    answer_part = MagicMock(return_value=None)
+    monkeypatch.setattr(api, "_answer_part", answer_part)
+    _chat("the con em thi sao", _turns("cccd 001099012345", *["chao em"] * api.MAX_HISTORY_MESSAGES))
+    stated = answer_part.call_args.kwargs["stated"]
+    assert "cccd [CCCD]" in stated and "001099012345" not in stated
+
+
+def test_unaccented_number_words_above_ten_stay_trusted(llm, monkeypatch):
+    monkeypatch.setattr(module, "get_chroma_collection",
+                        lambda: SimpleNamespace(get=lambda include: {"documents": DOCS + ["hai mươi ngày"] * 5}))
+    _scripted(llm, "Bạn nghỉ 20 ngày [1].")
+    body = _chat("toi nghi hai muoi ngay")
+    assert body["standalone_question"].endswith("hai mươi ngày")
+    assert body["hidden_numbers"] == []
+
+
+def test_user_text_in_brackets_is_not_a_label():
+    assert reaccent("[nghi viec khong bao truoc]") == "[nghỉ việc không báo trước]"
+
+
+def test_a_pasted_document_does_not_stall_the_server():
+    text = "nghi viec khong bao truoc " * 12_000
+    start = time.perf_counter()
+    assert reaccent(text) == "nghỉ việc không báo trước " * 12_000
+    assert time.perf_counter() - start < 2

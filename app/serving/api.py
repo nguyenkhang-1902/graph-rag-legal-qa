@@ -1174,6 +1174,7 @@ def chat(request: ChatRequest) -> dict:
     # Them dau sau khi che: model va kho chi thay ban da che.
     asked, explain_simply = _condense_question(reaccent(question), history)
     asked = reaccent(asked)  # "giai thich lai" lay cau cu tu history: ban client gui len van khong dau
+    typed = [question, *older, *(t.content for t in history if t.role == "user")]
     # Tat phien ban (kho v1): khong ngay ap dung, khong loc tu/den, khong ghi chu phien ban.
     applicable = _applicable_date(asked) if config.TEMPORAL_ENABLED else None
     if applicable is not None:
@@ -1192,7 +1193,8 @@ def chat(request: ChatRequest) -> dict:
         asked, explain_simply, analysis.parts if analysis else (),
         as_of=applicable.value if applicable else None,
         # Khong dung `asked`: cau viet lai do LLM soan co the mang so cua bot.
-        stated="\n".join([question, *older, *(t.content for t in history if t.role == "user")]),
+        # Kem ban co dau: "hai muoi ngay" chi doc duoc thanh 20 khi da them dau.
+        stated="\n".join([*typed, *map(reaccent, typed)]),
     )
     if part is None:
         out = _not_found_response(asked)

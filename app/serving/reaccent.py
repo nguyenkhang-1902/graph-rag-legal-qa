@@ -61,7 +61,7 @@ def _has_accent(word: str) -> bool:
 def needs_reaccent(question: str) -> bool:
     """Câu có âm tiết tiếng Việt nhưng phần lớn không mang dấu."""
     # Nhãn che như [ĐỊA CHỈ] có dấu sẵn, không phải chữ người dùng gõ.
-    every = _WORD_RE.findall(re.sub(r"\[[^\]]*\]", " ", unicodedata.normalize("NFC", question)))
+    every = _WORD_RE.findall(re.sub(r"\[[^\]a-z]*\]", " ", unicodedata.normalize("NFC", question)))
     words = [w for w in every if _SYLLABLE_RE.fullmatch(fold_accents(w))]
     foreign = [w for w in every if _VOWEL_RE.search(f := fold_accents(w)) and not _SYLLABLE_RE.fullmatch(f)]
     if len(foreign) > _MAX_FOREIGN_RATIO * len(every):
@@ -100,16 +100,21 @@ def _best_accents(tokens: list[str]) -> list[str]:
         by_pair = pairs[previous, word] / max(words[previous], 1)
         return math.log(_PAIR_WEIGHT * by_pair + _WORD_WEIGHT * (words[word] + 0.1) / total)
 
-    best: dict[str, tuple[float, list[str]]] = {_START: (0.0, [])}
+    # Mỗi bước chỉ giữ (chữ, bước trước): chép cả dãy thì câu dài gấp đôi chạy lâu gấp bốn.
+    best: dict[str, tuple[float, tuple | None]] = {_START: (0.0, None)}
     for token in tokens:
         # Từ đã có dấu là chữ người dùng gõ đúng ý: không chọn lại.
         choices = {token} if _has_accent(token) else forms.get(token, {token})
         step = {}
         for word in sorted(choices):  # ngang điểm thì luôn ra cùng một chữ
             previous = max(best, key=lambda p: best[p][0] + score(p, word))
-            step[word] = (best[previous][0] + score(previous, word), [*best[previous][1], word])
+            step[word] = (best[previous][0] + score(previous, word), (word, best[previous][1]))
         best = step
-    return max(best.values(), key=lambda b: b[0])[1]
+    path, chosen = max(best.values(), key=lambda b: b[0])[1], []
+    while path:
+        word, path = path
+        chosen.append(word)
+    return chosen[::-1]
 
 
 def _with_case_of(original: str, word: str) -> str:

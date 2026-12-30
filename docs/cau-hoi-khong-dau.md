@@ -96,3 +96,11 @@ Mốc phải đạt là 24/30 và 82/95.
 
 Câu mất hẳn so với bản có dấu (bộ `bhxh_graph_set`): "Trợ cấp hưu trí xã hội là gì?". Câu này được thêm dấu đúng hết,
 chỉ khác chữ hoa đầu câu.
+
+## Chạy cùng bước che thông tin cá nhân (30/12/2026)
+
+Thứ tự: che thông tin → thêm dấu → viết lại câu hỏi nối tiếp. Model và kho chỉ thấy bản đã che. Nhãn như `[ĐỊA CHỈ]` không tính là
+chữ có dấu, và số viết bằng chữ ("hai muoi ngay") được hiểu theo bản đã thêm dấu nên không bị coi là số lạ.
+
+Kiểm trên bản sao kho: 255 câu có dấu không bị đổi. Hỏi thử 3 câu không dấu với model thật (2 câu kèm số giấy tờ, số điện thoại bịa):
+0 số lọt vào nội dung gửi đi. Ba câu chỉ đủ để biết các bước nối đúng, không phải số đo chất lượng.
