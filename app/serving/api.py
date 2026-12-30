@@ -53,6 +53,7 @@ from app.serving.calculators import route_calculation
 from app.serving.decompose import Analysis, analyze, call_ollama_json, looks_multi_part
 from app.serving.grounding import ungrounded_numbers
 from app.serving.pii import mask_pii
+from app.serving.pii_strict import UNSURE
 from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
@@ -1048,6 +1049,13 @@ def _not_found_response(asked: str) -> dict:
     }
 
 
+UNSURE_LABEL = f"[{UNSURE}]"
+_MASKED_NUMBER_NOTE = (
+    "\n\nℹ️ Câu hỏi có một dãy số không rõ là gì nên đã được che để bảo vệ thông tin cá nhân. "
+    "Nếu đó là số tiền, hãy ghi kèm đơn vị, ví dụ \"15 triệu\" hoặc \"15.000.000 đồng\"."
+)
+
+
 def _analyze_question(asked: str) -> Analysis | None:
     if not config.DECOMPOSE_ENABLED or not looks_multi_part(asked):
         return None
@@ -1072,8 +1080,11 @@ def chat(request: ChatRequest) -> dict:
     thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
     gi de traverse/tra loi tu)."""
     question, history = request.question, request.history
+    note = ""
     if config.PII_MASK_ENABLED:
         question = mask_pii(question)
+        if UNSURE_LABEL in question and UNSURE_LABEL not in request.question:
+            note = _MASKED_NUMBER_NOTE
         history = [t.model_copy(update={"content": mask_pii(t.content)}) for t in history]
     asked, explain_simply = _condense_question(question, history)
     # Tat phien ban (kho v1): khong ngay ap dung, khong loc tu/den, khong ghi chu phien ban.
@@ -1095,5 +1106,8 @@ def chat(request: ChatRequest) -> dict:
         as_of=applicable.value if applicable else None,
     )
     if part is None:
-        return _not_found_response(asked)
-    return _finalize([part], part.answer, asked, applicable)
+        out = _not_found_response(asked)
+    else:
+        out = _finalize([part], part.answer, asked, applicable)
+    out["answer"] += note
+    return out

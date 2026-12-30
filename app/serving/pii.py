@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """Che thông tin cá nhân trong tin nhắn trước mọi bước khác của `/chat`.
 
-Một chiều: không giữ bảng khôi phục. Lương, ngày tháng phải còn nguyên để bot trả lời, nên
-dãy số trông giống tiền chỉ bị che khi đứng sát từ chỉ giấy tờ hoặc tên ngân hàng. Lý do chọn, số đo và
-giới hạn: docs/che-thong-tin-ca-nhan.md.
+Một chiều: không giữ bảng khôi phục. Các mẫu ở đây nhận ra số giấy tờ để gắn đúng nhãn; số nào chúng bỏ qua
+thì `pii_strict` che nốt, trừ khi chắc chắn là tiền, ngày, tuổi, số hiệu luật... Lý do chọn, số đo và giới hạn:
+docs/che-thong-tin-ca-nhan.md.
 """
 from __future__ import annotations
 
@@ -12,17 +12,19 @@ import unicodedata
 from functools import lru_cache
 
 from app.retrieval.lay_terms import fold_accents
+from app.serving.pii_strict import find_addresses, find_passports, find_plates, find_spoken, find_unsure
 
-_EMAIL_RE = re.compile(r"[\w.%+-]{1,64}@[\w-]+(?:\.[\w-]+)+")
+_EMAIL_RE = re.compile(r"[\w.%+-]{1,64} ?@ ?[\w-]+(?:\.[\w-]+)+")
 _BHYT_RE = re.compile(r"(?<![\w-])(?!MB )(?:[A-Z]{2}[ .-]?|[A-Za-z]{2})\d[ .-]?\d\d[ .-]?\d\d[ .-]?\d{3}[ .-]?\d{5}(?!\d)")
 _SEP = r"[\s.,()/-]{0,3}"
 # Không bắt đầu ở giữa một số tiền tách nhóm: "098.500.000" trong "1.098.500.000".
 _START = r"(?<!\d)" + "".join(rf"(?<!(?<!\d)\d{{{n}}}[.,](?=\d{{3}}(?!\d)))" for n in (1, 2, 3))
 _PHONE_RE = re.compile(
-    rf"(?<!\+){_START}(?:\(?\+84\)?(?:\(0\))?|84(?=(?:[ -]?\d){{9}}(?!\d))|\(?0){_SEP}"
+    rf"(?<!\+){_START}(?:\(?\+84\)? ?(?:\(0\))?|84(?=(?:[ -]?\d){{9}}(?!\d))|\(?0){_SEP}"
     rf"(?:3{_SEP}[2-9]|5{_SEP}[25689]|7{_SEP}[06-9]|8{_SEP}[1-9]|9{_SEP}\d|2{_SEP}\d{_SEP}\d)"
     rf"(?:{_SEP}\d){{7}}(?!\d)"
 )
+_INTL_PHONE_RE = re.compile(r"\(?\+\d{1,3}\)?(?:[ .()-]{0,3}\d){7,12}(?!\d)")
 # Con số khác đứng ngay sau, không phải nhóm cuối của dãy: "145/2020", "08/12/2025", "278k", "45 tuổi".
 # Đơn vị viết liền thì nhận hết; viết rời thì bỏ các chữ dễ nhầm ("789 k biết", "789 đóng").
 _OTHER_NUMBER = (
@@ -93,7 +95,7 @@ _BANKS = ("BANK", "ANY_BANK")
 def _fold_char(char: str) -> str:
     if char in "–—−‑_":
         return "-"
-    return " " if char == "\xa0" else (fold_accents(char) + " ")[0]
+    return " " if unicodedata.category(char) in ("Cf", "Zs") else (fold_accents(char) + " ")[0]
 
 
 def _digits(raw: str) -> str:
@@ -212,7 +214,7 @@ def _bare_numbers(text: str, folded: str):
 def _find_all(regex: re.Pattern, text: str, label: str):
     pos = 0
     while m := regex.search(text, pos):
-        if _is_date(m.group()):
+        if label == "SĐT" and _is_date(m.group()):
             pos = m.start() + 1  # "08/12/2025, 09..." giống SĐT nhưng số thật nằm phía sau
             continue
         pos = m.end()
@@ -220,8 +222,7 @@ def _find_all(regex: re.Pattern, text: str, label: str):
 
 
 def mask_pii(text: str) -> str:
-    """Thay email, SĐT, CCCD, CMND, STK, MST, mã BHXH, thẻ BHYT và dãy từ 9 chữ số
-    không phải tiền bằng nhãn `[LOẠI]`."""
+    """Thay số giấy tờ, email, địa chỉ và mọi dãy số không chắc an toàn bằng nhãn `[LOẠI]`."""
     nfc = unicodedata.normalize("NFC", text)
     # Bỏ dấu từng ký tự: `folded` dài đúng bằng `nfc` nên vị trí khớp nhau.
     folded = "".join(map(_fold_char, nfc))
@@ -229,9 +230,15 @@ def mask_pii(text: str) -> str:
     for find in (
         lambda: _find_all(_EMAIL_RE, masked, "EMAIL"),
         lambda: _find_all(_BHYT_RE, masked, "BHYT"),
+        lambda: find_passports(masked, folded),
+        lambda: find_plates(masked, folded),
+        lambda: find_addresses(masked, folded),
+        lambda: _find_all(_INTL_PHONE_RE, folded, "SĐT"),
         lambda: _numbers_with_context(masked, folded),
         lambda: _find_all(_PHONE_RE, folded, "SĐT"),
         lambda: _bare_numbers(masked, folded),
+        lambda: find_spoken(masked, folded),
+        lambda: find_unsure(masked, folded),
     ):
         # Bôi kín chỗ đã nhận (giữ nguyên độ dài) để mẫu sau không khớp chồng lên.
         for start, end, label in list(find()):

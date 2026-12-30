@@ -55,7 +55,7 @@ MASKED = [
     ("the bao hiem y te 7912345678", "the bao hiem y te [BHYT]"),
     # Từ ngữ cảnh và lương nằm cùng câu
     ("chuyển lương 15000000 vào stk 0123456789", "chuyển lương 15000000 vào stk [STK]"),
-    ("stk 0123456789 nhận lương 15500500", "stk [STK] nhận lương 15500500"),
+    ("stk 0123456789 nhận lương 15500500", "stk [STK] nhận lương [SỐ]"),
     ("stk nhận lương 15000000 là 0123456789", "stk nhận lương 15000000 là [STK]"),
     ("lương 15.500.000 đ, CCCD 001099012345, sđt 0912345678", "lương 15.500.000 đ, CCCD [CCCD], sđt [SĐT]"),
     ("stk 0912345678", "stk [STK]"),
@@ -96,7 +96,7 @@ MASKED = [
     ("gọi 0912/345/678 nhé", "gọi [SĐT] nhé"),
     ("gọi 84 912 345 678 nhé", "gọi [SĐT] nhé"),
     # Lương đứng trước, từ ngữ cảnh của số sau nằm trong ngoặc
-    ("lương 15500500 (stk 0123456789)", "lương 15500500 (stk [STK])"),
+    ("lương 15500500 (stk 0123456789)", "lương [SỐ] (stk [STK])"),
     # Tên ngân hàng cạnh dãy từ 9 chữ số, kể cả số tròn nghìn
     ("Vietcombank 1234567000", "Vietcombank [STK]"),
     ("1234567000 vietcombank", "[STK] vietcombank"),
@@ -118,11 +118,11 @@ MASKED = [
     ("anh trả lời giúp 123456789", "anh trả lời giúp [ID]"),
     # Số kế bên không được mượn từ ngữ cảnh, từ tiền hay chữ số của nhau
     ("1234567000 ACB\n08/12/2025", "[STK] ACB\n08/12/2025"),
-    ("MB: 403357360851 lương 158730646", "MB: [STK] lương 158730646"),
+    ("MB: 403357360851 lương 158730646", "MB: [STK] lương [SỐ]"),
     ("vay 196000000. 731178037 là gì", "vay 196000000. [ID] là gì"),
     ("đóng 10,5%, vcb 683532176", "đóng 10,5%, vcb [STK]"),
     ("phạt 71.000đ - vcb 847346609", "phạt 71.000đ - vcb [STK]"),
-    ("thu nhập 227.242.027. 094080895695, 644896907", "thu nhập 227.242.027. [CCCD], [ID]"),
+    ("thu nhập 227.242.027. 094080895695, 644896907", "thu nhập [SỐ]. [CCCD], [ID]"),
     ("từ 08/12/2025, 09.11666.197", "từ 08/12/2025, [SĐT]"),
     ("cmnd 123 456 789 đóng bhxh", "cmnd [CMND] đóng bhxh"),
     ("cmnd 1-6-7-4-4-7-2-7-8", "cmnd [CMND]"),
@@ -134,10 +134,76 @@ MASKED = [
     ("MB 64820351667 41/2024/QH15", "MB [STK] 41/2024/QH15"),
     ("145/2020/NĐ-CP 1319560041685 MB", "145/2020/NĐ-CP [STK] MB"),
     ("sđt 0860/025/051 - 464542000 vcb", "sđt [SĐT] - [STK] vcb"),
-    ("lương 38707582, 97942967000 BIDV", "lương 38707582, [STK] BIDV"),
+    ("lương 38707582, 97942967000 BIDV", "lương [SỐ], [STK] BIDV"),
     ("792786555000 ACB 0700729418", "[STK] ACB [STK]"),
     ("Vietcombank từ 08.12.2025 0706 378 278", "Vietcombank từ 08.12.2025 [STK]"),
     ("Vietcombank năm 2025. 0865 742 116", "Vietcombank năm 2025. [STK]"),
+]
+
+# Không chắc thì che: số không có dấu hiệu an toàn nào (đơn vị, tiền tròn nghìn sát từ tiền, ngày, số hiệu luật).
+UNSURE = [
+    ("lương 12345678 một tháng", "12345678"),
+    ("CMND của chị Lương 123456789", "123456789"),
+    ("nhận lương qua Vietcombank 1234567000", "1234567000"),
+    ("lương 15000000, 123456789 là của em", "123456789"),
+    ("Vietcombank 834.543.674", "834.543.674"),
+    ("gọi 09 1919 1966", "09 1919 1966"),
+    ("ngân hàng 1234567000", "1234567000"),
+    ("212 345 678 của em", "212 345 678"),
+    ("vay 123456789 la so gi", "123456789"),
+    ("vay ngân hàng 500000000 mua nhà", "500000000"),
+    ("mã nhân viên 48213", "48213"),
+    ("mã nhân viên 482 nghỉ việc", "482"),
+    ("mã nhân viên 2015 nghỉ việc", "2015"),
+    ("hồ sơ số 123456 bị trả", "123456"),
+    ("hợp đồng số 08/2024/HĐLĐ của em", "08/2024"),
+    ("xe biển 51F-123.45 bị tai nạn", "51F-123.45"),
+    ("OTP 4821 là gì", "4821"),
+    ("thẻ đuôi 0071 bị khóa", "0071"),
+    ("cccd khong bay chin hai khong ba khong khong mot hai ba bon", "bay chin hai"),
+    ("số em là không chín một hai ba bốn năm sáu bảy tám", "chín một hai"),
+    ("cccd 079\u200b203\u200b001234", "203"),
+    ("tra giúp 079*203*001*234", "203"),
+    ("mã số O79203001234", "79203001234"),
+    ("số em 0912 ba bốn năm 678", "0912 ba bốn"),
+    ("CVV 123 bị lộ", "123"),
+    ("em có 12345678 đóng được 5 năm", "12345678"),
+    ("mở 4821 ngay giúp em", "4821"),
+    ("cccd 026–6360–76–65–8, hệ số 2,34", "65"),
+    ("e:tuan1990@yahoo.com.vn", "tuan1"),
+    ("e 0 3 8 1 9 5 0 0 7 7 8 8 la cccd", "7 7 8 8"),
+]
+
+PASSPORT = [
+    ("hộ chiếu B1234567 hết hạn", "hộ chiếu [HỘ CHIẾU] hết hạn"),
+    ("em cầm C12345678 đi làm", "em cầm [HỘ CHIẾU] đi làm"),
+    ("passport cua em la c 1234567", "passport cua em la [HỘ CHIẾU]"),
+    ("hộ chiếu số: N 123 4567", "hộ chiếu số: [HỘ CHIẾU]"),
+    ("passport AB1234567 của chồng em", "passport [HỘ CHIẾU] của chồng em"),
+    ("passport 512345678 của Mỹ", "passport [HỘ CHIẾU] của Mỹ"),
+    ("số hộ chiếu X1234567Y", "số hộ chiếu [HỘ CHIẾU]"),
+]
+
+ADDRESS = [
+    ("nhà em ở 12 Lê Lợi, phường Bến Thành, quận 1, TP.HCM thì nộp ở đâu", "nhà em ở [ĐỊA CHỈ] thì nộp ở đâu"),
+    ("nha tro so 7 kiet 15 nguyen lo trach tp hue", "nha tro [ĐỊA CHỈ]"),
+    ("ấp Mỹ Hòa xã Mỹ An Hưng B huyện Lấp Vò", "[ĐỊA CHỈ]"),
+    ("12A/5 KP2 P. Tân Chánh Hiệp Q12", "[ĐỊA CHỈ]"),
+    ("đc: 17/8 tran hung dao, p cau ong lanh, q1", "đc: [ĐỊA CHỈ]"),
+    ("em nhà ở kp 4 trảng dài biên hòa", "em nhà ở [ĐỊA CHỈ]"),
+    ("nhà số mười hai ngõ sáu tám phố Huế", "[ĐỊA CHỈ]"),
+    ("em ở số 5 ngách 12 ngõ 34 Xã Đàn, Đống Đa, Hà Nội", "em ở [ĐỊA CHỈ]"),
+    ("hẻm 123/45/6 Nguyễn Trãi P.3 Q.5 đóng BHXH ở đâu", "[ĐỊA CHỈ] đóng BHXH ở đâu"),
+    ("em o 12/3 le loi p3 q5 tphcm", "em o [ĐỊA CHỈ]"),
+    ("em ở xã Tân Phú, huyện Châu Thành, tỉnh Đồng Tháp", "em ở [ĐỊA CHỈ]"),
+    ("nha em o xa tan phu huyen chau thanh", "nha em o [ĐỊA CHỈ]"),
+    ("thôn Đoài, xã Kim Lũ muốn rút một lần", "[ĐỊA CHỈ] muốn rút một lần"),
+    ("chung cư Sunrise City block A2 căn 12.05 thì sao", "[ĐỊA CHỈ] thì sao"),
+    ("địa chỉ: 45 Trần Phú, Huế", "địa chỉ: [ĐỊA CHỈ]"),
+    ("dia chi cua em la 45 tran phu hue", "dia chi cua em la [ĐỊA CHỈ]"),
+    ("kiệt 12 Phan Bội Châu, Huế", "[ĐỊA CHỈ]"),
+    ("EM Ở 12 LÊ LỢI, PHƯỜNG BẾN THÀNH", "EM Ở [ĐỊA CHỈ]"),
+    ("tổ 5 khu phố 3 phường Linh Trung", "[ĐỊA CHỈ]"),
 ]
 
 KEPT = [
@@ -149,43 +215,23 @@ KEPT = [
     "Lương 5.000.000 2025 có đổi không?",
     "Lương 1.098.500.000 5 tháng thì đóng thuế bao nhiêu?",
     "Tài khoản nhận lương 15.000.000 có phải nộp thuế không?",
-    "tai khoan nhan 15000000 moi thang",
     "Tài khoản nhận 15500500 đồng một tháng",
-    "đóng BHXH mức 5729500 thì lương hưu bao nhiêu",
     "Nghị định 145/2020/NĐ-CP và Luật 41/2024/QH15, Điều 169 khoản 2",
     "Sinh ngày 08.12.1970 15 năm đóng BHXH thì nghỉ hưu năm nào?",
     "Nghỉ từ 08.12.2025 10 ngày có lương không?",
     "Áp dụng từ 08.2024-2025 đúng không?",
     "sổ BHXH từ 01.2015 - 12.2020 có rút một lần được không",
     "Nữ 55 tuổi, mang thai 32 tuần, bị ung thư, đóng bảo hiểm 18 năm 6 tháng",
-    "Hotline 1900 9068 của BHXH",
     "CCCD của tôi hết hạn năm 2025 thì sao?",
     "",
-    "đóng bhxh trên lương 125.500.500 thì thuế bao nhiêu",
-    "đóng bhxh trên lương 125500500 thì thuế bao nhiêu",
-    "sổ BHXH ghi mức lương 125500500",
-    "tài khoản nhận 15500500 mỗi tháng",
     "Tài khoản nhận lương 15.000.000",
-    "vay ngân hàng 500000000 mua nhà",
     "luong 120000000 mot thang",
     "Vietcombank cho vay 500000000",
-    "vay Vietcombank 500000000",
-    "500000000 Vietcombank cho vay thì trả lãi sao",
     "thu nhập năm 1200000000 đóng thuế sao",
     "bán nhà 1500000000 đóng thuế bao nhiêu",
-    "lương chuyển qua Vietcombank 125500500 một tháng",
     "doanh thu 150000000000 một năm",
-    "lương từ 120500500 đến 125500500",
-    "lương từ 120500500đ lên 125500500",
-    "Vietcombank cho vay 70.843.947 41/2024/QH15",
-    "Vietcombank cho vay 60.506.728. 08/12/2025",
-    "chuyển 15500500 Vietcombank",
-    "em có 125500500 tiền lương",
     "Vietcombank báo có 125500500đ",
-    "Vietcombank trừ 5000000 phí",
-    "được 125500500 vnd, 125500500 đồng, 500000000k",
-    "công ty nợ 125500500, phạt 125500500",
-    "Vietcombank 123.456.789",
+    "được 125500500 vnd, 125500500 đồng",
     "file 512 MB thì gửi sao",
     "từ 08/12/2025, 51 tuổi",
     "nghỉ 08/12, 09/12, 10/12 có lương không",
@@ -195,11 +241,30 @@ KEPT = [
     "hệ số 2,34 2,67 3,00 3,33 đóng bhxh",
     "lương 15tr5, phạt 150k, thưởng 1tỷ2, trợ cấp 15,5 triệu",
     "lương 125 500 000, vay 125,500,000",
-    "đóng bhxh lương 5.500.000 - 892.500",
-    "lương 84.560.926 145 giờ làm thêm",
     "Nghỉ thai sản từ 08/12/2025 – 10/06/2026",
     "Hợp đồng 08/2024/HĐLĐ, từ 09/2020 10/2023",
     "Nghị định 84/2019/NĐ-CP, Thông tư 09/2020/TT-BLĐTBXH",
+    "đóng bhxh lương 5.500.000 - 892.000",
+    "lương từ 5000000 đến 7500000",
+    "lương em là 11.200.000, phụ cấp 500.000đ, thưởng 5 000 000 đồng",
+    "phạt từ 50 đến 75 triệu, 1.000 người, làm 7h30-17h30, 24/7",
+    "công văn 1234/BHXH-CSXH, quyết định 595/QĐ-BHXH, mẫu 14-HSB, mẫu số 01-HSB, C70a-HD",
+    "em tên Nguyễn Văn An, sinh 12/03/1990, quê Đồng Nai",
+    "sinh 12 03 1990 thì năm nào nghỉ hưu",
+    "em làm ở Bình Dương, công ty ở quận 1 thuộc vùng 1",
+    "chuyển từ tỉnh Bình Dương sang tỉnh Đồng Nai",
+    "đổi địa chỉ trên sổ BHXH thì làm sao",
+    "cán bộ xã nghỉ hưu, hộ nghèo ở xã, UBND phường nơi cư trú",
+    "bảo hiểm xã hội, tai nạn giao thông đường bộ, ở xã đặc biệt khó khăn",
+    "BẢO HIỂM XÃ HỘI TỰ NGUYỆN 15 NĂM",
+    "Theo Khoản 2 Điều 64 Luật Bảo hiểm xã hội 2024",
+    "phương án nghỉ 1. Em nghỉ 2 tháng 2. Em nghỉ hẳn",
+    "hộ chiếu hết hạn thì rút BHXH một lần được không",
+    "vào làm 1-2-19 nghỉ 30-11-24, sinh 05091990",
+    "hệ số 4.98 x 2.340.000, trợ cấp mất việc 187650000, vay cty 300000000",
+    "đc 4,5tr, lãnh 5.000.000,00 đ, đóng các năm 2008 2009 2010 2012",
+    "đóng từ 2015 đến 2020, năm sáu tháng nữa là đủ",
+    "| Năm | Mức |\n| 1 | 75% |\n[1][2] Điều 64, 65, 66",
 ]
 
 
@@ -213,12 +278,26 @@ def test_keeps(text):
     assert mask_pii(text) == text
 
 
-@pytest.mark.parametrize("text", [t for t, _ in MASKED] + KEPT)
+@pytest.mark.parametrize("text,value", UNSURE)
+def test_unsure_number_is_masked(text, value):
+    masked = mask_pii(text)
+    assert value not in masked
+    assert not re.search(r"\d{3}", masked.replace("15000000", ""))
+
+
+@pytest.mark.parametrize("text,expected", PASSPORT + ADDRESS)
+def test_masks_passport_and_address(text, expected):
+    assert mask_pii(text) == expected
+
+
+@pytest.mark.parametrize("text", [t for t, _ in MASKED + UNSURE + PASSPORT + ADDRESS] + KEPT)
 def test_second_pass_changes_nothing(text):
     once = mask_pii(text)
     assert mask_pii(once) == once
 
 
+# Luật "không chắc thì che": số tiền không có đơn vị và tổng đài trong các câu này nay bị che.
+MASKED_ON_PURPOSE = {"H109", "H149", "H136", "H096"}
 HARD = json.loads(Path(__file__).with_name("pii_hard_cases.json").read_text(encoding="utf-8"))
 
 
@@ -229,6 +308,9 @@ def test_hard_cases(case):
     for value in case["phai_mat"]:
         expected = expected.replace(value, " ", 1)
     masked = mask_pii(case["text"])
+    if case["id"] in MASKED_ON_PURPOSE:
+        assert all(value not in masked for value in case["phai_mat"])
+        return
     assert re.sub(r"\D", "", masked) == re.sub(r"\D", "", expected)
     assert all(value not in masked for value in case["phai_mat"])
     assert all(value in masked for value in case["phai_con"])
@@ -281,6 +363,12 @@ def test_chat_hides_real_values_from_model_and_answer(llm):
     condense_prompt = llm.call_args_list[0].args[0]
     for kept in ("[SĐT]", "[CCCD]", "[STK]", "[EMAIL]", "15000000"):
         assert kept in condense_prompt
+
+
+def test_chat_says_when_an_unclear_number_was_masked(llm):
+    body = api.chat(api.ChatRequest(question="lương 12345678 đóng thuế sao?"))
+    assert body["answer"].endswith(api._MASKED_NUMBER_NOTE) and "12345678" not in str(body)
+    assert api._MASKED_NUMBER_NOTE not in api.chat(api.ChatRequest(question="lương 15 triệu đóng thuế sao?"))["answer"]
 
 
 def test_chat_flag_off_keeps_question(llm, monkeypatch):
