@@ -46,10 +46,10 @@ _STOP = (
     "|xin|nhờ|nho|giúp|giup|ạ|a|nhé|nhe|ơi|oi|rồi|roi|cùng|cung|việc|viec|bảo hiểm|bao hiem|lao động|lao dong|trưởng|viên|bạn|hộ|giờ|gio"
     "|lần|lan|triệu|trieu|tr|nghìn|nghin|ngàn|ai|mấy|may|ra|công ty|cong ty|cty|sếp|sep|hiện|hien|đăng ký|dang ky|tiền|tien|trợ cấp|tro cap|trả|lối|huyết|hợp pháp|việt nam|nước ngoài"
 )
-_PLACE = "phường|phuong|phg|xã|xa|huyện|huyen|quận|quan|tỉnh|tinh|thôn|thon|ngõ|ngo|ngách|ngach|hẻm|hẽm|hem|kiệt|kiet|đường|duong|phố|pho|ấp|xóm|xom|tp|tphcm|hcm|block|lầu|lau|tổ|căn|quốc lộ|quoc lo|ql"
+_PLACE = "phường|phuong|phg|xã|xa|huyện|huyen|quận|(?<!long )quan|tỉnh|tinh|thôn|thon|ngõ|ngo|ngách|ngach|hẻm|hẽm|hem|kiệt|kiet|đường|duong|phố|pho|ấp|xóm|xom|tp|tphcm|hcm|block|lầu|lau|tổ|căn|quốc lộ|quoc lo|ql"
 _NOT_NAME = "việt nam|hội|bộ|sắt|thủy|em|tôi|mình|anh|chị|nếu|khi|theo|luật|điều|khoản|nghị|thông|bảo hiểm|công ty|tháng|năm|ngày|cho|nhờ|xin|hỏi|vậy|lương(?! (?:thế|định|ngọc|văn|khánh|đắc|nhữ|hữu|bằng)(?!\w))|trợ|hiện|giờ|còn|và"
-_CAP = rf"(?!(?i:{_NOT_NAME}|{_PLACE})(?!\w))[{_UPPER}](?:\w*['’])?\w+"
-_CAPS = rf"{_CAP}(?:[ ]+(?:(?!(?i:em|tôi)(?!\w)|(?i:{_PLACE})(?!\w)[ .]*[\d{_UPPER}])[{_UPPER}](?:\w*['’])?\w+|\d{{1,2}}(?![\w./])))*"
+_CAP = rf"(?!(?i:{_NOT_NAME}|{_PLACE})(?!\w))[{_UPPER}](?:(?:\w*['’])?\w+|(?<=[ỶÝÔ]))"
+_CAPS = rf"{_CAP}(?:[ ]+(?:(?!(?i:em|tôi)(?!\w)|(?i:{_PLACE})(?!\w)[ .]*[\d{_UPPER}])[{_UPPER}](?:(?:\w*['’])?\w+|(?<=[ỶÝÔ]))|\d{{1,2}}(?![\w./])))*"
 _LOW = rf"(?!(?i:{_STOP}|{_PLACE})(?!\w))(?:[^\W\d]+['’])?[^\W\d]+(?!\w)"
 _LOWS = rf"{_LOW}(?:[ ]+{_LOW}){{0,3}}"
 # Sau "huyện", "xã" trong một cụm địa chỉ: chữ đầu gần như chắc là tên ("nhà bè", "cần giờ").
@@ -58,7 +58,7 @@ _LOOSE = (
     rf"(?!\w))(?:[^\W\d]+['’])?[^\W\d]+(?!\w)(?:[ ]+{_LOW}){{0,3}}"
 )
 _COUNTED = r"(?i:%|k|đ|tr|triệu|trieu|nghìn|nghin|tỷ|ty|năm|nam(?! ky)|tháng|thang|tuần|tuan|ngày|ngay|giờ|gio|tuổi|tuoi|lần|lan|người|nguoi|khẩu|đứa|thành viên)"
-_NUM = rf"(?!\d\d?/\d\d?/(?:19|20)\d\d)(?!\d+(?:[.,]\d+)?[ ]*{_COUNTED}(?!\w))" r"(?:[A-Za-z]-)?[A-Za-z]{0,2}\d{1,4}[A-Za-z]{0,3}(?:[/.-][A-Za-z]{0,2}\d{1,4}[A-Za-z]{0,2}){0,4}(?![\w]|[./-]\d)"
+_NUM = rf"(?!\d\d?/\d\d?/(?:19|20)\d\d)(?!\d+(?:[.,]\d+)?[ ]*{_COUNTED}(?!\w))" r"(?:[A-Za-z]-)?[A-Za-z]{0,2}\d{1,4}(?:[A-Za-z]\d{1,2}|[A-Za-z]{0,3})(?:[/.-][A-Za-z]{0,2}\d{1,4}[A-Za-z]{0,2}){0,4}(?![\w]|[./-]\d)"
 _WORDS = r"(?i:(?:một|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mười|mươi|trăm|linh|lẻ|mot|bon|sau|bay|tam|chin|muoi|tram)(?:[ ]+|(?!\w))){1,6}"
 _LANE = r"(?i:ngõ|ngo|ngách|ngach|hẻm|hẽm|hem|kiệt|kiet|số nhà|so nha|nhà số|nha so|sn(?! ?(?:19|20)\d\d(?!\w)))"
 _FINE = (
@@ -68,11 +68,11 @@ _FINE = (
 )
 _COMPLEX = r"(?i:chung cư|chung cu|khu tái định cư|khu tai dinh cu|khu đô thị|khu do thi|kđt|kdt)"
 _WEAK = (
-    r"(?i:tổ|to|đội|doi|phòng|phong|tầng|tang|lầu|lau|lô|lo|block|căn hộ|can ho|căn|can|toà nhà|tòa nhà|toa nha|tòa|toà|toa|tháp|dãy|nhà|nha|khu"
+    r"(?i:tổ|to|đội|doi|phòng|phong|tầng|tang|lầu|lau|lô|lo|block|căn hộ|can ho|căn|can|toà nhà|tòa nhà|toa nha|tòa|toà|toa|tháp|dãy|liền kề|lien ke|biệt thự|biet thu|shophouse|nhà|nha|khu"
     r"|quốc lộ|quoc lo|ql|tỉnh lộ|tinh lo|tl|(?<!hệ )số|(?<!he )so)"
 )
 # Tên khu nhà không kèm số: "ký túc xá Hoa Mai", "khu Vườn Xuân", "góc Lê Lợi - Hàm Nghi".
-_SITE = r"(?i:ký túc xá|ky tuc xa|ktx|khu|tháp|tòa nhà|toà nhà|toa nha|tòa|toà|toa|góc|ngã ba|ngã tư|nga ba|nga tu)"
+_SITE = r"(?i:ký túc xá|ky tuc xa|ktx|khu|tháp|tòa nhà|toà nhà|toa nha|tòa|toà|toa|nhà nghỉ|nha nghi|khách sạn|khach san|nhà trọ|nha tro|góc|ngã ba|ngã tư|nga ba|nga tu)"
 _TOWER = r"(?i:ký túc xá|ky tuc xa|ktx|tòa nhà|toà nhà|toa nha|tòa|toà|toa)[ ]+(?!(?i:án|an|lao|nhân|dân|phúc|sơ|công|cong)(?!\w))"
 # Chữ đầu tên đường hay gặp: đủ để hiểu "395 kinh dương vương", "14 hàng bông" là địa chỉ dù viết thường.
 _STREET = (
@@ -83,13 +83,16 @@ _STREET = (
     r"[ ]+[^\W\d]+(?!\w)|(?:cách mạng tháng|cach mang thang|cmt)[ ]?(?:8|tám|tam)(?!\w))"
 )
 _WIDE = r"(?i:quận|quan|huyện|huyen|thị xã|thi xa|thành phố|thanh pho|tp\.?|tỉnh|tinh)"
-_J, _GAP = r"[ ]*", r"(?<!\w)"
+_J, _GAP = r"[ ]*:?[ ]*", r"(?<!\w)"
+# Hết từ, kể cả khi gõ dính tên riêng: "xãIa Kênh".
+_LOWER = "a-z" + "".join(c for c in map(chr, range(0xDF, 0x1EFA)) if c.islower())
+_EOW = rf"(?:(?![^\W\d])|(?<=[{_LOWER}])(?=[{_UPPER}]))"
 _ANY_NAME = rf"(?:{_CAPS}|{_LOWS})"
 _STRONG_ITEM = (
     rf"(?:{_LANE}{_J}(?:{_NUM}(?:[ ]+{_ANY_NAME})?|{_CAPS}|{_WORDS})"
-    rf"|{_SITE}[ ]+(?!(?i:công|cong|chế|che|kinh)(?!\w)){_CAP}[ ]+{_CAPS}|{_TOWER}(?=[^\W\d]+(?!\w)){_CAPS}"
+    rf"|{_SITE}[ ]+(?!(?i:công|cong|chế|che|kinh)(?!\w))(?={_CAP}[ ]+[{_UPPER}]){_CAPS}|{_TOWER}(?=[^\W\d]+(?!\w)){_CAPS}"
     rf"|(?i:đường|duong)[ ]+(?i:tỉnh|tinh|[a-zđ]{{1,2}})[ ]?\d{{1,4}}(?!\w)|{_FINE}(?!\w)[ ]+{_STREET}(?:[ ]+{_LOW}){{0,3}}"
-    rf"|{_FINE}(?![^\W\d]){_J}(?:số[ ]+|so[ ]+)?(?:\d{{1,2}} (?i:tháng|thang) \d{{1,2}}|{_NUM}(?:[ ]+{_CAPS})?|{_CAPS})"
+    rf"|{_FINE}{_EOW}{_J}(?:số[ ]+|so[ ]+)?(?:\d{{1,2}} (?i:tháng|thang) \d{{1,2}}|{_NUM}(?:[ ]+{_CAPS})?|{_CAPS})"
     rf"|{_COMPLEX}(?!\w)[ ]+(?:{_CAPS}|(?!(?i:{_STOP})(?!\w))\w+(?:[ ]+(?!(?i:{_STOP}|block|lầu|lau|tòa|toa|căn)(?!\w))[^\W\d]+(?!\w)){{0,2}})"
     rf"|(?i:phg|p|f|x|tt)\.[ ]?{_ANY_NAME}|(?i:p|f)\.?[ ]?\d{{1,2}}(?!\w))"
 )
@@ -97,7 +100,7 @@ _CODE = rf"(?:{_NUM}|[{_UPPER}]\d*(?!\w))"
 _WEAK_ITEM = rf"(?:{_WEAK}(?!\w)[ ]*{_CODE}|(?i:p|ph)\.?[ ]?\d{{3,4}}[A-Za-z]?(?!\w)|(?i:km)[ ]?\d{{1,4}}(?:[ ]?\+[ ]?\d{{1,3}})?(?!\w))"
 _HOUSE = rf"(?<![\d][ .,/–—-])(?:(?i:số|so)[ ]+)?(?<![\w./-]){_NUM}[ ,]+"
 _ANY_ITEM = (
-    rf"(?:(?i:tp\.? ?hcm|hcm|sg|hn|sài gòn|sai gon|hà nội|ha noi)(?!\w)|{_STRONG_ITEM}|(?:{_FINE}(?!\w)|{_WIDE}(?![^\W\d])){_J}(?:{_NUM}|{_CAPS}|{_LOOSE})|(?i:p|q|h|x)[ ]+{_LOOSE}|{_WEAK_ITEM}"
+    rf"(?:(?i:tp\.? ?hcm|hcm|sg|hn|sài gòn|sai gon|hà nội|ha noi)(?!\w)|{_STRONG_ITEM}|(?:{_FINE}|{_WIDE}){_EOW}{_J}(?:{_NUM}|{_CAPS}|{_LOOSE})|(?i:p|q|h|x)[ ]+{_LOOSE}|(?i:tổ|đội|xứ|làng|bản|plei)[ ]+{_CAPS}|{_WEAK_ITEM}"
     rf"|(?i:(?:q|h|tx)(?:\.[ ]?|[ ]?(?=\d)))(?:\d{{1,2}}(?!\w)|{_ANY_NAME}))"
 )
 _NOT_COUNT = (
@@ -105,18 +108,21 @@ _NOT_COUNT = (
     r"|quận|quan|q|phường|phuong|p|huyện|vùng|vung|khu|đủ|du|được|duoc|đóng|dong|hơn|hon|gần|gan|khoảng|có|co|nghỉ|nghi|là|từ|đến)"
 )
 # Số đi liền "đường", "ngõ", "phường"... thì các từ này không còn báo số đếm: "chuyển từ 12/5 đường...".
-_SOFT_COUNT_RE = re.compile(r"(?i:đủ|du|được|duoc|đóng|dong|hơn|hon|gần|gan|khoảng|có|co|nghỉ|nghi|là|từ|đến)[ ]*$")
-_HOUSE_THEN_RE = re.compile(rf"{_NUM}[ ,]+(?:{_LANE}|{_FINE})(?!\w)")
+_SOFT_COUNT_RE = re.compile(r"(?i:đủ|du|được|duoc|đóng|dong|hơn|hon|gần|gan|khoảng|có|co|nghỉ|nghi|là|từ|đến|ngay)[ ]*$")
+_HOUSE_THEN_RE = re.compile(rf"{_NUM}[ ,]+(?:(?:{_LANE}|{_FINE})(?!\w)|(?i:quốc lộ|quoc lo|ql|tỉnh lộ|tinh lo|tl)[ ]*\d|{_STREET}|{_CAP}[ ]+[{_UPPER}])")
+_VILLAGE = r"(?i:bản|làng|buôn|plei|phum|sóc)(?!(?i: (?:án|hợp|cam|thân|sao|chính|gốc|kê|tường|quyền))(?!\w))"
 _AT = r"(?i:(?<!\w)(?:ở|o|tại|tai|nhà|nha|trọ|tro|sống|song|trú|tru|quê|que|về|ve)(?:[ ]+(?:em|e|mình|minh|tôi|toi|tui|cháu|chau|mẹ|me|bố mẹ|bo me)(?!\w))?)"
 _SEED_RE = re.compile(
     "|".join((
         # số nhà + (ngõ, đường, quốc lộ...) hoặc + tên đường viết hoa, hoặc tên viết thường mà ngay sau có quận/phường
         rf"{_HOUSE}(?:{_WEAK_ITEM}[ ,-]+)*(?:{_STRONG_ITEM}|{_FINE}(?!\w){_J}{_LOWS})",
-        rf"{_HOUSE}(?i:quốc lộ|quoc lo|ql|tỉnh lộ|tinh lo|tl)[ ]*{_NUM}",
+        rf"{_HOUSE}(?i:quốc lộ|quoc lo|ql|tỉnh lộ|tinh lo|tl)[ ]*\d{{1,3}}[A-Za-z]?(?!\w)",
         rf"(?<!\w)(?i:số|so)[ ]+{_NUM}[ ]+{_CAPS}",
         rf"{_HOUSE}(?={_CAP}[ ]+[{_UPPER}]){_CAPS}",
+        rf"{_GAP}{_CAP}(?:[ ]+{_CAP}){{1,4}},[ ]*(?i:số|so)[ ]+{_NUM}",
         rf"{_HOUSE}{_STREET}(?:[ ]+{_LOW}){{0,3}}",
-        rf"(?<![\w./-])(?=[\w-]*\d[\w-]*/){_NUM}[ ,]+{_FINE}(?!\w){_J}{_LOOSE}",
+        rf"(?<![\w./-])(?=[\w-]*\d[\w-]*/){_NUM}[ ,]+(?:(?:{_FINE}|{_LANE})(?!\w){_J}{_LOOSE}|{_WEAK_ITEM})",
+        rf"(?:{_AT}[ ]+(?P<v>{_VILLAGE}[ ]+{_CAPS})|{_GAP}(?P<u>{_VILLAGE}[ ]+{_CAPS},[ ]*{_CAPS}))",
         rf"(?<!\w)(?i:nhà|nha|quê|que)[ ]+(?i:em|e|mình|minh|tôi|toi)[ ]+(?P<w>{_WEAK_ITEM}[ ]+{_LOW}[ ]+{_LOWS})",
         rf"{_HOUSE}{_LOWS}[ ,-]+{_ANY_ITEM}",
         rf"{_AT}[ ]+(?P<x>(?:(?i:số|so)[ ]+)?{_NUM}[ ]+{_LOWS})",
@@ -136,7 +142,7 @@ _MORE_RE = re.compile(rf"\s*[,;/–-]?\s*{_ANY_ITEM}|[ ]*[,–-]?[ ]*(?:{_NUM}[ 
 )
 # Phần đứng ngay trước: "12A/5 KP2 | P. Tân Chánh Hiệp", "ở Lê Lợi | số 12".
 _LEFT_RE = re.compile(
-    rf"(?:{_AT}[ ]+(?P<a>{_CAPS}[ ,-]+)|(?<![\w./-])(?P<b>(?:(?i:bản|làng|lang|khu|chợ|đảo)[ ]+{_CAPS}|[A-Za-z]{{0,3}}\d[\w./-]{{0,9}})[ ,-]+))$"
+    rf"(?:{_AT}[ ]+(?P<a>{_CAPS}[ ,-]+)|(?<![\w./-])(?P<b>(?:(?i:bản|ban(?! giam)|plei|plây|phum|làng|lang|khu|chợ|đảo)[ ]+{_CAPS}|[A-Za-z]{{0,3}}\d[\w./-]{{0,9}})[ ,-]+))$"
 )
 _STATED_RE = re.compile(
     rf"(?i:địa chỉ|dia chi|(?<!\w)(?:đ/?c|d/?c)|thường trú|thuong tru|tạm trú|tam tru|hộ khẩu|ho khau)"
@@ -181,12 +187,22 @@ def find_addresses(text: str, folded: str):
 
 
 # --- Số đọc thành chữ: "không chín một hai ba bốn" ---
-_SPOKEN = r"(?:khong|mot|hai|ba|bon|tu|nam|lam|sau|bay|bẩy|tam|chin|linh|le|\d{1,4})"
+_SPOKEN = r"(?:(?:khong|mot|hai|ba|bon|tu|nam|lam|sau|bay|bẩy|tam|chin|linh|le)(?! (?:tuoi|thang|trieu|nghin|ngan|ngay|dong|nguoi|lan|gio)(?![a-z]))|\d{1,4}(?! ?(?:tuoi|nam|thang|trieu|tr|k|ngay|nguoi)(?![a-z])))"
+_SPOKEN_CODE_RE = re.compile(
+    rf"(?<![a-z])(?:ma|(?<!he )so|cccd|cmnd|the|stk|sdt|otp|pin)(?: (?:nhan vien|nv|the|ho so|hop dong|em|toi|la|cua|xac nhan|cham cong)){{0,4}}:? (?P<v>{_SPOKEN}(?:[ ,.-]+{_SPOKEN}){{3,}})(?![a-z\d])"
+)
 _SPOKEN_RE = re.compile(rf"(?<![a-z\d]){_SPOKEN}(?:[\s.,-]+{_SPOKEN}){{3,}}(?![a-z\d])")
 
 
 def find_spoken(text: str, folded: str):
+    code_ends = []
+    for m in _SPOKEN_CODE_RE.finditer(folded):
+        if len(re.findall(r"[a-z]+", m.group("v"))) >= 3:
+            code_ends.append(m.end())
+            yield *m.span("v"), UNSURE
     for m in _SPOKEN_RE.finditer(folded):
+        if any(m.start() < end <= m.end() for end in code_ends):
+            continue
         said = re.sub(r"(?:tu )?nam (?:19|20)\d\d(?!\d)", " ", m.group())
         words, digits = len(re.findall(r"[a-z]+", said)), len(re.findall(r"\d", said))
         if words >= 3 and words + digits >= (8 if digits else 6):
@@ -233,7 +249,7 @@ _SAFE = [re.compile(p) for p in (
     r"(?<!\d)24/7(?!\d)",
     rf"(?<![a-z])(?:sinh|sn|ngay|tu|den|lam|nghi|cap|het han|vao)(?: ngay| lam)? {_D}(?:([./-]){_M}\1\d\d|[01]\d{_Y})(?!\d|[./-]\d)",
     rf"(?<![a-z])nam {_Y}(?:(?:[ ,-]| va ){{1,3}}{_Y})*(?!\d|[./-]\d)",
-    rf"(?<!\d)(?<!\d[ .,/-]){_Y}(?:{_TO}{_Y})?(?![ .,/-]{{0,2}}\d)",
+    rf"(?<!\d)(?<!\d[ .,/-]){_Y}(?:{_TO}{_Y})?(?![ .,/-]{{0,2}}\d|\n\d{{3}})",
     # tiền có đơn vị
     rf"(?<![\d])(?<!\d[ .,-]){_MONEY_N}(?:{_TO}{_MONEY_N})? ?{_DONG}",
     rf"(?<![\d])(?<!\d[.,-])(?:\d{{1,3}}|(?<!\d )\d{{1,5}})(?:[.,]\d{{1,3}})?(?:{_TO}\d{{1,5}}(?:[.,]\d{{1,3}})?)? ?{_BIG}",
@@ -303,9 +319,13 @@ def find_unsure(text: str, folded: str):
         total = sum(map(len, parts))
         small_list = total < 6 and all(len(p) <= 2 for p in parts)  # "2, 3 và 5"
         room = re.match(r"(?!hs|x)[a-z]{1,2}-?\d{1,2}[.-]\d\d(?!\d)", group)  # "s1.05", "a-12-05"
-        if total >= 4 and not small_list or room or re.match(r"0\d\d", group):
+        spaced = re.search(r"(?<!\d)\d(?: \d){3,}(?!\d)", group)  # "5 2 9 0 3"
+        if total >= 4 and not small_list or spaced or room or re.match(r"0\d\d", group):
             chars[m.start():m.end()] = "]" * len(group)
             yield *m.span(), UNSURE
     # Đuôi còn sót ngay sau chỗ đã che: "[ID] 334".
     for m in re.finditer(r"(?<=\])[ .–-]{1,2}(\d{1,4}(?:[ .–-]{1,2}\d{1,4})*)(?![a-z\d])", "".join(chars)):
         yield *m.span(1), UNSURE
+    # Đầu mã đứng ngay trước chỗ đã che: "PL03-HD [SỐ]".
+    for m in re.finditer(r"(?<![\w./-])[a-z]{1,4}\d{1,4}(?:[-/][a-z\d]{1,5})*(?=[ .–-]{1,2}\])", "".join(chars)):
+        yield *m.span(), UNSURE

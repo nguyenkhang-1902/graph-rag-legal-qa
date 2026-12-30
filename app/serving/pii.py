@@ -14,7 +14,10 @@ from functools import lru_cache
 from app.retrieval.lay_terms import fold_accents
 from app.serving.pii_strict import find_addresses, find_passports, find_plates, find_spoken, find_unsure
 
-_EMAIL_RE = re.compile(r"[\w.%+-]{1,64} ?@ ?[\w-]+(?:\.[\w-]+)+")
+# Kể cả kiểu né máy quét: "ten @ gmail . com", "ten[at]congty.vn", "ten a còng gmail chấm com".
+_EMAIL_RE = re.compile(
+    r"[\w.%+-]{1,64}(?: ?@ ?| ?[\[(]at[\])] ?| (?:a còng|a cong|a móc|a moc) )[\w-]+(?:(?: ?\.(?! [A-ZĐ]) ?| (?:chấm|cham|dot) | ?[\[(]dot[\])] ?)[\w-]{2,})+",
+)
 _BHYT_RE = re.compile(r"(?<![\w-])(?!MB )(?:[A-Z]{2}[ .-]?|[A-Za-z]{2})\d[ .-]?\d\d[ .-]?\d\d[ .-]?\d{3}[ .-]?\d{5}(?!\d)")
 _SEP = r"[\s.,()/-]{0,3}"
 # Không bắt đầu ở giữa một số tiền tách nhóm: "098.500.000" trong "1.098.500.000".
