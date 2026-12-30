@@ -1085,7 +1085,7 @@ def chat(request: ChatRequest) -> dict:
         question = mask_pii(question)
         if UNSURE_LABEL in question and UNSURE_LABEL not in request.question:
             note = _MASKED_NUMBER_NOTE
-        history = [t.model_copy(update={"content": mask_pii(t.content)}) for t in history]
+        history = [t.model_copy(update={"content": mask_pii(t.content)}) for t in history[-MAX_HISTORY_MESSAGES:]]
     asked, explain_simply = _condense_question(question, history)
     # Tat phien ban (kho v1): khong ngay ap dung, khong loc tu/den, khong ghi chu phien ban.
     applicable = _applicable_date(asked) if config.TEMPORAL_ENABLED else None

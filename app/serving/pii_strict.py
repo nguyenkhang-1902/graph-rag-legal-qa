@@ -119,7 +119,7 @@ _SEED_RE = re.compile(
         rf"{_HOUSE}(?i:quốc lộ|quoc lo|ql|tỉnh lộ|tinh lo|tl)[ ]*\d{{1,3}}[A-Za-z]?(?!\w)",
         rf"(?<!\w)(?i:số|so)[ ]+{_NUM}[ ]+{_CAPS}",
         rf"{_HOUSE}(?={_CAP}[ ]+[{_UPPER}]){_CAPS}",
-        rf"{_GAP}{_CAP}(?:[ ]+{_CAP}){{1,4}},[ ]*(?i:số|so)[ ]+{_NUM}",
+        rf"{_GAP}(?<![Ll]uật ){_CAP}(?:[ ]+{_CAP}){{1,4}},[ ]*(?i:số|so)[ ]+(?!\d+/(?:19|20)\d\d/){_NUM}",
         rf"{_HOUSE}{_STREET}(?:[ ]+{_LOW}){{0,3}}",
         rf"(?<![\w./-])(?=[\w-]{{1,12}}/){_NUM}[ ,]+(?:(?:{_FINE}|{_LANE})(?!\w){_J}{_LOOSE}|{_WEAK_ITEM})",
         rf"(?:{_AT}[ ]+(?P<v>{_VILLAGE}[ ]+{_CAPS})|{_GAP}(?P<u>{_VILLAGE}[ ]+{_CAPS},[ ]*{_CAPS}))",
@@ -216,9 +216,11 @@ _TO = r"\s*(?:[-–/]|den|toi|len|xuong|va|hoac|hay)\s*"
 _DONG = r"(?:vnd|dong|d|vnđ|usd|do la|₫|\$)(?![a-z])(?! ?(?:nai|thap|hoi|y|nghiep|thoi|phuc)(?![a-z]))"
 _BIG = r"(?:(?:k|tr|trieu|ty|ti|nghin|ngan(?! hang)|cu|chai)(?![a-z])|(?:tr|ty|trieu)\d{1,3}(?![a-z\d]))"
 _UNIT = (
-    r"(?:nam|thang|tuan|ngay|gio|phut|tieng|buoi|lan|nguoi|tuoi|nhan vien|lao dong|cong nhan|cong|ca|con|chau|cai|nha|cho|dieu|khoan|bac"
-    r"|suat|ho|doanh nghiep|m2|km|kg|h|p)(?![a-z])"
+    r"(?:nam|thang|tuan|ngay|gio|phut|tieng|buoi|lan|nguoi(?! ta)|tuoi|nhan vien|lao dong|cong nhan|chau|bac"
+    r"|suat|ho gia dinh|doanh nghiep|m2|km|kg)(?![a-z])"
 )
+# Trùng với từ thường gặp ("cho anh", "nha em", "con số") nên chỉ là đơn vị của số tới 3 chữ số.
+_LOOSE_UNIT = r"(?:cong|ca|con|cai|nha|cho|dieu|khoan|ho|h|p)(?![a-z])"
 _D, _M, _Y = r"(?:0?[1-9]|[12]\d|3[01])", r"(?:0?[1-9]|1[0-2])", r"(?:19|20)\d\d"
 _LEGAL_TYPE = r"(?:nd|qh|tt|qd|nq|ct|cv|vbhn|l-ctn|ubtvqh|pl|bhxh|bldtbxh|btc|byt|bnv|cp|ttlt|kh|tb|hd-bhxh)"
 _MONEY_WORD = (
@@ -237,7 +239,10 @@ _SAFE = [re.compile(p) for p in (
     rf"(?<![\d./-])\d{{1,5}}[/-](?:{_Y}[/-])?{_LEGAL_TYPE}[a-z\d]*(?:-[a-z]+\d*)*",
     r"(?<![a-z])(?:nghi dinh|nd|thong tu|tt|quyet dinh|qd|nghi quyet|nq|cong van|cv|luat|van ban|qh)(?: so)? ?\d{1,4}(?:/(?:19|20)\d\d)?(?![\d]|[./-]\d)",
     r"(?<![a-z])mau(?: so)? ?[a-z]{0,2}\d{1,3}[a-z]?(?:-[a-z]+)*(?![\d])",
-    r"(?<![a-z])(?:dieu|khoan|diem|muc|chuong|phan|phu luc|thang|quy|cau|bac|vung|trang|buoc) ?\d{1,3}(?:(?: ?[,–-] ?| va | )\d{1,3}(?![\d./]))*(?![\d])",
+    r"(?<![a-z])(?:dieu|khoan|diem|muc|chuong|thang|quy) ?\d{1,3}(?: ?[–-] ?\d{1,3}(?! ?[ –-]\d))?(?:(?: ?[,–-] ?| va | )\d{1,2}(?![\d./]))*(?![\d]| ?[ ,.–-] ?\d{3})",
+    # Từ hay gặp ngoài văn bản luật: danh sách cách nhau bằng dấu cách chỉ nhận vài số.
+    r"(?<![a-z])(?:phan|phu luc|cau|bac|vung|trang|buoc) ?\d{1,3}(?: ?[–-] ?\d{1,3}(?! ?[ –-]\d))?(?:(?: ?[,–-] ?| va )\d{1,2}(?![\d./])| \d{1,2}(?![\d./])(?!(?: \d\d?){3}))*(?![\d]| ?[ ,.–-] ?\d{3}| \d\d? \d)",
+    r"(?<![a-z])dieu ?\d{1,3}(?:(?: ?, ?| va )\d{1,3}(?![\d./]))*(?![\d]|[ .–-]\d{3})",
     # ngày, tháng, năm, giờ
     rf"(?<!\d)(?<!\d[./-]){_Y}-{_M}-{_D}{_END}",
     rf"(?<!\d)(?<!\d[./-]){_D}([./-]){_M}\1{_Y}{_END}",
@@ -254,7 +259,8 @@ _SAFE = [re.compile(p) for p in (
     rf"(?<![\d])(?<!\d[ .,-]){_MONEY_N}(?:{_TO}{_MONEY_N})? ?{_DONG}",
     rf"(?<![\d])(?<!\d[.,-])(?:\d{{1,3}}|(?<!\d )\d{{1,5}})(?:[.,]\d{{1,3}})?(?:{_TO}\d{{1,5}}(?:[.,]\d{{1,3}})?)? ?{_BIG}",
     # đại lượng: "2-3 ngày", "15 năm", "75%"
-    rf"(?<!\d)(?<!\d[ .,/-])(?:{_N}{_TO}){{0,3}}{_N} ?(?:%|phan tram(?![a-z])|{_UNIT})",
+    rf"(?<!\d)(?<!\d[ .,/-])(?:(?:\d{{1,3}}{_TO}){{0,3}}|(?:{_N}{_TO})?){_N} ?(?:%|phan tram(?![a-z])|{_UNIT})",
+    rf"(?<!\d)(?<!\d[ .,/-])(?:\d{{1,2}}{_TO})?\d{{1,3}}(?:[.,]\d{{1,2}})? ?{_LOOSE_UNIT}",
     rf"(?<=\d[ .,/-])\d{{1,2}}(?:[.,]\d{{1,2}})? ?(?:%|{_UNIT})",
     r"(?<![a-z])(?:he so|ty le|gap)[ a-z:]{0,12}(?: ?\d{1,2}[.,]\d{1,2}(?![\d]|[.,]\d))+",
     r"(?<![a-z\d])(?<!\d[ .,/-])(?:hs|x)?\d{1,2}[.,]\d{1,2}(?![\d]| ?[.,/-] ?\d| \d)",
@@ -266,7 +272,7 @@ _MONEY_CLAUSE_RE = re.compile(
     rf"|(?<!\d)(?<!\d[ .,/-])(?P<w>{_VERY_ROUND})(?= (?:la )?(?:tien |muc )?(?:luong|thu nhap|tro cap|phu cap)(?![a-z]))"
 )
 _ID_NEAR_RE = re.compile(
-    r"(?<![a-z])(?:[a-z]*bank|ngan hang|vietcom|techcom|bidv|vcb|tcb|mb|acb|vib|shb|ocb|msb|scb|stk|tk|tai khoan|(?<!he )so|ma|the|cccd|cmnd|can cuoc|chung minh|mst|sdt"
+    r"(?<![a-z])(?:[a-z]*bank|ngan hang|vietcom|techcom|bidv|vcb|tcb|mb|acb|vib|shb|ocb|msb|scb|stk|tk|tai khoan|(?<!he )(?<!luong co )so|ma|the|cccd|cmnd|can cuoc|chung minh|mst|sdt"
     r"|dien thoai|goi|zalo|ho chieu|passport)(?![a-z])"
 )
 _BANK_AFTER_RE = re.compile(r"[\s,.:()-]*(?:(?:o|cua|tai|nh|ngan hang) )?(?:[a-z]*bank|vietcom|techcom|bidv|vcb|tcb|mb|acb|vib|shb|ocb|msb|scb|stk|tk)(?![a-z])")
@@ -291,7 +297,10 @@ def find_unsure(text: str, folded: str):
     def blank(start: int, end: int) -> None:
         chars[start:end] = _BLANK * (end - start)
 
-    for m in _CODE_WORD_RE.finditer(folded):
+    for m in re.finditer(r"(?<![a-z\d])(?:[a-z]\d+){3,}(?![a-z\d])", folded):  # "a1b2c3d4"
+        blank(*m.span())
+        yield *m.span(), UNSURE
+    for m in _CODE_WORD_RE.finditer("".join(chars)):
         value = m.group("v")
         if re.fullmatch(rf"{_D}[./-]{_M}[./-]{_Y}|\d\d?", value):
             continue

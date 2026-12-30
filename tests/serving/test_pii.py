@@ -171,6 +171,18 @@ UNSURE = [
     ("mail minhthu(a)congty.vn nhé", "minhthu"),
     ("biển số sáu mốt ích hai, chín không mười bốn, xe này", "chín không"),
     ("nua chu nua so: 08 hai bay 415 nam sau ba, em hoi", "415"),
+    ("số 271-453-889 nha em", "271"),
+    ("câu 27 14 53 88 99 của em", "27"),
+    ("mã em là A1B2C3D4", "A1B2"),
+    ("em ở Lê Lợi, số 12/2015", "12/2015"),
+    ("Lê Lợi Phú Nhuận, số 12/2015", "12/2015"),
+    ("em có dãy 1234-5678-9012 cho anh xem", "1234"),
+    ("nó hiện 123.456 nha anh", "123.456"),
+    ("1234/5678 công ty báo", "5678"),
+    ("nhập 4821 cho nó mà lỗi", "4821"),
+    ("em đọc câu 271 453 889 thử xem", "453"),
+    ("vùng 271,453,889 là gì", "453"),
+    ("mã của em là A1B2C3", "A1B2C3"),
     ("ở vinhomes s1.05", "1.05"),
     ("Số tk em\n1904\n5571\n8426\n013", "1904"),
     ("Phụ lục PL07-HD 6 2 1 8 giảm lương", "PL07"),
@@ -332,6 +344,11 @@ KEPT = [
     "toi song o Buon Ma Thuot, luong toi thieu vung nao",
     "sổ bảo hiểm số mấy cũng được, 62 tuổi, đóng 14 năm, mã ba bốn năm thì sao",
     "giữ bản Cam Kết, bản Hợp Đồng Lao Động, Phụ Lục của em",
+    "Mức lương cơ sở 2340000 áp dụng từ 01/7/2024",
+    "Lương cơ sở 2.340.000 thì đóng tối đa bao nhiêu",
+    "Luật Việc Làm, số 38/2013/QH13 còn hiệu lực không",
+    "Theo Bộ Luật Lao Động, số 45/2019/QH14",
+    "Điều 137, 138, 139 và 140, câu 1 2 3, nhà 3 con, tuyển 2-3 người cho ca 2",
     "nghỉ hai ba bốn ngày, ca 1 2 3, từ 15 Tháng Mười, từ 2 Công ty",
     "nộp 3 hồ sơ xin việc, nêu 5 lý do nghỉ, 2 phan luong con lai, nhà em 4 khẩu ăn",
     "hệ số 4.98, hs2.34, nộp Tòa án nhân dân, qua 6 đào tạo nghề",
@@ -446,10 +463,27 @@ def test_chat_says_when_an_unclear_number_was_masked(llm):
     assert api._MASKED_NUMBER_NOTE not in api.chat(api.ChatRequest(question="lương 15 triệu đóng thuế sao?"))["answer"]
 
 
+def test_chat_note_only_for_newly_masked_number(llm):
+    body = api.chat(api.ChatRequest(question="[SỐ] trong câu trả lời trước là gì?"))
+    assert api._MASKED_NUMBER_NOTE not in body["answer"]
+
+
+def test_chat_note_when_nothing_found(llm, monkeypatch):
+    monkeypatch.setattr(api, "find_entry_points", MagicMock(return_value=[]))
+    body = api.chat(api.ChatRequest(question="lương 12345678 đóng thuế sao?"))
+    assert body["answer"] == api._NOT_FOUND_ANSWER + api._MASKED_NUMBER_NOTE
+
+
+def test_round_money_before_bank_name_is_masked():
+    assert mask_pii("chuyển lương 19001000 nhé") == "chuyển lương 19001000 nhé"
+    assert mask_pii("chuyển lương 19001000 vietcombank") == "chuyển lương [SỐ] vietcombank"
+
+
 def test_chat_flag_off_keeps_question(llm, monkeypatch):
     monkeypatch.setattr(api.config, "PII_MASK_ENABLED", False)
-    api.chat(_request())
+    body = api.chat(_request())
     assert "0912345678" in llm.call_args_list[0].args[0]
+    assert api._MASKED_NUMBER_NOTE not in body["answer"]
 
 
 def test_masking_error_stops_before_model(llm, monkeypatch):
@@ -488,3 +522,11 @@ def test_blind_cases_do_not_regress():
     leaked = [c["id"] for c in BLIND if any(v in outputs[c["id"]] for v in c["phai_mat"])]
     lost = {c["id"] for c in BLIND if any(v not in outputs[c["id"]] for v in c["phai_con"])}
     assert not leaked and lost <= OVER_MASKED
+
+
+def test_chat_masks_only_the_turns_it_reads(llm, monkeypatch):
+    seen = MagicMock(side_effect=mask_pii)
+    monkeypatch.setattr(api, "mask_pii", seen)
+    history = [{"role": "user", "content": f"câu {i}"} for i in range(50)]
+    api.chat(api.ChatRequest(question="thế còn em thì sao?", history=history))
+    assert seen.call_count == 1 + api.MAX_HISTORY_MESSAGES
