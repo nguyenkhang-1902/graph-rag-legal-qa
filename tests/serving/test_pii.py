@@ -168,6 +168,9 @@ UNSURE = [
     ("mã số O79203001234", "79203001234"),
     ("số em 0912 ba bốn năm 678", "0912 ba bốn"),
     ("CVV 123 bị lộ", "123"),
+    ("mail minhthu(a)congty.vn nhé", "minhthu"),
+    ("biển số sáu mốt ích hai, chín không mười bốn, xe này", "chín không"),
+    ("nua chu nua so: 08 hai bay 415 nam sau ba, em hoi", "415"),
     ("ở vinhomes s1.05", "1.05"),
     ("Số tk em\n1904\n5571\n8426\n013", "1904"),
     ("Phụ lục PL07-HD 6 2 1 8 giảm lương", "PL07"),
@@ -218,6 +221,9 @@ ADDRESS = [
     ("kho hàng 2/3 quốc lộ 1K", "kho hàng [ĐỊA CHỈ]"),
     ("gan cho, 9/5 hem lac long quan", "gan cho, [ĐỊA CHỈ]"),
     ("bản Lác, Mai Châu", "[ĐỊA CHỈ]"),
+    ("nhà ở khu vực Yên Hạ, phường Lê Bình", "nhà ở [ĐỊA CHỈ]"),
+    ("hộ nghèo bon Bu Sop, xã Đắk Wer", "hộ nghèo [ĐỊA CHỈ]"),
+    ("giay ve 21/3bis Ly Chinh Thang, phuong 7", "giay ve [ĐỊA CHỈ]"),
     ("trọ gần bến xe, 395 kinh dương vương", "trọ gần bến xe, [ĐỊA CHỈ]"),
     ("nhà em ở 15B lê văn lương hà nội", "nhà em ở [ĐỊA CHỈ]"),
     ("ship tới 9/2b phan văn hớn nha", "ship tới [ĐỊA CHỈ] nha"),
@@ -470,3 +476,15 @@ def test_long_hostile_input_stays_fast(unit, size):
     start = time.perf_counter()
     mask_pii((unit * size)[:size])
     assert time.perf_counter() - start < 2
+
+
+# Bốn bộ câu do người không xem code viết (dữ liệu bịa). Đã mở để sửa luật nên chỉ còn dùng chống thụt lùi.
+BLIND = json.loads((Path(__file__).parent / "pii_blind_cases.json").read_text(encoding="utf-8"))
+OVER_MASKED = {"T175", "T384"}  # tên người chứa chữ "Sóc", "Xóm"
+
+
+def test_blind_cases_do_not_regress():
+    outputs = {case["id"]: mask_pii(case["text"]) for case in BLIND}
+    leaked = [c["id"] for c in BLIND if any(v in outputs[c["id"]] for v in c["phai_mat"])]
+    lost = {c["id"] for c in BLIND if any(v not in outputs[c["id"]] for v in c["phai_con"])}
+    assert not leaked and lost <= OVER_MASKED

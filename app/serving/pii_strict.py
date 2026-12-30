@@ -58,7 +58,7 @@ _LOOSE = (
     rf"(?!\w))(?:[^\W\d]+['’])?[^\W\d]+(?!\w)(?:[ ]+{_LOW}){{0,3}}"
 )
 _COUNTED = r"(?i:%|k|đ|tr|triệu|trieu|nghìn|nghin|tỷ|ty|năm|nam(?! ky)|tháng|thang|tuần|tuan|ngày|ngay|giờ|gio|tuổi|tuoi|lần|lan|người|nguoi|khẩu|đứa|thành viên)"
-_NUM = rf"(?!\d\d?/\d\d?/(?:19|20)\d\d)(?!\d+(?:[.,]\d+)?[ ]*{_COUNTED}(?!\w))" r"(?:[A-Za-z]-)?[A-Za-z]{0,2}\d{1,4}(?:[A-Za-z]\d{1,2}|[A-Za-z]{0,3})(?:[/.-][A-Za-z]{0,2}\d{1,4}[A-Za-z]{0,2}){0,4}(?![\w]|[./-]\d)"
+_NUM = rf"(?!\d\d?/\d\d?/(?:19|20)\d\d)(?!\d+(?:[.,]\d+)?[ ]*{_COUNTED}(?!\w))" r"(?:[A-Za-z]-)?[A-Za-z]{0,2}\d{1,4}(?:[A-Za-z]\d{1,2}|[A-Za-z]{0,3})(?:[/.-][A-Za-z]{0,2}\d{1,4}(?:bis|[A-Za-z]{0,2})){0,4}(?![\w]|[./-]\d)"
 _WORDS = r"(?i:(?:một|hai|ba|bốn|tư|năm|lăm|sáu|bảy|tám|chín|mười|mươi|trăm|linh|lẻ|mot|bon|sau|bay|tam|chin|muoi|tram)(?:[ ]+|(?!\w))){1,6}"
 _LANE = r"(?i:ngõ|ngo|ngách|ngach|hẻm|hẽm|hem|kiệt|kiet|số nhà|so nha|nhà số|nha so|sn(?! ?(?:19|20)\d\d(?!\w)))"
 _FINE = (
@@ -142,7 +142,7 @@ _MORE_RE = re.compile(rf"\s*[,;/–-]?\s*{_ANY_ITEM}|[ ]*[,–-]?[ ]*(?:{_NUM}[ 
 )
 # Phần đứng ngay trước: "12A/5 KP2 | P. Tân Chánh Hiệp", "ở Lê Lợi | số 12".
 _LEFT_RE = re.compile(
-    rf"(?:{_AT}[ ]+(?P<a>{_CAPS}[ ,-]+)|(?<![\w./-])(?P<b>(?:(?i:bản|ban(?! giam)|plei|plây|phum|làng|lang|khu|chợ|đảo)[ ]+{_CAPS}|[A-Za-z]{{0,3}}\d[\w./-]{{0,9}})[ ,-]+))$"
+    rf"(?:{_AT}[ ]+(?P<a>{_CAPS}[ ,-]+)|(?<![\w./-])(?P<b>(?:(?i:bản|ban(?! giam)|bon|plei|plây|phum|làng|lang|khu vực|khu vuc|khu|chợ|đảo)[ ]+{_CAPS}|[A-Za-z]{{0,3}}\d[\w./-]{{0,9}})[ ,-]+))$"
 )
 _STATED_RE = re.compile(
     rf"(?i:địa chỉ|dia chi|(?<!\w)(?:đ/?c|d/?c)|thường trú|thuong tru|tạm trú|tam tru|hộ khẩu|ho khau)"
@@ -187,9 +187,9 @@ def find_addresses(text: str, folded: str):
 
 
 # --- Số đọc thành chữ: "không chín một hai ba bốn" ---
-_SPOKEN = r"(?:(?:khong|mot|hai|ba|bon|tu|nam|lam|sau|bay|bẩy|tam|chin|linh|le)(?! (?:tuoi|thang|trieu|nghin|ngan|ngay|dong|nguoi|lan|gio)(?![a-z]))|\d{1,4}(?! ?(?:tuoi|nam|thang|trieu|tr|k|ngay|nguoi)(?![a-z])))"
+_SPOKEN = r"(?:(?:khong|mot|hai|ba|bon|tu|nam|lam|sau|bay|bẩy|tam|chin|linh|le)(?! (?:tuoi|thang|trieu|nghin|ngan|ngay|dong|nguoi|lan|gio)(?![a-z]))|\d{1,4}(?! ?(?:tuoi|nam(?! (?:khong|mot|hai|ba|bon|tu|nam|lam|sau|bay|tam|chin)(?![a-z]))|thang|trieu|tr|k|ngay|nguoi)(?![a-z])))"
 _SPOKEN_CODE_RE = re.compile(
-    rf"(?<![a-z])(?:ma|(?<!he )so|cccd|cmnd|the|stk|sdt|otp|pin)(?: (?:nhan vien|nv|the|ho so|hop dong|em|toi|la|cua|xac nhan|cham cong)){{0,4}}:? (?P<v>{_SPOKEN}(?:[ ,.-]+{_SPOKEN}){{3,}})(?![a-z\d])"
+    rf"(?<![a-z])(?:ma|(?<!he )so|cccd|cmnd|the|stk|sdt|otp|pin)(?: (?:nhan vien|nv|the|ho so|hop dong|em|toi|la|cua|xac nhan|cham cong)){{0,4}}:? (?P<v>{_SPOKEN}(?:[ ,.-]+(?:{_SPOKEN}|muoi|moc|mot|ich|[a-z](?![a-z]))){{3,}})(?![a-z\d])"
 )
 _SPOKEN_RE = re.compile(rf"(?<![a-z\d]){_SPOKEN}(?:[\s.,-]+{_SPOKEN}){{3,}}(?![a-z\d])")
 
