@@ -212,11 +212,13 @@ def find_spoken(text: str, folded: str):
 # --- Quét cuối: số nào không chắc an toàn thì che ---
 _N = r"(?:\d{1,3}\.\d{3}|\d{1,4}(?:[.,]\d{1,2})?)"
 _MONEY_N = r"(?:[1-9]\d{0,2}(?:(?:\.\d{3}){1,5}|(?:,\d{3}){1,5})(?:[.,]\d{1,2})?(?![.,]?\d)|[1-9]\d{0,2}(?: \d{3}){1,4}|\d{1,12}(?:[.,]\d{1,3})?)"
+# Hai nhóm 4 chữ số nối bằng gạch ("1234-5678 người") là mã; khoảng số thật thì có chữ "đến".
+_TO_WORD = r"\s*(?:den|toi|len|xuong|va|hoac|hay)\s*"
 _TO = r"\s*(?:[-–/]|den|toi|len|xuong|va|hoac|hay)\s*"
 _DONG = r"(?:vnd|dong|d|vnđ|usd|do la|₫|\$)(?![a-z])(?! ?(?:nai|thap|hoi|y|nghiep|thoi|phuc)(?![a-z]))"
 _BIG = r"(?:(?:k|tr|trieu|ty|ti|nghin|ngan(?! hang)|cu|chai)(?![a-z])|(?:tr|ty|trieu)\d{1,3}(?![a-z\d]))"
 _UNIT = (
-    r"(?:nam|thang|tuan|ngay|gio|phut|tieng|buoi|lan|nguoi(?! ta)|tuoi|nhan vien|lao dong|cong nhan|chau|bac"
+    r"(?:nam(?!(?<=\d{4} nam) (?:ngoai|nay|truoc|sau))|thang(?!(?<=\d{4} thang) (?:nay|truoc|sau))|tuan(?!(?<=\d{4} tuan) (?:nay|truoc|sau))|ngay(?!(?<=\d{4} ngay) (?:mai|nay|hom))|gio|phut|tieng|buoi|lan|nguoi(?! ta)|tuoi|nhan vien|lao dong|cong nhan|chau|bac"
     r"|suat|ho gia dinh|doanh nghiep|m2|km|kg)(?![a-z])"
 )
 # Trùng với từ thường gặp ("cho anh", "nha em", "con số") nên chỉ là đơn vị của số tới 3 chữ số.
@@ -239,9 +241,9 @@ _SAFE = [re.compile(p) for p in (
     rf"(?<![\d./-])\d{{1,5}}[/-](?:{_Y}[/-])?{_LEGAL_TYPE}[a-z\d]*(?:-[a-z]+\d*)*",
     r"(?<![a-z])(?:nghi dinh|nd|thong tu|tt|quyet dinh|qd|nghi quyet|nq|cong van|cv|luat|van ban|qh)(?: so)? ?\d{1,4}(?:/(?:19|20)\d\d)?(?![\d]|[./-]\d)",
     r"(?<![a-z])mau(?: so)? ?[a-z]{0,2}\d{1,3}[a-z]?(?:-[a-z]+)*(?![\d])",
-    r"(?<![a-z])(?:dieu|khoan|diem|muc|chuong|thang|quy) ?\d{1,3}(?: ?[–-] ?\d{1,3}(?! ?[ –-]\d))?(?:(?: ?[,–-] ?| va | )\d{1,2}(?![\d./]))*(?![\d]| ?[ ,.–-] ?\d{3})",
+    r"(?<![a-z])(?:dieu|(?<!tai )khoan|chuong|thang|quy) ?\d{1,3}(?: ?[–-] ?\d{1,3}(?! ?[ –-]\d))?(?:(?: ?[,–-] ?| va | )\d{1,2}(?![\d./]))*(?![\d]| ?[ ,.–-] ?\d{3})",
     # Từ hay gặp ngoài văn bản luật: danh sách cách nhau bằng dấu cách chỉ nhận vài số.
-    r"(?<![a-z])(?:phan|phu luc|cau|bac|vung|trang|buoc) ?\d{1,3}(?: ?[–-] ?\d{1,3}(?! ?[ –-]\d))?(?:(?: ?[,–-] ?| va )\d{1,2}(?![\d./])| \d{1,2}(?![\d./])(?!(?: \d\d?){3}))*(?![\d]| ?[ ,.–-] ?\d{3}| \d\d? \d)",
+    r"(?<![a-z])(?:diem|muc|phan|phu luc|cau|bac|vung|trang|buoc) ?\d{1,3}(?: ?[–-] ?\d{1,3}(?! ?[ –-]\d))?(?:(?: ?[,–-] ?| va )\d{1,2}(?![\d./])| \d{1,2}(?![\d./])(?!(?: \d\d?){3}))*(?![\d]| ?[ ,.–-] ?\d{3}| \d\d? \d)",
     r"(?<![a-z])dieu ?\d{1,3}(?:(?: ?, ?| va )\d{1,3}(?![\d./]))*(?![\d]|[ .–-]\d{3})",
     # ngày, tháng, năm, giờ
     rf"(?<!\d)(?<!\d[./-]){_Y}-{_M}-{_D}{_END}",
@@ -259,7 +261,7 @@ _SAFE = [re.compile(p) for p in (
     rf"(?<![\d])(?<!\d[ .,-]){_MONEY_N}(?:{_TO}{_MONEY_N})? ?{_DONG}",
     rf"(?<![\d])(?<!\d[.,-])(?:\d{{1,3}}|(?<!\d )\d{{1,5}})(?:[.,]\d{{1,3}})?(?:{_TO}\d{{1,5}}(?:[.,]\d{{1,3}})?)? ?{_BIG}",
     # đại lượng: "2-3 ngày", "15 năm", "75%"
-    rf"(?<!\d)(?<!\d[ .,/-])(?:(?:\d{{1,3}}{_TO}){{0,3}}|(?:{_N}{_TO})?){_N} ?(?:%|phan tram(?![a-z])|{_UNIT})",
+    rf"(?<!\d)(?<!\d[ .,/-])(?:(?:\d{{1,3}}{_TO}){{0,3}}|(?:{_N}{_TO_WORD}|\d{{1,3}}(?:\.\d{{3}})?{_TO})?){_N} ?(?:%|phan tram(?![a-z])|{_UNIT})",
     rf"(?<!\d)(?<!\d[ .,/-])(?:\d{{1,2}}{_TO})?\d{{1,3}}(?:[.,]\d{{1,2}})? ?{_LOOSE_UNIT}",
     rf"(?<=\d[ .,/-])\d{{1,2}}(?:[.,]\d{{1,2}})? ?(?:%|{_UNIT})",
     r"(?<![a-z])(?:he so|ty le|gap)[ a-z:]{0,12}(?: ?\d{1,2}[.,]\d{1,2}(?![\d]|[.,]\d))+",
@@ -281,8 +283,9 @@ _CODE_WORD_RE = re.compile(
     r"|ma so|msnv|manv|mnv|ho so(?: so| ma)|so ho so|(?:hop dong|hd|hdld)(?: lao dong)? so|so hop dong|so(?: the| so| seri| hieu| may)|seri|bien so|bien xe"
     r"|otp|pin|cvv|cvc|mat khau|pass|passport|ho chieu|cccd|cmnd|cmt|can cuoc|stk|so tai khoan|mst|sdt|so cuoi|duoi)"
     r"(?:[ :.#-]|(?<![a-z])(?:cua|em|toi|minh|anh|chi|la|so|cu|moi|vo|chong)(?![a-z])){0,12}"
-    r"(?P<v>[a-z]{0,5}\d[a-z\d]*(?:[^\w\s\]\[]{1,2}[a-z\d]+| \d+)*)(?! ?(?:nam|thang|ngay|lan|tuoi|trieu)(?![a-z]))"
+    r"(?P<v>[a-z]{0,5}\d[a-z\d]*(?:[^\w\s\]\[]{1,2}[a-z\d]+| \d+)*)"
 )
+_COUNT_AFTER_RE = re.compile(r" ?(?:nam|thang|ngay|lan|tuoi|trieu)(?![a-z])")
 _GROUP_RE = re.compile(r"(?:[a-z]{1,4}[-./])?[a-z]*\d[a-z\d]*(?:[^\w\[\]]{1,3}[a-z]{0,2}\d[a-z\d]*)*")
 _BLANK = "\x00"
 # Bỏ dấu thì "đóng" giống "đồng", "ngay" giống "ngày": câu có dấu thì đơn vị phải viết đúng dấu.
@@ -304,8 +307,13 @@ def find_unsure(text: str, folded: str):
         value = m.group("v")
         if re.fullmatch(rf"{_D}[./-]{_M}[./-]{_Y}|\d\d?", value):
             continue
-        blank(*m.span("v"))
-        yield *m.span("v"), UNSURE
+        start, end = m.span("v")
+        if _COUNT_AFTER_RE.match(folded, end):  # "mã số 30 ngày"; "otp 4821 lần nữa" thì vẫn là mã
+            end = start + len(re.sub(r" \d{1,3}$", "", value))
+            if len(re.findall(r"\d", folded[start:end])) < 4:
+                continue
+        blank(start, end)
+        yield start, end, UNSURE
     for m in _ROUND_MONEY_RE.finditer("".join(chars)):
         if not _BANK_AFTER_RE.match(folded, m.end()):
             blank(*m.span("v"))
