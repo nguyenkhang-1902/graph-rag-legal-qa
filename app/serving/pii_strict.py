@@ -38,16 +38,16 @@ _UPPER = "A-Z" + "".join(c for c in map(chr, range(0xC0, 0x1EFA)) if c.isupper()
 # Từ chắc chắn không mở đầu hay nối tiếp một tên riêng. Dạng không dấu chỉ ghi từ không trùng tên đường, tên xã
 # ("van", "nam", "dong", "co" bị bỏ ra vì có "le van khuong", "co giang").
 _STOP = (
-    "hội|bộ|sắt|thủy|nơi|noi|này|đó|khác|khac|nghỉ|nghi(?! (?:lộc|loc|tàm|tam|xuân|xuan|sơn|son)(?!\w))|vùng|đặc|có|không|khong|ko|k|hok|thì|thi|là|la(?! (?:thành|thanh|khê|khe|phù|xuyên|ngà)(?!\w))|và|hoặc|hoac|hay|được|duoc|dc"
-    "|đã|đang|dang|sẽ|se|của|mình|(?<!bình )(?<!binh )minh(?! (?:khai|phụng|phung|châu|chau|mạng|mang)(?!\w))|em|e|tôi|toi|anh|chị|đi|di|đến|den|tới|từ(?! (?:liêm|sơn|dũ)(?!\w))|tu(?! (?:liem|son)(?!\w))|để|de|làm|lam|nào|nao|gì|gi|đâu|dau|ở|o|tại|tai"
-    "|trên|tren|trong|nghèo|ngheo|khó|đóng|muốn|muon|hỏi|bị|bi|cho|với|voi|theo|thuộc|thuoc|nếu|neu|khi|mà|nhưng|nhung|vì|cần|can"
-    "|dây|đảo|cũ|mới|xác|cấp|nhà|nha|số|so|vào|vao|về|ve|phải|phai|nộp|nop|rút|rut|(?<!văn )lương(?! (?:thế|định|ngọc|văn|khánh|đắc|nhữ|hữu|bằng)(?!\w))|bhxh|bhyt|bhtn|sđt|sdt|cccd|cmnd|stk|mst|sinh"
-    "|năm|tháng|(?<!cao )thang|ngày|ngay|tuổi|tuoi|điều|dieu|khoản|khoan|luật|luat|một|mot|người|nguoi|các|cac|những|nhung|nên|nen|vẫn|còn|con"
-    "|xin|nhờ|nho|giúp|giup|ạ|a|nhé|nhe|ơi|oi|rồi|roi|cùng|cung|việc|viec|bảo hiểm|bao hiem|lao động|lao dong|trưởng|viên|bạn|hộ|giờ|gio"
-    "|lần|lan|triệu|trieu|tr|nghìn|nghin|ngàn|ai|mấy|may|ra|công ty|cong ty|cty|sếp|sep|hiện|hien|đăng ký|dang ky|tiền|tien|trợ cấp|tro cap|trả|lối|huyết|hợp pháp|việt nam|nước ngoài"
+    r"hội|bộ|sắt|thủy|nơi|noi|này|đó|khác|khac|nghỉ|nghi(?! (?:lộc|loc|tàm|tam|xuân|xuan|sơn|son)(?!\w))|vùng|đặc|có|không|khong|ko|k|hok|thì|thi|là|la(?! (?:thành|thanh|khê|khe|phù|xuyên|ngà)(?!\w))|và|hoặc|hoac|hay|được|duoc|dc"
+    r"|đã|đang|dang|sẽ|se|của|mình|(?<!bình )(?<!binh )minh(?! (?:khai|phụng|phung|châu|chau|mạng|mang)(?!\w))|em|e|tôi|toi|anh|chị|đi|di|đến|den|tới|từ(?! (?:liêm|sơn|dũ)(?!\w))|tu(?! (?:liem|son)(?!\w))|để|de|làm|lam|nào|nao|gì|gi|đâu|dau|ở|o|tại|tai"
+    r"|trên|tren|trong|nghèo|ngheo|khó|đóng|muốn|muon|hỏi|bị|bi|cho|với|voi|theo|thuộc|thuoc|nếu|neu|khi|mà|nhưng|nhung|vì|cần|can"
+    r"|dây|đảo|cũ|mới|xác|cấp|nhà|nha|số|so|vào|vao|về|ve|phải|phai|nộp|nop|rút|rut|(?<!văn )lương(?! (?:thế|định|ngọc|văn|khánh|đắc|nhữ|hữu|bằng)(?!\w))|bhxh|bhyt|bhtn|sđt|sdt|cccd|cmnd|stk|mst|sinh"
+    r"|năm|tháng|(?<!cao )thang|ngày|ngay|tuổi|tuoi|điều|dieu|khoản|khoan|luật|luat|một|mot|người|nguoi|các|cac|những|nhung|nên|nen|vẫn|còn|con"
+    r"|xin|nhờ|nho|giúp|giup|ạ|a|nhé|nhe|ơi|oi|rồi|roi|cùng|cung|việc|viec|bảo hiểm|bao hiem|lao động|lao dong|trưởng|viên|bạn|hộ|giờ|gio"
+    r"|lần|lan|triệu|trieu|tr|nghìn|nghin|ngàn|ai|mấy|may|ra|công ty|cong ty|cty|sếp|sep|hiện|hien|đăng ký|dang ky|tiền|tien|trợ cấp|tro cap|trả|lối|huyết|hợp pháp|việt nam|nước ngoài"
 )
 _PLACE = "phường|phuong|phg|xã|xa|huyện|huyen|quận|(?<!long )quan|tỉnh|tinh|thôn|thon|ngõ|ngo|ngách|ngach|hẻm|hẽm|hem|kiệt|kiet|đường|duong|phố|pho|ấp|xóm|xom|tp|tphcm|hcm|block|lầu|lau|tổ|căn|quốc lộ|quoc lo|ql"
-_NOT_NAME = "việt nam|hội|bộ|sắt|thủy|em|tôi|mình|anh|chị|nếu|khi|theo|luật|điều|khoản|nghị|thông|bảo hiểm|công ty|tháng|năm|ngày|cho|nhờ|xin|hỏi|vậy|lương(?! (?:thế|định|ngọc|văn|khánh|đắc|nhữ|hữu|bằng)(?!\w))|trợ|hiện|giờ|còn|và"
+_NOT_NAME = r"việt nam|hội|bộ|sắt|thủy|em|tôi|mình|anh|chị|nếu|khi|theo|luật|điều|khoản|nghị|thông|bảo hiểm|công ty|tháng|năm|ngày|cho|nhờ|xin|hỏi|vậy|lương(?! (?:thế|định|ngọc|văn|khánh|đắc|nhữ|hữu|bằng)(?!\w))|trợ|hiện|giờ|còn|và"
 _CAP = rf"(?!(?i:{_NOT_NAME}|{_PLACE})(?!\w))[{_UPPER}](?:(?:\w*['’])?\w+|(?<=[ỶÝÔ]))"
 _CAPS = rf"{_CAP}(?:[ ]+(?:(?!(?i:em|tôi)(?!\w)|(?i:{_PLACE})(?!\w)[ .]*[\d{_UPPER}])[{_UPPER}](?:(?:\w*['’])?\w+|(?<=[ỶÝÔ]))|\d{{1,2}}(?![\w./])))*"
 _LOW = rf"(?!(?i:{_STOP}|{_PLACE})(?!\w))(?:[^\W\d]+['’])?[^\W\d]+(?!\w)"
