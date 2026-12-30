@@ -121,7 +121,7 @@ _SEED_RE = re.compile(
         rf"{_HOUSE}(?={_CAP}[ ]+[{_UPPER}]){_CAPS}",
         rf"{_GAP}{_CAP}(?:[ ]+{_CAP}){{1,4}},[ ]*(?i:số|so)[ ]+{_NUM}",
         rf"{_HOUSE}{_STREET}(?:[ ]+{_LOW}){{0,3}}",
-        rf"(?<![\w./-])(?=[\w-]*\d[\w-]*/){_NUM}[ ,]+(?:(?:{_FINE}|{_LANE})(?!\w){_J}{_LOOSE}|{_WEAK_ITEM})",
+        rf"(?<![\w./-])(?=[\w-]{{1,12}}/){_NUM}[ ,]+(?:(?:{_FINE}|{_LANE})(?!\w){_J}{_LOOSE}|{_WEAK_ITEM})",
         rf"(?:{_AT}[ ]+(?P<v>{_VILLAGE}[ ]+{_CAPS})|{_GAP}(?P<u>{_VILLAGE}[ ]+{_CAPS},[ ]*{_CAPS}))",
         rf"(?<!\w)(?i:nhà|nha|quê|que)[ ]+(?i:em|e|mình|minh|tôi|toi)[ ]+(?P<w>{_WEAK_ITEM}[ ]+{_LOW}[ ]+{_LOWS})",
         rf"{_HOUSE}{_LOWS}[ ,-]+{_ANY_ITEM}",

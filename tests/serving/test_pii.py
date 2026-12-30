@@ -2,6 +2,7 @@
 import json
 import logging
 import re
+import time
 import unicodedata
 from pathlib import Path
 from unittest.mock import MagicMock
@@ -462,3 +463,10 @@ def test_date_error_log_has_no_question(monkeypatch, caplog):
     with caplog.at_level(logging.DEBUG):
         api._applicable_date("em bị ung thư thì sao")
     assert "RuntimeError" in caplog.text and "ung thư" not in caplog.text
+
+
+@pytest.mark.parametrize("unit, size", [("0", 40_000), ("p. ", 10_000), ("ngõ 1 a ", 10_000), ("Le Loi ", 10_000)])
+def test_long_hostile_input_stays_fast(unit, size):
+    start = time.perf_counter()
+    mask_pii((unit * size)[:size])
+    assert time.perf_counter() - start < 2
