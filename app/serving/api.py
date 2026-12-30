@@ -52,6 +52,8 @@ from app.serving.evidence import (
 from app.serving.calculators import CalcUnavailable, route_calculation
 from app.serving.decompose import Analysis, analyze, call_ollama_json, looks_multi_part
 from app.serving.grounding import hide_ungrounded_contacts, hide_ungrounded_sentences, ungrounded_numbers
+from app.serving.pii import mask_pii
+from app.serving.pii_strict import UNSURE
 from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
@@ -1106,8 +1108,9 @@ def _applicable_date(asked: str) -> ApplicableDate:
         return resolve_applicable_date(
             asked, lambda p, s: call_ollama_json(p, s, _OLLAMA_TIMEOUT_SECONDS), today
         )
-    except Exception:
-        logger.exception("resolve_applicable_date failed; using today")
+    except Exception as exc:
+        # Chi ghi loai loi: noi dung loi co the kem cau hoi (hien phap Dieu 10).
+        logger.error("resolve_applicable_date failed (%s); using today", type(exc).__name__)
         return ApplicableDate(today, "mac_dinh")
 
 
@@ -1125,6 +1128,13 @@ def _not_found_response(asked: str) -> dict:
         "evidence_label_text": LABEL_TEXT[CHUA_DU_CAN_CU],
         "standalone_question": asked,
     }
+
+
+UNSURE_LABEL = f"[{UNSURE}]"
+_MASKED_NUMBER_NOTE = (
+    "\n\nℹ️ Câu hỏi có một dãy số không rõ là gì nên đã được che để bảo vệ thông tin cá nhân. "
+    "Nếu đó là số tiền, hãy ghi kèm đơn vị, ví dụ \"15 triệu\" hoặc \"15.000.000 đồng\"."
+)
 
 
 def _analyze_question(asked: str) -> Analysis | None:
@@ -1150,7 +1160,14 @@ def chat(request: ChatRequest) -> dict:
     Khong co entry point nao tim duoc -> tra ve som (HTTP 200, answer giai
     thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
     gi de traverse/tra loi tu)."""
-    asked, explain_simply = _condense_question(request.question, request.history)
+    question, history = request.question, request.history
+    note = ""
+    if config.PII_MASK_ENABLED:
+        question = mask_pii(question)
+        if UNSURE_LABEL in question and UNSURE_LABEL not in request.question:
+            note = _MASKED_NUMBER_NOTE
+        history = [t.model_copy(update={"content": mask_pii(t.content)}) for t in history[-MAX_HISTORY_MESSAGES:]]
+    asked, explain_simply = _condense_question(question, history)
     # Tat phien ban (kho v1): khong ngay ap dung, khong loc tu/den, khong ghi chu phien ban.
     applicable = _applicable_date(asked) if config.TEMPORAL_ENABLED else None
     if applicable is not None:
@@ -1169,8 +1186,11 @@ def chat(request: ChatRequest) -> dict:
         asked, explain_simply, analysis.parts if analysis else (),
         as_of=applicable.value if applicable else None,
         # Khong dung `asked`: cau viet lai do LLM soan co the mang so cua bot.
-        stated="\n".join([request.question, *(t.content for t in request.history if t.role == "user")]),
+        stated="\n".join([question, *(t.content for t in history if t.role == "user")]),
     )
     if part is None:
-        return _not_found_response(asked)
-    return _finalize([part], part.answer, asked, applicable)
+        out = _not_found_response(asked)
+    else:
+        out = _finalize([part], part.answer, asked, applicable)
+    out["answer"] += note
+    return out

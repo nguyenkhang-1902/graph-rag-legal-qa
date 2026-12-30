@@ -122,6 +122,10 @@ DECOMPOSE_MAX_PARTS: int = int(os.getenv("DECOMPOSE_MAX_PARTS", "4"))
 # Tốn +1 lời gọi Ollama/câu -> mặc định OFF, bật để A/B qua env.
 HYDE_ENABLED: bool = os.getenv("HYDE_ENABLED", "false").lower() == "true"
 
+# --- Che thong tin ca nhan trong cau hoi (docs/che-thong-tin-ca-nhan.md) ---
+# Chi "false" moi tat: go sai gia tri thi van che.
+PII_MASK_ENABLED: bool = os.getenv("PII_MASK_ENABLED", "true").lower() != "false"
+
 # --- Bo tinh tat dinh (thue TNCN, tuoi nghi huu) qua tool calling ---
 # Router noi chuan OpenAI-compatible: mac dinh Ollama local (/v1). Doi sang LLM
 # cloud = doi 3 bien duoi (LUU Y: cau hoi co luong/thong tin ca nhan se ra ngoai).
