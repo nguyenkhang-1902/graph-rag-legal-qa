@@ -54,6 +54,7 @@ from app.serving.decompose import Analysis, analyze, call_ollama_json, looks_mul
 from app.serving.grounding import hide_ungrounded_contacts, hide_ungrounded_sentences, ungrounded_numbers
 from app.serving.pii import mask_pii
 from app.serving.pii_strict import UNSURE
+from app.serving.reaccent import reaccent
 from app.serving.refusal_check import drop_answered_refusals
 from app.retrieval import embedder
 from app.retrieval.entry_point import find_entry_points
@@ -1170,7 +1171,9 @@ def chat(request: ChatRequest) -> dict:
             note = _MASKED_NUMBER_NOTE
         history = [t.model_copy(update={"content": mask_pii(t.content)}) for t in history]
         older = [mask_pii(text) for text in older]
-    asked, explain_simply = _condense_question(question, history)
+    # Them dau sau khi che: model va kho chi thay ban da che.
+    asked, explain_simply = _condense_question(reaccent(question), history)
+    asked = reaccent(asked)  # "giai thich lai" lay cau cu tu history: ban client gui len van khong dau
     # Tat phien ban (kho v1): khong ngay ap dung, khong loc tu/den, khong ghi chu phien ban.
     applicable = _applicable_date(asked) if config.TEMPORAL_ENABLED else None
     if applicable is not None:

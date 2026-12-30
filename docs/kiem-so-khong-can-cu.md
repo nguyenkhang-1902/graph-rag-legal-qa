@@ -127,3 +127,6 @@ trước khi có bước ẩn số và bước che thông tin.
   người duyệt.
 - Không câu nào trong các bộ này chứa thông tin cá nhân, nên kết quả chỉ cho thấy bước che không làm hại câu hỏi thường.
   Việc che được thử riêng bằng 20 câu, trong đó 15 câu có thông tin bịa: 0 câu lọt vào nội dung gửi cho model.
+
+**Quyết định (30/12/2026):** không sửa thêm phần ẩn nhầm phép tính. Câu trả lời sai hoặc bị ẩn nhầm để người xem lại xử lý.
+Chấp nhận rủi ro này khi tỷ lệ còn dưới 10%; lần đo gần nhất là 5% (3–9). Vượt 10% thì xem lại cách làm.

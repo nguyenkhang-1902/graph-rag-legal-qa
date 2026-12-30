@@ -167,7 +167,7 @@ docs/           báo cáo tổng kết, giao thức đánh giá, sơ đồ
 - [Báo cáo lịch sử phát triển & kết quả thực nghiệm](docs/tong-ket/bao-cao-lich-su-phat-trien.md) (có bản `.docx` / `.tex` kiểu bài báo)
 - [Spec 004 — phiên bản điều luật theo thời gian](specs/004-temporal-versioning/spec.md)
 - [Kiểm số không có căn cứ: đo và cách chặn](docs/kiem-so-khong-can-cu.md)
-- [Giao thức đánh giá](docs/eval-protocol.md) · [Thuật ngữ RAG cho người mới](docs/tong-ket/thuat-ngu-rag-cho-nguoi-moi.md) · [Lộ trình](ROADMAP.md)
+- [Giao thức đánh giá](docs/eval-protocol.md) · [Câu hỏi không dấu](docs/cau-hoi-khong-dau.md) · [Thuật ngữ RAG cho người mới](docs/tong-ket/thuat-ngu-rag-cho-nguoi-moi.md) · [Lộ trình](ROADMAP.md)
 
 ## 🚧 Trạng thái
 
