@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 
 from app.retrieval.entry_point import EntryPointResult
 from app.retrieval.traversal import TraversalResult
-from app.serving import api
+from app.serving import api, grounding
 from app.serving.pii import mask_pii
 
 MASKED = [
@@ -524,12 +524,13 @@ def test_blind_cases_do_not_regress():
     assert not leaked and lost <= OVER_MASKED
 
 
-def test_chat_masks_only_the_turns_it_reads(llm, monkeypatch):
+def test_chat_reads_only_the_start_of_old_turns(llm, monkeypatch):
     seen = MagicMock(side_effect=mask_pii)
     monkeypatch.setattr(api, "mask_pii", seen)
-    history = [{"role": "user", "content": f"câu {i}"} for i in range(50)]
+    history = _turns(*["câu " * 5000] * 50)
     api.chat(api.ChatRequest(question="thế còn em thì sao?", history=history))
-    assert seen.call_count == 1 + api.MAX_HISTORY_MESSAGES
+    whole = [c for c in seen.call_args_list if len(c.args[0]) > api.MAX_HISTORY_CHARS]
+    assert len(whole) == api.MAX_HISTORY_MESSAGES
 
 
 def test_number_check_only_sees_masked_text(llm, monkeypatch):
@@ -540,3 +541,57 @@ def test_number_check_only_sees_masked_text(llm, monkeypatch):
     stated = answer_part.call_args.kwargs["stated"]
     assert "45 ngày" in stated and "15 triệu" in stated
     assert "0912345678" not in stated and "079201001234" not in stated
+
+
+# Che thông tin cá nhân và ẩn số không căn cứ chạy chung trong một lượt `chat()`.
+def _scripted(llm, answer):
+    """Model giả: bước viết lại chép đúng tin nhắn mới, bước trả lời trả `answer`."""
+    llm.side_effect = lambda prompt: (
+        prompt.rsplit("TIN NHẮN MỚI: ", 1)[1].split("\n\n")[0] if "CÂU HỎI ĐẦY ĐỦ:" in prompt else answer
+    )
+
+
+def _turns(*contents, role="user"):
+    return [{"role": role, "content": c} for c in contents]
+
+
+@pytest.mark.parametrize("masking", [True, False])
+def test_chat_trusts_typed_numbers_only(llm, monkeypatch, masking):
+    monkeypatch.setattr(api.config, "PII_MASK_ENABLED", masking)
+    _scripted(llm, "Bạn nghỉ 45 ngày [1]. Lương 15 triệu [1]. Trợ cấp 80% [1]. Phụ cấp 90% [1].")
+    history = _turns("em nghỉ 45 ngày, cccd 079201001234") + _turns("mức là 90%", role="assistant")
+    body = api.chat(api.ChatRequest(question="sđt 0912345678, lương 15 triệu thì sao?", history=history))
+    assert "45 ngày" in body["answer"] and "15 triệu" in body["answer"]
+    assert "80%" not in body["answer"] and "90%" not in body["answer"]
+    assert body["hidden_numbers"] == ["80%", "90%"]
+    assert body["ungrounded_numbers"] == ["45 ngày", "15 triệu"]
+
+
+def test_chat_keeps_echoed_labels(llm):
+    labels = "[SỐ] [CCCD] [SĐT] [STK] [EMAIL] [BHXH] [HỘ CHIẾU] [ĐỊA CHỈ]"
+    _scripted(llm, f"Thông tin {labels} không ảnh hưởng [1].")
+    body = api.chat(api.ChatRequest(question="lương 12345678 đóng thuế sao?"))
+    assert labels in body["answer"] and grounding.HIDDEN_SENTENCE not in body["answer"]
+    assert body["hidden_numbers"] == body["ungrounded_numbers"] == []
+
+
+@pytest.mark.parametrize("answer", ["Được 80% [1].", "Nộp tờ khai [1]. Được 80% [1]."])
+def test_chat_keeps_note_when_sentences_are_hidden(llm, answer):
+    _scripted(llm, answer)
+    body = api.chat(api.ChatRequest(question="lương 12345678 đóng thuế sao?"))
+    assert grounding.HIDDEN_SENTENCE in body["answer"] and "80%" not in body["answer"]
+    assert api._HIDDEN_NUMBERS_WARNING in body["answer"]
+    assert body["answer"].endswith(api._MASKED_NUMBER_NOTE) and "12345678" not in str(body)
+
+
+def test_chat_long_history_leaks_nothing_and_still_trusts_old_numbers(llm, caplog):
+    _scripted(llm, "Bạn nghỉ 45 ngày [1].")
+    history = _turns("em nghỉ 45 ngày, sđt 0912345678", *["cccd 001099012345"] * api.MAX_HISTORY_MESSAGES)
+    with caplog.at_level(logging.DEBUG):
+        body = api.chat(api.ChatRequest(question="stk 0123456789, thế còn em?", history=history))
+    seen = "".join(c.args[0] for c in llm.call_args_list) + str(body) + caplog.text
+    for value in REAL[:3]:
+        assert value not in seen
+    assert body["standalone_question"] == "stk [STK], thế còn em?"
+    # Bot còn thấy số này qua câu trả lời cũ của chính nó, nên không được coi là số bịa.
+    assert body["hidden_numbers"] == [] and "45 ngày" in body["answer"]

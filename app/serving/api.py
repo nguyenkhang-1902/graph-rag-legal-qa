@@ -1160,13 +1160,16 @@ def chat(request: ChatRequest) -> dict:
     Khong co entry point nao tim duoc -> tra ve som (HTTP 200, answer giai
     thich) - `traverse`/`_call_ollama`/Neo4jClient KHONG duoc goi (khong co
     gi de traverse/tra loi tu)."""
-    question, history = request.question, request.history
+    question, history = request.question, request.history[-MAX_HISTORY_MESSAGES:]
+    # Luot cu: model khong doc, chi de biet so nao do nguoi hoi neu -> doc phan dau la du.
+    older = [t.content[:MAX_HISTORY_CHARS] for t in request.history[:-MAX_HISTORY_MESSAGES] if t.role == "user"]
     note = ""
     if config.PII_MASK_ENABLED:
         question = mask_pii(question)
         if UNSURE_LABEL in question and UNSURE_LABEL not in request.question:
             note = _MASKED_NUMBER_NOTE
-        history = [t.model_copy(update={"content": mask_pii(t.content)}) for t in history[-MAX_HISTORY_MESSAGES:]]
+        history = [t.model_copy(update={"content": mask_pii(t.content)}) for t in history]
+        older = [mask_pii(text) for text in older]
     asked, explain_simply = _condense_question(question, history)
     # Tat phien ban (kho v1): khong ngay ap dung, khong loc tu/den, khong ghi chu phien ban.
     applicable = _applicable_date(asked) if config.TEMPORAL_ENABLED else None
@@ -1186,7 +1189,7 @@ def chat(request: ChatRequest) -> dict:
         asked, explain_simply, analysis.parts if analysis else (),
         as_of=applicable.value if applicable else None,
         # Khong dung `asked`: cau viet lai do LLM soan co the mang so cua bot.
-        stated="\n".join([question, *(t.content for t in history if t.role == "user")]),
+        stated="\n".join([question, *older, *(t.content for t in history if t.role == "user")]),
     )
     if part is None:
         out = _not_found_response(asked)
