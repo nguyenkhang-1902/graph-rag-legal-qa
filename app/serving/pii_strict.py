@@ -297,10 +297,6 @@ def find_unsure(text: str, folded: str):
     for safe in _SAFE:
         for m in safe.finditer("".join(chars)):
             blank(*m.span())
-    # Đuôi còn sót ngay sau chỗ đã che: "[ID] 334".
-    for m in re.finditer(r"(?<=\])[ .–-]{1,2}(\d{1,4})(?![a-z\d])", "".join(chars)):
-        blank(*m.span(1))
-        yield *m.span(1), UNSURE
     for m in _GROUP_RE.finditer("".join(chars)):
         group = m.group()
         parts = re.findall(r"\d+", group)
@@ -308,4 +304,8 @@ def find_unsure(text: str, folded: str):
         small_list = total < 6 and all(len(p) <= 2 for p in parts)  # "2, 3 và 5"
         room = re.match(r"(?!hs|x)[a-z]{1,2}-?\d{1,2}[.-]\d\d(?!\d)", group)  # "s1.05", "a-12-05"
         if total >= 4 and not small_list or room or re.match(r"0\d\d", group):
+            chars[m.start():m.end()] = "]" * len(group)
             yield *m.span(), UNSURE
+    # Đuôi còn sót ngay sau chỗ đã che: "[ID] 334".
+    for m in re.finditer(r"(?<=\])[ .–-]{1,2}(\d{1,4}(?:[ .–-]{1,2}\d{1,4})*)(?![a-z\d])", "".join(chars)):
+        yield *m.span(1), UNSURE
